@@ -1,8 +1,14 @@
 {
   "channelId": "UCTq2U_TT7BjBU3QTsp5ah0Q",
   "live": false,
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "videos": [
+    {
+      "id": "1yDgO6kQwXU",
+      "title": "Cómo dejar de sobrepensar 💜 #Shorts",
+      "published": "2026-11-28T22:41:33+00:00",
+      "series": "guiada"
+    },
     {
       "id": "vNN4I22jShc",
       "title": "Lluvia Suave para Dormir Profundamente 🌧️ Ondas Delta · Sueño Reparador y Calma",
@@ -68,12 +74,6 @@
       "title": "Lluvia Suave para Dormir Profundamente 🌧️ Ondas Delta · Sueño Reparador y Calma",
       "published": "2026-11-26T03:39:31+00:00",
       "series": "dormir"
-    },
-    {
-      "id": "pf0mcWNe3DI",
-      "title": "Cuando todo te supera 💜 #Shorts",
-      "published": "2026-11-26T02:38:37+00:00",
-      "series": "guiada"
     }
   ]
 }
