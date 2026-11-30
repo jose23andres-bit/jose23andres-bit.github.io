@@ -65,17 +65,18 @@
   };
 
   S.loadAll = async function () {
-    for (const c of COLLS) {
+    const loadColl = async (c) => {
       let all = [], from = 0;
       for (;;) {
         const { data, error } = await S.sb.from('crm_' + c).select('id,data').eq('workspace_id', S.ws).order('created_at', { ascending: true }).range(from, from + 999);
         if (error) throw error;
         all = all.concat(data.map((r) => ({ ...r.data, id: r.id })));
-        if (data.length < 1000) break;
+        if (data.length < 1000) return all;
         from += 1000;
       }
-      S.data[c] = all;
-    }
+    };
+    const res = await Promise.all(COLLS.map(loadColl));
+    COLLS.forEach((c, i) => (S.data[c] = res[i]));
     emit('load');
   };
   S.subscribe = function () {
