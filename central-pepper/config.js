@@ -3,6 +3,6 @@
  *  - Rellena SOLO la URL del proyecto y la clave pública "anon"/"publishable". La seguridad la dan las políticas RLS de sql/schema.sql.
  *  - NUNCA pongas aquí la clave service_role ni contraseñas. */
 window.PEPPER_CONFIG = {
-  supabaseUrl: '',      // p. ej. 'https://abcdxyz.supabase.co'
-  supabaseAnonKey: '',  // clave anon / publishable
+  supabaseUrl: 'https://dbydwvrdqesuwwpepual.supabase.co',
+  supabaseAnonKey: 'sb_publishable_AyugBEUZTgn-q3sRtQdPkQ_gyC7Ep5w', // clave pública (publishable)
 };

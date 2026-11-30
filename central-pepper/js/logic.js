@@ -179,6 +179,40 @@
     return out;
   };
 
+  /* ---------- Avisos del dispositivo (Notification API) ---------- */
+  P.notifSupported = () => 'Notification' in window;
+  P.notifState = () => (!P.notifSupported() ? 'no-soportado' : Notification.permission);
+  P.enableNotif = async () => {
+    if (!P.notifSupported()) throw new Error('Este navegador no permite avisos. En iPhone: instala la app en la pantalla de inicio (iOS 16.4 o superior) y actívalos desde ella.');
+    const r = await Notification.requestPermission();
+    if (r !== 'granted') throw new Error('Has denegado los avisos. Puedes activarlos en Ajustes del sistema › Notificaciones.');
+    P.notify('Avisos activados', 'Te avisaré de las tareas del día y de las que tengan hora.');
+    return r;
+  };
+  P.notify = async (title, body, tag) => {
+    if (P.notifState() !== 'granted') return false;
+    const opts = { body, tag, icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png' };
+    try { const reg = navigator.serviceWorker && (await navigator.serviceWorker.getRegistration()); if (reg) { await reg.showNotification(title, opts); return true; } } catch {}
+    try { new Notification(title, opts); return true; } catch { return false; }
+  };
+  P.checkReminders = async () => {
+    if (!P.prefs().notifications || P.notifState() !== 'granted' || !S().ready) return 0;
+    const t = P.today(), now = new Date(), hm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    const sent = JSON.parse(localStorage.getItem('pp_notified') || '{}');
+    let n = 0;
+    const key = 'resumen-' + t;
+    const due = D().tasks.filter((x) => !x.done && x.due && x.due <= t);
+    if (!sent[key] && due.length && hm >= P.prefs().work_start) { await P.notify('Tareas de hoy', `${due.length} tarea${due.length > 1 ? 's' : ''} pendiente${due.length > 1 ? 's' : ''} para hoy o atrasada${due.length > 1 ? 's' : ''}.`, key); sent[key] = 1; n++; }
+    for (const x of D().tasks.filter((y) => !y.done && y.due === t && y.time && y.time <= hm)) {
+      const k = 'tk-' + x.id + '-' + t; if (sent[k]) continue;
+      await P.notify(x.title, `${x.time} · ${x.clinic_id ? P.clinicName(x.clinic_id) : x.type || 'Tarea'}`, k); sent[k] = 1; n++;
+    }
+    Object.keys(sent).forEach((k) => { if (!k.includes(t)) delete sent[k]; });
+    localStorage.setItem('pp_notified', JSON.stringify(sent));
+    return n;
+  };
+  P.startNotifier = () => { if (P._notifTimer) return; P.checkReminders(); P._notifTimer = setInterval(P.checkReminders, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) P.checkReminders(); }); };
+
   /* ---------- Reglas ---------- */
   P.runRulesNow = async (trigger = 'manual') => {
     const started = new Date().toISOString();

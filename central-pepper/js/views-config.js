@@ -51,7 +51,7 @@
       const p = P.prefs();
       return `<div class="card"><h3>${icon('settings')}Preferencias</h3><form id="prf" class="fgrid">${PREF_F.map((f) => U.fieldHTML(f, p[f.k], !w())).join('')}
         <div class="fld full"><label>Días laborables</label><div class="gap">${DAYS.map((d, i) => `<label class="gap small"><input type="checkbox" name="wd" value="${i + 1}" ${p.work_days.includes(i + 1) ? 'checked' : ''} ${w() ? '' : 'disabled'}>${d}</label>`).join('')}</div></div>
-        <div class="fld full help">Los avisos son internos de la aplicación. Las notificaciones push del iPhone no están implementadas.</div>${w() ? '<div class="mf full"><button class="btn primary">Guardar preferencias</button></div>' : ''}</form></div>`;
+        <div class="fld full help">Avisos del dispositivo: actívalos en Configuración › Sistema. Funcionan con la app abierta o en segundo plano reciente; con la app cerrada del todo no llegan.</div>${w() ? '<div class="mf full"><button class="btn primary">Guardar preferencias</button></div>' : ''}</form></div>`;
     },
     rgpd() {
       const nc = D().clinics.filter((c) => c.no_contact || c.stage === 'No contactar');
@@ -88,9 +88,12 @@
         ${row('Sincronización entre dispositivos', cloud ? (S().realtime === 'SUBSCRIBED' ? 'ACTIVA' : 'NO VERIFICADO') : 'PENDIENTE DE CONFIGURAR', cloud ? `Supabase Realtime · estado: ${esc(S().realtime || 'conectando')}` : 'Requiere Supabase')}
         ${row('Archivos', cloud ? 'ACTIVA' : 'ACTIVA', cloud ? 'Supabase Storage, bucket privado «documentos»' : 'IndexedDB de este navegador (no sincroniza)')}
         ${row('Automatizaciones en la app', P.prefs().auto_rules_on_open ? 'ACTIVA' : 'PAUSADA', 'Reglas A–H al abrir la app, 1 vez al día')}
-        ${row('Ejecución programada en servidor', P.serverActive() ? 'ACTIVA' : 'PENDIENTE DE ACTIVAR', 'GitHub Actions + secretos de Supabase (docs/AUTOMATIZACION.md)')}
+        ${row('Ejecución programada en servidor', P.serverActive() ? 'ACTIVA' : 'PENDIENTE DE ACTIVAR', cloud ? 'Supabase pg_cron + función «automatizacion», cada día a las 07:00' : 'Requiere Supabase')}
         ${row('Uso sin conexión', 'ACTIVA', 'La app se abre sin conexión (service worker). En modo nube los cambios sin conexión NO se guardan.')}
-        ${row('Notificaciones push', 'PENDIENTE DE ACTIVAR', 'No implementadas: los avisos se muestran dentro de la app')}</div></div>
+        ${row('Avisos en este dispositivo', P.notifState() === 'granted' ? 'ACTIVA' : 'PENDIENTE DE ACTIVAR', P.notifState() === 'granted' ? 'Avisos de tareas del día y con hora mientras la app esté abierta o en segundo plano reciente' : P.notifState() === 'no-soportado' ? 'Este navegador no los admite. En iPhone: instala la app en la pantalla de inicio (iOS 16.4+) y actívalos desde ella.' : 'Pulsa «Activar avisos» y acepta el permiso')}
+        ${row('Avisos con la app cerrada (push)', 'PENDIENTE DE ACTIVAR', 'Necesitan un servicio de envío push con claves VAPID; no está montado')}</div>
+        ${P.notifState() !== 'granted' && P.notifSupported() ? `<button class="btn primary mt" data-act="enableNotif">${icon('alert')}Activar avisos en este dispositivo</button>` : ''}${P.notifState() === 'granted' ? `<button class="btn mt" data-act="testNotif">${icon('alert')}Probar aviso</button>` : ''}
+        ${cloud ? `<p class="xs muted mt">Proyecto Supabase: <code>${esc((window.PEPPER_CONFIG || {}).supabaseUrl || '')}</code>. Si borrar algo da error de permisos, ejecuta <code>sql/02-permisos-borrado.sql</code> en Supabase › SQL Editor.</p>` : ''}</div>
         <div class="card"><h3>${icon('phone')}Instalar en el iPhone</h3><ol class="steps"><li>Abre la dirección de la app en <b>Safari</b>.</li><li>Pulsa el botón <b>Compartir</b> y elige <b>Añadir a pantalla de inicio</b>.</li><li>Ábrela desde el icono de Pepper: se verá a pantalla completa.</li></ol></div>
         <div class="card"><h3>Marca</h3><p class="small">Logotipo, favicon y colores obtenidos de pepperfinance.es. Su uso en esta herramienta interna debe contar con la autorización de Pepper (ver docs/MARCA.md). Tipografía: Factor A si está instalada; si no, Inter / Helvetica.</p></div>`;
     },
@@ -163,6 +166,9 @@
   A.agrPendDel = (el) => saveAgr(el.dataset.k, (a) => a.pending.splice(+el.dataset.i, 1));
   A.agrNotes = async (el) => { const a = P.agreements().find((x) => x.key === el.dataset.k); const v = await U.ask(`Notas · ${a.name}`, { label: 'Notas', value: a.notes, textarea: true }); if (v !== null) await saveAgr(a.key, (x) => (x.notes = v)); };
   A.agrDoc = (el) => P.attachDialog({ agreement: el.dataset.k });
+
+  A.enableNotif = async () => { await P.enableNotif(); toast('Avisos activados en este dispositivo.'); P.rerender(); };
+  A.testNotif = async () => { const ok = await P.notify('Prueba de aviso', 'Así te llegarán los recordatorios de tareas.', 'prueba-' + Date.now()); toast(ok ? 'Aviso enviado.' : 'No se pudo mostrar el aviso.', !ok); };
 
   /* RGPD */
   const selClinic = () => { const id = document.getElementById('rg_c')?.value; const c = id && S().find('clinics', id); if (!c) throw new Error('Elige primero una clínica.'); return c; };

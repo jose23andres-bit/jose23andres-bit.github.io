@@ -36,7 +36,7 @@
       <div class="grid g2 mt"><div class="card"><div class="cardhead"><h3>${icon('funnel')}Embudo</h3><a class="btn sm" href="#/embudo">Abrir</a></div>${miniFunnel(all)}</div>
         <div class="card"><div class="cardhead"><h3>${icon('bolt')}Automatizaciones</h3><a class="btn sm" href="#/automatizaciones">Panel</a></div>
         <p class="small">${lr ? `Última revisión de reglas: <b>${P.fmtDateTime(lr.started_at)}</b> (${esc(lr.trigger)}) · ${lr.created} tarea${lr.created === 1 ? '' : 's'} creada${lr.created === 1 ? '' : 's'} · ${lr.status === 'ok' ? U.statusPill('ACTIVA') : U.statusPill('ERROR — REQUIERE ATENCIÓN')}` : 'Todavía no se han ejecutado las reglas.'}</p>
-        <p class="xs muted">Las reglas se revisan al abrir la app una vez al día${S().canWrite() ? '' : ' (solo con rol de edición)'}. La ejecución programada en servidor está ${U.statusPill('PENDIENTE DE ACTIVAR')}.</p>
+        <p class="xs muted">Las reglas se revisan al abrir la app una vez al día${S().canWrite() ? '' : ' (solo con rol de edición)'}. Ejecución diaria en servidor: ${U.statusPill(P.serverActive() ? 'ACTIVA' : 'PENDIENTE DE ACTIVAR')}.</p>
         ${S().canWrite() ? `<button class="btn sm" data-act="runRules">${icon('refresh')}Revisar ahora</button>` : ''}</div></div>`;
   };
   function miniFunnel(all) {

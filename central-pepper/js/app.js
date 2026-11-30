@@ -231,6 +231,14 @@
     shell();
     if (!location.hash) location.hash = '#/hoy'; else P.rerender();
     if (!subscribed) { subscribed = true; S().onChange((why) => { if (/^remote|load|restore|realtime/.test(why)) { P.refresh(); if (why === 'realtime') syncState(); } if (why === 'auth') location.reload(); }); }
+    if (S().mode === 'cloud' && S().canWrite()) {
+      const left = S().localLeftovers();
+      const nc = (left.clinics || []).length, tot = Object.values(left).reduce((a, x) => a + x.length, 0);
+      if (tot && await P.ui.confirmBox(`En este dispositivo hay datos guardados en modo local (${nc} clínicas, ${tot} registros en total). ¿Subirlos a la nube para verlos en todos tus dispositivos?`, { ok: 'Subir a la nube' })) {
+        try { const n = await S().uploadLocal(); toast(`${n} registros subidos a la nube.`); P.refresh(); } catch (e) { toast(e.message, true); }
+      }
+    }
+    P.startNotifier();
     try { const run = await P.maybeAutoRun(); if (run && run.created) { toast(`Automatizaciones: ${run.created} tarea${run.created > 1 ? 's' : ''} nueva${run.created > 1 ? 's' : ''} para revisar.`); P.refresh(); } } catch (e) { toast(e.message, true); }
   }
   function syncState() {

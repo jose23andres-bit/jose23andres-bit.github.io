@@ -123,8 +123,11 @@
     if (!S.canWrite()) throw new Error('Tu rol es de solo lectura.');
     S.data[c] = S.data[c].filter((x) => x.id !== id);
     if (S.mode === 'local') { S._saveLocal(c); return; }
-    const { error } = await S.sb.from('crm_' + c).delete().eq('id', id);
-    if (error) { await S.loadAll().catch(() => {}); throw error; }
+    const { data, error } = await S.sb.from('crm_' + c).delete().eq('id', id).select('id');
+    if (error || !data || !data.length) {
+      await S.loadAll().catch(() => {});
+      throw error || new Error('La base de datos no ha permitido borrar este registro. Si eres editor o administrador, falta ejecutar sql/02-permisos-borrado.sql en Supabase (ver Configuración › Sistema).');
+    }
   };
   S.audit = async function (action, detail) {
     try { await S.save('audit', { id: P.uid('au'), at: new Date().toISOString(), by: S.user?.name || '', action, detail }); } catch (e) { console.warn('audit', e); }
@@ -199,6 +202,24 @@
     emit('restore');
   };
   S.resetLocal = () => { if (S.mode !== 'local') return; COLLS.forEach((c) => localStorage.removeItem(LS(c))); try { indexedDB.deleteDatabase('pp_crm_files'); } catch {} };
+
+  /* Datos que quedaron en este navegador en modo local (antes de activar la nube) */
+  S.localLeftovers = () => {
+    const out = {};
+    COLLS.forEach((c) => { try { const a = JSON.parse(localStorage.getItem(LS(c)) || '[]'); if (a.length) out[c] = a; } catch {} });
+    return out;
+  };
+  S.uploadLocal = async () => {
+    const left = S.localLeftovers(); let n = 0;
+    for (const [c, items] of Object.entries(left)) {
+      const fresh = items.filter((x) => x && x.id && !S.data[c].some((y) => y.id === x.id));
+      if (fresh.length) { await S.saveMany(c, fresh); n += fresh.length; }
+    }
+    COLLS.forEach((c) => localStorage.removeItem(LS(c)));
+    await S.audit('migración', `Subidos ${n} registros del modo local a la nube`);
+    emit('restore');
+    return n;
+  };
 
   S.COLLS = COLLS;
   P.store = S;
