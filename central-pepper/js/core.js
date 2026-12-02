@@ -139,26 +139,42 @@
   const phoneOf = (c) => { const p = primaryContact(c); return (p && (p.phone || p.mobile)) || c.phone || ''; };
   const emailOf = (c) => { const p = primaryContact(c); return (p && p.email) || c.email || ''; };
 
+  /* ---------- Cadenas / franquicias y capitales (señales de alto volumen) ---------- */
+  const CADENAS = ["vitaldent","dentalclinic","imident","clidenta","dentix","sanitas dental","mapfre dental","asisa dental","ilex dental","ortogal","clínica baviera","baviera","dental company","smile","clident","aspaen","dental mas","más dental","dentalia","clínica dental bonanova","ortoweb","orthotek","konectadent","briomedical","okident","dentimel","amplifon","gaes","kind hearing","audika","audiomerk","widex","phonak","general óptica","opticalia","multiópticas","visionlab","visionlens","alain afflelou","afflelou","hawkers","sun planet","cottet","dinóptica","visión plus","eurooptics","specsavers","idealaser","cione","clínicas rm","lc group","corporación dermoestética","clínicas origen","imq","iml"];
+  const isCadena = (c) => {
+    if (c.tags && (c.tags.cadena || c.tags.brand)) return true;
+    const n = norm(c.name || '');
+    return CADENAS.some((k) => n.includes(norm(k)));
+  };
+  const CAPITALES = new Set(['Madrid','Barcelona','Valencia','Sevilla','Zaragoza','Málaga','Murcia','Palma','Las Palmas de Gran Canaria','Bilbao','Alicante','Córdoba','Valladolid','Vigo','Gijón','Granada','Vitoria-Gasteiz','La Coruña','Santa Cruz de Tenerife','Oviedo','Pamplona','Almería','Cartagena','Burgos','Santander','Castellón de la Plana','Albacete','Logroño','Badajoz','Salamanca','Huelva','Jaén','León','Tarragona','Lleida','Girona','Cádiz','Lugo','Ourense','Palencia','Pontevedra','Segovia','Soria','Toledo','Teruel','Ávila','Cuenca','Guadalajara','Ciudad Real','Cáceres','Mérida','Ceuta','Melilla']);
+
   /* ---------- Puntuación de potencial 0-100 (no es una probabilidad) ---------- */
+
   function score(c, ix, today) {
     if (!contactable(c)) return { score: 0, parts: [{ label: 'No contactar / descartada', pts: 0 }] };
     const parts = [];
     const add = (label, pts) => { if (pts) parts.push({ label, pts: Math.round(pts) }); };
     const req = requirement(c);
-    add('Requisito: ' + (req.result === 'CUMPLE' ? 'cumple (acreditado)' : req.result === 'NO CUMPLE' ? 'no cumple' : req.basis === 'Declarado' ? 'declarado, sin acreditar' : 'pendiente'), req.result === 'CUMPLE' ? 25 : req.result === 'NO CUMPLE' ? 0 : req.basis === 'Declarado' ? 15 : 8);
-    add('Segmento: ' + (c.segment || 'sin segmento'), { 'Cliente Pepper': 20, 'Convenio Strongman': 15, 'Convenio Phibo': 15, 'Nueva captación': 6 }[c.segment] || 0);
+    add('Requisito: ' + (req.result === 'CUMPLE' ? 'cumple (acreditado)' : req.result === 'NO CUMPLE' ? 'no cumple' : req.basis === 'Declarado' ? 'declarado, sin acreditar' : 'pendiente'), req.result === 'CUMPLE' ? 20 : req.result === 'NO CUMPLE' ? 0 : req.basis === 'Declarado' ? 12 : 6);
+    add('Segmento: ' + (c.segment || 'sin segmento'), { 'Cliente Pepper': 18, 'Convenio Strongman': 14, 'Convenio Phibo': 14, 'Nueva captación': 5 }[c.segment] || 0);
     add('Sector: ' + (c.sector || 'sin sector'), { Dental: 10, 'Audiología': 8, 'Estética': 7, 'Óptica': 6, 'Optometría': 6 }[c.sector] || 2);
+    /* ── Señales de alto volumen ── */
+    if (isCadena(c)) add('Cadena o franquicia nacional (alto volumen)', 18);
+    if (c.web) add('Presencia web propia (negocio establecido)', 8);
+    if (c.phone || phoneOf(c)) add('Teléfono disponible', 6);
+    if (c.email || emailOf(c)) add('Correo disponible', 4);
+    if (primaryContact(c)?.name) add('Persona de contacto identificada', 4);
+    if (c.cp && c.municipality && CAPITALES.has(c.municipality)) add('Capital de provincia (mayor densidad de pacientes)', 8);
+    else if (c.cp) add('Ubicación con CP verificado', 3);
+    /* ── Embudo ── */
     const si = STAGES.indexOf(c.stage);
-    if (si >= 0) add('Avance en el embudo (' + c.stage + ')', (si / (STAGES.length - 1)) * 15);
-    if (phoneOf(c)) add('Teléfono disponible', 4);
-    if (emailOf(c)) add('Correo disponible', 3);
-    if (primaryContact(c)?.name) add('Persona de contacto identificada', 3);
+    if (si >= 0) add('Avance en el embudo (' + c.stage + ')', (si / (STAGES.length - 1)) * 12);
     const pm = num(c.pot_patients_month);
-    if (pm) add('Pacientes financiables estimados/mes (' + pm + ')', Math.min(10, pm / 2));
+    if (pm) add('Pacientes financiables estimados/mes (' + pm + ')', Math.min(8, pm / 3));
     const la = lastActivity(c, ix);
     const d = la ? daysBetween(la, today) : null;
     if (d !== null && d <= 30) add('Actividad comercial reciente (' + d + ' días)', 5);
-    if (c.verify_state === 'Verificado') add('Datos verificados', 5);
+    if (c.verify_state === 'Verificado') add('Datos verificados', 4);
     const total = Math.max(0, Math.min(100, parts.reduce((s, p) => s + p.pts, 0)));
     return { score: total, parts };
   }

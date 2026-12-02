@@ -49,6 +49,7 @@
     if (error) throw error;
     if (!m || !m.length) { S.role = null; S.ready = false; return; }
     S.role = m[0].role; S.ws = m[0].workspace_id; S.wsName = m[0].workspaces?.name || '';
+    emit('auth-loading');
     await S.loadAll();
     S.subscribe();
     S.ready = true;

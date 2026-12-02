@@ -1,6 +1,6 @@
 {
-  "name": "Central de Captación de Clínicas · Pepper",
-  "short_name": "Clínicas Pepper",
+  "name": "Base de control de altas · Pepper",
+  "short_name": "Altas Pepper",
   "description": "CRM comercial de captación de clínicas para Pepper · José Gómez",
   "lang": "es",
   "start_url": "./#/hoy",

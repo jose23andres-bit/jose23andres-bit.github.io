@@ -37,7 +37,7 @@
     const groups = [...new Set(Object.values(ROUTES).map((r) => r.g))];
     const pr = P.profile();
     document.getElementById('root').innerHTML = `<div class="shell">
-      <aside class="side" id="side"><div class="brand"><img src="icons/logo-white.svg" alt="Pepper"><div><b>CENTRAL DE CAPTACIÓN<br>DE CLÍNICAS</b><span>${esc(pr.name.toUpperCase())}</span></div></div>
+      <aside class="side" id="side"><div class="brand"><img src="icons/logo-white.svg" alt="Pepper"><div><b>BASE DE CONTROL<br>DE ALTAS</b><span>JOSÉ ANDRÉS GÓMEZ</span></div></div>
         <nav class="nav" aria-label="Principal">${groups.map((g) => `<div class="ngroup">${g}</div>` + Object.entries(ROUTES).filter(([, r]) => r.g === g).map(([k, r]) => `<a href="#/${k}" data-route="${k}">${icon(r.ic)}<span>${r.label}</span><span class="badge hidden" data-badge="${k}"></span></a>`).join('')).join('')}</nav>
         <div class="sidefoot"><span class="syncpill"><span class="dot ${cloud ? '' : 'warn'}" id="syncdot"></span><span id="synctxt">${cloud ? 'Supabase · ' + esc(S().wsName) : 'Modo local (este navegador)'}</span></span><b>${esc(pr.name)}</b>${esc(pr.title)}${cloud ? ` · ${esc(S().role)}` : ''}</div></aside>
       <div class="main"><header class="topbar">
@@ -151,7 +151,7 @@
     } catch (e) { console.error(e); view.innerHTML = `<div class="notice bad">ERROR — REQUIERE ATENCIÓN: no se pudo mostrar la sección (${esc(e.message)}).</div>`; }
     document.querySelectorAll('.nav a, .tabbar a').forEach((a) => a.classList.toggle('active', a.dataset.route === key));
     const mt = document.getElementById('mtitle'); if (mt) mt.textContent = ROUTES[key].label;
-    document.title = `${ROUTES[key].label} · Central de Captación de Clínicas · Pepper`;
+    document.title = `${ROUTES[key].label} · Base de control de altas · Pepper`;
     badges();
     window.scrollTo(0, y);
   };
@@ -185,7 +185,7 @@
   /* ---------- Acceso (nube) ---------- */
   function loginScreen(msg) {
     document.getElementById('root').innerHTML = `<div class="login"><div class="box"><img class="logo" src="icons/logo-red.svg" alt="Pepper">
-      <h1>Central de Captación de Clínicas</h1><div class="eyebrow">Acceso privado</div>
+      <div class="eyebrow">José Andrés Gómez · Pepper</div><h1 style="margin-top:6px">Base de control de altas</h1><p class="muted small">Alta de clínicas y negocios para financiar con Pepper. Acceso privado.</p>
       <form id="lf" style="display:grid;gap:12px;margin-top:20px"><div class="fld"><label for="le">Correo electrónico</label><input id="le" type="email" name="email" required autocomplete="username"></div>
         <div class="fld"><label for="lp">Contraseña</label><input id="lp" type="password" name="pw" autocomplete="current-password"></div>
         <div id="lmsg" class="small" style="color:var(--bad)">${esc(msg || '')}</div>
@@ -230,7 +230,11 @@
     applyTheme();
     shell();
     if (!location.hash) location.hash = '#/hoy'; else P.rerender();
-    if (!subscribed) { subscribed = true; S().onChange((why) => { if (/^remote|load|restore|realtime/.test(why)) { P.refresh(); if (why === 'realtime') syncState(); } if (why === 'auth') location.reload(); }); }
+    if (!subscribed) { subscribed = true; S().onChange((why) => {
+      if (why === 'auth-loading') { const v = document.getElementById('view'); if (v) v.innerHTML = '<div class="empty" style="padding:60px"><svg viewBox="0 0 24 24" width="40" height="40" stroke="var(--red)" fill="none" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v3M12 21v-3M3 12h3M21 12h-3"/><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur=".8s" repeatCount="indefinite"/></svg><div>Cargando tus clínicas…</div></div>'; }
+      if (/^remote|load|restore|realtime/.test(why)) { P.refresh(); if (why === 'realtime') syncState(); }
+      if (why === 'auth') location.reload();
+    }); }
     if (S().mode === 'cloud' && S().canWrite()) {
       const left = S().localLeftovers();
       const nc = (left.clinics || []).length, tot = Object.values(left).reduce((a, x) => a + x.length, 0);

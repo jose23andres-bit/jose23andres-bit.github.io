@@ -59,10 +59,11 @@
   };
   const activeCount = (f) => ['sector', 'segment', 'stage', 'priority', 'region', 'province', 'owner', 'verify', 'req', 'tag'].filter((k) => f[k]).length;
   function emptyOnboarding() {
-    return `<div class="card"><h2>${icon('clinic')}Aún no hay clínicas</h2><p class="muted">Este CRM no incluye clínicas de ejemplo: empieza con tus datos reales.</p>
-      <ol class="steps mt"><li><b>Importa tu cartera Pepper</b> y los listados de convenio Strongman y Phibo (CSV o Excel) en <a href="#/importaciones">Importaciones</a>.</li>
-      <li><b>O crea una clínica a mano</b> con «Nueva clínica».</li><li><b>Revisa la bandeja de detección</b> en <a href="#/prospeccion">Prospección</a> para fuentes oficiales.</li></ol>
-      <div class="gap">${S().canWrite() ? `<button class="btn primary" data-act="newClinic">${icon('plus')}Nueva clínica</button><a class="btn" href="#/importaciones">${icon('import')}Importar</a>` : ''}</div></div>`;
+    return `<div class="card"><h2>${icon('clinic')}Aún no hay clínicas en esta vista</h2><p class="muted">Si acabas de entrar, es posible que los datos estén cargando. Espera un momento y recarga la página.</p>
+      <ol class="steps mt"><li><b>Recarga la página</b>: los ${esc(P.today ? '' : '')}${icon('refresh').replace('<svg','<svg style="width:14px;height:14px;vertical-align:-2px"')} datos pueden tardar unos segundos en sincronizarse la primera vez.</li>
+      <li><b>Quita los filtros activos</b> pulsando «Quitar filtros» arriba — puede que tengas un filtro de comunidad o sector activo.</li>
+      <li><b>Importa tu cartera Pepper</b> y los listados de Strongman y Phibo en <a href="#/importaciones">Importaciones</a>.</li></ol>
+      <div class="gap">${S().canWrite() ? `<button class="btn primary" data-act="newClinic">${icon('plus')}Nueva clínica</button><a class="btn" href="#/importaciones">${icon('import')}Importar</a>` : ''}<button class="btn" onclick="location.reload()">${icon('refresh')}Recargar</button></div></div>`;
   }
   function clinicTable(list) {
     return `<div class="tablewrap"><table class="t"><thead><tr><th>Clínica</th><th class="num">Pot.</th><th>Sector</th><th>Segmento</th><th>Fase</th><th>Prioridad</th><th>Requisito</th><th>Ubicación</th><th>Teléfono</th><th>Próxima acción</th></tr></thead><tbody>
