@@ -389,3 +389,16 @@ svg.spain .pt { fill: var(--red); stroke: #fff; stroke-width: 1.5; cursor: point
 .dash-call-num span{font-size:clamp(18px,5vw,28px);color:var(--muted);font-weight:400}
 /* Proyecciones */
 .sim-num{font-size:36px;font-weight:900;color:var(--red)}
+
+/* ── Pepper Intelligence ── */
+.intel-assist-card { border: 1px solid rgba(255,51,51,.3); }
+.intel-ask-row { display:flex; gap:8px; margin:10px 0; }
+.intel-ask-row input { flex:1; }
+.intel-chips { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none; margin-bottom:8px; }
+.intel-chips::-webkit-scrollbar { display:none; }
+.intel-chips .chip { font-size:12px; padding:5px 10px; white-space:nowrap; flex:none; }
+.intel-answer { padding:14px; border-radius:12px; background:var(--surface2); border:1px solid var(--line); line-height:1.6; }
+.intel-answer b { color:var(--red); }
+.intel-ans-text { font-size:14.5px; }
+.report-preview { padding:4px 0; }
+.report-date { font-size:15px; font-weight:700; margin-bottom:4px; }

@@ -11,6 +11,8 @@
     hoy: { label: 'Hoy', ic: 'home', g: 'Trabajo diario' },
     proyecciones: { label: 'Proyecciones', ic: 'trend', g: 'Resultados' },
     actividad: { label: 'Productividad', ic: 'star', g: 'Resultados' },
+    inteligencia: { label: 'Pepper Intelligence', ic: 'bolt', g: 'Resultados' },
+    control: { label: 'Centro de control', ic: 'settings', g: 'Sistema' },
     clinicas: { label: 'Clínicas', ic: 'clinic', g: 'Trabajo diario' },
     embudo: { label: 'Embudo', ic: 'funnel', g: 'Trabajo diario' },
     agenda: { label: 'Agenda', ic: 'calendar', g: 'Trabajo diario' },
@@ -33,7 +35,7 @@
     return { key: ROUTES[k] ? k : 'hoy', params: Object.fromEntries(new URLSearchParams(qs || '')) };
   };
 
-  const TABBAR = ['hoy', 'clinicas', 'operaciones', 'actividad'];
+  const TABBAR = ['hoy', 'clinicas', 'inteligencia', 'actividad'];
   function shell() {
     const cloud = S().mode === 'cloud';
     const groups = [...new Set(Object.values(ROUTES).map((r) => r.g))];
@@ -245,7 +247,7 @@
       }
     }
     P.startNotifier();
-    try { const run = await P.maybeAutoRun(); if (run && run.created) { toast(`Automatizaciones: ${run.created} tarea${run.created > 1 ? 's' : ''} nueva${run.created > 1 ? 's' : ''} para revisar.`); P.refresh(); } } catch (e) { toast(e.message, true); }
+    try { await P.maybeRunAlerts().catch(()=>{}); const run = await P.maybeAutoRun(); if (run && run.created) { toast(`Automatizaciones: ${run.created} tarea${run.created > 1 ? 's' : ''} nueva${run.created > 1 ? 's' : ''} para revisar.`); P.refresh(); } } catch (e) { toast(e.message, true); }
   }
   function syncState() {
     const d = document.getElementById('syncdot'), t = document.getElementById('synctxt'); if (!d) return;
