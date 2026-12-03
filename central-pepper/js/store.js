@@ -3,7 +3,7 @@
    - "local": este navegador (localStorage + IndexedDB para archivos). Solo para pruebas o uso en un único dispositivo. */
 (function () {
   const P = (window.P = window.P || {});
-  const COLLS = ['clinics', 'activities', 'tasks', 'operations', 'history', 'documents', 'detections', 'imports', 'runs', 'settings', 'requests', 'audit'];
+  const COLLS = ['clinics', 'activities', 'tasks', 'operations', 'history', 'documents', 'detections', 'imports', 'runs', 'settings', 'requests', 'audit', 'goals'];
   const APPEND_ONLY = ['history', 'audit'];
   const LS = (c) => `pp_crm_v1_${c}`;
   const listeners = new Set();
@@ -96,6 +96,10 @@
   };
 
   const row = (o) => ({ id: o.id, workspace_id: S.ws || 'local', data: o, updated_by: S.user?.id || 'local' });
+  /* Shortcut for goals */
+  S.goal = (key) => S.data.goals.find(g => g.id === key) || null;
+  S.saveGoal = (key, data) => S.save('goals', { ...data, id: key, updated_at: new Date().toISOString() });
+
   S.find = (c, id) => S.data[c].find((x) => x.id === id);
   S.save = async function (c, obj) {
     if (!S.canWrite()) throw new Error('Tu rol es de solo lectura.');

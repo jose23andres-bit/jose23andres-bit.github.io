@@ -358,3 +358,34 @@ svg.spain .pt { fill: var(--red); stroke: #fff; stroke-width: 1.5; cursor: point
 @keyframes iaFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 #intro.reduce *{animation-duration:.01s !important;animation-delay:0s !important}
 
+
+/* ── Central Pepper 2.0 ── Dashboard ejecutivo, Proyecciones, Productividad ── */
+.dash-hero{background:var(--black);color:#fff;border-radius:18px;padding:20px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;overflow:hidden;position:relative}
+.dash-hero::before{content:'';position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:var(--red);opacity:.8}
+.dash-hero>*{position:relative;z-index:1}
+.dash-hero h1{color:#fff;font-size:clamp(22px,5.5vw,32px);margin-bottom:4px}
+.dash-hero-sub{color:#C8C3C3;font-size:14px}
+.dash-hero-ring{flex:none;width:72px;height:72px;position:relative}
+.ring-svg{width:72px;height:72px}
+.ring-prog{transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)}
+.ring-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring-txt b{font-size:18px;font-weight:900;color:#fff;line-height:1}
+.ring-txt small{font-size:9px;color:#BDB7B7;display:block}
+.kpi2{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;text-align:left;box-shadow:var(--sh)}
+.kpi2.ok .kv{color:var(--ok)} .kpi2.red .kv{color:var(--red)} .kpi2.warn .kv{color:var(--warn)}
+.kpi2 .kv{font-size:clamp(22px,5.5vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.kpi2 .kl{font-size:12px;color:var(--muted);margin-top:3px}
+.kpi2 .ks{margin-top:4px}
+.kpis.k4{grid-template-columns:repeat(2,1fr)} @media (min-width:760px){.kpis.k4{grid-template-columns:repeat(4,1fr)}}
+.delta{font-size:11.5px;font-weight:600}
+.progbar{height:7px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+.progbar i{display:block;height:100%;border-radius:4px;transition:width 1s cubic-bezier(.4,0,.2,1)}
+.dash-goal-row{display:flex;gap:14px;align-items:center}
+.dash-cur{font-size:clamp(22px,6vw,32px);font-weight:900;color:var(--red)}
+.dash-sep{font-size:20px;color:var(--muted);margin:0 4px}
+.dash-tot{font-size:16px;font-weight:600;color:var(--muted)}
+.dash-calls{text-align:center;padding:8px 0}
+.dash-call-num{font-size:clamp(44px,13vw,80px);font-weight:900;color:var(--red);line-height:.9}
+.dash-call-num span{font-size:clamp(18px,5vw,28px);color:var(--muted);font-weight:400}
+/* Proyecciones */
+.sim-num{font-size:36px;font-weight:900;color:var(--red)}

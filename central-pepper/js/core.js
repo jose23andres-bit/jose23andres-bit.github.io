@@ -315,7 +315,7 @@
   }
 
   return {
-    REGIONS, REGION_NAMES, PROVINCES, PROV_REGION, provinceFromCP, canonProvince, canonRegion, classifyTerritory, project,
+    SECTORS, SECTOR_ICON, SECTOR_COLOR, REGIONS, REGION_NAMES, PROVINCES, PROV_REGION, provinceFromCP, canonProvince, canonRegion, classifyTerritory, project,
     SECTORS, SPECIALTIES, SEGMENTS, STAGES, EXTRA_STATES, ALL_STAGES, PRIORITIES, ACTIVITY_TYPES, CALL_OUTCOMES, OP_STATES, OP_COUNTED, EVIDENCE, DETECTION_STATES, RGPD_REQUESTS, PROGRAM, PROFILE_DEFAULT, PREFS_DEFAULT,
     requirement, score, num, norm, dayNum, daysBetween, toLocalDate, isoDate, index, lastActivity, lastOperation, countedOps, stageSince, isConvenio, contactable, primaryContact, phoneOf, emailOf,
     RULES, rulesConfig, runRules, findDuplicates, phoneKey, cifKey, emailKey,
