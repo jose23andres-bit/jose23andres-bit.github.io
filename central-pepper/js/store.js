@@ -95,7 +95,7 @@
     emit('remote:' + c);
   };
 
-  const row = (o) => ({ id: o.id, workspace_id: S.ws, data: o, updated_by: S.user.id });
+  const row = (o) => ({ id: o.id, workspace_id: S.ws || 'local', data: o, updated_by: S.user?.id || 'local' });
   S.find = (c, id) => S.data[c].find((x) => x.id === id);
   S.save = async function (c, obj) {
     if (!S.canWrite()) throw new Error('Tu rol es de solo lectura.');

@@ -70,6 +70,8 @@
 
   /* ---------- Catálogos ---------- */
   const SECTORS = ['Dental', 'Audiología', 'Óptica', 'Optometría', 'Estética', 'Otros'];
+  const SECTOR_ICON = { Dental: '🦷', Audiología: '👂', Óptica: '👓', Optometría: '🔍', Estética: '✨', Otros: '🏥' };
+  const SECTOR_COLOR = { Dental: '#4FC3F7', Audiología: '#FFD54F', Óptica: '#A5D6A7', Optometría: '#80DEEA', Estética: '#F48FB1', Otros: '#CE93D8' };
   const SPECIALTIES = {
     Dental: ['Implantología', 'Ortodoncia', 'Ortodoncia invisible', 'Estética dental', 'Periodoncia', 'Endodoncia', 'Prótesis', 'Odontopediatría', 'Cirugía oral'],
     'Audiología': ['Audífonos', 'Implantes auditivos', 'Acúfenos', 'Audiología infantil'],

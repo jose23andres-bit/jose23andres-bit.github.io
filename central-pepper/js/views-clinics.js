@@ -8,7 +8,12 @@
   const A = (P.actions = P.actions || {});
 
   /* ---------- Piezas comunes ---------- */
-  P.scoreRing = (c) => { const s = P.score(c); return `<span class="scorering" style="--p:${s.score}" title="Puntuación de potencial ${s.score}/100 (no es una probabilidad)"><span>${s.score}</span></span>`; };
+  P.scoreRing = (c) => {
+    const s = P.score(c);
+    const icon = C.SECTOR_ICON[c.sector] || '🏥';
+    const col = C.SECTOR_COLOR[c.sector] || '#FF3333';
+    return `<div class="scorering-wrap"><span class="sec-emoji" style="--sc:${esc(col)}" title="${esc(c.sector || '')}">${icon}</span><span class="scorering" style="--p:${s.score};--sc:${esc(col)}" title="Potencial ${s.score}/100 (no es una probabilidad)"><span>${s.score}</span></span></div>`;
+  };
   P.loc = (c) => [c.municipality, c.province].filter(Boolean).join(', ') || 'Sin ubicación';
   P.contactBtns = (c, sm = true) => {
     const b = P.blocked(c), ph = C.phoneOf(c), em = C.emailOf(c);
@@ -16,12 +21,15 @@
     const t = b ? 'title="NO CONTACTAR"' : '';
     return `<button class="btn ${sm ? 'sm' : ''}" data-act="call" data-id="${esc(c.id)}" ${dis(ph)} ${t}>${icon('phone')}Llamar</button><button class="btn ${sm ? 'sm' : ''}" data-act="email" data-id="${esc(c.id)}" ${dis(em)} ${t}>${icon('mail')}Correo</button><button class="btn ${sm ? 'sm' : ''}" data-act="whatsapp" data-id="${esc(c.id)}" ${dis(ph)} ${t}>${icon('whatsapp')}WhatsApp</button>`;
   };
+  const sectorClass = (s) => ({ Dental: 'sector-dental', 'Audiología': 'sector-audiologia', 'Óptica': 'sector-optica', 'Estética': 'sector-estetica', 'Optometría': 'sector-optometria' }[s] || '');
+
   P.clinicCard = (c) => {
     const r = P.req(c), b = P.blocked(c);
     const na = c.next_action_date ? `<span class="${c.next_action_date < P.today() ? 'late' : ''}">${icon('clock').replace('<svg', '<svg style="width:13px;height:13px;vertical-align:-2px"')} ${esc(c.next_action || 'Próxima acción')} · ${fmtDate(c.next_action_date)}</span>` : '';
+    const secClass = sectorClass(c.sector);
     return `<article class="cl ${b ? 'blocked' : ''}" data-act="openClinic" data-id="${esc(c.id)}" role="button" tabindex="0" aria-label="Abrir ${esc(c.name)}">
-      <div class="top">${P.scoreRing(c)}<div class="grow" style="min-width:0"><h3 class="ellipsis">${esc(c.name || '(sin nombre)')}</h3><div class="meta">${esc(c.sector || '')} · ${esc(P.loc(c))}</div></div>${U.prioPill(c.priority)}</div>
-      <div class="gap">${U.segPill(c.segment)}${U.stagePill(c.stage)}${U.reqPill(r)}${b ? U.pill('NO CONTACTAR', 'red') : ''}${c.verify_state !== 'Verificado' ? U.pill('NO VERIFICADO', 'warn') : ''}</div>
+      <div class="top">${P.scoreRing(c)}<div class="grow" style="min-width:0"><h3 class="ellipsis">${esc(c.name || '(sin nombre)')}</h3><div class="meta">${esc(P.loc(c))}</div></div>${U.prioPill(c.priority)}</div>
+      <div class="gap">${`<span class="pill ${secClass}">${C.SECTOR_ICON[c.sector] || ''} ${esc(c.sector || '')}</span>`}${U.segPill(c.segment)}${U.stagePill(c.stage)}${U.reqPill(r)}${b ? U.pill('NO CONTACTAR', 'red') : ''}${c.verify_state !== 'Verificado' ? U.pill('NO VERIFICADO', 'warn') : ''}</div>
       ${na ? `<div class="meta">${na}</div>` : ''}
       <div class="acts">${P.contactBtns(c)}</div></article>`;
   };
