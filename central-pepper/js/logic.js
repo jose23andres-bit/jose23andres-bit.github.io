@@ -110,7 +110,7 @@
   /* ---------- Clínica ---------- */
   P.newClinic = (over = {}) => ({
     id: P.uid('cl'), name: '', legal_name: '', cif: '', internal_id: '', sector: 'Dental', specialties: [], address: '', cp: '', municipality: '', province: '', region: '', lat: null, lon: null,
-    phone: '', email: '', web: '', social: '', tags: [], contacts: [], segment: 'Nueva captación', stage: 'Prospecto', stage_at: new Date().toISOString(), priority: 'Media', owner: P.profile().name,
+    phone: '', email: '', web: '', social: '', tags: [], contacts: [], segment: 'Nueva captación', stage: 'Identificado', stage_at: new Date().toISOString(), priority: 'Media', owner: P.profile().name,
     source: 'Alta manual', source_url: '', legal_basis: 'Interés legítimo (prospección B2B de datos profesionales)', verify_state: 'No verificado', no_contact: false, no_contact_reason: '', no_contact_at: '',
     req_years_activity: null, req_years_state: 'Pendiente', req_collegiate_years: null, req_collegiate_state: 'Pendiente', req_collegiate_number: '', req_college: '', req_notes: '',
     pot_patients_month: null, pot_avg_ticket: null, pot_financeable_pct: null, pot_notes: '', had_financing: '',
