@@ -145,7 +145,7 @@
       emails:       acts.filter(a => a.type === 'Correo').length,
       whatsapps:    acts.filter(a => a.type === 'WhatsApp').length,
       visits:       acts.filter(a => a.type === 'Visita').length,
-      activations:  hist.filter(h => h.kind === 'fase' && h.to === 'Alta activa').length,
+      activations:  hist.filter(h => h.kind === 'fase' && ['Alta activa','Colaborador activado'].includes(h.to)).length,
       firstOps:     hist.filter(h => h.kind === 'fase' && h.to === 'Primera operación').length,
       opsCount:     ops.length,
       opsAmount:    ops.reduce((a, o) => a + (+o.amount || 0), 0),

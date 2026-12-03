@@ -402,3 +402,9 @@ svg.spain .pt { fill: var(--red); stroke: #fff; stroke-width: 1.5; cursor: point
 .intel-ans-text { font-size:14.5px; }
 .report-preview { padding:4px 0; }
 .report-date { font-size:15px; font-weight:700; margin-bottom:4px; }
+
+/* v4 mobile overflow fix */
+.kpis.k4 .kv { font-size: clamp(18px,5vw,30px); }
+.dash-hero h1 { font-size: clamp(20px,5.5vw,32px); }
+.funnelbar { overflow-x: hidden; }
+.fb span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 120px; }

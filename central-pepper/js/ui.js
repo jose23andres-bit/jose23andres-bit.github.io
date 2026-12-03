@@ -140,7 +140,10 @@
   }
 
   /* ---------- Etiquetas ---------- */
-  const STAGE_COLOR = { Prospecto: 'gray', Contactada: 'blue', Interesada: 'blue', 'Cumple requisitos': 'violet', 'Formulario enviado': 'violet', 'Documentación pendiente': 'warn', 'Afiliación en curso': 'warn', 'Alta activa': 'green', 'Primera operación': 'green', 'Activa recurrente': 'green', 'Pendiente de verificación': 'warn', Descartada: 'gray', 'No contactar': 'red' };
+  const STAGE_COLOR = {
+    Prospecto:'gray',Contactada:'blue',Interesada:'blue','Cumple requisitos':'violet','Formulario enviado':'violet','Documentación pendiente':'warn','Afiliación en curso':'warn','Alta activa':'green','Primera operación':'green','Activa recurrente':'green','Pendiente de verificación':'warn',Descartada:'gray','No contactar':'red',
+    Identificado:'gray','Pendiente de contacto':'gray','Primer contacto realizado':'blue','Contacto efectivo':'blue','Presentación realizada':'blue',Interesado:'violet','Reunión concertada':'violet','Propuesta comercial':'violet',Negociación:'warn','Alta en proceso':'warn','Colaborador registrado':'green','Colaborador activado':'green','Colaborador recurrente':'green',Descartado:'gray',
+  };
   const PRIO_COLOR = { Urgente: 'red', Alta: 'warn', Media: 'blue', Baja: 'gray' };
   const SEG_COLOR = { 'Cliente Pepper': 'red', 'Convenio Strongman': 'violet', 'Convenio Phibo': 'teal', 'Nueva captación': 'gray' };
   const REQ_COLOR = { CUMPLE: 'green', 'NO CUMPLE': 'red', 'PENDIENTE DE VERIFICAR': 'warn' };

@@ -3,7 +3,7 @@
    - "local": este navegador (localStorage + IndexedDB para archivos). Solo para pruebas o uso en un único dispositivo. */
 (function () {
   const P = (window.P = window.P || {});
-  const COLLS = ['clinics', 'activities', 'tasks', 'operations', 'history', 'documents', 'detections', 'imports', 'runs', 'settings', 'requests', 'audit', 'goals', 'alerts', 'reports'];
+  const COLLS = ['clinics', 'activities', 'tasks', 'operations', 'history', 'documents', 'detections', 'imports', 'runs', 'settings', 'requests', 'audit', 'goals', 'alerts', 'reports', 'groups'];
   const APPEND_ONLY = ['history', 'audit'];
   const LS = (c) => `pp_crm_v1_${c}`;
   const listeners = new Set();

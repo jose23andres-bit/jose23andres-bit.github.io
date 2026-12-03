@@ -52,21 +52,23 @@
 
   /* ---------- Filtros ---------- */
   P.emptyFilters = () => ({ q: '', quick: '', sector: '', segment: '', stage: '', priority: '', region: '', province: '', owner: '', verify: '', req: '', tag: '', sort: 'score' });
-  const ACTIVE = ['Alta activa', 'Primera operación', 'Activa recurrente'];
-  const STUCK = ['Formulario enviado', 'Documentación pendiente', 'Afiliación en curso'];
+  const ACTIVE = C.ACTIVE_PIPELINE || ['Colaborador activado', 'Primera operación', 'Colaborador recurrente', 'Alta activa', 'Activa recurrente'];
+  const STUCK = ['Documentación pendiente', 'Alta en proceso', 'Formulario enviado', 'Afiliación en curso'];
   P.ACTIVE_STAGES = ACTIVE;
+  P.STAGE_GROUP = C.STAGE_GROUP;
   const sinceOp = (c) => { const lo = P.lastOp(c); return lo ? C.daysBetween(lo, P.today()) : Infinity; };
   const openTasks = (c) => P.clinicTasks(c).filter((t) => !t.done);
   P.QUICK = {
     llamar_hoy: { l: 'Llamar hoy', f: (c) => !P.blocked(c) && (openTasks(c).some((t) => t.due && t.due <= P.today() && ['Llamada', 'Seguimiento', 'Documentación'].includes(t.type)) || (c.next_action_date && c.next_action_date <= P.today())) },
     atrasadas: { l: 'Atrasadas', f: (c) => openTasks(c).some((t) => t.due && t.due < P.today()) || (c.next_action_date && c.next_action_date < P.today()) },
-    atascadas: { l: 'Altas atascadas', f: (c) => STUCK.includes(c.stage) && P.inStage(c) >= 7 },
+    atascadas: { l: 'Empresas atascadas', f: (c) => (c.stage === 'Documentación pendiente' || c.stage === 'Alta en proceso') && P.inStage(c) >= 7 },
     convenios: { l: 'Convenios sin contactar', f: (c) => C.isConvenio(c) && !P.blocked(c) && !(P.ix().acts[c.id] || []).length },
+    sin_contactar: { l: 'Sin contactar', f: (c) => c.stage === 'Identificado' || c.stage === 'Pendiente de contacto' },
     nuevas: { l: 'Clínicas nuevas', f: (c) => (C.daysBetween(C.toLocalDate(c.created_at), P.today()) ?? 99) <= 7 },
     sin_responsable: { l: 'Sin responsable', f: (c) => !c.owner },
     requisitos: { l: 'Requisitos pendientes', f: (c) => P.req(c).result === 'PENDIENTE DE VERIFICAR' },
-    sin_ops_30: { l: 'Activas sin operaciones 30 días', f: (c) => ACTIVE.includes(c.stage) && sinceOp(c) >= 30 },
-    sin_ops_60: { l: 'Activas sin operaciones 60 días', f: (c) => ACTIVE.includes(c.stage) && sinceOp(c) >= 60 },
+    sin_ops_30: { l: 'Activas sin operaciones 30 días', f: (c) => P.ACTIVE_STAGES.includes(c.stage) && sinceOp(c) >= 30 },
+    sin_ops_60: { l: 'Activas sin operaciones 60 días', f: (c) => P.ACTIVE_STAGES.includes(c.stage) && sinceOp(c) >= 60 },
     sin_verificar: { l: 'Datos sin verificar', f: (c) => c.verify_state !== 'Verificado' },
     no_contactar: { l: 'No contactar', f: (c) => !!c.no_contact || c.stage === 'No contactar' },
   };
@@ -77,6 +79,7 @@
     const out = list.filter((c) => {
       if (f.quick && P.QUICK[f.quick] && !P.QUICK[f.quick].f(c)) return false;
       if (f.quick !== 'no_contactar' && !f.stage && (c.stage === 'Descartada') && !n) return false;
+      if (f.group_id && c.group_id !== f.group_id) return false;
       if (f.sector && c.sector !== f.sector) return false;
       if (f.segment && c.segment !== f.segment) return false;
       if (f.stage && c.stage !== f.stage) return false;

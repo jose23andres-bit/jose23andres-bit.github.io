@@ -9,6 +9,7 @@
 
   const ROUTES = {
     hoy: { label: 'Hoy', ic: 'home', g: 'Trabajo diario' },
+    grupos: { label: 'Grupos empresariales', ic: 'users', g: 'Trabajo diario' },
     proyecciones: { label: 'Proyecciones', ic: 'trend', g: 'Resultados' },
     actividad: { label: 'Productividad', ic: 'star', g: 'Resultados' },
     inteligencia: { label: 'Pepper Intelligence', ic: 'bolt', g: 'Resultados' },
@@ -35,7 +36,7 @@
     return { key: ROUTES[k] ? k : 'hoy', params: Object.fromEntries(new URLSearchParams(qs || '')) };
   };
 
-  const TABBAR = ['hoy', 'clinicas', 'inteligencia', 'actividad'];
+  const TABBAR = ['hoy', 'clinicas', 'embudo', 'inteligencia'];
   function shell() {
     const cloud = S().mode === 'cloud';
     const groups = [...new Set(Object.values(ROUTES).map((r) => r.g))];

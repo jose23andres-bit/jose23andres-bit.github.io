@@ -68,29 +68,87 @@
     return [164 + (lon + 9.3) * 61.33, (43.79 - lat) * 80.06];
   }
 
-  /* ---------- Catálogos ---------- */
-  const SECTORS = ['Dental', 'Audiología', 'Óptica', 'Optometría', 'Estética', 'Otros'];
-  const SECTOR_ICON = { Dental: '🦷', Audiología: '👂', Óptica: '👓', Optometría: '🔍', Estética: '✨', Otros: '🏥' };
-  const SECTOR_COLOR = { Dental: '#4FC3F7', Audiología: '#FFD54F', Óptica: '#A5D6A7', Optometría: '#80DEEA', Estética: '#F48FB1', Otros: '#CE93D8' };
+  /* ---------- Catálogos CENTRAL PEPPER 4.0 — National Business Development ---------- */
+
+  /* Sectores ampliados (todos los negocios financiables con Pepper) */
+  const SECTORS = [
+    'Dental', 'Audiología', 'Óptica', 'Optometría', 'Medicina Estética', 'Estética', // salud
+    'Muebles y Hogar', 'Colchones', 'Decoración', 'Equipamiento del Hogar',           // hogar
+    'Telecomunicaciones', 'Tecnología', 'Electrónica',                                // tech
+    'Joyería y Complementos', 'Automoción',                                           // otros
+    'Otros',
+  ];
+
+  const SECTOR_ICON = {
+    Dental: '🦷', Audiología: '👂', Óptica: '👓', Optometría: '🔍', 'Medicina Estética': '💉', Estética: '✨',
+    'Muebles y Hogar': '🛋️', Colchones: '🛏️', Decoración: '🏠', 'Equipamiento del Hogar': '⚙️',
+    Telecomunicaciones: '📡', Tecnología: '💻', Electrónica: '📱',
+    'Joyería y Complementos': '💎', Automoción: '🚗', Otros: '🏪',
+  };
+  const SECTOR_COLOR = {
+    Dental: '#4FC3F7', Audiología: '#FFD54F', Óptica: '#A5D6A7', Optometría: '#80DEEA', 'Medicina Estética': '#F48FB1', Estética: '#CE93D8',
+    'Muebles y Hogar': '#FFCC80', Colchones: '#A5D6A7', Decoración: '#EF9A9A', 'Equipamiento del Hogar': '#B0BEC5',
+    Telecomunicaciones: '#90CAF9', Tecnología: '#80CBC4', Electrónica: '#CE93D8',
+    'Joyería y Complementos': '#FFF59D', Automoción: '#FFAB91', Otros: '#CFD8DC',
+  };
+
+  const SECTOR_GROUPS = {
+    Salud: ['Dental', 'Audiología', 'Óptica', 'Optometría', 'Medicina Estética', 'Estética'],
+    Hogar: ['Muebles y Hogar', 'Colchones', 'Decoración', 'Equipamiento del Hogar'],
+    Tecnología: ['Telecomunicaciones', 'Tecnología', 'Electrónica'],
+    Otros: ['Joyería y Complementos', 'Automoción', 'Otros'],
+  };
+
   const SPECIALTIES = {
     Dental: ['Implantología', 'Ortodoncia', 'Ortodoncia invisible', 'Estética dental', 'Periodoncia', 'Endodoncia', 'Prótesis', 'Odontopediatría', 'Cirugía oral'],
     'Audiología': ['Audífonos', 'Implantes auditivos', 'Acúfenos', 'Audiología infantil'],
     'Óptica': ['Gafas graduadas', 'Lentes de contacto', 'Baja visión'],
     'Optometría': ['Contactología', 'Terapia visual', 'Ortoqueratología'],
-    'Estética': ['Medicina estética', 'Láser', 'Capilar', 'Corporal', 'Facial'],
-    Otros: ['Fisioterapia', 'Podología', 'Veterinaria', 'Otra'],
+    'Medicina Estética': ['Medicina estética', 'Cirugía plástica', 'Dermatología estética', 'Láser médico'],
+    'Estética': ['Estética facial', 'Capilar', 'Corporal', 'Depilación láser', 'Uñas'],
+    'Muebles y Hogar': ['Sofás', 'Dormitorios', 'Cocinas', 'Baños', 'Jardín'],
+    'Colchones': ['Colchones viscoelásticos', 'Bases y somieres', 'Almohadas'],
+    'Decoración': ['Iluminación', 'Textil hogar', 'Cuadros', 'Alfombras'],
+    'Equipamiento del Hogar': ['Electrodomésticos', 'Climatización', 'Calefacción'],
+    'Telecomunicaciones': ['Móviles', 'Internet', 'TV', 'Empresas'],
+    'Tecnología': ['Ordenadores', 'Tablets', 'Accesorios', 'Gaming'],
+    'Electrónica': ['Audio', 'Fotografía', 'Drones', 'Wearables'],
+    'Joyería y Complementos': ['Joyería', 'Relojería', 'Bisutería'],
+    'Automoción': ['Coches', 'Motos', 'Recambios', 'Accesorios'],
+    Otros: ['Animales', 'Música', 'Deporte', 'Otro'],
   };
-  const SEGMENTS = ['Nueva captación', 'Cliente Pepper', 'Convenio Strongman', 'Convenio Phibo'];
-  const STAGES = ['Prospecto', 'Contactada', 'Interesada', 'Cumple requisitos', 'Formulario enviado', 'Documentación pendiente', 'Afiliación en curso', 'Alta activa', 'Primera operación', 'Activa recurrente'];
-  const EXTRA_STATES = ['Pendiente de verificación', 'Descartada', 'No contactar'];
+
+  /* Pipeline comercial nacional — 16 etapas */
+  const STAGES = [
+    'Identificado', 'Pendiente de contacto', 'Primer contacto realizado', 'Contacto efectivo',
+    'Presentación realizada', 'Interesado', 'Reunión concertada', 'Propuesta comercial',
+    'Negociación', 'Documentación pendiente', 'Alta en proceso', 'Colaborador registrado',
+    'Colaborador activado', 'Primera operación', 'Colaborador recurrente', 'Descartado',
+  ];
+  const ACTIVE_PIPELINE = ['Colaborador registrado', 'Colaborador activado', 'Primera operación', 'Colaborador recurrente'];
+  const EXTRA_STATES = ['Pendiente de verificación', 'No contactar'];
   const ALL_STAGES = STAGES.concat(EXTRA_STATES);
-  const PRIORITIES = ['Urgente', 'Alta', 'Media', 'Baja'];
-  const ACTIVITY_TYPES = ['Llamada', 'Correo', 'WhatsApp', 'Visita', 'Seguimiento', 'Documentación', 'Reunión', 'Recordatorio', 'Nota'];
-  const CALL_OUTCOMES = ['Contestó', 'No contestó', 'Teléfono incorrecto', 'Interesado', 'No interesado', 'Solicita información', 'Llamar más adelante', 'Responsable ausente', 'Solicita correo', 'Solicita visita'];
+  const STAGE_GROUP = {
+    captacion: ['Identificado', 'Pendiente de contacto', 'Primer contacto realizado', 'Contacto efectivo'],
+    negociacion: ['Presentación realizada', 'Interesado', 'Reunión concertada', 'Propuesta comercial', 'Negociación'],
+    alta: ['Documentación pendiente', 'Alta en proceso'],
+    activo: ['Colaborador registrado', 'Colaborador activado', 'Primera operación', 'Colaborador recurrente'],
+    descartado: ['Descartado'],
+  };
+
+  /* Compatibilidad con código previo que usa STAGES de Pepper (clínicas de salud) */
+  const STAGES_HEALTH = ['Prospecto', 'Contactada', 'Interesada', 'Cumple requisitos', 'Formulario enviado', 'Documentación pendiente', 'Afiliación en curso', 'Alta activa', 'Primera operación', 'Activa recurrente'];
+
+  const SEGMENTS = ['Nueva captación', 'Cliente Pepper', 'Convenio Strongman', 'Convenio Phibo', 'Referido', 'Reactivación'];
+  const BUSINESS_TYPES = ['Independiente', 'Franquicia', 'Cadena propia', 'Grupo empresarial', 'Cooperativa'];
+  const PRIORITIES = ['Estratégica', 'Alta', 'Media', 'Baja'];
+  const INTEREST_LEVELS = ['Sin definir', 'Ninguno', 'Bajo', 'Medio', 'Alto', 'Muy alto'];
+  const ACTIVITY_TYPES = ['Llamada', 'Correo', 'WhatsApp', 'Visita', 'Reunión', 'Presentación', 'Seguimiento', 'Documentación', 'Recordatorio', 'Nota'];
+  const CALL_OUTCOMES = ['Contestó', 'No contestó', 'Teléfono incorrecto', 'Interesado', 'No interesado', 'Solicita información', 'Llamar más adelante', 'Responsable ausente', 'Solicita correo', 'Solicita visita', 'Solicita reunión'];
   const OP_STATES = ['Solicitada', 'Aprobada', 'Financiada', 'Denegada', 'Cancelada'];
   const OP_COUNTED = ['Aprobada', 'Financiada'];
   const EVIDENCE = ['Pendiente', 'Declarado', 'Acreditado'];
-  const DETECTION_STATES = ['Pendiente de revisión', 'Validado', 'Convertido en clínica', 'Duplicado', 'Descartado'];
+  const DETECTION_STATES = ['Pendiente de revisión', 'Validado', 'Convertido en empresa', 'Duplicado', 'Descartado'];
   const RGPD_REQUESTS = ['Acceso', 'Rectificación', 'Supresión', 'Oposición', 'Limitación', 'Portabilidad'];
   const PROGRAM = {
     min: 150, max: 10000,
@@ -314,11 +372,15 @@
     return { Dental: 'dental', 'Audiología': 'audiologia', 'Óptica': 'optica', 'Optometría': 'optica', 'Estética': 'estetica' }[c.sector] || 'nueva';
   }
 
-  return {
-    SECTORS, SECTOR_ICON, SECTOR_COLOR, REGIONS, REGION_NAMES, PROVINCES, PROV_REGION, provinceFromCP, canonProvince, canonRegion, classifyTerritory, project,
-    SECTORS, SPECIALTIES, SEGMENTS, STAGES, EXTRA_STATES, ALL_STAGES, PRIORITIES, ACTIVITY_TYPES, CALL_OUTCOMES, OP_STATES, OP_COUNTED, EVIDENCE, DETECTION_STATES, RGPD_REQUESTS, PROGRAM, PROFILE_DEFAULT, PREFS_DEFAULT,
+    return {
+    REGIONS, REGION_NAMES, PROVINCES, PROV_REGION, provinceFromCP, canonProvince, canonRegion, classifyTerritory, project,
+    SECTORS, SECTOR_ICON, SECTOR_COLOR, SECTOR_GROUPS, SPECIALTIES, SEGMENTS, BUSINESS_TYPES,
+    STAGES, STAGES_HEALTH, ACTIVE_PIPELINE, EXTRA_STATES, ALL_STAGES, STAGE_GROUP,
+    PRIORITIES, INTEREST_LEVELS, ACTIVITY_TYPES, CALL_OUTCOMES, OP_STATES, OP_COUNTED, EVIDENCE, DETECTION_STATES, RGPD_REQUESTS,
+    PROGRAM, PROFILE_DEFAULT, PREFS_DEFAULT, CADENAS, isCadena, CAPITALES,
     requirement, score, num, norm, dayNum, daysBetween, toLocalDate, isoDate, index, lastActivity, lastOperation, countedOps, stageSince, isConvenio, contactable, primaryContact, phoneOf, emailOf,
     RULES, rulesConfig, runRules, findDuplicates, phoneKey, cifKey, emailKey,
     fill, CALL_SCRIPTS, EMAIL_TEMPLATES, WHATSAPP_TEMPLATES, SIGNATURE, pickScript,
   };
+
 });
