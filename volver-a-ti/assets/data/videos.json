@@ -1,8 +1,14 @@
 {
   "channelId": "UCTq2U_TT7BjBU3QTsp5ah0Q",
   "live": false,
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "videos": [
+    {
+      "id": "DHrg_h_iQUo",
+      "title": "Cómo respirar para calmarte 💜 #Shorts",
+      "published": "2026-12-05T22:56:37+00:00",
+      "series": "guiada"
+    },
     {
       "id": "VRJvYcZtOlg",
       "title": "Música 432 Hz para Calmar la Mente 🌲 Bosque al Amanecer · Deja de Pensar y Relájate",
@@ -68,12 +74,6 @@
       "title": "Alinea tus 7 chakras 🌈 en 30 segundos #Shorts",
       "published": "2026-12-01T09:15:30+00:00",
       "series": "chakras"
-    },
-    {
-      "id": "3f5L5CIPiD0",
-      "title": "Música 432 Hz para Calmar la Mente 🌲 Bosque al Amanecer · 1 Hora para Dormir y Meditar",
-      "published": "2026-11-30T23:47:21+00:00",
-      "series": "dormir"
     }
   ]
 }
