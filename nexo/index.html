@@ -2,375 +2,96 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="NEXO — Intermediación de espacios en España. NEXO Rooms: habitaciones. NEXO Events: espacios para eventos. El nexo entre quien tiene un espacio y quien lo necesita.">
-<title>NEXO — El espacio que necesitas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101916">
+<meta name="description" content="NEXO conecta personas que buscan habitaciones con propietarios y grupos que buscan espacios para eventos con venues. Solicitar una propuesta es gratis.">
+<title>NEXO — Conectamos personas y espacios</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-
-/* ══════════════════════════════════════════
-   NEXO — Página de entrada
-   Pantalla completa. Dos mitades. Una elección.
-   ══════════════════════════════════════════ */
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { width: 100%; height: 100%; overflow: hidden; }
-
-body {
-  font-family: "Inter", system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  background: #080C10;
-}
-
-/* ── Dos mitades ── */
-.split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  height: 100vh;
-  position: relative;
-}
-
-.half {
-  position: relative;
-  overflow: hidden;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 52px 56px;
-  transition: flex 0.6s cubic-bezier(.22,.9,.32,1);
-  text-decoration: none;
-}
-
-/* Hover: la mitad hovereada se expande */
-.split:has(.half-rooms:hover) .half-rooms { flex: 1.4; }
-.split:has(.half-rooms:hover) .half-events { flex: 0.6; }
-.split:has(.half-events:hover) .half-events { flex: 1.4; }
-.split:has(.half-events:hover) .half-rooms { flex: 0.6; }
-
-/* Fondos con imagen real */
-.half-rooms .bg {
-  position: absolute; inset: 0;
-  background: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&q=75') center/cover no-repeat;
-  transition: transform 0.7s cubic-bezier(.22,.9,.32,1), opacity 0.4s;
-}
-.half-events .bg {
-  position: absolute; inset: 0;
-  background: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&q=75') center/cover no-repeat;
-  transition: transform 0.7s cubic-bezier(.22,.9,.32,1), opacity 0.4s;
-}
-.half:hover .bg { transform: scale(1.04); }
-
-/* Gradiente sobre la foto */
-.half-rooms .grad {
-  position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(8,12,16,.92) 0%, rgba(8,12,16,.4) 55%, rgba(8,12,16,.15) 100%);
-}
-.half-events .grad {
-  position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(8,12,16,.92) 0%, rgba(8,12,16,.4) 55%, rgba(8,12,16,.15) 100%);
-}
-
-/* Contenido de cada mitad */
-.half .content {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.half .service-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: rgba(255,255,255,.45);
-  transition: color 0.3s;
-}
-.half:hover .service-tag { color: rgba(255,255,255,.7); }
-
-.half-rooms .service-tag .dot { background: #C6A15B; }
-.half-events .service-tag .dot { background: #D4A843; }
-
-.service-tag .dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  animation: pulse 2s infinite;
-}
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
-
-.half .title {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(32px, 3.5vw, 52px);
-  color: #fff;
-  line-height: 1.1;
-  font-weight: 700;
-  transition: transform 0.4s cubic-bezier(.22,.9,.32,1);
-}
-.half:hover .title { transform: translateY(-4px); }
-
-.half .sub {
-  font-size: 15px;
-  color: rgba(255,255,255,.5);
-  line-height: 1.6;
-  max-width: 380px;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.35s 0.05s, transform 0.35s 0.05s;
-}
-.half:hover .sub { opacity: 1; transform: translateY(0); }
-
-.half .cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #fff;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.35s 0.1s, transform 0.35s 0.1s;
-  margin-top: 4px;
-}
-.half-rooms .cta { color: #D4B678; }
-.half-events .cta { color: #ECC86E; }
-.half:hover .cta { opacity: 1; transform: translateY(0); }
-.cta .arrow {
-  width: 36px; height: 36px; border-radius: 50%;
-  display: grid; place-items: center;
-  font-size: 18px; transition: transform 0.25s;
-}
-.half-rooms .cta .arrow { background: rgba(214,180,120,.18); }
-.half-events .cta .arrow { background: rgba(236,200,110,.18); }
-.half:hover .cta .arrow { transform: translateX(4px); }
-
-/* Divisor central */
-.divider-line {
-  position: absolute;
-  left: 50%;
-  top: 0; bottom: 0;
-  width: 1px;
-  background: rgba(255,255,255,.12);
-  z-index: 10;
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-.divider-line::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 1px;
-  height: 60px;
-  background: linear-gradient(to bottom, transparent, rgba(255,255,255,.4), transparent);
-  animation: slideDown 2s ease-in-out infinite;
-}
-@keyframes slideDown { 0%{top:30%} 100%{top:70%} }
-
-/* Logo NEXO centrado arriba */
-.nexo-logo {
-  position: absolute;
-  top: 40px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 20;
-  text-align: center;
-  pointer-events: none;
-}
-.nexo-logo .name {
-  font-family: "Playfair Display", serif;
-  font-size: 28px;
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: 4px;
-  display: block;
-  line-height: 1;
-  text-shadow: 0 2px 20px rgba(0,0,0,.8);
-}
-.nexo-logo .tag {
-  font-size: 9px;
-  letter-spacing: 3px;
-  font-weight: 600;
-  color: rgba(255,255,255,.35);
-  text-transform: uppercase;
-  margin-top: 5px;
-  display: block;
-}
-
-/* Badges esquinas superiores */
-.corner-badge {
-  position: absolute;
-  top: 36px;
-  z-index: 15;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: rgba(255,255,255,.35);
-  transition: color 0.3s;
-}
-.half-rooms .corner-badge { left: 48px; }
-.half-events .corner-badge { right: 48px; }
-.half:hover .corner-badge { color: rgba(255,255,255,.65); }
-
-/* Indicador "o" en el divisor */
-.or-badge {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 20;
-  width: 48px; height: 48px;
-  border-radius: 50%;
-  background: rgba(14,19,24,.85);
-  border: 1px solid rgba(255,255,255,.15);
-  backdrop-filter: blur(8px);
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  font-weight: 600;
-  color: rgba(255,255,255,.5);
-  letter-spacing: 1px;
-  pointer-events: none;
-  transition: opacity 0.3s;
-}
-.split:has(.half:hover) .or-badge { opacity: 0; }
-
-/* Stats flotantes */
-.stat-float {
-  position: absolute;
-  z-index: 15;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.4s 0.15s;
-}
-.half:hover .stat-float { opacity: 1; }
-.half-rooms .stat-float { top: 36%; right: 32px; }
-.half-events .stat-float { top: 36%; left: 32px; }
-.stat-float .num {
-  font-family: "Playfair Display", serif;
-  font-size: 36px;
-  color: rgba(255,255,255,.9);
-  font-weight: 700;
-  display: block;
-  line-height: 1;
-}
-.half-rooms .stat-float .num { color: #D4B678; }
-.half-events .stat-float .num { color: #ECC86E; }
-.stat-float .lbl {
-  font-size: 11px;
-  color: rgba(255,255,255,.4);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-top: 4px;
-  display: block;
-}
-
-/* ── VERSIÓN MÓVIL: apiladas verticalmente ── */
-@media (max-width: 700px) {
-  html, body { overflow: auto; }
-  .split {
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1fr;
-    height: 100svh;
-  }
-  .half { padding: 36px 28px; }
-  .divider-line { top: 50%; left: 0; right: 0; height: 1px; width: 100%; transform: translateY(-50%); }
-  .divider-line::after { display: none; }
-  .nexo-logo { top: 50%; transform: translate(-50%, -50%); }
-  .or-badge { display: none; }
-  .half-rooms .corner-badge { top: 20px; left: 24px; }
-  .half-events .corner-badge { top: 20px; right: 24px; }
-  .half-rooms .stat-float { top: auto; bottom: 100px; right: 24px; }
-  .half-events .stat-float { top: auto; bottom: 100px; left: 24px; }
-  /* En móvil mostrar el sub siempre visible */
-  .half .sub { opacity: 1; transform: none; font-size: 14px; }
-  .half .cta { opacity: 1; transform: none; }
-  .split:has(.half-rooms:hover) .half-rooms,
-  .split:has(.half-events:hover) .half-events { flex: 1; }
-  .split:has(.half-rooms:hover) .half-events,
-  .split:has(.half-events:hover) .half-rooms { flex: 1; }
-}
-
-@media (max-width: 400px) {
-  .half { padding: 28px 20px; }
-  .half .title { font-size: 28px; }
-}
+:root{color-scheme:dark;--bg:#101916;--panel:#17231f;--cream:#f3efe6;--muted:#b6c1b9;--gold:#d8b979;--line:rgba(255,255,255,.13);--max:1240px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}button,a{-webkit-tap-highlight-color:transparent}.wrap{width:min(calc(100% - 48px),var(--max));margin:auto}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:5}
+.brand{font:800 25px Manrope,sans-serif;letter-spacing:.18em;text-decoration:none}.brand span{color:var(--gold)}
+.nav{display:flex;gap:26px;align-items:center}.nav a{text-decoration:none;color:var(--muted);font-size:13px}.nav a:hover{color:white}
+.nav .contact{padding:11px 17px;border:1px solid var(--line);border-radius:999px;color:var(--cream)}
+.hero{padding:82px 0 54px;text-align:center;max-width:850px;margin:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--gold)}
+h1,h2,h3,p{margin-top:0}h1{font:600 clamp(42px,6.1vw,76px)/1.04 Manrope,sans-serif;letter-spacing:-.055em;margin:22px 0}
+h1 em{font-style:normal;color:var(--gold)}.lead{color:var(--muted);font-size:17px;line-height:1.75;max-width:690px;margin:0 auto}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:24px 0 78px}
+.card{min-height:490px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;display:flex;align-items:flex-end;text-decoration:none;background:#1b2823;isolation:isolate;transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-5px);border-color:rgba(216,185,121,.6)}
+.card:focus-visible,.nav a:focus-visible,.brand:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.card .photo{position:absolute;inset:0;z-index:-2;background-position:center;background-size:cover;transition:transform .7s}
+.card:hover .photo{transform:scale(1.045)}
+.rooms .photo{background-image:url("https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1400&q=85")}
+.events .photo{background-image:url("https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1400&q=85")}
+.card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,15,12,.06) 0%,rgba(8,15,12,.35) 38%,rgba(8,15,12,.94) 100%)}
+.card-content{padding:38px;max-width:560px}.tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.card h2{font:600 clamp(30px,3.8vw,46px)/1.1 Manrope,sans-serif;letter-spacing:-.04em;margin:15px 0}
+.card p{color:rgba(255,255,255,.77);line-height:1.7;font-size:15px;max-width:440px;margin-bottom:25px}
+.pill{display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(216,185,121,.5);border-radius:999px;padding:12px 17px;color:var(--cream);font-size:13px;font-weight:700}
+.pill b{color:var(--gold);font-size:18px;font-weight:400}
+.note{display:flex;gap:14px;align-items:flex-start;justify-content:center;text-align:left;max-width:760px;margin:0 auto 76px;padding:19px 23px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+.note strong{display:block;font-size:13px;margin-bottom:4px}.note p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+.note .icon{color:var(--gold);font-size:19px;line-height:1}
+footer{border-top:1px solid var(--line);padding:24px 0;color:#829088;font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-links{display:flex;gap:18px}.footer-links a{text-decoration:none;color:#b1bbb4}
+@media(max-width:760px){.wrap{width:min(calc(100% - 32px),var(--max))}header{height:70px}.nav{gap:14px}.nav a:not(.contact){display:none}.nav .contact{font-size:12px;padding:9px 13px}.hero{padding:62px 0 35px}h1{font-size:clamp(39px,11vw,60px)}.lead{font-size:15px}.choices{grid-template-columns:1fr;gap:14px;padding:18px 0 42px}.card{min-height:390px}.card-content{padding:28px}.card h2{font-size:36px}.note{margin-bottom:45px;padding:17px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
+@media(max-width:390px){.card{min-height:355px}.card-content{padding:23px}.card h2{font-size:31px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-
-<div class="split">
-
-  <!-- MITAD IZQUIERDA: ROOMS -->
-  <a class="half half-rooms" href="../habinza/index.html">
-    <div class="bg"></div>
-    <div class="grad"></div>
-
-    <span class="corner-badge">NEXO Rooms</span>
-
-    <div class="stat-float">
-      <span class="num">0€</span>
-      <span class="lbl">Para el candidato</span>
-    </div>
-
-    <div class="content">
-      <span class="service-tag">
-        <span class="dot"></span>
-        Habitaciones · Larga estancia
-      </span>
-      <h2 class="title">Alquila o encuentra<br>tu habitación.</h2>
-      <p class="sub">Propietarios con habitaciones libres. Personas buscando su próximo sitio. Proceso verificado, candidatos filtrados, acuerdo directo.</p>
-      <div class="cta">
-        Entrar a NEXO Rooms
-        <span class="arrow">→</span>
+<header class="wrap">
+  <a class="brand" href="./" aria-label="NEXO, inicio">NEX<span>E</span>O</a>
+  <nav class="nav" aria-label="Navegación principal">
+    <a href="#rooms">Habitaciones</a>
+    <a href="#events">Eventos</a>
+    <a class="contact" href="mailto:hola@nexo.es?subject=Informaci%C3%B3n%20NEXO">Contactar</a>
+  </nav>
+</header>
+<main>
+  <section class="hero wrap">
+    <span class="eyebrow">Una conexión. Dos soluciones.</span>
+    <h1>El espacio adecuado.<br><em>La conexión correcta.</em></h1>
+    <p class="lead">Conectamos a quienes buscan un lugar con quienes tienen el espacio perfecto. Elige qué necesitas y te ayudamos a dar el siguiente paso.</p>
+  </section>
+  <section class="choices wrap" aria-label="Servicios NEXO">
+    <a id="rooms" class="card rooms" href="../habinza/index.html">
+      <div class="photo" role="img" aria-label="Salón luminoso de una vivienda"></div>
+      <div class="card-content">
+        <span class="tag">NEXO · Rooms</span>
+        <h2>Encuentra tu próxima habitación.</h2>
+        <p>Para personas que buscan habitación y propietarios que quieren encontrar al candidato adecuado. Una conexión más sencilla, con acompañamiento durante el proceso.</p>
+        <span class="pill">Buscar o anunciar habitación <b aria-hidden="true">→</b></span>
       </div>
-    </div>
-  </a>
-
-  <!-- DIVISOR + LOGO + OR -->
-  <div class="divider-line"></div>
-
-  <div class="nexo-logo">
-    <span class="name">NEXO</span>
-    <span class="tag">El espacio que necesitas</span>
+    </a>
+    <a id="events" class="card events" href="../venuzo/index.html">
+      <div class="photo" role="img" aria-label="Espacio preparado para una celebración"></div>
+      <div class="card-content">
+        <span class="tag">NEXO · Events</span>
+        <h2>Tu evento merece el lugar ideal.</h2>
+        <p>Para grupos, marcas y organizadores que necesitan una sala, un rooftop, una finca o un venue especial. Buscamos opciones que encajen con tu plan.</p>
+        <span class="pill">Encontrar espacio para mi evento <b aria-hidden="true">→</b></span>
+      </div>
+    </a>
+  </section>
+  <aside class="note wrap">
+    <span class="icon" aria-hidden="true">✦</span>
+    <div><strong>Solicitar una propuesta no tiene coste.</strong><p>En NEXO, quienes buscan una habitación o un espacio para un evento pueden solicitar información sin pagar por la intermediación. Las condiciones aplicables se explican antes de cerrar cualquier acuerdo.</p></div>
+  </aside>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <span>© <span id="year"></span> NEXO · Conectamos personas y espacios.</span>
+    <div class="footer-links"><a href="../habinza/">Rooms</a><a href="../venuzo/">Events</a><a href="mailto:hola@nexo.es">Contacto</a></div>
   </div>
-
-  <div class="or-badge">o</div>
-
-  <!-- MITAD DERECHA: EVENTS -->
-  <a class="half half-events" href="../venuzo/index.html">
-    <div class="bg"></div>
-    <div class="grad"></div>
-
-    <span class="corner-badge">NEXO Events</span>
-
-    <div class="stat-float">
-      <span class="num">0€</span>
-      <span class="lbl">Para el grupo</span>
-    </div>
-
-    <div class="content">
-      <span class="service-tag">
-        <span class="dot"></span>
-        Eventos · Fiestas · Celebraciones
-      </span>
-      <h2 class="title">Tu evento en el<br>espacio perfecto.</h2>
-      <p class="sub">Discotecas, salas, rooftops y fincas que no se anuncian. Los encontramos, negociamos y coordinamos la visita.</p>
-      <div class="cta">
-        Entrar a NEXO Events
-        <span class="arrow">→</span>
-      </div>
-    </div>
-  </a>
-
-</div>
-
+</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 </body>
 </html>
