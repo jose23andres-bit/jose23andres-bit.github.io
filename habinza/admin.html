@@ -468,10 +468,13 @@ function modal(t){
   let h = '';
   if(t==='owner') h = f('name','Nombre')+f('zone','Zona')+f('phone','Teléfono','tel')
     +f('status','Estado','select',['Nuevo','Contactado','Cualificado','Encargo firmado'])+f('source','Origen');
-  if(t==='room') h = f('zone','Zona')+f('rent','Renta mensual (€)','number')
+  if(t==='room') h = f('zone','Zona o barrio')+f('city','Ciudad')+f('rent','Renta mensual (€)','number')
     +f('type','Tipo','select',['Individual','Doble','Suite','Estudio'])
     +f('owner','Propietario')+f('status','Estado','select',['Disponible','Reservada','Alquilada'])
-    +full('<small style="color:var(--muted)">Añadida por el admin: se crea ya verificada.</small>');
+    +f('availableFrom','Disponible desde','date')
+    +full('<label>URL de fotografía real (opcional)</label><input name="photo" type="url" placeholder="https://...">')
+    +full('<label>Descripción (opcional)</label><textarea name="description" rows="3" placeholder="Luz natural, armario, escritorio..."></textarea>')
+    +full('<small style="color:var(--muted)">Añadida por el administrador. Comprueba autorización del propietario y datos antes de publicarla.</small>');
   if(t==='seeker') h = f('name','Nombre')+f('zone','Zona buscada')+f('budget','Presupuesto (€)','number')
     +f('date','Fecha de entrada','date')
     +f('duration','Duración','select',['1-3 meses','3-6 meses','6-12 meses','Más de 12 meses'])
@@ -491,7 +494,7 @@ $('form').onsubmit = e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(e.target));
   if(current==='owner') db.owners.push({id:HABINZA.uid(),...d,count:0});
-  if(current==='room') db.rooms.push({id:HABINZA.uid(),...d,rent:+d.rent,verified:true,availableFrom:HABINZA.todayISO()});
+  if(current==='room') db.rooms.push({id:HABINZA.uid(),...d,rent:+d.rent,verified:true,availableFrom:d.availableFrom||HABINZA.todayISO()});
   if(current==='seeker') db.seekers.push({id:HABINZA.uid(),...d,budget:+d.budget});
   if(current==='deal') db.deals.push({id:HABINZA.uid(),...d,rent:+d.rent});
   if(current==='visit') db.visits.push({id:HABINZA.uid(),seekerId:null,roomId:null,...d,confirmed:true,by:'admin'});
