@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="¿Tienes una sala, discoteca o espacio para eventos? VENUZO te llena la agenda. Solo pagas cuando hay resultado.">
+<title>Soy venue — VENUZO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/venuzo.css">
+<style>
+.lp-hero{background:var(--black);position:relative;overflow:hidden;min-height:420px;display:flex;align-items:center}
+.lp-hero::before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=1600&q=70') center/cover no-repeat;opacity:.18}
+.lp-hero .ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(8,12,16,.95) 0%,rgba(8,12,16,.7) 100%)}
+.lp-hero .c{position:relative;max-width:1160px;margin:auto;padding:80px 24px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;width:100%}
+.fee-card{background:rgba(255,255,255,.04);border:1px solid rgba(212,168,67,.2);border-radius:var(--r-m);padding:28px}
+.fee-line{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.fee-line:last-child{border:0}
+.fee-lbl{font-size:14px;color:rgba(255,255,255,.55)}
+.fee-val{font-family:"Playfair Display",serif;font-size:20px;color:var(--gold-l);font-weight:700}
+@media(max-width:760px){.lp-hero .c{grid-template-columns:1fr;padding:52px 20px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="inner">
+    <a class="brand" href="index.html"><span class="mark">🎭</span><span class="logotype"><span class="name">VENUZO</span><span class="tag">Espacios para eventos</span></span></a>
+    <nav><a href="solicitar.html">Busco espacio</a><a href="solicitar.html" class="btn gold sm">Buscar espacio →</a></nav>
+  </div>
+</header>
+
+<section class="lp-hero" id="como">
+  <div class="ov"></div>
+  <div class="c">
+    <div>
+      <span class="eyebrow">Para venues y espacios</span>
+      <h1 style="color:var(--white);font-size:clamp(28px,4vw,46px);margin:12px 0 18px">Llena tu agenda sin<br>gastar en publicidad.</h1>
+      <p style="color:rgba(255,255,255,.55);font-size:16px;line-height:1.65;max-width:460px;margin-bottom:28px">Yo traigo los grupos que buscan exactamente lo que tú ofreces. Tú decides aceptar o no. Solo pagas si hay acuerdo.</p>
+      <a class="btn gold" href="#form-venue">Registrar mi espacio →</a>
+    </div>
+    <div class="fee-card">
+      <p style="font-size:11px;letter-spacing:2px;color:rgba(255,255,255,.3);text-transform:uppercase;font-weight:700;margin:0 0 14px">¿Cuánto te cuesta?</p>
+      <div class="fee-line"><span class="fee-lbl">Si no hay reserva</span><span class="fee-val">0 €</span></div>
+      <div class="fee-line"><span class="fee-lbl">Registro en la plataforma</span><span class="fee-val">0 €</span></div>
+      <div class="fee-line"><span class="fee-lbl">Comisión por éxito</span><span class="fee-val">Pactada contigo</span></div>
+      <p style="font-size:11px;color:rgba(255,255,255,.25);margin:14px 0 0;line-height:1.6">La comisión se acuerda individualmente antes de cualquier presentación. Sin sorpresas. El cliente paga el precio que tú decides cobrarle.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:44px">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2 class="section-title">Lo que gestionamos por ti</h2>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div style="font-size:28px;margin-bottom:12px">🎯</div>
+        <h3>Grupos que encajan</h3>
+        <p class="muted" style="font-size:13.5px">No te mando cualquiera. Verifico que el tipo de evento, el número de personas y el presupuesto sean compatibles con lo que tú ofreces.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:28px;margin-bottom:12px">🤐</div>
+        <h3>Total confidencialidad</h3>
+        <p class="muted" style="font-size:13.5px">El grupo nunca sabe cuánto cobro yo ni cómo accedí a tu espacio. Los datos de contacto solo se comparten cuando tú y yo lo decidamos juntos.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:28px;margin-bottom:12px">📋</div>
+        <h3>Proceso documentado</h3>
+        <p class="muted" style="font-size:13.5px">Cada presentación queda registrada. Si el grupo intenta ir por libre después de que yo os conecte, tengo la documentación para hacer valer el acuerdo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="form-venue">
+  <div class="wrap" style="max-width:760px">
+    <div class="form-dark">
+      <span class="eyebrow">Primer paso</span>
+      <h2 style="color:var(--white);margin:8px 0 6px">Cuéntame tu espacio</h2>
+      <p class="muted" style="margin-bottom:24px;font-size:14px">Te llamo para cerrar el acuerdo. Sin compromiso previo.</p>
+      <form id="venueForm" class="fg">
+        <div class="f"><label>Nombre del venue</label><input name="name" required placeholder="Sala / Club / Espacio…"></div>
+        <div class="f"><label>Persona de contacto</label><input name="contact" required placeholder="Tu nombre"></div>
+        <div class="f"><label>Teléfono</label><input name="phone" type="tel" required placeholder="+34 600 000 000"></div>
+        <div class="f"><label>Email</label><input name="email" type="email" placeholder="reservas@tuvenue.es"></div>
+        <div class="f"><label>Ciudad</label><input name="city" required placeholder="Madrid"></div>
+        <div class="f"><label>Zona / barrio</label><input name="zone" placeholder="Malasaña"></div>
+        <div class="f"><label>Capacidad máxima</label><input name="capacity" type="number" min="1" required placeholder="300"></div>
+        <div class="f"><label>Precio mínimo por evento (€)</label><input name="priceFrom" type="number" min="0" placeholder="1500"></div>
+        <div class="f full"><label>Tipo de espacio</label>
+          <div class="feat-opts">
+            <label><input type="checkbox" value="Discoteca / Club">🎵 Discoteca / Club</label>
+            <label><input type="checkbox" value="Sala de eventos">🏛 Sala de eventos</label>
+            <label><input type="checkbox" value="Rooftop">🌆 Rooftop</label>
+            <label><input type="checkbox" value="Restaurante privado">🍽 Restaurante</label>
+            <label><input type="checkbox" value="Bar / Coctelería">🍸 Bar / Coctelería</label>
+            <label><input type="checkbox" value="Villa / Finca">🏡 Villa / Finca</label>
+            <label><input type="checkbox" value="Hotel / Salón">🏨 Hotel / Salón</label>
+            <label><input type="checkbox" value="Otro">⭐ Otro</label>
+          </div>
+        </div>
+        <div class="f full"><label>¿Qué incluye tu espacio?</label>
+          <div class="feat-opts">
+            <label><input type="checkbox" value="DJ booth">🎧 DJ booth</label>
+            <label><input type="checkbox" value="Barra negociable">🥃 Barra negociable</label>
+            <label><input type="checkbox" value="Cocina / Catering">🍱 Cocina</label>
+            <label><input type="checkbox" value="Zona VIP">👑 Zona VIP</label>
+            <label><input type="checkbox" value="Pantallas">📺 Pantallas</label>
+            <label><input type="checkbox" value="Aparcamiento">🚗 Aparcamiento</label>
+            <label><input type="checkbox" value="Acceso PMR">♿ Acceso adaptado</label>
+            <label><input type="checkbox" value="Terraza">🌿 Terraza</label>
+          </div>
+        </div>
+        <div class="f full"><label>Días / horarios disponibles para eventos privados</label>
+          <input name="availability" placeholder="Ej.: Lunes a jueves desde las 20h, domingos todo el día"></div>
+        <div class="f full"><label>Cuéntame más (opcional)</label>
+          <textarea name="notes" rows="3" placeholder="Restricciones, aforo mínimo, tipo de eventos que prefieres o evitas…"></textarea>
+        </div>
+        <div class="f full">
+          <label class="check-row">
+            <input type="checkbox" required>
+            <span>Acepto que VENUZO trate mis datos para gestionar esta solicitud y me presente grupos potenciales. <a href="legal/privacidad.html" target="_blank" style="color:var(--gold-l)">Privacidad</a>.</span>
+          </label>
+        </div>
+        <div class="f full">
+          <button class="btn gold" type="submit" style="width:100%;font-size:16px;padding:16px">Enviar — te llamamos en 24h →</button>
+        </div>
+      </form>
+      <div class="notice" style="margin-top:16px">La comisión de VENUZO se acuerda contigo por escrito antes de cualquier presentación. No hay letra pequeña.</div>
+    </div>
+  </div>
+</section>
+
+<footer class="pub"><div class="inner"><div class="cols"><div><a class="brand" href="index.html"><span class="mark">🎭</span><span class="logotype"><span class="name">VENUZO</span><span class="tag">Espacios para eventos</span></span></a></div><div><h4>Legal</h4><a href="legal/terminos.html">Cómo trabajamos</a><a href="legal/privacidad.html">Privacidad</a></div></div><div class="bottom"><span>© 2026 VENUZO</span></div></div></footer>
+
+<script src="assets/js/venuzo.js"></script>
+<script>
+const ME = 'contacto@venuzo.es'; // ← TU EMAIL REAL
+document.getElementById('venueForm').onsubmit = e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const types = [...document.querySelectorAll('#venueForm .feat-opts input:checked')].map(i=>i.value);
+  VENUZO.db.venues.push({
+    id: VENUZO.uid(), name: d.name, contact: d.contact, phone: d.phone, email: d.email,
+    city: d.city, zone: d.zone||'', capacity: +d.capacity||0, priceFrom: +d.priceFrom||0,
+    types: types, perks: [], availability: d.availability||'', notes: d.notes||'',
+    active: false, photos: [], createdAt: VENUZO.today(), tags: []
+  });
+  VENUZO.save();
+  const body = encodeURIComponent(`NUEVO VENUE — VENUZO\n\nVenue: ${d.name}\nContacto: ${d.contact}\nTeléfono: ${d.phone}\nEmail: ${d.email||'—'}\nCiudad: ${d.city}${d.zone?' · '+d.zone:''}\nCapacidad: ${d.capacity} personas\nPrecio mín.: ${d.priceFrom||'—'}€\nTipos: ${types.join(', ')}\nDisponibilidad: ${d.availability||'—'}\nNotas: ${d.notes||'—'}`);
+  window.location.href = `mailto:${ME}?subject=${encodeURIComponent('🏛 Nuevo venue — '+d.name)}&body=${body}`;
+  setTimeout(() => location.href = 'gracias.html', 1000);
+};
+</script>
+</body>
+</html>
