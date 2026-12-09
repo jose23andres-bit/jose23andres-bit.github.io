@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acceder — HABINZA Living &amp; Rooms</title>
+<link rel="stylesheet" href="assets/css/habinza.css">
+<style>
+.auth{max-width:520px;margin:48px auto 80px;padding:0 20px}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tabs button{flex:1;padding:12px;border:1px solid var(--line);background:#fff;border-radius:10px;font-weight:700;color:var(--muted)}
+.tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.rolesel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px}
+.rolesel button{padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left;font-weight:700}
+.rolesel button.active{border-color:var(--gold);background:#faf7f0}
+.rolesel small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+</style>
+</head>
+<body>
+
+<header class="pubnav"><div class="in">
+  <a class="brand" href="index.html">HABINZA<small>LIVING &amp; ROOMS</small></a>
+  <nav><a href="index.html">← Volver</a></nav>
+</div></header>
+
+<div class="auth">
+  <div class="tabs">
+    <button id="tabLogin" class="active" onclick="showTab('login')">Acceder</button>
+    <button id="tabReg" onclick="showTab('reg')">Crear cuenta</button>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="paneLogin" class="card">
+    <h3>Accede a tu portal</h3>
+    <form id="loginForm" class="fields">
+      <div class="field full"><label>Correo electrónico</label><input type="email" name="email" required></div>
+      <div class="field full"><label>Contraseña</label><input type="password" name="password" required minlength="6"></div>
+      <div class="field full"><button class="btn gold" type="submit">Entrar</button></div>
+    </form>
+    <hr class="divider">
+    <details>
+      <summary class="muted" style="cursor:pointer;font-size:13px">Soy administrador de HABINZA</summary>
+      <form id="adminForm" class="fields" style="margin-top:12px">
+        <div class="field full"><label>PIN de administrador</label><input type="password" id="adminPin" inputmode="numeric" pattern="\d{4,8}" placeholder="4-8 dígitos"></div>
+        <div class="field full"><button class="btn" type="submit">Abrir CRM</button></div>
+      </form>
+      <p id="adminSetup" class="muted" style="font-size:12px"></p>
+    </details>
+  </div>
+
+  <!-- REGISTRO -->
+  <div id="paneReg" class="card hidden">
+    <h3>Crear cuenta</h3>
+    <div class="rolesel" id="roleSel">
+      <button id="rSeeker" class="active" onclick="pickRole('seeker')">Busco habitación<small>Gratis · sin comisión de apertura</small></button>
+      <button id="rOwner" onclick="pickRole('owner')">Tengo una habitación<small>Publico con verificación</small></button>
+    </div>
+    <form id="regForm" class="fields">
+      <div class="field"><label>Nombre y apellidos</label><input name="name" required></div>
+      <div class="field"><label>Teléfono</label><input name="phone" type="tel" required></div>
+      <div class="field full"><label>Correo electrónico</label><input name="email" type="email" required></div>
+      <div class="field"><label>Contraseña</label><input name="password" type="password" required minlength="6"><small>Mínimo 6 caracteres</small></div>
+      <div class="field"><label>Repetir contraseña</label><input name="password2" type="password" required></div>
+      <div id="seekerExtra">
+        <div class="fields">
+          <div class="field"><label>Zona buscada</label><input name="zone" placeholder="Ej.: Chamberí, Madrid"></div>
+          <div class="field"><label>Presupuesto máximo (€/mes)</label><input name="budget" type="number" min="0"></div>
+          <div class="field"><label>Fecha de entrada</label><input name="date" type="date"></div>
+          <div class="field"><label>Duración estimada</label>
+            <select name="duration"><option>1-3 meses</option><option>3-6 meses</option><option>6-12 meses</option><option>Más de 12 meses</option></select></div>
+        </div>
+      </div>
+      <div id="ownerExtra" class="hidden">
+        <div class="fields">
+          <div class="field"><label>Zona de la vivienda</label><input name="zone" placeholder="Ej.: Malasaña, Madrid"></div>
+        </div>
+      </div>
+      <div class="field full">
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--ink);font-weight:400">
+          <input type="checkbox" required style="margin-top:3px">
+          <span>He leído y acepto los <a href="legal/terminos-intermediacion.html" target="_blank">términos de intermediación</a> y la <a href="legal/privacidad.html" target="_blank">política de privacidad</a>, incluida la base de tratamiento de mis datos.</span>
+        </label>
+      </div>
+      <div class="field full"><button class="btn gold" type="submit">Crear mi cuenta</button></div>
+    </form>
+  </div>
+</div>
+
+<script src="assets/js/habinza.js"></script>
+<script>
+let role = 'seeker';
+const $ = id => document.getElementById(id);
+
+function showTab(t){
+  $('paneLogin').classList.toggle('hidden', t!=='login');
+  $('paneReg').classList.toggle('hidden', t!=='reg');
+  $('tabLogin').classList.toggle('active', t==='login');
+  $('tabReg').classList.toggle('active', t==='reg');
+  if(t==='reg') history.replaceState(null,'','#registro');
+}
+function pickRole(r){
+  role = r;
+  $('rSeeker').classList.toggle('active', r==='seeker');
+  $('rOwner').classList.toggle('active', r==='owner');
+  $('seekerExtra').classList.toggle('hidden', r!=='seeker');
+  $('ownerExtra').classList.toggle('hidden', r!=='owner');
+}
+
+function redirect(u){
+  location.href = u.role==='owner' ? 'propietario.html' : u.role==='seeker' ? 'candidato.html' : 'admin.html';
+}
+
+// parámetros de URL
+if(location.hash.includes('registro')) showTab('reg');
+if(new URLSearchParams(location.search).get('role')==='owner'){ pickRole('owner'); }
+if(HABINZA.currentUser()){ redirect(HABINZA.currentUser()); }
+
+// PIN admin: primer uso = definición
+function initAdminNote(){
+  const el = $('adminSetup');
+  el.textContent = HABINZA.adminPinSet()
+    ? 'Introduce tu PIN para abrir el CRM.'
+    : 'Aún no hay PIN definido. Escribe uno ahora (4-8 dígitos) para crearlo. Guárdalo: da acceso completo al panel.';
+}
+initAdminNote();
+
+$('adminForm').onsubmit = async e => {
+  e.preventDefault();
+  const pin = $('adminPin').value.trim();
+  if(!HABINZA.adminPinSet()){
+    const ok = await HABINZA.setAdminPin(pin);
+    HABINZA.toast(ok ? 'PIN creado. Abriendo CRM…' : 'PIN no válido (4-8 dígitos).');
+    if(!ok) return;
+  } else {
+    const ok = await HABINZA.adminLogin(pin);
+    if(!ok){ HABINZA.toast('PIN incorrecto.'); return; }
+  }
+  location.href = 'admin.html';
+};
+
+$('loginForm').onsubmit = async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const res = await HABINZA.login(d.email, d.password);
+  if(!res.ok){ HABINZA.toast(res.error); return; }
+  redirect(res.user);
+};
+
+$('regForm').onsubmit = async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  if(d.password !== d.password2){ HABINZA.toast('Las contraseñas no coinciden.'); return; }
+  const extra = role==='seeker'
+    ? { zone:d.zone, budget:+d.budget||0, date:d.date, duration:d.duration }
+    : { zone:d.zone };
+  const res = await HABINZA.register({ name:d.name, email:d.email, phone:d.phone, password:d.password, role, extra });
+  if(!res.ok){ HABINZA.toast(res.error); return; }
+  const db = HABINZA.db;
+  if(role==='seeker'){
+    db.seekers.push({ id:HABINZA.uid(), userId:res.user.id, name:d.name, zone:d.zone||'',
+      budget:+d.budget||0, date:d.date||'', duration:d.duration||'', status:'Nuevo', source:'Web' });
+  } else {
+    const oid = HABINZA.uid();
+    db.owners.push({ id:oid, userId:res.user.id, name:d.name, zone:d.zone||'', phone:d.phone,
+      count:0, status:'Nuevo', source:'Web' });
+    res.user.ownerId = oid;
+  }
+  HABINZA.save();
+  HABINZA.toast('Cuenta creada. Bienvenido/a.');
+  setTimeout(()=>redirect(res.user), 700);
+};
+</script>
+</body>
+</html>
