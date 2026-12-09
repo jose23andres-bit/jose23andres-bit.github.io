@@ -1,8 +1,20 @@
 {
   "channelId": "UCTq2U_TT7BjBU3QTsp5ah0Q",
   "live": false,
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "videos": [
+    {
+      "id": "2Mh0tSAbFMQ",
+      "title": "Música 432 Hz para Calmar la Mente 🌲 Bosque al Amanecer · 1 Hora para Dormir y Meditar",
+      "published": "2026-12-08T23:12:31+00:00",
+      "series": "dormir"
+    },
+    {
+      "id": "w1T5Js7c0u0",
+      "title": "528 Hz · Frecuencia del amor 🌅 Sanación y paz #Shorts",
+      "published": "2026-12-08T19:18:12+00:00",
+      "series": "paz"
+    },
     {
       "id": "JIik1z6HZB4",
       "title": "528 Hz Frecuencia del Amor 🌅 Océano al Atardecer · 1 Hora para Dormir y Meditar",
@@ -61,18 +73,6 @@
       "id": "gJNCOzBE6CA",
       "title": "Qué hacer cuando estás estresada 💜 #Shorts",
       "published": "2026-12-05T16:05:51+00:00",
-      "series": "guiada"
-    },
-    {
-      "id": "Mm2CW6afx-o",
-      "title": "Música para Dormir Rápido 🌙 Luna sobre el Agua · Ondas Delta 2 Hz",
-      "published": "2026-12-05T02:58:48+00:00",
-      "series": "dormir"
-    },
-    {
-      "id": "84zGVw6E69k",
-      "title": "¿Ansiedad? Prueba esto 💜 #Shorts",
-      "published": "2026-12-04T20:16:46+00:00",
       "series": "guiada"
     }
   ]
