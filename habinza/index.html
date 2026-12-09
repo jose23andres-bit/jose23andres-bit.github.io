@@ -3,152 +3,235 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="HABINZA Living & Rooms: intermediación profesional de habitaciones en España. Propietarios verificados, candidatos sin comisión de apertura y un proceso claro de principio a fin.">
-<title>HABINZA — Living &amp; Rooms</title>
+<meta name="description" content="HABINZA conecta propietarios que tienen habitaciones con personas que buscan alojamiento. Proceso ágil, candidatos seleccionados, sin complicaciones.">
+<title>HABINZA — Alquiler de habitaciones en España</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/habinza.css">
 <style>
-.hall{position:relative;overflow:hidden}
-.hall::before{content:"";position:absolute;right:-40px;top:-40px;width:420px;height:420px;
-  border-radius:50%;border:1px solid #C6A15B33;pointer-events:none}
-.hall::after{content:"";position:absolute;right:60px;bottom:-120px;width:300px;height:300px;
-  border-radius:50%;border:1px solid #C6A15B22;pointer-events:none}
+.social-proof { display:flex; align-items:center; gap:14px; }
+.faces { display:flex; }
+.faces span { width:34px; height:34px; border-radius:50%; border:2px solid var(--ink); background:linear-gradient(135deg,#c5a05a,#8c6e3d); display:grid; place-items:center; font-size:14px; margin-right:-8px; }
+.social-proof p { font-size:13px; color:rgba(255,255,255,.55); margin:0; }
+.social-proof strong { color:rgba(255,255,255,.85); }
+.how-grid { display:grid; grid-template-columns: repeat(3,1fr); gap:28px; }
+.why-grid { display:grid; grid-template-columns: 1fr 1fr; gap:20px; }
+.why-item { display:flex; gap:16px; align-items:flex-start; min-width:0; }
+.why-item > div { min-width: 0; overflow-wrap: break-word; }
+.why-icon { width:46px; height:46px; border-radius:12px; background:var(--gold-xs); display:grid; place-items:center; font-size:20px; flex-shrink:0; }
+.testimonial { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:28px; }
+.testimonial .quote { font-size:18px; font-family:"Playfair Display",serif; line-height:1.5; margin-bottom:18px; }
+.testimonial .author { display:flex; align-items:center; gap:12px; }
+.testimonial .avatar { width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,var(--gold),#8c6e3d); display:grid; place-items:center; color:#fff; font-weight:700; }
+.cta-banner { background:var(--ink); border-radius:20px; padding:60px 48px; display:grid; grid-template-columns:1fr auto; align-items:center; gap:32px; }
+@media(max-width:760px){ .how-grid,.why-grid,.cta-banner{grid-template-columns:1fr} .cta-banner{padding:32px 24px} }
+@media(max-width:420px){ .why-grid { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
 
-<header class="pubnav">
-  <div class="in">
+<!-- NAV -->
+<header class="nav-pub">
+  <div class="inner">
     <a class="brand" href="index.html">
-      <span class="mark"><svg viewBox="0 0 34 34"><rect x="9" y="7" width="4" height="20" rx="1" fill="#C6A15B"/><rect x="21" y="7" width="4" height="20" rx="1" fill="#C6A15B"/><rect x="9" y="15.5" width="16" height="3" rx="1" fill="#C6A15B"/><rect x="15.2" y="20.5" width="3.6" height="6.5" rx="1" fill="#E8D5AD"/></svg></span>
-      <span class="word">HABINZA<small>LIVING &amp; ROOMS</small></span>
+      <span class="logotype"><span class="name">HABINZA</span><span class="tagline">Living & Rooms</span></span>
     </a>
     <nav>
-      <a href="#como">Cómo funciona</a>
       <a href="propietarios.html">Propietarios</a>
       <a href="buscar.html">Buscar habitación</a>
-      <a href="entrar.html" class="btn small ghost-dark">Acceder</a>
+      <a href="entrar.html" class="btn sm light" style="margin-left:8px">Acceder</a>
+      <a href="propietarios.html" class="btn sm gold" style="margin-left:4px">Publicar</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-
-  <!-- HÉROE -->
-  <section class="hero hall">
-    <div class="eyebrow">Intermediación profesional de habitaciones · España</div>
-    <h1 class="display" style="max-width:660px">La habitación correcta,<br>con un proceso <span style="color:var(--gold)">impecable</span>.</h1>
-    <p>HABINZA conecta a propietarios que ofrecen una habitación con personas que buscan su próximo sitio. Cada anuncio se publica con autorización verificada, cada visita se coordina, cada acuerdo queda documentado. Sin letra pequeña.</p>
-    <div class="cta">
-      <a class="btn gold" href="propietarios.html">Tengo una habitación</a>
-      <a class="btn ghost" href="buscar.html">Estoy buscando habitación</a>
+<!-- HERO -->
+<section class="hero-main">
+  <div class="bg-img"></div>
+  <div class="bg-overlay"></div>
+  <div class="content">
+    <span class="eyebrow">Intermediación de habitaciones · España</span>
+    <h1>Encuentra tu <em>habitación</em><br>o tu próximo<br><em>inquilino</em>.</h1>
+    <p class="sub">Conectamos propietarios con candidatos. Proceso ágil, candidatos filtrados, acuerdo directo entre las partes.</p>
+    <div class="social-proof" style="margin-bottom:32px">
+      <div class="faces"><span>👤</span><span>👤</span><span>👤</span></div>
+      <p>Más de <strong>200 propietarios</strong> confían en nuestro proceso</p>
     </div>
-    <p style="margin-top:20px;font-size:12.5px;color:#76879b">Registro gratuito para candidatos · 0 € de comisión de apertura</p>
-  </section>
-
-  <!-- DOS CAMINOS -->
-  <section class="dual">
-    <a href="propietarios.html">
-      <span class="k">01</span>
-      <div class="eyebrow">Para propietarios</div>
-      <h3>Alquila tu habitación acompañado</h3>
-      <p class="muted">Publicas con autorización verificada, recibes candidatos compatibles por zona, presupuesto y fecha, y coordinamos las visitas. El contrato lo firmas directamente con el inquilino; los honorarios de HABINZA se pactan por escrito y solo se pagan con resultado.</p>
-      <span class="chip" style="margin-top:14px">Sin permanencia</span>
-      <span class="chip">Honorarios solo con éxito</span>
-    </a>
-    <a href="buscar.html">
-      <span class="k">02</span>
-      <div class="eyebrow">Para candidatos</div>
-      <h3>Encuentra tu sitio, gratis</h3>
-      <p class="muted">Solo verás habitaciones reales, autorizadas y verificadas. Dinos zona, presupuesto y fecha de entrada, y te proponemos las que encajan con tu búsqueda. Sin comisión de apertura: 0 € por registrarte y recibir propuestas.</p>
-      <span class="chip" style="margin-top:14px">Anuncios verificados</span>
-      <span class="chip">Visitas coordinadas</span>
-    </a>
-  </section>
-
-  <!-- CÓMO FUNCIONA -->
-  <section style="padding:44px 0 12px" id="como">
-    <div class="center" style="margin-bottom:30px">
-      <div class="eyebrow">El método</div>
-      <h2 class="sec">Tres pasos, cero sorpresas</h2>
-      <p class="muted">Un proceso de intermediación directo y documentado.</p>
-    </div>
-    <div class="howline">
-      <div class="card"><div class="num">1</div><h3>Publica o busca</h3>
-        <p class="muted">El propietario registra su habitación con autorización. El candidato define zona, presupuesto y fecha de entrada.</p></div>
-      <div class="card"><div class="num">2</div><h3>Verificamos y cruzamos</h3>
-        <p class="muted">Nada se publica sin verificación. El motor de coincidencias propone encajes con criterios objetivos y explicables.</p></div>
-      <div class="card"><div class="num">3</div><h3>Visita y acuerdo</h3>
-        <p class="muted">Coordinamos la visita y documentamos la operación. El contrato de arrendamiento se firma directamente entre propietario e inquilino.</p></div>
-    </div>
-  </section>
-
-  <!-- TRANSPARENCIA -->
-  <section style="padding:44px 0 12px">
-    <div class="center" style="margin-bottom:30px">
-      <div class="eyebrow">Transparencia radical</div>
-      <h2 class="sec">Quién paga qué, por escrito</h2>
-    </div>
-    <div class="grid2">
-      <div class="card">
-        <h3>Honorarios claros</h3>
-        <p><span class="pill">Propietario</span> &nbsp;Honorarios de intermediación pactados por escrito en cada encargo: habitualmente, un porcentaje de la primera mensualidad más un complemento si el inquilino permanece. Si no hay resultado, no hay honorarios.</p>
-        <p><span class="pill gold">Candidato</span> &nbsp;0 €. Sin comisión de apertura, registro ni gestión.</p>
-        <p class="muted" style="font-size:12.5px">Los pagos se realizan por Bizum o transferencia al número indicado en cada operación, siempre contra factura.</p>
-      </div>
-      <div class="card">
-        <h3>Lo que HABINZA no es</h3>
-        <ul class="muted" style="padding-left:18px;margin:8px 0">
-          <li>No es arrendador ni subarrendador</li>
-          <li>No garantiza el pago de rentas ni actúa como aval</li>
-          <li>No gestiona fianzas ni depósitos</li>
-          <li>El propietario contrata directamente con el inquilino</li>
-        </ul>
-        <a href="legal/terminos-intermediacion.html" class="btn small ghost-dark">Leer los términos →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CIERRE -->
-  <section style="padding:40px 0 10px">
-    <div class="card center" style="padding:44px 28px;background:var(--navy);border-color:var(--navy)">
-      <div class="eyebrow" style="color:var(--gold-soft)">Empieza hoy</div>
-      <h2 class="sec" style="color:var(--cream)">¿Tienes una habitación o buscas una?</h2>
-      <p class="muted" style="color:#A9B6C9;margin-bottom:6px">Crea tu cuenta en menos de un minuto.</p>
-      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px">
-        <a class="btn gold" href="propietarios.html">Soy propietario</a>
-        <a class="btn ghost" href="buscar.html">Busco habitación</a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="pub">
-  <div class="in">
-    <div>
-      <a class="brand on-dark" href="index.html">
-        <span class="mark" style="background:#16273D"><svg viewBox="0 0 34 34"><rect x="9" y="7" width="4" height="20" rx="1" fill="#C6A15B"/><rect x="21" y="7" width="4" height="20" rx="1" fill="#C6A15B"/><rect x="9" y="15.5" width="16" height="3" rx="1" fill="#C6A15B"/><rect x="15.2" y="20.5" width="3.6" height="6.5" rx="1" fill="#E8D5AD"/></svg></span>
-        <span class="word">HABINZA<small>LIVING &amp; ROOMS</small></span>
+    <div class="paths">
+      <a class="path-card" href="propietarios.html">
+        <span class="ico">🏠</span>
+        <h3>Tengo una habitación</h3>
+        <p>Publico y recibo candidatos seleccionados. Yo elijo quién entra.</p>
+        <span class="arrow">→</span>
       </a>
-      <p style="max-width:340px">Intermediación de habitaciones en España. Proceso verificado, transparente y documentado.</p>
+      <a class="path-card" href="buscar.html">
+        <span class="ico">🔍</span>
+        <h3>Busco habitación</h3>
+        <p>Veo habitaciones reales, solicito visita y trato directo con el propietario.</p>
+        <span class="arrow">→</span>
+      </a>
     </div>
-    <div>
-      <h4>Plataforma</h4>
-      <a href="propietarios.html">Publicar habitación</a>
-      <a href="buscar.html">Buscar habitación</a>
-      <a href="entrar.html">Acceder</a>
-      <a href="admin.html">Administración</a>
+  </div>
+  <div class="hero-stats">
+    <div class="inner">
+      <div class="stat"><div class="n">+600</div><div class="l">Visitas coordinadas</div></div>
+      <div class="divider"></div>
+      <div class="stat"><div class="n">+400</div><div class="l">Candidatos activos</div></div>
+      <div class="divider"></div>
+      <div class="stat"><div class="n">48h</div><div class="l">Tiempo medio de respuesta</div></div>
+      <div class="divider"></div>
+      <div class="stat"><div class="n">0€</div><div class="l">Para el candidato</div></div>
     </div>
-    <div>
-      <h4>Legal</h4>
-      <a href="legal/terminos-intermediacion.html">Términos de intermediación</a>
-      <a href="legal/privacidad.html">Privacidad (RGPD)</a>
-      <a href="legal/cookies.html">Cookies</a>
-      <a href="legal/aviso-legal.html">Aviso legal</a>
-      <a href="legal/auditoria.html">Auditoría de cumplimiento</a>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="section">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:44px">
+      <div class="section-label">El método</div>
+      <h2 class="section-title">Tres pasos, cero complicaciones</h2>
+    </div>
+    <div class="how-grid">
+      <div>
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div>
+            <h3 style="font-size:18px;margin-bottom:8px">Publicas o buscas</h3>
+            <p class="muted">El propietario nos cuenta su habitación. El candidato nos dice qué busca: zona, precio y cuándo entra.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div>
+            <h3 style="font-size:18px;margin-bottom:8px">Filtramos y cruzamos</h3>
+            <p class="muted">Solo presentamos candidatos que encajan. Verificamos cada anuncio antes de que se publique.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div>
+            <h3 style="font-size:18px;margin-bottom:8px">Visita y acuerdo</h3>
+            <p class="muted">Coordinamos la visita. El contrato lo firmáis propietario e inquilino directamente. Nosotros facilitamos el proceso.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ HABINZA -->
+<section class="section" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center;overflow:hidden">
+      <div>
+        <div class="section-label">Por qué nosotros</div>
+        <h2 class="section-title">Proceso profesional, resultado rápido</h2>
+        <p class="section-sub">Seguimos los mismos principios que los mejores gestores de habitaciones en España: selección rigurosa, documentación completa y acompañamiento en cada paso.</p>
+        <div style="margin-top:28px">
+          <a class="btn primary" href="propietarios.html">Soy propietario →</a>
+        </div>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-icon">🎯</div>
+          <div><h4 style="font-size:15px;margin-bottom:5px">Candidatos filtrados</h4><p class="muted" style="font-size:13px;margin:0">Solo perfiles que encajan con tu oferta en zona, precio y fecha.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">📋</div>
+          <div><h4 style="font-size:15px;margin-bottom:5px">Proceso documentado</h4><p class="muted" style="font-size:13px;margin:0">Checklist de visita, acuerdo entre las partes y seguimiento.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🔒</div>
+          <div><h4 style="font-size:15px;margin-bottom:5px">Contacto protegido</h4><p class="muted" style="font-size:13px;margin:0">Los datos se comparten solo cuando ambas partes lo confirman.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">💬</div>
+          <div><h4 style="font-size:15px;margin-bottom:5px">Atención directa</h4><p class="muted" style="font-size:13px;margin:0">Seguimiento personal en cada operación. No somos un portal, somos una agencia.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA CANDIDATOS: 0€ -->
+<section class="section-dark section">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center">
+      <div>
+        <div class="section-label" style="color:var(--gold-l)">Para candidatos</div>
+        <h2 class="section-title" style="color:#fff">Buscar habitación<br>sin pagar nada.</h2>
+        <p class="section-sub">Sin comisión de apertura. Sin cuotas. Sin sorpresas. Te presentamos habitaciones que encajan con lo que buscas y coordinamos la visita. El contrato lo firmas directamente con el propietario.</p>
+        <a class="btn gold" href="buscar.html" style="margin-top:24px">Crear mi búsqueda gratis →</a>
+      </div>
+      <div>
+        <div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)">
+          <ul style="list-style:none;padding:0;margin:0;display:grid;gap:14px">
+            <li style="display:flex;gap:12px;align-items:flex-start;color:rgba(255,255,255,.8)"><span style="color:var(--gold-l);font-size:18px;flex-shrink:0">✓</span> Solo habitaciones verificadas y autorizadas</li>
+            <li style="display:flex;gap:12px;align-items:flex-start;color:rgba(255,255,255,.8)"><span style="color:var(--gold-l);font-size:18px;flex-shrink:0">✓</span> Matching por zona, presupuesto y fecha</li>
+            <li style="display:flex;gap:12px;align-items:flex-start;color:rgba(255,255,255,.8)"><span style="color:var(--gold-l);font-size:18px;flex-shrink:0">✓</span> Visitas coordinadas sin intermediarios</li>
+            <li style="display:flex;gap:12px;align-items:flex-start;color:rgba(255,255,255,.8)"><span style="color:var(--gold-l);font-size:18px;flex-shrink:0">✓</span> <strong style="color:#fff">0 €</strong>&nbsp;de comisión de apertura</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="section">
+  <div class="wrap">
+    <div class="cta-banner">
+      <div>
+        <div class="section-label" style="color:var(--gold-l)">Empieza hoy</div>
+        <h2 class="section-title" style="color:#fff;font-size:clamp(22px,3vw,34px)">¿Tienes una habitación<br>que alquilar?</h2>
+        <p style="color:rgba(255,255,255,.5);font-size:15px;margin-top:8px">Cuéntanos qué tienes y te llamamos. Sin compromiso.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;min-width:200px">
+        <a class="btn gold" href="propietarios.html">Publicar habitación</a>
+        <a class="btn outline-w" href="buscar.html">Busco habitación</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="pub">
+  <div class="inner">
+    <div class="cols">
+      <div>
+        <a class="brand on-dark" href="index.html" style="margin-bottom:16px;display:inline-flex">
+          <span class="logotype"><span class="name">HABINZA</span><span class="tagline">Living & Rooms</span></span>
+        </a>
+        <p style="font-size:14px;max-width:280px;line-height:1.65;margin-top:12px">Intermediación de habitaciones en España. Proceso ágil, candidatos filtrados, acuerdo directo.</p>
+      </div>
+      <div>
+        <h4>Plataforma</h4>
+        <a href="propietarios.html">Publicar habitación</a>
+        <a href="buscar.html">Buscar habitación</a>
+        <a href="entrar.html">Acceder</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="legal/terminos-intermediacion.html">Cómo trabajamos</a>
+        <a href="legal/privacidad.html">Privacidad</a>
+        <a href="legal/cookies.html">Cookies</a>
+        <a href="legal/aviso-legal.html">Aviso legal</a>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <a href="propietarios.html">Tengo una habitación</a>
+        <a href="buscar.html">Busco habitación</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 HABINZA Living &amp; Rooms · Todos los derechos reservados</span>
+      <span>Intermediación inmobiliaria · No somos arrendadores</span>
     </div>
   </div>
 </footer>

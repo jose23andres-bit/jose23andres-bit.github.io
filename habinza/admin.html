@@ -5,747 +5,549 @@
 <meta name="robots" content="noindex,nofollow">
 <title>CRM — HABINZA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/habinza.css">
 <style>
-body{background:var(--bg)}
-.layout{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
-aside{background:var(--navy);color:var(--cream);padding:26px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
-.logo{font-family:"Fraunces",serif;font-size:22px;color:var(--gold-soft);padding:0 10px}
-.logo small{display:block;font-family:"Inter";font-size:8.5px;letter-spacing:2.5px;color:#7d8ca0;font-weight:700}
-nav{display:grid;gap:3px;margin-top:24px}
-nav button{background:transparent;color:#9fb0c4;border:0;text-align:left;padding:10px 12px;border-radius:9px;font-size:13.5px;cursor:pointer}
-nav button.active,nav button:hover{background:#ffffff14;color:#fff}
-.side p{margin:auto 10px 0;color:#7d8ca0;font-size:10.5px}
-.top{height:58px;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px}
-.content{padding:24px;max-width:1420px;margin:auto}
-.page{display:none}.page.active{display:block}
-.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
-.head h1{font-size:24px;margin:4px 0}
-.toolbar{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.search{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
-#gate{max-width:420px;margin:90px auto;padding:0 20px;text-align:center}
-.gate .logo{font-size:26px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.tabs button{padding:8px 13px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--muted)}
-.tabs button.active{background:var(--navy);color:var(--cream);border-color:var(--navy)}
-.detail dl{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:13px;margin:0}
-.detail dt{color:var(--muted);font-weight:600}.detail dd{margin:0}
-.hist{border-left:2px solid var(--line);padding:4px 0 4px 14px;margin:8px 0}
-.hist div{margin:6px 0;font-size:12.5px}
+body { background: #0D1520; }
+#gate { max-width:400px; margin:100px auto; padding:0 20px; }
+.crm-page { display:none; } .crm-page.active { display:block; }
+.toolbar { display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
+.toolbar input, .toolbar select { padding:9px 13px; border:1.5px solid var(--line); border-radius:9px; background:#fff; font-size:13.5px; }
+.hist-line { font-size:13px; padding:8px 0; border-bottom:1px solid var(--line); }
+.hist-line:last-child { border:0; }
+.match-explain { font-size:12px; color:var(--muted); margin:4px 0; }
+.match-incompat { color:var(--red); font-size:12px; }
+.deals-table td:nth-child(6), .deals-table td:nth-child(7), .deals-table td:nth-child(8) { font-weight:700; }
 </style>
 </head>
 <body>
 
+<!-- VALLA -->
 <div id="gate" class="hidden">
   <div class="card">
-    <div class="logo">HABINZA<small>CRM PRIVADO</small></div>
-    <p class="muted">Acceso exclusivo del administrador.</p>
-    <form id="gateForm">
-      <div class="field" style="margin-top:14px"><label>PIN</label><input id="gatePin" type="password" inputmode="numeric" autofocus></div>
-      <p id="gateHint" class="muted" style="font-size:12px;margin:6px 0"></p>
-      <button class="btn gold" style="width:100%;justify-content:center" type="submit">Entrar</button>
+    <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:6px">HABINZA</div>
+    <p class="muted" style="font-size:13px;margin-bottom:20px">Panel privado de gestión. Solo tú tienes acceso.</p>
+    <form id="gateForm" class="form-grid">
+      <div class="f full"><label>PIN de administrador</label><input id="gatePin" type="password" inputmode="numeric" autofocus placeholder="4-8 dígitos"></div>
+      <div id="gateHint" style="font-size:12px;color:var(--muted);margin:-4px 0 4px"></div>
+      <div class="f full"><button class="btn gold" type="submit" style="width:100%;font-size:16px">Entrar →</button></div>
     </form>
   </div>
 </div>
 
-<div id="panel" class="layout hidden">
-  <aside>
-    <div class="logo">HABINZA<small>CRM COMERCIAL</small></div>
-    <nav id="nav">
-      <button class="active" data-page="dashboard">⌂ Panel</button>
-      <button data-page="owners">♙ Propietarios</button>
-      <button data-page="rooms">▦ Habitaciones</button>
-      <button data-page="seekers">⌕ Candidatos</button>
-      <button data-page="funnel">⋙ Embudo</button>
-      <button data-page="matches">⇄ Matching</button>
-      <button data-page="visits">▤ Visitas</button>
-      <button data-page="deals">€ Operaciones</button>
-      <button data-page="finance">◈ Finanzas</button>
-      <button data-page="tasks">✓ Tareas</button>
+<!-- CRM -->
+<div id="panel" class="crm-layout hidden">
+  <aside class="crm-side">
+    <div class="crm-logo">HABINZA<small>CRM PRIVADO</small></div>
+    <div class="crm-nav" id="crmNav">
+      <button class="active" data-page="dashboard">🏠 Panel</button>
+      <button data-page="owners">👤 Propietarios</button>
+      <button data-page="rooms">🏠 Habitaciones</button>
+      <button data-page="seekers">🔍 Candidatos</button>
+      <button data-page="funnel">📊 Embudo</button>
+      <button data-page="matches">⚡ Matching</button>
+      <button data-page="visits">📅 Visitas</button>
+      <button data-page="deals">💰 Operaciones</button>
+      <button data-page="finance">📈 Finanzas</button>
+      <button data-page="tasks">✅ Tareas</button>
       <button data-page="settings">⚙ Ajustes</button>
-    </nav>
-    <p>Datos en este navegador.<br>[BACKEND-PENDIENTE]<br><a href="index.html" style="color:var(--gold-soft)">Ver web</a></p>
+    </div>
+    <div class="foot">Datos locales (este navegador)<br><a href="index.html">Ver web →</a></div>
   </aside>
   <main>
-    <header class="top">
-      <span>HABINZA / <b id="crumb">Panel</b></span>
-      <button class="btn small danger" onclick="HABINZA.logout()">Salir</button>
-    </header>
-    <div class="content">
+    <div class="crm-top">
+      <span style="font-size:14px">HABINZA / <b id="crumb">Panel</b></span>
+      <button class="btn xs danger" onclick="HABINZA.logout()">Salir</button>
+    </div>
+    <div class="crm-content">
 
       <!-- PANEL -->
-      <section class="page active" id="dashboard">
-        <div class="head"><div><div class="eyebrow">Centro de operaciones</div>
-          <h1>Resumen del negocio</h1></div>
+      <section class="crm-page active" id="dashboard">
+        <div class="crm-head">
+          <div><h1>Panel de control</h1></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn small" onclick="seedDemo()">＋ Datos demo</button>
-            <button class="btn small gold" onclick="newEntry('owner')">＋ Propietario</button>
-          </div></div>
-        <div class="kpi">
-          <div class="card"><div class="lbl">Ingresos cobrados</div><div class="v" id="kCollected">—</div></div>
-          <div class="card"><div class="lbl">Honorarios devengados</div><div class="v" id="kAccrued">—</div></div>
-          <div class="card"><div class="lbl">Honorarios previstos</div><div class="v" id="kExpected">—</div></div>
-          <div class="card"><div class="lbl">Conversión propietarios</div><div class="v" id="kConv">—</div></div>
+            <button class="btn sm light" onclick="HABINZA.seedDemo();render()">＋ Demo</button>
+            <button class="btn sm gold" onclick="newEntry('owner')">＋ Propietario</button>
+          </div>
+        </div>
+        <div class="kpi-grid" id="kpis"></div>
+        <div class="grid2" style="margin-top:16px">
+          <div class="card"><h3 style="font-size:16px;margin-bottom:14px">Facturación mensual (cobrado)</h3><div id="monthBars"></div></div>
+          <div class="card"><h3 style="font-size:16px;margin-bottom:14px">Embudo de propietarios</h3><div id="funnelBars"></div></div>
         </div>
         <div class="grid2" style="margin-top:16px">
-          <div class="card"><h3>Facturación por mes (cobrado)</h3><div id="monthBars"></div></div>
-          <div class="card"><h3>Embudo de propietarios</h3><div id="funnelBars"></div></div>
+          <div class="card"><h3 style="font-size:16px;margin-bottom:12px">Pendientes de revisión</h3><div id="pendingList"></div></div>
+          <div class="card"><h3 style="font-size:16px;margin-bottom:12px">Honorarios por zona</h3><div id="zoneRev"></div></div>
         </div>
-        <div class="grid2" style="margin-top:16px">
-          <div class="card"><h3>Pendientes de tu revisión</h3><div id="pendingList" class="muted" style="font-size:13px"></div></div>
-          <div class="card"><h3>Ingresos por zona (devengado)</h3><div id="zoneRev"></div></div>
-        </div>
-        <div class="notice">⚠ Los datos viven en <b>este navegador</b>. Exporta backups frecuentes. Cifras económicas: estimaciones internas, no contabilidad oficial. [BACKEND-PENDIENTE]</div>
+        <div class="notice" style="margin-top:16px">Los datos viven en este navegador. Exporta backups regularmente. Los importes son estimaciones internas, no contabilidad oficial.</div>
       </section>
 
       <!-- PROPIETARIOS -->
-      <section class="page" id="owners">
-        <div class="head"><div><div class="eyebrow">Oferta</div><h1>Propietarios</h1></div>
-          <div><button class="btn small" onclick="dupCheck('owner')">Duplicados</button>
-          <button class="btn small" onclick="exportCSV('owners')">CSV</button>
-          <button class="btn small gold" onclick="newEntry('owner')">＋ Añadir</button></div></div>
-        <div class="toolbar">
-          <input class="search" id="qO" placeholder="Buscar nombre, ciudad, email…" oninput="render()">
-          <select class="search" id="fO" onchange="render()"><option value="">Todos los estados</option></select>
+      <section class="crm-page" id="owners">
+        <div class="crm-head"><div><h1>Propietarios</h1></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn sm light" onclick="dupCheck('owner')">🔍 Duplicados</button>
+            <button class="btn sm light" onclick="exportCSV('owners')">↓ CSV</button>
+            <button class="btn sm gold" onclick="newEntry('owner')">＋ Añadir</button>
+          </div>
         </div>
-        <div class="tablewrap"><table><thead><tr><th>Nombre</th><th>Ciudad</th><th>Teléfono</th><th>Hab.</th><th>Captación</th><th>Estado</th><th>Próx. acción</th><th></th></tr></thead><tbody id="ownerRows"></tbody></table></div>
+        <div class="toolbar">
+          <input id="qO" placeholder="Buscar…" oninput="render()">
+          <select id="fO" onchange="render()"><option value="">Todos los estados</option></select>
+        </div>
+        <div class="tablewrap"><table><thead><tr><th>Nombre</th><th>Ciudad</th><th>Teléfono</th><th>Email</th><th>Hab.</th><th>Estado</th><th>Próx. acción</th><th>Captación</th><th></th></tr></thead><tbody id="ownerRows"></tbody></table></div>
       </section>
 
       <!-- HABITACIONES -->
-      <section class="page" id="rooms">
-        <div class="head"><div><div class="eyebrow">Inventario</div><h1>Habitaciones</h1></div>
-          <div><button class="btn small" onclick="exportCSV('rooms')">CSV</button>
-          <button class="btn small gold" onclick="newEntry('room')">＋ Añadir</button></div></div>
-        <div class="toolbar">
-          <select class="search" id="fR" onchange="render()"><option value="">Todos</option><option>Pendiente</option><option>Disponible</option><option>Reservada</option><option>Alquilada</option></select>
+      <section class="crm-page" id="rooms">
+        <div class="crm-head"><div><h1>Habitaciones</h1></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn sm light" onclick="exportCSV('rooms')">↓ CSV</button>
+            <button class="btn sm gold" onclick="newEntry('room')">＋ Añadir</button>
+          </div>
         </div>
-        <div class="tablewrap"><table><thead><tr><th>Ref.</th><th>Zona</th><th>Renta</th><th>Fianza</th><th>Tipo</th><th>Propietario</th><th>Verif.</th><th>Vistas</th><th>Estado</th><th></th></tr></thead><tbody id="roomRows"></tbody></table></div>
+        <div class="toolbar">
+          <select id="fR" onchange="render()"><option value="">Todos</option><option>Pendiente</option><option>Disponible</option><option>Reservada</option><option>Alquilada</option></select>
+        </div>
+        <div class="tablewrap"><table><thead><tr><th>Ref.</th><th>Zona/Ciudad</th><th>Renta</th><th>Tipo</th><th>Propietario</th><th>Verif.</th><th>Vistas</th><th>Estado</th><th></th></tr></thead><tbody id="roomRows"></tbody></table></div>
         <div class="grid2" style="margin-top:16px">
-          <div class="card"><h3>Paquetes Visibilidad+ solicitados</h3><div id="boostList"></div></div>
-          <div class="card"><h3>Presentaciones registradas</h3><p class="muted" id="presCount" style="font-size:13px"></p>
-            <p class="muted" style="font-size:12px">Cada presentación (candidato ↔ habitación, con fecha) es el soporte de la cláusula de protección de intermediación.</p></div>
+          <div class="card"><h3 style="font-size:16px;margin-bottom:12px">Paquetes Visibilidad+</h3><div id="boostList"></div></div>
+          <div class="card"><h3 style="font-size:16px;margin-bottom:12px">Presentaciones</h3><p style="font-size:13px" id="presInfo"></p></div>
         </div>
       </section>
 
       <!-- CANDIDATOS -->
-      <section class="page" id="seekers">
-        <div class="head"><div><div class="eyebrow">Demanda</div><h1>Candidatos</h1></div>
-          <div><button class="btn small" onclick="dupCheck('seeker')">Duplicados</button>
-          <button class="btn small" onclick="exportCSV('seekers')">CSV</button>
-          <button class="btn small gold" onclick="newEntry('seeker')">＋ Añadir</button></div></div>
-        <div class="toolbar">
-          <input class="search" id="qS" placeholder="Buscar nombre, zona…" oninput="render()">
-          <select class="search" id="fS" onchange="render()"><option value="">Todos los estados</option></select>
+      <section class="crm-page" id="seekers">
+        <div class="crm-head"><div><h1>Candidatos</h1></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn sm light" onclick="dupCheck('seeker')">🔍 Duplicados</button>
+            <button class="btn sm light" onclick="exportCSV('seekers')">↓ CSV</button>
+            <button class="btn sm gold" onclick="newEntry('seeker')">＋ Añadir</button>
+          </div>
         </div>
-        <div class="tablewrap"><table><thead><tr><th>Nombre</th><th>Zonas</th><th>Presupuesto</th><th>Entrada</th><th>Ocup.</th><th>Estado</th><th>Propuestas</th><th></th></tr></thead><tbody id="seekerRows"></tbody></table></div>
+        <div class="toolbar"><input id="qS" placeholder="Buscar…" oninput="render()">
+          <select id="fS" onchange="render()"><option value="">Todos los estados</option></select>
+        </div>
+        <div class="tablewrap"><table><thead><tr><th>Nombre</th><th>Contacto</th><th>Zonas</th><th>Presupuesto</th><th>Entrada</th><th>Estado</th><th>Propuestas</th><th></th></tr></thead><tbody id="seekerRows"></tbody></table></div>
       </section>
 
       <!-- EMBUDO -->
-      <section class="page" id="funnel">
-        <div class="head"><div><div class="eyebrow">Conversión</div><h1>Embudo comercial</h1></div></div>
-        <div class="tabs">
-          <button class="active" id="fnOwn" onclick="fnTab('owner')">Propietarios</button>
-          <button id="fnSeek" onclick="fnTab('seeker')">Candidatos</button>
+      <section class="crm-page" id="funnel">
+        <div class="crm-head"><div><h1>Embudo comercial</h1></div>
+          <div class="toolbar"><button class="btn sm light active" id="fnOwn" onclick="fnTab('owner')">Propietarios</button><button class="btn sm light" id="fnSeek" onclick="fnTab('seeker')">Candidatos</button></div>
         </div>
         <div class="card"><div id="funnelDetail"></div></div>
       </section>
 
       <!-- MATCHING -->
-      <section class="page" id="matches">
-        <div class="head"><div><div class="eyebrow">Motor explicable</div><h1>Matching</h1>
-          <p class="muted">Criterios objetivos, sin categorías protegidas. La puntuación es orientativa: no garantiza el cierre.</p></div>
-          <select class="search" id="mSort" onchange="render()"><option value="match">Mejor coincidencia</option><option value="price">Precio</option><option value="avail">Disponibilidad</option></select></div>
-        <div class="matchgrid" id="matchCards"></div>
+      <section class="crm-page" id="matches">
+        <div class="crm-head">
+          <div><h1>Matching</h1><p class="muted" style="font-size:13px">Criterios objetivos. Puntuación orientativa.</p></div>
+          <select id="mSort" onchange="render()" style="padding:9px 14px;border:1.5px solid var(--line);border-radius:9px;background:#fff">
+            <option value="match">Mejor coincidencia</option><option value="price">Precio</option><option value="avail">Disponibilidad</option>
+          </select>
+        </div>
+        <div class="grid3" id="matchCards"></div>
       </section>
 
       <!-- VISITAS -->
-      <section class="page" id="visits">
-        <div class="head"><div><div class="eyebrow">Agenda</div><h1>Visitas</h1></div>
-          <button class="btn small gold" onclick="newEntry('visit')">＋ Concertar</button></div>
-        <div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Hora</th><th>Candidato</th><th>Habitación</th><th>Cand. ✓</th><th>Prop. ✓</th><th>Contacto</th><th></th></tr></thead><tbody id="visitRows"></tbody></table></div>
+      <section class="crm-page" id="visits">
+        <div class="crm-head"><div><h1>Visitas</h1></div>
+          <button class="btn sm gold" onclick="newEntry('visit')">＋ Concertar</button></div>
+        <div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Hora</th><th>Candidato</th><th>Habitación</th><th>Cand.</th><th>Prop.</th><th>Contacto</th><th></th></tr></thead><tbody id="visitRows"></tbody></table></div>
       </section>
 
       <!-- OPERACIONES -->
-      <section class="page" id="deals">
-        <div class="head"><div><div class="eyebrow">Cierres</div><h1>Operaciones</h1></div>
-          <button class="btn small gold" onclick="newEntry('deal')">＋ Nueva</button></div>
-        <div class="tablewrap"><table><thead><tr><th>Candidato</th><th>Habitación</th><th>Renta</th><th>Inicio</th><th>Estado</th><th>Inicial</th><th>Condicional</th><th>Cobrado</th><th></th></tr></thead><tbody id="dealRows"></tbody></table></div>
+      <section class="crm-page" id="deals">
+        <div class="crm-head"><div><h1>Operaciones</h1><p class="muted" style="font-size:13px">Los honorarios son internos. No se muestran a propietarios ni candidatos.</p></div>
+          <button class="btn sm gold" onclick="newEntry('deal')">＋ Nueva</button></div>
+        <div class="tablewrap"><table class="deals-table"><thead><tr><th>Candidato</th><th>Habitación</th><th>Renta</th><th>Inicio</th><th>Estado</th><th>Honorario inicial</th><th>Honorario perm.</th><th>Cobrado</th><th></th></tr></thead><tbody id="dealRows"></tbody></table></div>
       </section>
 
       <!-- FINANZAS -->
-      <section class="page" id="finance">
-        <div class="head"><div><div class="eyebrow">Módulo financiero</div><h1>Finanzas</h1></div></div>
-        <div class="kpi" id="finKpi"></div>
+      <section class="crm-page" id="finance">
+        <div class="crm-head"><div><h1>Finanzas</h1></div></div>
+        <div class="kpi-grid" id="finKpi"></div>
         <div class="grid2" style="margin-top:16px">
-          <div class="card"><h3>Calculadora de honorarios</h3>
-            <div class="fields">
-              <div class="field"><label>Precio mensual habitación (€)</label><input id="cRent" type="number" value="500" oninput="calc()"></div>
-              <div class="field"><label>Nº habitaciones gestionadas</label><input id="cRooms" type="number" value="5" oninput="calc()"></div>
-              <div class="field"><label>Operaciones cerradas previstas</label><input id="cOps" type="number" value="3" oninput="calc()"></div>
-              <div class="field"><label>Comisión inicial (%)</label><input id="cFirst" type="number" oninput="calc()"></div>
-              <div class="field"><label>Comisión permanencia (%)</label><input id="cStay" type="number" oninput="calc()"></div>
-              <div class="field"><label>Meses considerados</label><input id="cMonths" type="number" value="3" oninput="calc()"></div>
+          <div class="card">
+            <h3 style="font-size:17px;margin-bottom:16px">Calculadora de honorarios</h3>
+            <div class="form-grid">
+              <div class="f"><label>Renta mensual (€)</label><input id="cRent" type="number" value="500" oninput="calc()"></div>
+              <div class="f"><label>Operaciones previstas</label><input id="cOps" type="number" value="3" oninput="calc()"></div>
+              <div class="f"><label>Comisión inicial (%)</label><input id="cFirst" type="number" oninput="calc()"></div>
+              <div class="f"><label>Comisión permanencia (%)</label><input id="cStay" type="number" oninput="calc()"></div>
+              <div class="f"><label>Meses permanencia</label><input id="cMonths" type="number" value="3" oninput="calc()"></div>
             </div>
-            <div class="divider"></div>
-            <div class="kpi" style="grid-template-columns:1fr 1fr">
-              <div><div class="lbl">Honorario inicial / operación</div><div class="v" id="cInit">—</div></div>
-              <div><div class="lbl">Condicional / operación</div><div class="v" id="cCond">—</div></div>
-              <div><div class="lbl">Total por operación</div><div class="v" id="cTotal">—</div></div>
-              <div><div class="lbl">Ingresos estimados</div><div class="v" id="cIncome" style="color:var(--green)">—</div></div>
+            <hr class="divider">
+            <div class="kpi-grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-top:4px">
+              <div class="kpi-card"><div class="label">Inicial / op.</div><div class="value" id="cInit">—</div></div>
+              <div class="kpi-card"><div class="label">Perm. / op.</div><div class="value" id="cCond">—</div></div>
+              <div class="kpi-card"><div class="label">Total / op.</div><div class="value" id="cTotal">—</div></div>
+              <div class="kpi-card"><div class="label">Ingresos est.</div><div class="value" id="cIncome" style="color:var(--green)">—</div></div>
             </div>
-            <div class="notice">Cantidades estimativas. Los honorarios deben estar recogidos en un acuerdo válido con cada propietario; no constituyen facturación fiscal. No se generan facturas oficiales desde aquí.</div>
+            <div class="notice" style="margin-top:14px">Estimaciones internas. Los honorarios deben estar pactados por escrito con cada propietario. No son contabilidad oficial. Recuerda emitir factura.</div>
           </div>
-          <div class="card"><h3>Cobros registrados</h3><div id="payList"></div>
-            <button class="btn small" onclick="exportCSV('payments')" style="margin-top:8px">CSV cobros</button></div>
+          <div class="card">
+            <h3 style="font-size:17px;margin-bottom:14px">Cobros registrados</h3>
+            <div id="payList"></div>
+            <button class="btn xs light" onclick="exportCSV('payments')" style="margin-top:10px">↓ CSV cobros</button>
+          </div>
         </div>
       </section>
 
       <!-- TAREAS -->
-      <section class="page" id="tasks">
-        <div class="head"><div><div class="eyebrow">Seguimiento</div><h1>Tareas y recordatorios</h1></div>
-          <button class="btn small gold" onclick="newEntry('task')">＋ Tarea</button></div>
+      <section class="crm-page" id="tasks">
+        <div class="crm-head"><div><h1>Tareas y recordatorios</h1></div>
+          <button class="btn sm gold" onclick="newEntry('task')">＋ Tarea</button></div>
         <div class="grid2">
-          <div class="card"><h3>Pendientes</h3><div id="taskOpen"></div></div>
-          <div class="card"><h3>Completadas</h3><div id="taskDone"></div></div>
+          <div class="card"><h3 style="font-size:16px;margin-bottom:12px">Pendientes</h3><div id="taskOpen"></div></div>
+          <div class="card"><h3 style="font-size:16px;margin-bottom:12px">Completadas</h3><div id="taskDone"></div></div>
         </div>
       </section>
 
       <!-- AJUSTES -->
-      <section class="page" id="settings">
-        <div class="head"><div><div class="eyebrow">Configuración</div><h1>Ajustes</h1></div></div>
+      <section class="crm-page" id="settings">
+        <div class="crm-head"><div><h1>Ajustes</h1></div></div>
         <div class="grid2">
-          <div class="card"><h3>Económico</h3>
-            <form id="setForm" class="fields">
-              <div class="field"><label>Bizum (tu móvil)</label><input name="bizum" id="sBizum"></div>
-              <div class="field"><label>Email contacto</label><input name="email" id="sEmail" type="email"></div>
-              <div class="field"><label>Comisión inicial (%)</label><input name="feeFirstPct" id="sFirst" type="number"></div>
-              <div class="field"><label>Comisión permanencia (%)</label><input name="feeStayPct" id="sStay" type="number"></div>
-              <div class="field"><label>Vistas base (gratuitas)</label><input name="baseViews" id="sBase" type="number"></div>
-              <div class="field"><label>Precio Visibilidad+ (€)</label><input name="boostPrice" id="sBoostP" type="number"></div>
-              <div class="field"><label>Vistas por paquete</label><input name="boostViews" id="sBoostV" type="number"></div>
-              <div class="field full"><button class="btn gold" type="submit">Guardar</button></div>
+          <div class="card">
+            <h3 style="font-size:17px;margin-bottom:16px">Tu negocio</h3>
+            <form id="setForm" class="form-grid">
+              <div class="f"><label>Bizum (tu número)</label><input name="bizum" id="sBizum" placeholder="+34 600 000 000"></div>
+              <div class="f"><label>Email de contacto</label><input name="email" id="sEmail" type="email"></div>
+              <div class="f"><label>Comisión inicial (%)</label><input name="feeFirstPct" id="sFirst" type="number"></div>
+              <div class="f"><label>Comisión permanencia (%)</label><input name="feeStayPct" id="sStay" type="number"></div>
+              <div class="f"><label>Meses permanencia</label><input name="stayMonths" id="sMonths" type="number"></div>
+              <div class="f"><label>Vistas base (gratis)</label><input name="baseViews" id="sBase" type="number"></div>
+              <div class="f"><label>Precio Visibilidad+ (€)</label><input name="boostPrice" id="sBoostP" type="number"></div>
+              <div class="f"><label>Vistas por paquete</label><input name="boostViews" id="sBoostV" type="number"></div>
+              <div class="f full"><button class="btn gold" type="submit" style="width:100%">Guardar</button></div>
             </form>
           </div>
-          <div class="card"><h3>Matching — pesos (editable)</h3>
-            <form id="wForm" class="fields">
-              <div class="field"><label>Presupuesto</label><input name="budget" type="number" value="25"></div>
-              <div class="field"><label>Zona</label><input name="zone" type="number" value="20"></div>
-              <div class="field"><label>Fecha</label><input name="date" type="number" value="12"></div>
-              <div class="field"><label>Duración</label><input name="duration" type="number" value="8"></div>
-              <div class="field"><label>Ocupantes</label><input name="occupants" type="number" value="10"></div>
-              <div class="field"><label>Características</label><input name="features" type="number" value="15"></div>
-              <div class="field"><label>Preferencias</label><input name="prefs" type="number" value="10"></div>
-              <div class="field full"><button class="btn" type="submit">Guardar pesos</button></div>
+          <div class="card">
+            <h3 style="font-size:17px;margin-bottom:16px">Pesos del matching</h3>
+            <form id="wForm" class="form-grid">
+              <div class="f"><label>Presupuesto</label><input name="budget" type="number"></div>
+              <div class="f"><label>Zona</label><input name="zone" type="number"></div>
+              <div class="f"><label>Fecha</label><input name="date" type="number"></div>
+              <div class="f"><label>Duración</label><input name="duration" type="number"></div>
+              <div class="f"><label>Ocupantes</label><input name="occupants" type="number"></div>
+              <div class="f"><label>Características</label><input name="features" type="number"></div>
+              <div class="f"><label>Preferencias</label><input name="prefs" type="number"></div>
+              <div class="f full"><button class="btn light" type="submit" style="width:100%">Actualizar pesos</button></div>
             </form>
           </div>
         </div>
         <div class="grid2" style="margin-top:16px">
-          <div class="card"><h3>Respaldo</h3>
+          <div class="card">
+            <h3 style="font-size:17px;margin-bottom:14px">Respaldo de datos</h3>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <button class="btn" onclick="HABINZA.exportJSON()">⭳ Exportar JSON</button>
-              <label class="btn light">⭱ Importar<input type="file" id="importFile" accept=".json" hidden></label>
-              <button class="btn danger" onclick="if(confirm('¿Borrar TODO? Continuar')){localStorage.removeItem('habinza_v3');location.reload()}">Borrar todo</button>
-            </div></div>
-          <div class="card"><h3>PIN de administrador</h3>
-            <form id="pinForm" class="fields"><div class="field full"><label>Nuevo PIN (4-8)</label><input id="newPin" type="password" inputmode="numeric"></div>
-            <div class="field full"><button class="btn" type="submit">Actualizar</button></div></form></div>
+              <button class="btn sm light" onclick="HABINZA.exportJSON()">↓ Exportar JSON</button>
+              <label class="btn sm light">↑ Importar<input type="file" id="importFile" accept=".json" hidden></label>
+              <button class="btn sm danger" onclick="if(confirm('¿Borrar TODOS los datos?')){localStorage.removeItem('habinza_v3');location.reload()}">Borrar todo</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:17px;margin-bottom:14px">Cambiar PIN</h3>
+            <form id="pinForm" class="form-grid">
+              <div class="f full"><label>Nuevo PIN (4-8 dígitos)</label><input id="newPin" type="password" inputmode="numeric"></div>
+              <div class="f full"><button class="btn light" type="submit" style="width:100%">Actualizar PIN</button></div>
+            </form>
+          </div>
         </div>
       </section>
 
-      <footer style="padding:20px 0;color:#9aa3b0;font-size:11px">HABINZA CRM · Uso privado · Estimaciones no oficiales · No asesoramiento jurídico</footer>
-    </div>
+    </div><!-- /crm-content -->
   </main>
 </div>
 
-<!-- Modal genérico alta -->
-<div class="modal" id="modal"><div class="modalbox">
-  <div class="mhead"><h2 id="modalTitle">—</h2><button class="btn small light" onclick="HABINZA.$('modal').classList.remove('open')">Cerrar</button></div>
-  <form id="form" class="fields"></form>
-</div></div>
-
-<!-- Modal detalle -->
-<div class="modal" id="detailModal"><div class="modalbox">
-  <div class="mhead"><h2 id="detailTitle">—</h2><button class="btn small light" onclick="HABINZA.$('detailModal').classList.remove('open')">Cerrar</button></div>
-  <div id="detailBody"></div>
+<!-- Modal alta -->
+<div class="modal" id="modal"><div class="modal-box">
+  <div class="mhead"><h2 id="modalTitle">—</h2><button class="btn xs light" onclick="HABINZA.$('modal').classList.remove('open')">✕</button></div>
+  <form id="form" class="form-grid" style="margin-top:4px"></form>
 </div></div>
 
 <!-- Modal cobro -->
-<div class="modal" id="payModal"><div class="modalbox">
-  <div class="mhead"><h2>Registrar cobro</h2><button class="btn small light" onclick="HABINZA.$('payModal').classList.remove('open')">Cerrar</button></div>
-  <div id="payDetail" class="notice"></div>
-  <form id="payForm" class="fields" style="margin-top:12px">
-    <div class="field"><label>Importe (€)</label><input name="amount" type="number" min="0" step="0.01" required></div>
-    <div class="field"><label>Fecha</label><input name="date" type="date" required></div>
-    <div class="field"><label>Método</label><select name="method"><option>Bizum</option><option>Transferencia</option><option>Efectivo</option></select></div>
-    <div class="field full"><button class="btn gold" type="submit" style="width:100%;justify-content:center">Registrar</button></div>
+<div class="modal" id="payModal"><div class="modal-box">
+  <div class="mhead"><h2>Registrar cobro</h2><button class="btn xs light" onclick="HABINZA.$('payModal').classList.remove('open')">✕</button></div>
+  <div id="payDetail" class="notice" style="margin-bottom:16px"></div>
+  <form id="payForm" class="form-grid">
+    <div class="f"><label>Importe (€)</label><input name="amount" type="number" min="0" step="0.01" required></div>
+    <div class="f"><label>Fecha</label><input name="date" type="date" required></div>
+    <div class="f full"><label>Método</label><select name="method"><option>Bizum</option><option>Transferencia</option><option>Efectivo</option></select></div>
+    <div class="f full"><button class="btn gold" type="submit" style="width:100%">Registrar cobro</button></div>
   </form>
 </div></div>
 
 <script src="assets/js/habinza.js"></script>
 <script>
-const $ = HABINZA.$, esc = HABINZA.esc, euro = HABINZA.euro, db = HABINZA.db;
+const $ = id => document.getElementById(id), esc = HABINZA.esc, euro = HABINZA.euro, db = HABINZA.db;
 let current = '', fnMode = 'owner';
 
-/* Valla admin */
-(async function(){
-  if(HABINZA.isAdmin()){ $('gate').classList.add('hidden'); $('panel').classList.remove('hidden'); boot(); return; }
+(async function() {
+  if (HABINZA.isAdmin()) { $('gate').classList.add('hidden'); $('panel').classList.remove('hidden'); boot(); return; }
   $('gate').classList.remove('hidden');
-  $('gateHint').textContent = HABINZA.adminPinSet() ? 'Introduce tu PIN.'
-    : 'Primer uso: este PIN será tu clave de administrador. Guárdalo bien.';
+  $('gateHint').textContent = HABINZA.adminPinSet() ? 'Introduce tu PIN.' : 'Primer uso: escribe un PIN (4-8 dígitos) para crearlo.';
 })();
+
 $('gateForm').onsubmit = async e => {
   e.preventDefault();
   const pin = $('gatePin').value.trim();
-  if(!HABINZA.adminPinSet()){
-    if(!await HABINZA.setAdminPin(pin)) return HABINZA.toast('PIN no válido (4-8 dígitos).');
+  if (!HABINZA.adminPinSet()) {
+    if (!await HABINZA.setAdminPin(pin)) return HABINZA.toast('PIN no válido (4-8 dígitos).');
     HABINZA.toast('PIN creado.');
-  } else if(!await HABINZA.adminLogin(pin)) return HABINZA.toast('PIN incorrecto.');
-  $('gate').classList.remove('hidden'); $('panel').classList.remove('hidden'); boot();
+  } else if (!await HABINZA.adminLogin(pin)) return HABINZA.toast('PIN incorrecto.');
+  $('gate').classList.add('hidden'); $('panel').classList.remove('hidden'); boot();
 };
 
-function boot(){
+function boot() {
   const s = db.settings, w = s.weights;
-  $('sBizum').value=s.bizum||''; $('sEmail').value=s.email||'';
-  $('sFirst').value=s.feeFirstPct; $('sStay').value=s.feeStayPct;
-  $('sBase').value=s.baseViews; $('sBoostP').value=s.boostPrice; $('sBoostV').value=s.boostViews;
-  Object.keys(w).forEach(k=>{ const f=$('wForm')[k]; if(f) f.value=w[k]; });
-  $('cFirst').value=s.feeFirstPct; $('cStay').value=s.feeStayPct;
-  fillStageSelects(); render(); calc();
-}
-function fillStageSelects(){
-  const opts = HABINZA.STAGES.map(s=>`<option>${s}</option>`).join('');
-  $('fO').innerHTML='<option value="">Todos los estados</option>'+opts;
-  $('fS').innerHTML='<option value="">Todos los estados</option>'+opts;
-}
-
-/* ============ RENDER PRINCIPAL ============ */
-function render(){
-  const fin = HABINZA.financeSummary();
-  $('kCollected').textContent = euro(fin.collected);
-  $('kAccrued').textContent = euro(fin.accrued);
-  $('kExpected').textContent = euro(fin.expected);
-  $('kConv').textContent = HABINZA.conversion('owner')+'%';
-
-  // Facturación mensual
-  const months = HABINZA.monthly(); const keys = Object.keys(months).sort();
-  const mx = Math.max(1, ...keys.map(k=>months[k]));
-  $('monthBars').innerHTML = keys.length ? keys.map(k=>
-    `<div class="barrow"><span>${k}</span><div class="bar"><i style="width:${months[k]/mx*100}%"></i></div><b>${euro(months[k])}</b></div>`).join('')
-    : '<p class="muted" style="font-size:13px">Sin cobros registrados.</p>';
-
-  // Embudo owners en panel
-  const fc = HABINZA.funnelCount('owner');
-  const fmx = Math.max(1, ...Object.values(fc));
-  $('funnelBars').innerHTML = HABINZA.STAGES.filter(s=>fc[s]).map(s=>
-    `<div class="barrow"><span style="font-size:11px">${s}</span><div class="bar"><i style="width:${fc[s]/fmx*100}%"></i></div><b>${fc[s]}</b></div>`).join('')
-    || '<p class="muted">Registra propietarios.</p>';
-
-  // Pendientes
-  const pend = [
-    ...db.rooms.filter(r=>!r.verified).map(r=>`◻ Verificar habitación ${esc(r.zone)}`),
-    ...db.rooms.filter(r=>HABINZA.roomVisibleToSeekers(r)===false && r.verified).map(r=>`◔ ${esc(r.zone)}: cupo de vistas agotado`),
-    ...db.boostOrders.filter(b=>b.status.includes('Pendiente')).map(b=>`€ Activar Visibilidad+ (${euro(b.price)}) tras Bizum`),
-    ...db.visits.filter(v=>!(v.confirmed&&v.ownerConfirmed)).map(v=>`▤ Visita ${v.date} sin doble confirmación`),
-    ...db.tasks.filter(t=>!t.done).map(t=>`✓ ${esc(t.title)}`)
-  ];
-  $('pendingList').innerHTML = pend.join('<br>') || 'Nada pendiente.';
-
-  // Ingresos por zona
-  const zones = {};
-  db.deals.filter(d=>/Contrato|Operación/.test(d.status)).forEach(d=>{
-    const r = db.rooms.find(x=>x.id===d.roomId) || {};
-    const z = r.zone || d.room || '—';
-    zones[z] = (zones[z]||0) + HABINZA.feeFor(d.rent).total;
+  ['Bizum','Email','First','Stay','Months','Base','BoostP','BoostV'].forEach(k => {
+    const map = {Bizum:'bizum',Email:'email',First:'feeFirstPct',Stay:'feeStayPct',Months:'stayMonths',Base:'baseViews',BoostP:'boostPrice',BoostV:'boostViews'};
+    const el = $('s'+k); if(el) el.value = s[map[k]]||'';
   });
-  $('zoneRev').innerHTML = Object.entries(zones).map(([z,v])=>
-    `<div class="barrow"><span>${esc(z)}</span><div class="bar"><i style="width:${v/Math.max(1,...Object.values(zones))*100}%"></i></div><b>${euro(v)}</b></div>`).join('')
-    || '<p class="muted">Sin operaciones devengadas.</p>';
+  if(w) Object.keys(w).forEach(k => { const el = $('wForm')[k]; if(el) el.value = w[k]||0; });
+  $('cFirst').value = s.feeFirstPct; $('cStay').value = s.feeStayPct;
+  fillSelects(); render(); calc();
+}
+
+function fillSelects() {
+  const opts = HABINZA.STAGES.map(s => `<option>${s}</option>`).join('');
+  $('fO').innerHTML = '<option value="">Todos</option>' + opts;
+  $('fS').innerHTML = '<option value="">Todos</option>' + opts;
+}
+
+/* ═══════════════════ RENDER ═══════════════════ */
+function render() {
+  const fin = HABINZA.financeSummary();
+  $('kpis').innerHTML = `
+    <div class="kpi-card"><div class="label">Cobrado</div><div class="value" style="color:var(--green)">${euro(fin.collected)}</div></div>
+    <div class="kpi-card"><div class="label">Devengado</div><div class="value">${euro(fin.accrued)}</div></div>
+    <div class="kpi-card"><div class="label">Previsto</div><div class="value">${euro(fin.expected)}</div></div>
+    <div class="kpi-card"><div class="label">Conversión</div><div class="value">${HABINZA.conversion('owner')}%</div></div>`;
+
+  const months = HABINZA.monthly(); const mk = Object.keys(months).sort();
+  const mmx = Math.max(1, ...mk.map(k=>months[k]));
+  $('monthBars').innerHTML = mk.map(k => `<div class="bar-row"><span>${k}</span><div class="bar"><span style="width:${months[k]/mmx*100}%"></span></div><b>${euro(months[k])}</b></div>`).join('') || '<p class="muted" style="font-size:13px">Sin cobros aún.</p>';
+
+  const fc = HABINZA.funnelCount('owner'); const fmx = Math.max(1,...Object.values(fc));
+  $('funnelBars').innerHTML = HABINZA.STAGES.filter(s=>fc[s]).map(s=>`<div class="bar-row"><span style="font-size:11px">${s}</span><div class="bar"><span style="width:${fc[s]/fmx*100}%"></span></div><b>${fc[s]}</b></div>`).join('');
+
+  const pend = [...db.rooms.filter(r=>!r.verified).map(r=>`◻ Verificar habitación ${esc(r.zone)}`),
+    ...db.boostOrders.filter(b=>b.status.includes('Pendiente')).map(b=>`💳 Activar Visibilidad+ ${euro(b.price)}`),
+    ...db.visits.filter(v=>!(v.confirmed&&v.ownerConfirmed)).map(v=>`📅 Visita ${v.date} sin doble confirmar`),
+    ...db.tasks.filter(t=>!t.done).map(t=>`✅ ${esc(t.title)}`)];
+  $('pendingList').innerHTML = pend.map(p=>`<div style="font-size:13px;padding:5px 0;border-bottom:1px solid var(--line)">${p}</div>`).join('') || '<p class="muted" style="font-size:13px">Nada pendiente.</p>';
+
+  const zones = {}; db.deals.filter(d=>/Contrato|cerrada|cobrados/i.test(d.status)).forEach(d=>{const r=db.rooms.find(x=>x.id===d.roomId)||{zone:d.room||'—'};zones[r.zone||'—']=(zones[r.zone||'—']||0)+HABINZA.feeFor(d.rent).total;});
+  const zmx = Math.max(1,...Object.values(zones));
+  $('zoneRev').innerHTML = Object.entries(zones).map(([z,v])=>`<div class="bar-row"><span>${esc(z)}</span><div class="bar"><span style="width:${v/zmx*100}%"></span></div><b>${euro(v)}</b></div>`).join('') || '<p class="muted" style="font-size:13px">Sin operaciones devengadas.</p>';
 
   // Propietarios
-  const qo = $('qO').value.toLowerCase(), fo = $('fO').value;
-  $('ownerRows').innerHTML = db.owners.filter(o=>
-      (!qo || (o.name+' '+(o.city||'')+' '+(o.email||'')).toLowerCase().includes(qo)) && (!fo || o.status===fo))
-    .map(o=>`<tr><td><a href="#" onclick="detail('owner','${o.id}');return false">${esc(o.name)}</a></td>
-      <td>${esc(o.city||'—')}</td><td>${esc(o.phone||'—')}</td>
-      <td>${db.rooms.filter(r=>r.ownerId===o.id).length}</td>
-      <td>${HABINZA.fmtDate(o.captureDate)}</td>
-      <td><span class="pill ${o.status==='Operación cerrada'?'ok':''}">${esc(o.status||'')}</span></td>
-      <td style="font-size:12px">${esc(o.nextAction||'—')}</td>
-      <td><button class="act" onclick="newEntry('owner','${o.id}')">✎</button>
-      <button class="act r" onclick="del('owners','${o.id}')">✕</button></td></tr>`).join('')
-    || '<tr><td colspan="8">Sin propietarios.</td></tr>';
+  const qo = ($('qO').value||'').toLowerCase(), fo = $('fO').value;
+  $('ownerRows').innerHTML = db.owners.filter(o=>(!qo||(o.name+' '+(o.city||'')+' '+(o.email||'')).toLowerCase().includes(qo))&&(!fo||o.status===fo))
+    .map(o=>`<tr><td><a href="#" onclick="detail('owner','${o.id}');return false">${esc(o.name)}</a>${(o.tags||[]).some(t=>t==='DEMO')?'<span class="pill pend" style="margin-left:6px;font-size:10px">DEMO</span>':''}</td>
+    <td>${esc(o.city||'—')}</td><td>${esc(o.phone||'—')}</td><td>${esc(o.email||'—')}</td>
+    <td>${db.rooms.filter(r=>r.ownerId===o.id).length}</td>
+    <td><span class="pill ${o.status==='Operación cerrada'?'':o.status==='Perdido'?'alert':''}">${esc(o.status||'')}</span></td>
+    <td style="font-size:12px">${esc(o.nextAction||'—')}</td><td style="font-size:12px">${HABINZA.fmtDate(o.captureDate)}</td>
+    <td><button class="act" onclick="newEntry('owner','${o.id}')">✎</button><button class="act r" onclick="del('owners','${o.id}')">✕</button></td></tr>`)
+    .join('') || '<tr><td colspan="9" class="muted">Sin propietarios.</td></tr>';
 
   // Habitaciones
   const fr = $('fR').value;
   $('roomRows').innerHTML = db.rooms.map((r,i)=>{
-    if(fr==='Pendiente' && r.verified) return '';
-    if(fr && fr!=='Pendiente' && (r.status||'Disponible')!==fr) return '';
+    if(fr==='Pendiente'&&r.verified) return '';
+    if(fr&&fr!=='Pendiente'&&(r.status||'Disponible')!==fr) return '';
     const own = db.owners.find(o=>o.id===r.ownerId);
     const left = (r.credits||0)-(r.usedCredits||0);
-    return `<tr><td>${esc(r.ref||'HB-'+String(i+1).padStart(4,'0'))}</td>
-      <td>${esc(r.zone)}${r.city?', '+esc(r.city):''}</td><td>${euro(r.rent)}</td><td>${r.deposit?euro(r.deposit):'—'}</td>
-      <td>${esc(r.type)}</td><td>${esc(own?own.name:'—')}</td>
-      <td>${r.verified?'<span class="pill ok">Sí</span>':'<span class="pill pending">No</span>'}</td>
-      <td>${r.verified? `<b>${left}</b>/${r.credits}` : '—'}</td>
-      <td><span class="pill">${r.verified?esc(r.status||'Disponible'):'Pendiente'}</span></td>
-      <td><button class="act ${r.verified?'r':'g'}" onclick="toggleVerify('${r.id}')">${r.verified?'Retirar':'Verificar'}</button>
-      <button class="act" onclick="addCredits('${r.id}')">+👁</button>
-      <button class="act" onclick="detail('room','${r.id}')">👁</button>
-      <button class="act r" onclick="del('rooms','${r.id}')">✕</button></td></tr>`;
-  }).join('') || '<tr><td colspan="10">Sin habitaciones.</td></tr>';
+    return `<tr>
+      <td>${esc(r.ref||'HB-'+String(i+1).padStart(4,'0'))}${(r.tags||[]).some(t=>t==='DEMO')?'<span class="pill pend" style="margin-left:6px;font-size:10px">DEMO</span>':''}</td>
+      <td>${esc(r.zone)}${r.city?', '+esc(r.city):''}</td><td>${euro(r.rent)}</td><td>${esc(r.type)}</td>
+      <td>${esc(own?own.name:'—')}</td>
+      <td>${r.verified?'<span class="pill">✓</span>':'<span class="pill pend">No</span>'}</td>
+      <td><b>${left}</b>/${r.credits||0}</td>
+      <td><span class="pill ${(r.status||'Disponible')==='Disponible'?'':'off'}">${r.verified?esc(r.status||'Disponible'):'Pendiente'}</span></td>
+      <td>
+        <button class="act ${r.verified?'r':'g'}" onclick="toggleVerify('${r.id}')">${r.verified?'Retirar':'Verificar'}</button>
+        <button class="act" onclick="addCredits('${r.id}')" title="Añadir 10 vistas">+👁</button>
+        <button class="act r" onclick="del('rooms','${r.id}')">✕</button>
+      </td></tr>`;
+  }).join('') || '<tr><td colspan="9" class="muted">Sin habitaciones.</td></tr>';
 
-  // Boost + presentaciones
-  $('boostList').innerHTML = db.boostOrders.map(b=>{
-    const r = db.rooms.find(x=>x.id===b.roomId);
-    return `<div class="pmt" style="border:1px solid var(--line);border-radius:10px;padding:12px;margin:6px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
-      <div><b>${esc(r?r.zone:'—')}</b> · +${b.views} vistas · ${HABINZA.fmtDate(b.date)}<br>
-      <small class="muted">${euro(b.price)} · ${b.status}</small></div>
-      ${b.status.includes('Pendiente')?`<button class="act g" onclick="activateBoost('${b.id}')">✓ Activado (pagado)</button>`:''}</div>`;
-  }).join('') || '<p class="muted">Sin solicitudes.</p>';
-  $('presCount').textContent = db.presentations.length + ' presentaciones registradas.';
-  const last = db.presentations.slice(-5).reverse();
-  $('presCount').innerHTML += last.map(p=>{
-    const s=db.seekers.find(x=>x.id===p.seekerId), r=db.rooms.find(x=>x.id===p.roomId);
-    return `<br>· ${esc(s?s.name:'?')} → ${esc(r?r.zone:'?')} (${HABINZA.fmtDate(p.date)})`;
-  }).join('');
+  $('boostList').innerHTML = db.boostOrders.map(b=>{const r=db.rooms.find(x=>x.id===b.roomId);return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px"><div><b>${esc(r?r.zone:'—')}</b> · +${b.views} · ${HABINZA.fmtDate(b.date)}<br><small class="muted">${euro(b.price)} · ${esc(b.status)}</small></div>${b.status.includes('Pendiente')?`<button class="act g" onclick="activateBoost('${b.id}')">✓ Activar</button>`:''}</div>`;}).join('')||'<p class="muted" style="font-size:13px">Sin solicitudes.</p>';
+  const last5 = db.presentations.slice(-5).reverse();
+  $('presInfo').innerHTML = db.presentations.length+' presentaciones registradas (soporte anti-salto).<br>'+last5.map(p=>{const s=db.seekers.find(x=>x.id===p.seekerId),r=db.rooms.find(x=>x.id===p.roomId);return `· ${esc(s?s.name:'?')} → ${esc(r?r.zone:'?')} (${HABINZA.fmtDate(p.date)})`;}).join('<br>');
 
   // Candidatos
-  const qs = $('qS').value.toLowerCase(), fs = $('fS').value;
-  $('seekerRows').innerHTML = db.seekers.filter(s=>
-      (!qs || (s.name+' '+(s.zones||s.zone||'')).toLowerCase().includes(qs)) && (!fs || s.status===fs))
-    .map(s=>`<tr><td><a href="#" onclick="detail('seeker','${s.id}');return false">${esc(s.name)}</a></td>
+  const qs = ($('qS').value||'').toLowerCase(), fs = $('fS').value;
+  $('seekerRows').innerHTML = db.seekers.filter(s=>(!qs||(s.name+' '+(s.zones||s.zone||'')).toLowerCase().includes(qs))&&(!fs||s.status===fs))
+    .map(s=>`<tr>
+      <td><a href="#" onclick="detail('seeker','${s.id}');return false">${esc(s.name)}</a>${(s.tags||[]).some(t=>t==='DEMO')?'<span class="pill pend" style="margin-left:6px;font-size:10px">DEMO</span>':''}</td>
+      <td style="font-size:12px">${esc(s.phone||s.email||'—')}</td>
       <td>${esc(s.zones||s.zone||'—')}</td>
       <td>${euro(s.budgetMin||0)}–${euro(s.budgetMax||s.budget||0)}</td>
-      <td>${HABINZA.fmtDate(s.date)}</td><td>${s.occupants||1}</td>
+      <td>${HABINZA.fmtDate(s.date)}</td>
       <td><span class="pill">${esc(s.status||'')}</span></td>
       <td>${(db.presentations.filter(p=>p.seekerId===s.id)).length}</td>
-      <td><button class="act" onclick="newEntry('seeker','${s.id}')">✎</button>
-      <button class="act r" onclick="del('seekers','${s.id}')">✕</button></td></tr>`).join('')
-    || '<tr><td colspan="8">Sin candidatos.</td></tr>';
+      <td><button class="act" onclick="newEntry('seeker','${s.id}')">✎</button><button class="act r" onclick="del('seekers','${s.id}')">✕</button></td></tr>`)
+    .join('') || '<tr><td colspan="8" class="muted">Sin candidatos.</td></tr>';
 
-  // Embudo detallado
-  renderFunnel();
-  renderMatches();
+  renderFunnel(); renderMatches();
 
   // Visitas
-  $('visitRows').innerHTML = db.visits.map(v=>{
-    const s = db.seekers.find(x=>x.id===v.seekerId), r = db.rooms.find(x=>x.id===v.roomId);
-    const both = v.confirmed && v.ownerConfirmed;
-    return `<tr><td>${esc(v.date)}</td><td>${esc(v.time)}</td><td>${esc(s?s.name:'—')}</td>
-      <td>${esc(r? r.zone+' · '+r.type : '—')}</td>
-      <td>${v.confirmed?'✓':'—'}</td><td>${v.ownerConfirmed?'✓':'—'}</td>
-      <td>${both?'<span class="pill ok">Desbloqueado</span>':'<span class="pill off">Bloqueado</span>'}</td>
-      <td><button class="act ${v.confirmed?'r':'g'}" onclick="tvis('${v.id}','confirmed')">${v.confirmed?'−':'✓'}</button>
-      <button class="act ${v.ownerConfirmed?'r':'g'}" onclick="tvis('${v.id}','ownerConfirmed')">${v.ownerConfirmed?'−':'✓'}</button></td></tr>`;
-  }).join('') || '<tr><td colspan="8">Sin visitas.</td></tr>';
+  $('visitRows').innerHTML = db.visits.map(v=>{const s=db.seekers.find(x=>x.id===v.seekerId),r=db.rooms.find(x=>x.id===v.roomId);const both=v.confirmed&&v.ownerConfirmed;
+    return `<tr><td>${esc(v.date)}</td><td>${esc(v.time)}</td><td>${esc(s?s.name:'—')}</td><td>${esc(r?r.zone+' · '+r.type:'—')}</td>
+    <td>${v.confirmed?'✓':'—'}</td><td>${v.ownerConfirmed?'✓':'—'}</td>
+    <td>${both?'<span class="pill">Desbloqueado</span>':'<span class="pill off">Bloqueado</span>'}</td>
+    <td><button class="act ${v.confirmed?'r':'g'}" onclick="tvis('${v.id}','confirmed')">${v.confirmed?'−':'✓'}</button>
+    <button class="act ${v.ownerConfirmed?'r':'g'}" onclick="tvis('${v.id}','ownerConfirmed')">${v.ownerConfirmed?'−':'✓'}</button></td></tr>`;
+  }).join('') || '<tr><td colspan="8" class="muted">Sin visitas.</td></tr>';
 
-  // Operaciones
+  // Operaciones — honorarios SOLO visibles aquí, nunca en la web pública
   $('dealRows').innerHTML = db.deals.map(d=>{
     const f = HABINZA.feeFor(d.rent);
     const paid = db.payments.filter(p=>p.dealId===d.id).reduce((a,p)=>a+(+p.amount||0),0);
-    return `<tr><td>${esc(d.name)}</td><td>${esc(d.room)}</td><td>${euro(d.rent)}</td><td>${esc(d.date)}</td>
-      <td><span class="pill">${esc(d.status)}</span></td><td>${euro(f.initial)}</td><td>${euro(f.conditional)}</td>
-      <td>${euro(paid)}${paid<f.total?' / '+euro(f.total):' ✓'}</td>
-      <td><button class="act g" onclick="openPay('${d.id}')">€</button>
-      <button class="act r" onclick="del('deals','${d.id}')">✕</button></td></tr>`;
-  }).join('') || '<tr><td colspan="9">Sin operaciones.</td></tr>';
+    return `<tr><td>${esc(d.name)}</td><td>${esc(d.room||'')}</td><td>${euro(d.rent)}</td><td>${esc(d.date)}</td>
+    <td><span class="pill">${esc(d.status)}</span></td>
+    <td>${euro(f.initial)}</td><td>${euro(f.conditional)}</td>
+    <td>${euro(paid)}${paid<f.total?'<span style="font-size:11px;color:var(--red)"> / '+euro(f.total)+'</span>':' <span style="color:var(--green)">✓</span>'}</td>
+    <td><button class="act g" onclick="openPay('${d.id}')">€ Cobrar</button><button class="act r" onclick="del('deals','${d.id}')">✕</button></td></tr>`;
+  }).join('') || '<tr><td colspan="9" class="muted">Sin operaciones.</td></tr>';
 
   // Finanzas
+  const fin2 = HABINZA.financeSummary();
   $('finKpi').innerHTML = `
-    <div class="card"><div class="lbl">Previsto (funnel)</div><div class="v">${euro(fin.expected)}</div></div>
-    <div class="card"><div class="lbl">Devengado (contrato)</div><div class="v">${euro(fin.accrued)}</div></div>
-    <div class="card"><div class="lbl">Cobrado (efectivo)</div><div class="v" style="color:var(--green)">${euro(fin.collected)}</div></div>
-    <div class="card"><div class="lbl">Pendientes de cobro</div><div class="v" style="color:var(--amber)">${euro(fin.accrued-fin.collected)}</div></div>
-    <div class="card"><div class="lbl">Operaciones abiertas</div><div class="v">${fin.openCount}</div></div>
-    <div class="card"><div class="lbl">Devengadas</div><div class="v">${fin.accruedCount}</div></div>
-    <div class="card"><div class="lbl">Canceladas / perdidas</div><div class="v">${fin.cancelled}</div></div>
-    <div class="card"><div class="lbl">Cobros registrados</div><div class="v">${fin.paymentsCount}</div></div>`;
-  $('payList').innerHTML = db.payments.map(p=>`<div class="pmt" style="border:1px solid var(--line);border-radius:10px;padding:12px;margin:6px 0;display:flex;justify-content:space-between"><div><b>${euro(p.amount)}</b> · ${esc(p.method)} · ${esc(p.date)}</div><span class="pill ok">Cobrado</span></div>`).join('') || '<p class="muted">Sin cobros.</p>';
+    <div class="kpi-card"><div class="label">Previsto</div><div class="value">${euro(fin2.expected)}</div><div class="delta">Funnel</div></div>
+    <div class="kpi-card"><div class="label">Devengado</div><div class="value">${euro(fin2.accrued)}</div><div class="delta">Con contrato</div></div>
+    <div class="kpi-card"><div class="label">Cobrado</div><div class="value" style="color:var(--green)">${euro(fin2.collected)}</div><div class="delta">Efectivo</div></div>
+    <div class="kpi-card"><div class="label">Por cobrar</div><div class="value" style="color:var(--gold)">${euro(Math.max(0,fin2.accrued-fin2.collected))}</div><div class="delta">Pendiente</div></div>`;
+  $('payList').innerHTML = db.payments.map(p=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px"><div><b>${euro(p.amount)}</b> · ${esc(p.method)} · ${esc(p.date)}</div><span class="pill">Cobrado</span></div>`).join('') || '<p class="muted" style="font-size:13px">Sin cobros registrados.</p>';
 
   // Tareas
-  const t = db.tasks;
-  const row = x=>`<div class="pmt" style="border:1px solid var(--line);border-radius:10px;padding:12px;margin:6px 0;display:flex;justify-content:space-between;align-items:center">
-    <div><b style="font-size:13.5px">${esc(x.title)}</b><br><small class="muted">${x.entity?esc(x.entity)+' · ':''}vence ${HABINZA.fmtDate(x.due)}</small></div>
-    <button class="act ${x.done?'r':'g'}" onclick="ttask('${x.id}')">${x.done?'Reabrir':'Hecho'}</button></div>`;
-  $('taskOpen').innerHTML = t.filter(x=>!x.done).map(row).join('') || '<p class="muted">Nada pendiente.</p>';
-  $('taskDone').innerHTML = t.filter(x=>x.done).map(row).join('') || '<p class="muted">—</p>';
+  const trow = t => `<div style="display:flex;justify-content:space-between;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)">
+    <div style="font-size:13.5px"><b>${esc(t.title)}</b><br><small class="muted">${t.entity?esc(t.entity)+' · ':''}vence ${HABINZA.fmtDate(t.due)}</small></div>
+    <button class="act ${t.done?'r':'g'}" onclick="ttask('${t.id}')">${t.done?'Reabrir':'✓'}</button></div>`;
+  $('taskOpen').innerHTML = db.tasks.filter(x=>!x.done).map(trow).join('') || '<p class="muted" style="font-size:13px">Nada pendiente.</p>';
+  $('taskDone').innerHTML = db.tasks.filter(x=>x.done).map(trow).join('') || '<p class="muted" style="font-size:13px">—</p>';
 
   calc();
 }
 
-function renderFunnel(){
-  const fc = HABINZA.funnelCount(fnMode);
+function renderFunnel() {
   const src = fnMode==='owner'?db.owners:db.seekers;
+  const fc = HABINZA.funnelCount(fnMode);
   $('funnelDetail').innerHTML = HABINZA.STAGES.map(s=>{
     const list = src.filter(x=>x.status===s);
-    return `<div style="margin:14px 0"><b style="font-size:13px">${s}</b> · <span class="muted">${list.length}</span>
-      <div class="bar"><i style="width:${Math.min(100,list.length/Math.max(1,src.length)*100)}%"></i></div>
-      ${list.length?`<small class="muted">${list.map(x=>esc(x.name)).join(' · ').slice(0,180)}</small>`:''}</div>`;
+    return `<div style="margin:14px 0"><div style="display:flex;justify-content:space-between"><b style="font-size:13px">${s}</b><span class="muted" style="font-size:13px">${list.length}</span></div>
+    <div class="bar" style="margin:5px 0"><span style="width:${Math.min(100,list.length/Math.max(1,src.length)*100)}%"></span></div>
+    ${list.length?`<small class="muted" style="font-size:11.5px">${list.map(x=>esc(x.name)).join(' · ').slice(0,180)}</small>`:''}</div>`;
   }).join('');
 }
-function fnTab(m){ fnMode=m; $('fnOwn').classList.toggle('active',m==='owner'); $('fnSeek').classList.toggle('active',m!=='owner'); renderFunnel(); }
+function fnTab(m) { fnMode=m; $('fnOwn').classList.toggle('active',m==='owner'); $('fnSeek').classList.toggle('active',m!=='owner'); renderFunnel(); }
 
-function renderMatches(){
+function renderMatches() {
+  const avail = db.rooms.filter(r=>HABINZA.roomVisibleToSeekers(r));
   let arr = [];
-  db.seekers.forEach(s => db.rooms.filter(r=>HABINZA.roomVisibleToSeekers(r)).forEach(r => {
-    const m = HABINZA.match(s, r);
-    if(m && m.pct>0) arr.push({s,r,m});
-  }));
+  db.seekers.forEach(s=>avail.forEach(r=>{const m=HABINZA.match(s,r);if(m&&m.pct>0)arr.push({s,r,m});}));
   const sort = $('mSort').value;
   if(sort==='price') arr.sort((a,b)=>a.r.rent-b.r.rent);
   else if(sort==='avail') arr.sort((a,b)=>(a.r.availableFrom||'').localeCompare(b.r.availableFrom||''));
   else arr.sort((a,b)=>b.m.pct-a.m.pct);
   $('matchCards').innerHTML = arr.slice(0,24).map(({s,r,m})=>`
     <div class="card">
-      <div class="eyebrow">${esc(s.name)} ↔ ${esc(r.zone)}</div>
-      <div class="score">${m.pct}%</div>
-      <b style="font-family:Inter;font-size:14px">${euro(r.rent)} · ${esc(r.type)}</b>
-      <div class="hist" style="margin-top:8px">
-        <div><b>Cumple:</b> ${esc(m.met.join(', ')||'—')}</div>
-        <div><b>Motivos:</b> ${esc(m.why.join(' · ')||'—')}</div>
-        ${m.unmet.length?`<div><b>No cumple:</b> ${esc(m.unmet.join('; '))}</div>`:''}
-        ${m.incompat.length?`<div style="color:var(--red)"><b>Incompatibilidades:</b> ${esc(m.incompat.join('; '))}</div>`:''}
-      </div>
-      <div class="notice legal" style="margin:10px 0 0;font-size:12px"><b>Siguiente paso:</b> ${esc(m.nextStep)}</div>
-      <button class="btn small" style="margin-top:10px" onclick="mVisit('${s.id}','${r.id}')">Concertar visita</button>
-    </div>`).join('') || '<div class="card muted">Sin coincidencias: verifica habitaciones y registra candidatos.</div>';
+      <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:6px">${esc(s.name)} → ${esc(r.zone)}</div>
+      <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--green)">${m.pct}%</div>
+      <b style="font-size:14px">${euro(r.rent)} · ${esc(r.type)}</b>
+      <div class="match-explain">✓ ${esc(m.met.join(', ')||'—')}</div>
+      <div class="match-explain" style="color:var(--ink)">${esc(m.why.slice(0,2).join(' · '))}</div>
+      ${m.unmet.length?`<div class="match-explain">◦ ${esc(m.unmet[0])}</div>`:''}
+      ${m.incompat.length?`<div class="match-incompat">⚠ ${esc(m.incompat[0])}</div>`:''}
+      <div class="notice info" style="margin:8px 0 0;padding:8px 10px;font-size:12px"><b>Siguiente:</b> ${esc(m.nextStep)}</div>
+      <button class="btn xs primary" style="margin-top:8px;width:100%" onclick="mVisit('${s.id}','${r.id}')">Concertar visita</button>
+    </div>`).join('') || '<div class="card muted">Sin coincidencias. Verifica habitaciones y registra candidatos.</div>';
 }
 
-/* ============ ACCIONES ============ */
-function tvis(id,f){ const v=db.visits.find(x=>x.id===id); if(v){ v[f]=!v[f]; HABINZA.save(); render();
-  if(v.confirmed&&v.ownerConfirmed) HABINZA.toast('Contacto desbloqueado entre las partes.'); } }
-function ttask(id){ const x=db.tasks.find(t=>t.id===id); if(x){ x.done=!x.done; HABINZA.save(); render(); } }
-function toggleVerify(id){ const r=db.rooms.find(x=>x.id===id); if(r){ r.verified=!r.verified; HABINZA.save(); render(); HABINZA.toast(r.verified?'Habitación verificada y publicada.':'Verificación retirada.'); } }
-function addCredits(id){ const r=db.rooms.find(x=>x.id===id); if(r){ r.credits=(r.credits||0)+10; HABINZA.save(); render(); HABINZA.toast('+10 vistas añadidas.'); } }
-function activateBoost(id){ const b=db.boostOrders.find(x=>x.id===id);
-  if(b){ b.status='Activo (pagado)'; const r=db.rooms.find(x=>x.id===b.roomId);
-    if(r) r.credits=(r.credits||0)+b.views; HABINZA.save(); render(); HABINZA.toast('Visibilidad+ activada.'); } }
-function del(coll,id){ if(!confirm('¿Eliminar este registro?')) return; HABINZA.db[coll]=HABINZA.db[coll].filter(x=>x.id!==id); HABINZA.save(); render(); }
-function mVisit(sid,rid){
-  const d = prompt('Fecha (AAAA-MM-DD)', HABINZA.todayISO()); if(!d) return;
-  const t = prompt('Hora (HH:MM)', '18:00'); if(!t) return;
-  db.visits.push({ id:HABINZA.uid(), seekerId:sid, roomId:rid, date:d, time:t,
-    note:'Concertada por HABINZA', confirmed:true, ownerConfirmed:true, by:'admin' });
-  const s=db.seekers.find(x=>x.id===sid);
-  if(s){ s.status='Visita programada'; if(!s.proposedRooms) s.proposedRooms=[]; s.proposedRooms.push(rid); }
-  const r=db.rooms.find(x=>x.id===rid); if(r) r.status='Reservada';
-  HABINZA.recordPresentation(rid, sid); HABINZA.save(); render();
-  HABINZA.toast('Visita creada y confirmada. Contacto desbloqueado.');
-}
-function seedDemo(){ HABINZA.seedDemo(); render(); }
+/* ═══ ACCIONES ═══ */
+function tvis(id,f){const v=db.visits.find(x=>x.id===id);if(v){v[f]=!v[f];HABINZA.save();render();if(v.confirmed&&v.ownerConfirmed)HABINZA.toast('Contacto desbloqueado entre las partes.');}}
+function ttask(id){const x=db.tasks.find(t=>t.id===id);if(x){x.done=!x.done;HABINZA.save();render();}}
+function toggleVerify(id){const r=db.rooms.find(x=>x.id===id);if(r){r.verified=!r.verified;HABINZA.save();render();HABINZA.toast(r.verified?'Habitación verificada y publicada.':'Verificación retirada.');}}
+function addCredits(id){const r=db.rooms.find(x=>x.id===id);if(r){r.credits=(r.credits||0)+10;HABINZA.save();render();HABINZA.toast('+10 vistas añadidas.');}}
+function activateBoost(id){const b=db.boostOrders.find(x=>x.id===id);if(b){b.status='Activo (pagado)';const r=db.rooms.find(x=>x.id===b.roomId);if(r)r.credits=(r.credits||0)+b.views;HABINZA.save();render();HABINZA.toast('Visibilidad+ activada.');}}
+function del(coll,id){if(!confirm('¿Eliminar este registro?'))return;HABINZA.db[coll]=HABINZA.db[coll].filter(x=>x.id!==id);HABINZA.save();render();}
+function mVisit(sid,rid){const d=prompt('Fecha (AAAA-MM-DD)',HABINZA.todayISO());if(!d)return;const t=prompt('Hora (HH:MM)','18:00');if(!t)return;
+  db.visits.push({id:HABINZA.uid(),seekerId:sid,roomId:rid,date:d,time:t,note:'Concertada desde CRM',confirmed:true,ownerConfirmed:true,by:'admin'});
+  const s=db.seekers.find(x=>x.id===sid);if(s){s.status='Visita programada';if(!s.proposedRooms)s.proposedRooms=[];s.proposedRooms.push(rid);}
+  const r=db.rooms.find(x=>x.id===rid);if(r)r.status='Reservada';
+  HABINZA.recordPresentation(rid,sid);HABINZA.save();render();HABINZA.toast('Visita creada. Contacto desbloqueado.');}
 
-/* Detalle */
-function detail(kind, id){
-  const x = (kind==='owner'?db.owners:kind==='seeker'?db.seekers:db.rooms).find(e=>e.id===id);
-  if(!x) return;
-  $('detailTitle').textContent = x.name || x.zone;
-  const rows = kind==='owner'
-    ? [['Nombre',x.name],['Teléfono',x.phone],['Email',x.email],['Ciudad',x.city],['Dirección',x.address],
-       ['Nº habitaciones',x.roomCount],['Condiciones económicas',x.conditions],['Disponibilidad',x.availability],
-       ['Documentación',x.docs],['Fecha captación',HABINZA.fmtDate(x.captureDate)],['Estado comercial',x.status],
-       ['Próxima acción',x.nextAction],['Origen',x.source],['Etiquetas',(x.tags||[]).join(', ')]]
-    : kind==='seeker'
-    ? [['Nombre',x.name],['Contacto',(x.phone||'')+' '+(x.email||'')],['Presupuesto',euro(x.budgetMin||0)+'–'+euro(x.budgetMax||x.budget||0)],
-       ['Zonas',x.zones||x.zone],['Ciudad',x.city],['Entrada',HABINZA.fmtDate(x.date)],['Duración',x.duration],
-       ['Ocupantes',x.occupants],['Preferencias',(x.prefs&&JSON.stringify(x.prefs))||'—'],
-       ['Estado',x.status],['Habitaciones propuestas',(x.proposedRooms||[]).length]]
-    : [['Ref.',x.ref],['Zona',x.zone+' '+(x.city||'')],['Renta',euro(x.rent)],['Fianza',x.deposit?euro(x.deposit):'—'],
-       ['Gastos',x.utilitiesIncluded],['Disponible desde',HABINZA.fmtDate(x.availableFrom)],['Tipo',x.type],
-       ['Características',(x.features||[]).join(', ')],['Normas',x.rules],['Descripción',x.desc],
-       ['Verificada',x.verified?'Sí':'No'],['Vistas',(x.usedCredits||0)+'/'+(x.credits||0)],['Estado',x.status]];
-  const comm = (x.comms||[]).map(c=>`<div>· ${HABINZA.fmtDate(c.date)} (${esc(c.channel||'nota')}): ${esc(c.note||'')}</div>`).join('');
-  $('detailBody').innerHTML = `
-    <div class="detail card"><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(String(v??'—'))}</dd>`).join('')}</dl></div>
-    ${comm?`<div class="card" style="margin-top:12px"><h3>Historial de comunicaciones</h3><div class="hist">${comm}</div></div>`:''}
-    <div class="card" style="margin-top:12px"><h3>Añadir nota / comunicación</h3>
-      <form class="fields" id="noteForm">
-        <div class="field full"><label>Nota</label><input name="note" required placeholder="Llamada, correo, acuerdos…"></div>
-        <div class="field full"><button class="btn small" type="submit">Registrar</button></div>
-      </form></div>`;
-  $('noteForm').onsubmit = e => {
-    e.preventDefault();
-    const d = Object.fromEntries(new FormData(e.target));
-    (x.comms = x.comms||[]).push({date:HABINZA.todayISO(), channel:'nota', note:d.note});
-    HABINZA.save(); HABINZA.toast('Nota registrada.'); detail(kind,id);
-  };
-  $('detailModal').classList.add('open');
+function detail(kind,id){
+  const x=(kind==='owner'?db.owners:kind==='seeker'?db.seekers:db.rooms).find(e=>e.id===id);
+  if(!x)return;
+  HABINZA.$('modalTitle').textContent=x.name||x.zone;
+  const rows=kind==='owner'?[['Nombre',x.name],['Tel',x.phone],['Email',x.email],['Ciudad',x.city],['Dir',x.address],['Hab.',x.roomCount],['Condiciones',x.conditions],['Disponib.',x.availability],['Captación',HABINZA.fmtDate(x.captureDate)],['Estado',x.status],['Próx. acción',x.nextAction]]:kind==='seeker'?[['Nombre',x.name],['Contacto',(x.phone||'')+(x.email?` / ${x.email}`:'')],['Presupuesto',HABINZA.euro(x.budgetMin||0)+'–'+HABINZA.euro(x.budgetMax||x.budget||0)],['Zonas',x.zones||x.zone],['Entrada',HABINZA.fmtDate(x.date)],['Duración',x.duration],['Personas',x.occupants],['Estado',x.status]]:[['Ref',x.ref],['Zona',x.zone+' '+(x.city||'')],['Renta',HABINZA.euro(x.rent)],['Fianza',x.deposit?HABINZA.euro(x.deposit):'—'],['Gastos',x.utilitiesIncluded],['Tipo',x.type],['Verif.',x.verified?'Sí':'No'],['Vistas',(x.usedCredits||0)+'/'+(x.credits||0)],['Estado',x.status]];
+  const comm=(x.comms||[]).map(c=>`<div class="hist-line"><small class="muted">${HABINZA.fmtDate(c.date)} · ${esc(c.channel||'nota')}</small><br>${esc(c.note||'')}</div>`).join('');
+  HABINZA.$('form').innerHTML=`<div class="f full" style="grid-column:1/-1"><dl style="display:grid;grid-template-columns:120px 1fr;gap:6px 10px;font-size:13px;margin:0">${rows.map(([k,v])=>`<dt style="color:var(--muted);font-weight:700">${k}</dt><dd style="margin:0">${esc(String(v??'—'))}</dd>`).join('')}</dl></div>${comm?`<div class="f full" style="grid-column:1/-1"><p style="font-size:13px;font-weight:600;margin:0 0 6px">Historial</p>${comm}</div>`:''}
+  <div class="f full"><label>Añadir nota</label><input id="noteText" placeholder="Nota interna…"></div>
+  <div class="f full"><button class="btn sm primary" type="button" onclick="addNote('${kind}','${id}')">Registrar nota</button></div>`;
+  HABINZA.$('modal').classList.add('open');
 }
+function addNote(kind,id){const t=$('noteText').value.trim();if(!t)return;const x=(kind==='owner'?db.owners:kind==='seeker'?db.seekers:db.rooms).find(e=>e.id===id);if(x){(x.comms=x.comms||[]).push({date:HABINZA.todayISO(),channel:'nota',note:t});HABINZA.save();HABINZA.toast('Nota registrada.');detail(kind,id);}};
 
-/* Duplicados */
-function dupCheck(kind){
-  const d = HABINZA.findDuplicates(kind);
-  if(!d.length) return HABINZA.toast('Sin duplicados por teléfono/email.');
-  HABINZA.toast(d.length+' posible(s) duplicado(s). Revisa y elimina manualmente.');
-  d.forEach(([a,b])=>{ console.log('DUP:',a.name,'==',b.name); });
+function dupCheck(kind){const d=HABINZA.findDuplicates(kind);HABINZA.toast(d.length?d.length+' posible(s) duplicado(s). Revisa la consola.':'Sin duplicados.');d.forEach(([a,b])=>console.log('DUP:',a.name,'==',b.name));}
+function exportCSV(k){if(k==='owners')HABINZA.downloadCSV('propietarios',db.owners,[['Nombre',o=>o.name],['Teléfono',o=>o.phone],['Email',o=>o.email],['Ciudad',o=>o.city],['Habitaciones',o=>db.rooms.filter(r=>r.ownerId===o.id).length],['Estado',o=>o.status],['Captación',o=>o.captureDate]]);
+  if(k==='seekers')HABINZA.downloadCSV('candidatos',db.seekers,[['Nombre',s=>s.name],['Zonas',s=>s.zones||s.zone],['Presup.máx',s=>s.budgetMax||s.budget],['Entrada',s=>s.date],['Estado',s=>s.status]]);
+  if(k==='rooms')HABINZA.downloadCSV('habitaciones',db.rooms,[['Ref',r=>r.ref],['Zona',r=>r.zone],['Renta',r=>r.rent],['Tipo',r=>r.type],['Verif.',r=>r.verified?'Sí':'No'],['Vistas usadas',r=>r.usedCredits||0]]);
+  if(k==='payments')HABINZA.downloadCSV('cobros',db.payments,[['Importe',p=>p.amount],['Método',p=>p.method],['Fecha',p=>p.date]]);}
+
+let payDeal=null;
+function openPay(dealId){payDeal=db.deals.find(d=>d.id===dealId);if(!payDeal)return;
+  const f=HABINZA.feeFor(payDeal.rent);
+  HABINZA.$('payDetail').innerHTML=`<b>${esc(payDeal.name)}</b> · ${esc(payDeal.room)} · renta ${euro(payDeal.rent)}.<br>Honorarios pactados: <b>${euro(f.total)}</b> (inicial ${euro(f.initial)} + permanencia ${euro(f.conditional)}).<br>Pagar por Bizum al <b>${esc(db.settings.bizum||'configura en Ajustes')}</b>. Emite factura.`;
+  const frm=HABINZA.$('payForm');frm.reset();frm.amount.value=f.initial.toFixed(2);frm.date.value=HABINZA.todayISO();
+  HABINZA.$('payModal').classList.add('open');}
+HABINZA.$('payForm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  db.payments.push({id:HABINZA.uid(),dealId:payDeal&&payDeal.id,amount:+d.amount,method:d.method,date:d.date,dealName:payDeal?payDeal.name+' — '+payDeal.room:'',status:'Cobrado'});
+  if(payDeal)payDeal.status='Honorarios cobrados';HABINZA.save();HABINZA.$('payModal').classList.remove('open');HABINZA.toast('Cobro registrado: '+euro(+d.amount));render();};
+
+function calc(){const r=+$('cRent').value||0,ops=+$('cOps').value||1,first=r*(+$('cFirst').value||0)/100,cond=r*(+$('cMonths').value||3)*(+$('cStay').value||0)/100;
+  $('cInit').textContent=euro(first);$('cCond').textContent=euro(cond);$('cTotal').textContent=euro(first+cond);$('cIncome').textContent=euro((first+cond)*ops);}
+
+/* Alta genérica */
+function newEntry(type, editId) {
+  current=type;const isEdit=!!editId;
+  HABINZA.$('modalTitle').textContent={owner:isEdit?'Editar propietario':'Nuevo propietario',room:'Nueva habitación',seeker:isEdit?'Editar candidato':'Nuevo candidato',deal:'Nueva operación',visit:'Nueva visita',task:'Nueva tarea'}[type];
+  const f=(n,l,t='text',opts=[])=>`<div class="f"><label>${l}</label>${t==='select'?`<select name="${n}">${opts.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input name="${n}" type="${t}" required>`}</div>`;
+  const ff=(n,l,t='text',opts=[])=>`<div class="f full"><label>${l}</label>${t==='select'?`<select name="${n}">${opts.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input name="${n}" type="${t}">`}</div>`;
+  const stg=HABINZA.STAGES; let h='';
+  if(type==='owner') h=f('name','Nombre')+f('phone','Teléfono','tel')+f('email','Email','email')+f('city','Ciudad')+f('roomCount','Nº habitaciones','number')+f('captureDate','Captación','date')+f('status','Estado','select',stg)+f('availability','Disponibilidad')+ff('nextAction','Próxima acción');
+  if(type==='room') h=f('city','Ciudad')+f('zone','Zona')+f('rent','Renta (€)','number')+f('deposit','Fianza (€)','number')+f('availableFrom','Disponible desde','date')+f('type','Tipo','select',['Individual','Doble','Suite','Estudio'])+f('status','Estado','select',['Disponible','Reservada','Alquilada'])+f('ownerId','Propietario ID','select',db.owners.map(o=>o.id));
+  if(type==='seeker') h=f('name','Nombre')+f('phone','Teléfono','tel')+f('zones','Zonas')+f('budgetMin','Presup. mín. (€)','number')+f('budgetMax','Presup. máx. (€)','number')+f('date','Entrada','date')+f('occupants','Personas','number')+f('duration','Duración','select',['1-3 meses','3-6 meses','6-12 meses','Más de 12 meses'])+f('status','Estado','select',stg);
+  if(type==='deal') h=f('name','Candidato')+f('roomId','Habitación','select',db.rooms.map(r=>r.id))+f('rent','Renta (€)','number')+f('date','Inicio','date')+f('status','Estado','select',['Visita','Negociación','Contrato entre las partes','Operación cerrada','Honorarios cobrados','Perdido']);
+  if(type==='visit') h=f('date','Fecha','date')+f('time','Hora','time')+f('seekerId','Candidato','select',db.seekers.map(s=>s.id))+f('roomId','Habitación','select',db.rooms.map(r=>r.id));
+  if(type==='task') h=f('title','Tarea')+f('due','Vence','date')+ff('entity','Relacionada con');
+  HABINZA.$('form').innerHTML=h+`<div class="f full"><button class="btn gold" type="submit" style="width:100%">Guardar</button></div>`;
+  if(isEdit&&type==='owner'){const o=db.owners.find(x=>x.id===editId);const fm=HABINZA.$('form');['name','phone','email','city','captureDate','availability','nextAction'].forEach(k=>{if(fm[k])fm[k].value=o[k]||'';});if(fm.roomCount)fm.roomCount.value=o.roomCount||0;if(fm.status)fm.status.value=o.status||'';HABINZA.$('form').dataset.editId=editId;}
+  if(isEdit&&type==='seeker'){const s=db.seekers.find(x=>x.id===editId);const fm=HABINZA.$('form');if(fm.name)fm.name.value=s.name||'';if(fm.phone)fm.phone.value=s.phone||'';if(fm.zones)fm.zones.value=s.zones||s.zone||'';if(fm.budgetMin)fm.budgetMin.value=s.budgetMin||0;if(fm.budgetMax)fm.budgetMax.value=s.budgetMax||s.budget||0;if(fm.date)fm.date.value=s.date||'';if(fm.occupants)fm.occupants.value=s.occupants||1;if(fm.duration)fm.duration.value=s.duration||'';if(fm.status)fm.status.value=s.status||'';HABINZA.$('form').dataset.editId=editId;}
+  HABINZA.$('modal').classList.add('open');
 }
+HABINZA.$('form').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const editId=e.target.dataset.editId;
+  if(current==='owner'){if(editId){const o=db.owners.find(x=>x.id===editId);Object.assign(o,d,{roomCount:+d.roomCount||0});delete e.target.dataset.editId;}else db.owners.push({id:HABINZA.uid(),...d,roomCount:+d.roomCount||0,comms:[],notes:[],tasks:[],tags:[]});}
+  if(current==='room'){const r=db.rooms.find(x=>x.id===editId);if(r)Object.assign(r,d,{rent:+d.rent,deposit:+d.deposit||0});else db.rooms.push({id:HABINZA.uid(),ref:'HB-'+String(db.rooms.length+1).padStart(4,'0'),...d,rent:+d.rent,deposit:+d.deposit||0,utilitiesIncluded:'Por confirmar',verified:true,credits:db.settings.baseViews,usedCredits:0,features:[],rules:'',desc:'',photos:[],createdAt:HABINZA.todayISO(),tags:[]});}
+  if(current==='seeker'){if(editId){const s=db.seekers.find(x=>x.id===editId);Object.assign(s,d,{budgetMin:+d.budgetMin||0,budgetMax:+d.budgetMax||0,occupants:+d.occupants||1});delete e.target.dataset.editId;}else db.seekers.push({id:HABINZA.uid(),...d,budgetMin:+d.budgetMin||0,budgetMax:+d.budgetMax||0,occupants:+d.occupants||1,prefs:{},convivencia:{},proposedRooms:[],history:[],tags:[]});}
+  if(current==='deal'){const r=db.rooms.find(x=>x.id===d.roomId);db.deals.push({id:HABINZA.uid(),name:d.name,roomId:d.roomId,room:r?(r.zone+' · '+r.type):'',rent:+d.rent,date:d.date,status:d.status});}
+  if(current==='visit')db.visits.push({id:HABINZA.uid(),...d,confirmed:true,ownerConfirmed:true,by:'admin',note:'Creada desde CRM'});
+  if(current==='task')db.tasks.push({id:HABINZA.uid(),...d,done:false});
+  HABINZA.save();HABINZA.$('modal').classList.remove('open');render();HABINZA.toast('Guardado.');};
 
-/* CSV */
-function exportCSV(kind){
-  if(kind==='owners') HABINZA.downloadCSV('propietarios', db.owners,
-    [['Nombre',o=>o.name],['Teléfono',o=>o.phone],['Email',o=>o.email],['Ciudad',o=>o.city],
-     ['Habitaciones',o=>db.rooms.filter(r=>r.ownerId===o.id).length],['Estado',o=>o.status],
-     ['Captación',o=>o.captureDate],['Fuente',o=>o.source]]);
-  if(kind==='seekers') HABINZA.downloadCSV('candidatos', db.seekers,
-    [['Nombre',s=>s.name],['Zonas',s=>s.zones||s.zone],['Presupuesto máx',s=>s.budgetMax||s.budget],
-     ['Entrada',s=>s.date],['Ocupantes',s=>s.occupants],['Estado',s=>s.status]]);
-  if(kind==='rooms') HABINZA.downloadCSV('habitaciones', db.rooms,
-    [['Ref',r=>r.ref],['Zona',r=>r.zone],['Renta',r=>r.rent],['Tipo',r=>r.type],
-     ['Verificada',r=>r.verified?'Sí':'No'],['Estado',r=>r.status],['Vistas usadas',r=>r.usedCredits||0],['Vistas totales',r=>r.credits||0]]);
-  if(kind==='payments') HABINZA.downloadCSV('cobros', db.payments,
-    [['Importe',p=>p.amount],['Método',p=>p.method],['Fecha',p=>p.date],['Operación',p=>p.dealName]]);
-}
-
-/* Cobros */
-let payDeal = null;
-function openPay(dealId){
-  payDeal = db.deals.find(d=>d.id===dealId); if(!payDeal) return;
-  const f = HABINZA.feeFor(payDeal.rent);
-  $('payDetail').innerHTML = `<b>${esc(payDeal.name)}</b> · ${esc(payDeal.room)} · renta ${euro(payDeal.rent)}.
-    Honorarios: <b>${euro(f.total)}</b> (inicial ${euro(f.initial)} + condicional ${euro(f.conditional)}).
-    Bizum: <b>${esc(db.settings.bizum||'configúralo en Ajustes')}</b>. Recuerda emitir factura.`;
-  const form = $('payForm'); form.reset();
-  form.amount.value = f.initial.toFixed(2); form.date.value = HABINZA.todayISO();
-  $('payModal').classList.add('open');
-}
-$('payForm').onsubmit = e => {
-  e.preventDefault();
-  const d = Object.fromEntries(new FormData(e.target));
-  db.payments.push({ id:HABINZA.uid(), dealId:payDeal&&payDeal.id, amount:+d.amount, method:d.method,
-    date:d.date, dealName:payDeal?payDeal.name+' — '+payDeal.room:'', status:'Cobrado' });
-  if(payDeal) payDeal.status = 'Honorarios cobrados';
-  HABINZA.save(); $('payModal').classList.remove('open');
-  HABINZA.toast('Cobro registrado: ' + euro(+d.amount)); render();
-};
-
-/* Calculadora */
-function calc(){
-  const rent = +$('cRent').value||0, rooms = +$('cRooms').value||1, ops = +$('cOps').value||1;
-  const first = rent*(+$('cFirst').value||0)/100;
-  const cond  = rent*(+$('cMonths').value||3)*(+$('cStay').value||0)/100;
-  $('cInit').textContent = euro(first); $('cCond').textContent = euro(cond);
-  $('cTotal').textContent = euro(first+cond);
-  $('cIncome').textContent = euro((first+cond)*ops);
-  $('cIncome').title = rooms+' habitaciones gestionadas · '+ops+' cierres previstos';
-}
-
-/* Altas genéricas */
-function newEntry(type, editId){
-  current = type; const isEdit = !!editId;
-  $('modalTitle').textContent = {owner:isEdit?'Editar propietario':'Nuevo propietario',
-    room:'Nueva habitación', seeker:isEdit?'Editar candidato':'Nuevo candidato',
-    deal:'Nueva operación', visit:'Nueva visita', task:'Nueva tarea'}[type];
-  const f = (n,l,type='text',opts=[]) => `<div class="field"><label>${l}</label>${type==='select'
-    ? `<select name="${n}">${opts.map(o=>`<option>${o}</option>`).join('')}</select>` : `<input name="${n}" type="${type}" required>`}</div>`;
-  const stg = HABINZA.STAGES;
-  let h = '';
-  if(type==='owner') h = f('name','Nombre')+f('phone','Teléfono','tel')+f('email','Email','email')
-    +f('city','Ciudad')+f('roomCount','Nº habitaciones','number')
-    +f('captureDate','Fecha captación','date')
-    +f('status','Estado comercial','select',stg)+f('availability','Disponibilidad')
-    +f('nextAction','Próxima acción');
-  if(type==='room') h = f('city','Ciudad')+f('zone','Zona')+f('rent','Renta (€)','number')
-    +f('deposit','Fianza (€)','number')+f('type','Tipo','select',['Individual','Doble','Suite','Estudio'])
-    +f('availableFrom','Disponible desde','date')
-    +full('<label style="font-size:11px;color:var(--muted);font-weight:700">URL de fotografía (opcional)</label><input name="photo" type="url" placeholder="https://…">')
-    +full('<label style="font-size:11px;color:var(--muted);font-weight:700">Descripción (opcional)</label><textarea name="description" rows="3" placeholder="Luz natural, armario, escritorio…"></textarea>')
-    +f('utilities','Gastos','select',['Incluidos','Excluidos','Parciales','Por confirmar'])
-    +f('status','Estado','select',['Disponible','Reservada','Alquilada'])
-    +f('ownerId','Propietario (ID)','select',db.owners.map(o=>o.id));
-  if(type==='seeker') h = f('name','Nombre')+f('phone','Teléfono','tel')+f('zones','Zonas deseadas')
-    +f('budgetMin','Presupuesto mín. (€)','number')+f('budgetMax','Presupuesto máx. (€)','number')
-    +f('date','Fecha entrada','date')+f('occupants','Ocupantes','number')
-    +f('duration','Duración','select',['1-3 meses','3-6 meses','6-12 meses','Más de 12 meses'])
-    +f('status','Estado','select',stg);
-  if(type==='deal') h = f('name','Candidato')+f('roomId','Habitación (ID)','select',db.rooms.map(r=>r.id))
-    +f('rent','Renta (€)','number')+f('date','Fecha inicio','date')
-    +f('status','Estado','select',['Visita','Negociación','Contrato entre las partes','Operación cerrada','Perdido']);
-  if(type==='visit') h = f('date','Fecha','date')+f('time','Hora','time')
-    +f('seekerId','Candidato (ID)','select',db.seekers.map(s=>s.id))
-    +f('roomId','Habitación (ID)','select',db.rooms.map(r=>r.id));
-  if(type==='task') h = f('title','Tarea')+f('due','Vence','date')
-    +f('entity','Relacionada con');
-  $('form').innerHTML = h + '<div class="field full"><button class="btn gold" type="submit" style="width:100%;justify-content:center">Guardar</button></div>';
-  if(isEdit && type==='owner'){ const o=db.owners.find(x=>x.id===editId);
-    const fm=$('form'); fm.name.value=o.name||''; fm.phone.value=o.phone||''; fm.email.value=o.email||'';
-    fm.city.value=o.city||''; fm.roomCount.value=o.roomCount||0; fm.captureDate.value=o.captureDate||'';
-    fm.status.value=o.status||''; fm.availability.value=o.availability||''; fm.nextAction.value=o.nextAction||'';
-    $('form').dataset.editId = editId; }
-  if(isEdit && type==='seeker'){ const s=db.seekers.find(x=>x.id===editId);
-    const fm=$('form'); fm.name.value=s.name||''; fm.phone.value=s.phone||''; fm.zones.value=s.zones||s.zone||'';
-    fm.budgetMin.value=s.budgetMin||0; fm.budgetMax.value=s.budgetMax||s.budget||0; fm.date.value=s.date||'';
-    fm.occupants.value=s.occupants||1; fm.duration.value=s.duration||'3-6 meses'; fm.status.value=s.status||'';
-    $('form').dataset.editId = editId; }
-  $('modal').classList.add('open');
-}
-$('form').onsubmit = e => {
-  e.preventDefault();
-  const d = Object.fromEntries(new FormData(e.target));
-  const editId = e.target.dataset.editId;
-  if(current==='owner'){
-    if(editId){ const o=db.owners.find(x=>x.id===editId); Object.assign(o, d, {roomCount:+d.roomCount||0}); delete e.target.dataset.editId; }
-    else db.owners.push({id:HABINZA.uid(),...d, roomCount:+d.roomCount||0, comms:[], notes:[], tasks:[], tags:[]});
-  }
-  if(current==='room') db.rooms.push({id:HABINZA.uid(), ref:'HB-'+String(db.rooms.length+1).padStart(4,'0'),
-    ...d, desc:d.description||'', photos:d.photo?[d.photo]:[], rent:+d.rent, deposit:+d.deposit||0,
-    utilitiesIncluded:d.utilities, verified:true,
-    credits:db.settings.baseViews, usedCredits:0, features:[], rules:'', desc:'', photos:[],
-    createdAt:HABINZA.todayISO(), tags:[]});
-  if(current==='seeker'){
-    if(editId){ const s=db.seekers.find(x=>x.id===editId); Object.assign(s, d, {budgetMin:+d.budgetMin||0, budgetMax:+d.budgetMax||0, occupants:+d.occupants||1}); delete e.target.dataset.editId; }
-    else db.seekers.push({id:HABINZA.uid(),...d, budgetMin:+d.budgetMin||0, budgetMax:+d.budgetMax||0,
-      occupants:+d.occupants||1, prefs:{}, convivencia:{}, proposedRooms:[], history:[], tags:[]});
-  }
-  if(current==='deal'){ const r = db.rooms.find(x=>x.id===d.roomId);
-    db.deals.push({id:HABINZA.uid(), name:d.name, roomId:d.roomId, room:r?(r.zone+' · '+r.type):'',
-      rent:+d.rent, date:d.date, status:d.status}); }
-  if(current==='visit') db.visits.push({id:HABINZA.uid(),...d, confirmed:true, ownerConfirmed:true, by:'admin', note:'Creada por admin'});
-  if(current==='task') db.tasks.push({id:HABINZA.uid(),...d, done:false});
-  HABINZA.save(); $('modal').classList.remove('open'); render();
-  HABINZA.toast('Guardado.');
-};
-
-/* Ajustes */
-$('setForm').onsubmit = e => {
-  e.preventDefault();
-  const d = Object.fromEntries(new FormData(e.target));
-  Object.assign(db.settings, {bizum:d.bizum, email:d.email, feeFirstPct:+d.feeFirstPct,
-    feeStayPct:+d.feeStayPct, baseViews:+d.baseViews, boostPrice:+d.boostPrice, boostViews:+d.boostViews});
-  HABINZA.save(); HABINZA.toast('Ajustes guardados.'); boot(); render();
-};
-$('wForm').onsubmit = e => {
-  e.preventDefault();
-  const d = Object.fromEntries(new FormData(e.target));
-  Object.keys(db.settings.weights).forEach(k=>{ if(d[k]!==undefined) db.settings.weights[k]=+d[k]||0; });
-  HABINZA.save(); HABINZA.toast('Pesos actualizados.'); render();
-};
-$('pinForm').onsubmit = async e => {
-  e.preventDefault();
-  const ok = await HABINZA.setAdminPin($('newPin').value.trim());
-  HABINZA.toast(ok ? 'PIN actualizado.' : 'PIN no válido (4-8 dígitos).');
-  if(ok) $('newPin').value='';
-};
-$('importFile').onchange = e => {
-  const file = e.target.files[0]; if(!file) return;
-  const fr = new FileReader();
-  fr.onload = () => { try{
-    const data = JSON.parse(fr.result);
-    if(!data.users || !data.rooms) throw 0;
-    localStorage.setItem('habinza_v3', fr.result);
-    HABINZA.toast('Importado. Recargando…'); setTimeout(()=>location.reload(), 700);
-  }catch(err){ HABINZA.toast('Archivo no válido.'); } };
-  fr.readAsText(file);
-};
+$('setForm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));Object.assign(db.settings,{bizum:d.bizum,email:d.email,feeFirstPct:+d.feeFirstPct,feeStayPct:+d.feeStayPct,stayMonths:+d.stayMonths||3,baseViews:+d.baseViews,boostPrice:+d.boostPrice,boostViews:+d.boostViews});HABINZA.save();HABINZA.toast('Ajustes guardados.');boot();render();};
+$('wForm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));Object.keys(db.settings.weights).forEach(k=>{if(d[k]!==undefined)db.settings.weights[k]=+d[k]||0;});HABINZA.save();HABINZA.toast('Pesos actualizados.');render();};
+$('pinForm').onsubmit=async e=>{e.preventDefault();const ok=await HABINZA.setAdminPin($('newPin').value.trim());HABINZA.toast(ok?'PIN actualizado.':'PIN no válido (4-8 dígitos).');if(ok)$('newPin').value='';};
+$('importFile').onchange=e=>{const file=e.target.files[0];if(!file)return;const fr=new FileReader();fr.onload=()=>{try{const data=JSON.parse(fr.result);if(!data.users||!data.rooms)throw 0;localStorage.setItem('habinza_v3',fr.result);HABINZA.toast('Importado. Recargando…');setTimeout(()=>location.reload(),700);}catch(err){HABINZA.toast('Archivo no válido.');}};fr.readAsText(file);};
 
 /* Navegación */
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.page));
-function go(id){
-  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active', x.dataset.page===id));
-  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active', x.id===id));
-  $('crumb').textContent = document.querySelector(`[data-page="${id}"]`).textContent.trim();
-  if(id==='dashboard') render();
-}
-if(HABINZA.isAdmin()) go('dashboard');
+document.querySelectorAll('.crm-nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function go(id){document.querySelectorAll('.crm-nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.querySelectorAll('.crm-page').forEach(x=>x.classList.toggle('active',x.id===id));$('crumb').textContent=document.querySelector(`[data-page="${id}"]`).textContent.trim();}
+if(HABINZA.isAdmin())go('dashboard');
 </script>
 </body>
 </html>

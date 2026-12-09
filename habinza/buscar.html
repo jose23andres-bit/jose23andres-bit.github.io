@@ -1,136 +1,218 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Busca habitación verificada en España. Dinos zona, presupuesto y fecha, y te proponemos las que encajan. Sin comisión de apertura. HABINZA Living & Rooms.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Busca habitación en España. Habitaciones verificadas, proceso claro, 0€ de comisión. HABINZA.">
 <title>Buscar habitación — HABINZA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/habinza.css">
-<style>.feat{display:flex;flex-wrap:wrap;gap:8px}
-.feat label{display:flex;gap:6px;align-items:center;font-size:13px;background:#fff;border:1px solid var(--line);
-  border-radius:8px;padding:8px 12px;cursor:pointer}
-.feat input{accent-color:var(--gold)}</style>
+<style>
+.search-hero { background:var(--ink); padding:60px 24px; text-align:center; }
+.rooms-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.empty-state { text-align:center; padding:60px 20px; }
+.empty-state .icon { font-size:48px; margin-bottom:16px; }
+@media(max-width:860px){ .rooms-grid{grid-template-columns:1fr 1fr} }
+@media(max-width:580px){ .rooms-grid{grid-template-columns:1fr} }
+</style>
 </head>
 <body>
 
-<header class="pubnav"><div class="in">
-  <a class="brand" href="index.html">
-    <span class="mark"><svg viewBox="0 0 34 34"><rect x="9" y="7" width="4" height="20" rx="1" fill="#C6A15B"/><rect x="21" y="7" width="4" height="20" rx="1" fill="#C6A15B"/><rect x="9" y="15.5" width="16" height="3" rx="1" fill="#C6A15B"/><rect x="15.2" y="20.5" width="3.6" height="6.5" rx="1" fill="#E8D5AD"/></svg></span>
-    <span class="word">HABINZA<small>LIVING &amp; ROOMS</small></span>
-  </a>
-  <nav><a href="propietarios.html">Tengo una habitación</a><a href="entrar.html" class="btn small ghost-dark">Acceder</a></nav>
-</div></header>
+<header class="nav-pub">
+  <div class="inner">
+    <a class="brand" href="index.html">
+      <span class="logotype"><span class="name">HABINZA</span><span class="tagline">Living & Rooms</span></span>
+    </a>
+    <nav>
+      <a href="propietarios.html">Tengo una habitación</a>
+      <a href="entrar.html" class="btn sm light" style="margin-left:8px">Acceder</a>
+    </nav>
+  </div>
+</header>
 
-<main class="wrap">
-  <section class="hero" style="margin-top:26px">
-    <div class="eyebrow">Para candidatos</div>
-    <h1 class="display" style="max-width:640px">Tu próxima habitación, <span style="color:var(--gold)">a la primera</span>.</h1>
-    <p>Dinos qué buscas: zona, presupuesto y fecha de entrada. Solo te proponemos habitaciones reales, autorizadas por su propietario y verificadas por HABINZA. Sin comisión de apertura: 0 €.</p>
-    <div class="cta"><a class="btn gold" href="#solicitud">Crear mi búsqueda</a>
-    <a class="btn ghost" href="#disponibles">Ver disponibles ahora</a></div>
-  </section>
+<section class="search-hero">
+  <span style="font-size:11px;letter-spacing:2.5px;font-weight:700;text-transform:uppercase;color:var(--gold-l)">Para candidatos · 0€ de comisión</span>
+  <h1 style="color:#fff;font-size:clamp(28px,5vw,46px);margin:16px auto 14px;max-width:600px">Encuentra tu habitación ideal</h1>
+  <p style="color:rgba(255,255,255,.5);max-width:480px;margin:auto;font-size:15px;line-height:1.65">Dinos qué buscas y te presentamos habitaciones verificadas que encajan. Sin comisión de apertura.</p>
+</section>
 
-  <!-- Solicitud -->
-  <section id="solicitud" style="padding:26px 0 10px">
-    <div class="card" style="max-width:780px;margin:auto;padding:clamp(24px,4vw,40px)">
-      <div class="eyebrow">Solicitud de búsqueda</div>
-      <h2 class="sec">Cuéntanos qué necesitas</h2>
-      <p class="muted" style="margin-bottom:20px">Cuanto más claro, mejores las propuestas.</p>
-      <form id="searchForm" class="fields">
-        <div class="field"><label>Nombre</label><input name="name" required></div>
-        <div class="field"><label>Teléfono o email de contacto</label><input name="contact" required></div>
-        <div class="field"><label>Ciudad</label><input name="city" placeholder="Ej.: Madrid" required></div>
-        <div class="field"><label>Zona(s) deseada(s)</label><input name="zones" placeholder="Ej.: Chamberí, Malasaña" required></div>
-        <div class="field"><label>Presupuesto mínimo (€/mes)</label><input name="budgetMin" type="number" min="0"></div>
-        <div class="field"><label>Presupuesto máximo (€/mes)</label><input name="budgetMax" type="number" min="0" required></div>
-        <div class="field"><label>Fecha de entrada</label><input name="date" type="date" required></div>
-        <div class="field"><label>Duración de estancia</label><select name="duration">
-          <option>1-3 meses</option><option>3-6 meses</option><option>6-12 meses</option><option>Más de 12 meses</option></select></div>
-        <div class="field"><label>Número de ocupantes</label><input name="occupants" type="number" min="1" max="4" value="1" required></div>
-        <div class="field"><label>Tipo preferido</label><select name="type">
-          <option value="">Indiferente</option><option>Individual</option><option>Doble</option><option>Suite</option><option>Estudio</option></select></div>
-        <div class="field full"><label>Preferencias de alojamiento</label>
-          <div class="feat" id="featSel">
-            <label><input type="checkbox" value="Amueblada">Amueblada</label>
-            <label><input type="checkbox" value="Ventana exterior">Ventana exterior</label>
-            <label><input type="checkbox" value="Wifi">Wifi</label>
-            <label><input type="checkbox" value="Baño privado">Baño privado</label>
-            <label><input type="checkbox" value="Cocina independiente">Cocina propia</label>
-            <label><input type="checkbox" value="Aire acondicionado">A/C</label>
-          </div></div>
-        <div class="field"><label>Convivencia: ¿mascotas?</label><select name="pets"><option value="">Sin mascotas</option><option value="si">Con mascota</option></select></div>
-        <div class="field"><label>Convivencia: ¿fumador/a?</label><select name="smoking"><option value="">No fumador/a</option><option value="si">Fumador/a</option></select></div>
-        <div class="field full">
-          <label class="opt"><input type="checkbox" required>
-          <span>Autorizo el tratamiento de mis datos para gestionar mi búsqueda de habitación, según la <a href="legal/privacidad.html" target="_blank">política de privacidad</a>.</span></label>
+<section class="section-sm" style="background:var(--paper);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="card">
+      <form id="searchForm">
+        <div class="form-grid">
+          <div class="f"><label>Ciudad</label><input name="city" placeholder="Madrid, Barcelona…" required></div>
+          <div class="f"><label>Zona o barrio</label><input name="zones" placeholder="Chamberí, Eixample…"></div>
+          <div class="f"><label>Presupuesto máx. (€/mes)</label><input name="budgetMax" type="number" min="0" required placeholder="650"></div>
+          <div class="f"><label>Fecha de entrada</label><input name="date" type="date" required></div>
+          <div class="f"><label>Duración</label>
+            <select name="duration">
+              <option>1-3 meses</option><option>3-6 meses</option><option selected>6-12 meses</option><option>Más de 12 meses</option>
+            </select>
+          </div>
+          <div class="f"><label>Número de personas</label><input name="occupants" type="number" min="1" max="4" value="1"></div>
+          <div class="f full"><label>Preferencias</label>
+            <div class="feat-opts">
+              <label><input type="checkbox" value="Amueblada"> Amueblada</label>
+              <label><input type="checkbox" value="Wifi"> Wifi</label>
+              <label><input type="checkbox" value="Baño privado"> Baño privado</label>
+              <label><input type="checkbox" value="Ventana exterior"> Ventana exterior</label>
+              <label><input type="checkbox" value="Aire acondicionado"> A/C</label>
+            </div>
+          </div>
         </div>
-        <div class="field full"><button class="btn gold" type="submit" style="width:100%;justify-content:center">Enviar mi búsqueda</button></div>
+        <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap">
+          <button class="btn primary" type="submit">Ver habitaciones disponibles</button>
+          <span class="muted" style="font-size:13px;align-self:center">0€ de comisión · Sin registro</span>
+        </div>
       </form>
-      <div class="notice legal" style="margin-top:14px"><b>Quién firma el alquiler:</b> el contrato lo celebras directamente con el propietario. HABINZA intermedia y coordina la visita; no cobra comisión de apertura al candidato ni gestiona fianzas.</div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Habitaciones verificadas disponibles en este navegador -->
-  <section id="disponibles" style="padding:34px 0 60px">
-    <div class="eyebrow">Disponibles ahora</div>
-    <h2 class="sec">Habitaciones verificadas</h2>
-    <p class="muted" style="margin-bottom:18px">Solo habitaciones autorizadas y verificadas. No mostramos disponibilidad inexistente.</p>
-    <div id="liveRooms" class="grid3"></div>
-  </section>
-</main>
+<section class="section">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:22px">
+      <div>
+        <h2 style="font-size:22px" id="resultsTitle">Habitaciones verificadas</h2>
+        <p class="muted" id="resultsCount" style="font-size:14px;margin-top:4px"></p>
+      </div>
+      <select id="sortBy" class="f" style="width:auto;padding:9px 14px;border:1px solid var(--line);border-radius:9px;background:#fff">
+        <option value="match">Mejor coincidencia</option>
+        <option value="price">Menor precio</option>
+        <option value="avail">Disponible antes</option>
+      </select>
+    </div>
+    <div class="rooms-grid" id="roomsGrid"></div>
+    <div class="empty-state hidden" id="emptyState">
+      <div class="icon">🏠</div>
+      <h3>Todavía no hay habitaciones publicadas</h3>
+      <p class="muted">En cuanto un propietario autorice y verifiquemos una que encaje, aparecerá aquí. Déjanos tu búsqueda y te avisamos.</p>
+      <a class="btn primary" href="propietarios.html" style="margin-top:16px">¿Tienes una habitación? Publícala</a>
+    </div>
+  </div>
+</section>
 
-<footer class="pub"><div class="in">
-  <div><a class="brand on-dark" href="index.html"><span class="word">HABINZA<small>LIVING &amp; ROOMS</small></span></a>
-  <p style="max-width:340px">Intermediación de habitaciones en España. Anuncios reales y verificados.</p></div>
-  <div><h4>Legal</h4><a href="legal/terminos-intermediacion.html">Términos</a><a href="legal/privacidad.html">Privacidad</a><a href="legal/cookies.html">Cookies</a></div>
-</div></footer>
+<!-- Modal solicitar info -->
+<div class="modal" id="reqModal">
+  <div class="modal-box">
+    <div class="mhead"><h2>Solicitar información</h2><button class="btn xs light" onclick="HABINZA.$('reqModal').classList.remove('open')">✕</button></div>
+    <p class="muted" style="margin-bottom:20px;font-size:14px">Te ponemos en contacto con HABINZA. 0€ de comisión.</p>
+    <form id="reqForm" class="form-grid">
+      <div class="f"><label>Tu nombre</label><input name="name" required></div>
+      <div class="f"><label>Teléfono o email</label><input name="contact" required></div>
+      <div class="f full"><label>Mensaje (opcional)</label><textarea name="msg" rows="2" placeholder="Cuéntanos algo sobre ti…"></textarea></div>
+      <div class="f full"><label class="check-row"><input type="checkbox" required><span>Acepto la <a href="legal/privacidad.html" target="_blank">política de privacidad</a>.</span></label></div>
+      <div class="f full"><button class="btn primary" type="submit" style="width:100%">Enviar solicitud</button></div>
+    </form>
+  </div>
+</div>
+
+<footer class="pub">
+  <div class="inner">
+    <div class="cols">
+      <div><a class="brand on-dark" href="index.html"><span class="logotype"><span class="name">HABINZA</span><span class="tagline">Living & Rooms</span></span></a></div>
+      <div><h4>Legal</h4><a href="legal/terminos-intermediacion.html">Cómo trabajamos</a><a href="legal/privacidad.html">Privacidad</a><a href="legal/aviso-legal.html">Aviso legal</a></div>
+    </div>
+    <div class="bottom"><span>© 2026 HABINZA · 0€ de comisión para candidatos</span></div>
+  </div>
+</footer>
 
 <script src="assets/js/habinza.js"></script>
 <script>
-const $ = HABINZA.$, esc = HABINZA.esc, euro = HABINZA.euro;
-const CONTACT_EMAIL = 'contacto@habinza.es'; /* [CONFIGURAR] tu correo real */
+const $ = id => document.getElementById(id), esc = HABINZA.esc, euro = HABINZA.euro;
+let currentSeeker = null, currentRoomId = null;
 
-function renderLive(){
-  const rooms = HABINZA.db.rooms.filter(r=>HABINZA.roomVisibleToSeekers(r));
-  $('liveRooms').innerHTML = rooms.map(r=>`
-    <div class="card roomcard">
-      <div class="ph"></div>
-      <div class="body">
-        <div style="display:flex;justify-content:space-between;align-items:baseline">
-          <b>${esc(r.zone)}${r.city? ', '+esc(r.city):''}</b>
-          <span class="price">${euro(r.rent)}<small class="muted" style="font-size:12px;font-family:Inter">/mes</small></span>
-        </div>
-        <div class="muted" style="font-size:13px">${esc(r.type)} · desde ${HABINZA.fmtDate(r.availableFrom)}</div>
-        <div class="chips">${(r.features||[]).slice(0,3).map(f=>`<span class="chip">${esc(f)}</span>`).join('')}</div>
-        <span class="pill">Verificada</span>
+function renderRooms(seeker) {
+  const rooms = HABINZA.db.rooms.filter(r => HABINZA.roomVisibleToSeekers(r));
+  const sort = $('sortBy').value;
+  const scored = rooms.map(r => ({ r, m: seeker ? HABINZA.match(seeker, r) : null }));
+  if (sort === 'price') scored.sort((a,b) => a.r.rent - b.r.rent);
+  else if (sort === 'avail') scored.sort((a,b) => (a.r.availableFrom||'').localeCompare(b.r.availableFrom||''));
+  else scored.sort((a,b) => ((b.m&&b.m.pct)||0) - ((a.m&&a.m.pct)||0));
+
+  $('resultsCount').textContent = rooms.length + ' habitación' + (rooms.length!==1?'es':'') + ' disponible' + (rooms.length!==1?'s':'');
+
+  if (!rooms.length) {
+    $('roomsGrid').innerHTML = '';
+    $('emptyState').classList.remove('hidden');
+    return;
+  }
+  $('emptyState').classList.add('hidden');
+  $('roomsGrid').innerHTML = scored.map(({r, m}) => `
+    <div class="room-card">
+      <div class="photo">
+        ${(r.photos&&r.photos[0]) ? `<img src="${esc(r.photos[0])}" alt="habitación en ${esc(r.zone)}">` : ''}
+        <span class="badge-ver">✓ Verificada</span>
+        ${m&&m.pct>=70 ? `<span style="position:absolute;top:12px;right:12px;background:var(--gold);color:#fff;font-size:10px;font-weight:700;padding:4px 9px;border-radius:20px">${m.pct}% match</span>` : ''}
       </div>
-    </div>`).join('') || '<div class="card muted">Ahora mismo no hay habitaciones verificadas publicadas. Crea tu búsqueda y te avisaremos en cuanto haya una que encaje.</div>';
+      <div class="info">
+        <div class="location">${esc(r.city||'España')}</div>
+        <div class="title-row">
+          <span class="zone">${esc(r.zone)}</span>
+          <span class="price">${euro(r.rent)}<small>/mes</small></span>
+        </div>
+        <div class="tags">${(r.features||[]).slice(0,3).map(f=>`<span class="tag">${esc(f)}</span>`).join('')}
+          <span class="tag">${esc(r.type)}</span>
+          ${r.deposit ? `<span class="tag">Fianza ${euro(r.deposit)}</span>` : ''}
+        </div>
+        ${r.desc ? `<p class="muted" style="font-size:13px;margin:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">${esc(r.desc)}</p>` : ''}
+        ${m&&m.unmet&&m.unmet.length ? `<p style="font-size:12px;color:var(--muted)">⚠ ${esc(m.unmet[0])}</p>` : ''}
+        <div style="font-size:13px;color:var(--muted)">Disponible desde ${HABINZA.fmtDate(r.availableFrom)}</div>
+        <div class="cta-row">
+          <button class="btn sm primary" onclick="openReq('${r.id}')">Me interesa</button>
+        </div>
+      </div>
+    </div>`).join('');
 }
+
+$('sortBy').onchange = () => renderRooms(currentSeeker);
 
 $('searchForm').onsubmit = e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(e.target));
-  const feats = [...document.querySelectorAll('#featSel input:checked')].map(i=>i.value);
-  HABINZA.db.seekers.push({ id:HABINZA.uid(), userId:null, name:d.name,
-    phone:/@/.test(d.contact)?'':d.contact, email:/@/.test(d.contact)?d.contact:'',
-    budgetMin:+d.budgetMin||0, budgetMax:+d.budgetMax||0, zones:d.zones, city:d.city,
-    date:d.date, duration:d.duration, occupants:+d.occupants||1,
-    prefs:{ type:d.type, features:feats },
-    convivencia:{ pets:d.pets==='si', smoking:d.smoking==='si' },
-    status:'Nuevo contacto', proposedRooms:[], history:[], tags:[], source:'Landing candidatos' });
-  HABINZA.save();
-  const body = encodeURIComponent(`Nueva búsqueda de candidato (landing HABINZA)
-Nombre: ${d.name} · Contacto: ${d.contact}
-Ciudad: ${d.city} · Zonas: ${d.zones}
-Presupuesto: ${d.budgetMin||0}-${d.budgetMax} €/mes · Entrada: ${d.date} · Duración: ${d.duration}
-Ocupantes: ${d.occupants} · Preferencias: ${feats.join(', ')||'—'}`);
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Búsqueda de candidato — HABINZA')}&body=${body}`;
-  HABINZA.toast('Búsqueda registrada. Gracias.');
-  setTimeout(()=>renderLive(), 800);
+  const feats = [...document.querySelectorAll('.feat-opts input:checked')].map(i => i.value);
+  currentSeeker = {
+    zones: d.zones||'', zone: d.zones||'', city: d.city||'',
+    budgetMax: +d.budgetMax||0, budgetMin: 0,
+    date: d.date, duration: d.duration, occupants: +d.occupants||1,
+    prefs: { features: feats }, convivencia: {}
+  };
+  renderRooms(currentSeeker);
+  document.getElementById('resultsTitle').scrollIntoView({behavior:'smooth', block:'start'});
 };
-renderLive();
+
+function openReq(roomId) {
+  currentRoomId = roomId;
+  HABINZA.$('reqModal').classList.add('open');
+  $('reqForm').reset();
+}
+$('reqForm').onsubmit = e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const r = HABINZA.db.rooms.find(x => x.id === currentRoomId);
+  HABINZA.db.seekers.push({
+    id: HABINZA.uid(), userId: null, name: d.name,
+    phone: /@/.test(d.contact) ? '' : d.contact,
+    email: /@/.test(d.contact) ? d.contact : '',
+    budgetMin: 0, budgetMax: currentSeeker ? currentSeeker.budgetMax : 0,
+    zones: currentSeeker ? currentSeeker.zones : '',
+    zone: currentSeeker ? currentSeeker.zones : '',
+    city: currentSeeker ? currentSeeker.city : '',
+    date: currentSeeker ? currentSeeker.date : '',
+    duration: currentSeeker ? currentSeeker.duration : '',
+    occupants: currentSeeker ? currentSeeker.occupants : 1,
+    prefs: currentSeeker ? currentSeeker.prefs : {},
+    convivencia: {}, status: 'Candidato interesado',
+    proposedRooms: [currentRoomId], history: [], tags: [], source: 'Landing búsqueda'
+  });
+  if (currentRoomId) HABINZA.recordPresentation(currentRoomId, HABINZA.db.seekers[HABINZA.db.seekers.length-1].id);
+  HABINZA.save();
+  HABINZA.$('reqModal').classList.remove('open');
+  HABINZA.toast('¡Listo! Nos ponemos en contacto contigo en breve.');
+};
+
+renderRooms(null);
 </script>
 </body>
 </html>

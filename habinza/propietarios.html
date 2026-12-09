@@ -1,124 +1,160 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Alquila tu habitación con acompañamiento profesional: candidatos verificados, visitas coordinadas y honorarios solo con resultado. HABINZA Living & Rooms.">
-<title>Publica tu habitación — HABINZA</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="¿Tienes una habitación libre? HABINZA se encarga de encontrar el inquilino ideal. Proceso rápido, candidatos filtrados, tú decides.">
+<title>Alquila tu habitación — HABINZA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/habinza.css">
+<style>
+.lp-hero { background:linear-gradient(135deg,var(--ink) 0%,#1a3a52 100%); min-height:420px; display:flex; align-items:center; position:relative; overflow:hidden; }
+.lp-hero::after { content:""; position:absolute; right:-80px; top:-80px; width:600px; height:600px; border-radius:50%; border:1px solid rgba(191,154,82,.12); pointer-events:none; }
+.lp-hero .content { max-width:1160px; margin:auto; padding:80px 24px; display:grid; grid-template-columns:1fr 1.1fr; gap:48px; align-items:center; width:100%; }
+.fee-box { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:28px; }
+.fee-row { display:flex; justify-content:space-between; align-items:baseline; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.08); }
+.fee-row:last-child { border:0; }
+.fee-label { font-size:14px; color:rgba(255,255,255,.6); }
+.fee-value { font-family:"Playfair Display",serif; font-size:22px; color:var(--gold-l); font-weight:700; }
+@media(max-width:760px){ .lp-hero .content { grid-template-columns:1fr; padding:52px 20px; } }
+</style>
 </head>
 <body>
 
-<header class="pubnav"><div class="in">
-  <a class="brand" href="index.html">
-    <span class="mark"><svg viewBox="0 0 34 34"><rect x="9" y="7" width="4" height="20" rx="1" fill="#C6A15B"/><rect x="21" y="7" width="4" height="20" rx="1" fill="#C6A15B"/><rect x="9" y="15.5" width="16" height="3" rx="1" fill="#C6A15B"/><rect x="15.2" y="20.5" width="3.6" height="6.5" rx="1" fill="#E8D5AD"/></svg></span>
-    <span class="word">HABINZA<small>LIVING &amp; ROOMS</small></span>
-  </a>
-  <nav><a href="buscar.html">Busco habitación</a><a href="entrar.html" class="btn small ghost-dark">Acceder</a></nav>
-</div></header>
+<header class="nav-pub">
+  <div class="inner">
+    <a class="brand" href="index.html">
+      <span class="logotype"><span class="name">HABINZA</span><span class="tagline">Living & Rooms</span></span>
+    </a>
+    <nav>
+      <a href="buscar.html">Busco habitación</a>
+      <a href="entrar.html" class="btn sm light" style="margin-left:8px">Acceder</a>
+    </nav>
+  </div>
+</header>
 
-<main class="wrap">
-  <section class="hero" style="margin-top:26px">
-    <div class="eyebrow">Para propietarios</div>
-    <h1 class="display" style="max-width:620px">Tu habitación, alquilada con <span style="color:var(--gold)">criterio</span>.</h1>
-    <p>Publicas una vez. HABINZA filtra la demanda, te presenta candidatos compatibles, coordina las visitas y documenta el acuerdo. Tú eliges inquilino: el contrato lo firmas directamente con él.</p>
-    <div class="cta"><a class="btn gold" href="#captacion">Publicar mi habitación</a>
-    <a class="btn ghost" href="#modelo">Ver honorarios</a></div>
-  </section>
+<!-- HERO LP -->
+<section class="lp-hero">
+  <div class="content">
+    <div>
+      <span class="eyebrow" style="color:var(--gold-l)">Para propietarios</span>
+      <h1 style="color:#fff;font-size:clamp(32px,5vw,52px);margin:14px 0 20px">Tu habitación alquilada,<br>tú siempre decides.</h1>
+      <p style="color:rgba(255,255,255,.6);font-size:16px;line-height:1.65;max-width:460px;margin-bottom:28px">Nos encargamos de filtrar candidatos, coordinar visitas y documentar el acuerdo. El contrato lo firmas directamente con el inquilino. Sin complicaciones.</p>
+      <a class="btn gold" href="#form-captacion">Publicar mi habitación gratis →</a>
+    </div>
+    <div class="fee-box">
+      <p style="font-size:11px;letter-spacing:2px;color:rgba(255,255,255,.35);text-transform:uppercase;font-weight:700;margin:0 0 16px">Honorarios (referencia)</p>
+      <div class="fee-row"><span class="fee-label">Comisión para el candidato</span><span class="fee-value">0 €</span></div>
+      <div class="fee-row"><span class="fee-label">Comisión inicial (propietario)</span><span class="fee-value">50% 1ª mensualidad</span></div>
+      <div class="fee-row"><span class="fee-label">Permanencia &gt;3 meses</span><span class="fee-value">+10% x 3 meses</span></div>
+      <p style="font-size:11px;color:rgba(255,255,255,.25);margin:14px 0 0;line-height:1.6">Solo se paga con resultado. Sin cuotas mensuales. Los términos exactos se pactan por escrito antes de empezar.</p>
+    </div>
+  </div>
+</section>
 
-  <section style="padding:36px 0 6px">
+<!-- QUÉ HACEMOS -->
+<section class="section">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:44px">
+      <div class="section-label">El proceso</div>
+      <h2 class="section-title">Lo que gestionamos por ti</h2>
+    </div>
     <div class="grid3">
-      <div class="card"><div class="num">↗</div><h3>Candidatos compatibles</h3>
-        <p class="muted">Te presentamos personas cuya zona, presupuesto y fecha encajan con tu oferta. Nada de llamadas sin sentido.</p></div>
-      <div class="card"><div class="num">✓</div><h3>Proceso verificado</h3>
-        <p class="muted">Tu anuncio se publica con tu autorización y tras verificación. El contacto personal se comparte solo cuando ambos confirmáis la visita.</p></div>
-      <div class="card"><div class="num">€</div><h3>Honorarios con resultado</h3>
-        <p class="muted">Pactados por escrito en el encargo y pagaderos solo si se cierra la operación. Sin cuotas ni permanencia.</p></div>
-    </div>
-    <div class="notice legal" style="margin-top:18px"><b>Cómo funciona la intermediación:</b> HABINZA es intermediador, no arrendador. No garantiza el pago de rentas ni gestiona fianzas. El contrato de alquiler se celebra <b>directamente entre tú y el inquilino</b>, y tú mantienes la relación contractual con él. Los honorarios de intermediación los abona el propietario en las condiciones pactadas por escrito.</div>
-  </section>
-
-  <section id="modelo" style="padding:30px 0">
-    <div class="grid2">
       <div class="card">
-        <h3>Modelo de honorarios (referencia)</h3>
-        <p>Operación cerrada: <b>50 %</b> de la primera mensualidad. Si el inquilino permanece más de tres meses, <b>10 %</b> adicional sobre lo efectivamente pagado esos meses, según el pacto firmado.</p>
-        <p class="muted" style="font-size:13px">Cada encargo se documenta con sus porcentajes exactos. Pago por Bizum o transferencia, con factura.</p>
+        <div style="font-size:28px;margin-bottom:12px">📢</div>
+        <h3 style="font-size:17px;margin-bottom:8px">Publicación verificada</h3>
+        <p class="muted">Revisamos los datos, preparamos el anuncio y lo activamos solo con tu autorización. Nada se publica sin tu visto bueno.</p>
       </div>
       <div class="card">
-        <h3>Visibilidad ampliable</h3>
-        <p>Tu habitación se muestra por defecto a un cupo de candidatos. Si quieres que la vean <b>10 personas más</b>, el paquete <b>Visibilidad+ cuesta 20 €</b> y se activa al confirmar el pago.</p>
-        <p class="muted" style="font-size:13px">Sin suscripción recurrente ni permanencia: solo cuando tú lo pides.</p>
+        <div style="font-size:28px;margin-bottom:12px">🎯</div>
+        <h3 style="font-size:17px;margin-bottom:8px">Selección de candidatos</h3>
+        <p class="muted">Filtramos por zona, presupuesto y fecha. Solo te presentamos a quien encaja de verdad. Tú eliges con quién sigues.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:28px;margin-bottom:12px">📅</div>
+        <h3 style="font-size:17px;margin-bottom:8px">Coordinación de visitas</h3>
+        <p class="muted">Organizamos la agenda, confirmamos asistencia y te avisamos. Sin llamadas a desconocidos ni pérdidas de tiempo.</p>
       </div>
     </div>
-  </section>
+    <div class="notice info" style="margin-top:20px">HABINZA facilita el proceso de intermediación. El contrato de alquiler lo firmas directamente con el inquilino. Nosotros no somos arrendadores ni gestionamos los pagos de renta. <a href="legal/terminos-intermediacion.html">Cómo trabajamos →</a></div>
+  </div>
+</section>
 
-  <!-- FORMULARIO DE CAPTACIÓN -->
-  <section id="captacion" style="padding:26px 0 50px">
-    <div class="card" style="max-width:760px;margin:auto;padding:clamp(24px,4vw,40px)">
-      <div class="eyebrow">Formulario de captación</div>
-      <h2 class="sec">Cuéntanos qué ofreces</h2>
-      <p class="muted" style="margin-bottom:20px">Solo los datos necesarios para empezar. Nada más.</p>
-      <form id="leadForm" class="fields">
-        <div class="field"><label>Nombre y apellidos</label><input name="name" required></div>
-        <div class="field"><label>Teléfono</label><input name="phone" type="tel" required></div>
-        <div class="field"><label>Email</label><input name="email" type="email" required></div>
-        <div class="field"><label>Localidad</label><input name="city" placeholder="Ej.: Madrid" required></div>
-        <div class="field"><label>Número de habitaciones</label><input name="roomCount" type="number" min="1" max="30" required></div>
-        <div class="field"><label>Precio aproximado (€/mes)</label><input name="price" type="number" min="0"></div>
-        <div class="field"><label>Disponibilidad</label><select name="availability" required>
-          <option>Inmediata</option><option>En 2-4 semanas</option><option>Más de un mes</option><option>A decidir</option></select></div>
-        <div class="field full"><label>Descripción del inmueble</label><textarea name="desc" rows="3" placeholder="Zona, tipo de vivienda, ambiente… (breve)"></textarea></div>
-        <div class="field full">
-          <label class="opt"><input type="checkbox" required>
-          <span>Autorizo a HABINZA a tratar mis datos para gestionar mi solicitud de intermediación, según la <a href="legal/privacidad.html" target="_blank">política de privacidad</a>. Ningún anuncio se publicará sin mi confirmación expresa.</span></label>
-        </div>
-        <div class="field full"><button class="btn gold" type="submit" style="width:100%;justify-content:center">Enviar solicitud</button></div>
-      </form>
-      <p class="muted" style="font-size:12px;margin-top:14px">Sin registro previo ni contraseñas. Te contactamos para completar el encargo antes de publicar nada.</p>
+<!-- FORMULARIO -->
+<section class="section" id="form-captacion" style="background:var(--paper);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div style="max-width:720px;margin:auto">
+      <div class="section-label">Primer paso</div>
+      <h2 class="section-title" style="margin-bottom:8px">Cuéntanos tu habitación</h2>
+      <p class="muted" style="margin-bottom:28px">Solo los datos básicos. Te contactamos en menos de 24h.</p>
+      <div class="card" style="padding:36px">
+        <form id="leadForm" class="form-grid">
+          <div class="f"><label>Nombre y apellidos</label><input name="name" required placeholder="Tu nombre completo"></div>
+          <div class="f"><label>Teléfono</label><input name="phone" type="tel" required placeholder="+34 600 000 000"></div>
+          <div class="f"><label>Email</label><input name="email" type="email" required placeholder="tu@correo.es"></div>
+          <div class="f"><label>Ciudad</label><input name="city" required placeholder="Ej.: Madrid, Barcelona"></div>
+          <div class="f"><label>Número de habitaciones</label><input name="roomCount" type="number" min="1" required placeholder="1"></div>
+          <div class="f"><label>Precio orientativo (€/mes)</label><input name="price" type="number" min="0" placeholder="500"></div>
+          <div class="f"><label>Disponibilidad</label>
+            <select name="availability" required>
+              <option value="">Selecciona</option>
+              <option>Inmediata</option>
+              <option>En 2-4 semanas</option>
+              <option>En más de un mes</option>
+              <option>A convenir</option>
+            </select>
+          </div>
+          <div class="f"><label>Zona / barrio</label><input name="zone" placeholder="Ej.: Chamberí"></div>
+          <div class="f full"><label>Descripción breve</label><textarea name="desc" rows="3" placeholder="Tipo de inmueble, estado, habitaciones amuebladas, gastos incluidos…"></textarea></div>
+          <div class="f full">
+            <label class="check-row">
+              <input type="checkbox" required>
+              <span>Acepto que HABINZA trate mis datos para gestionar esta solicitud. <a href="legal/privacidad.html" target="_blank">Privacidad</a>.</span>
+            </label>
+          </div>
+          <div class="f full">
+            <button class="btn gold" type="submit" style="width:100%;font-size:16px;padding:16px">Enviar solicitud →</button>
+          </div>
+        </form>
+        <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:12px">Sin registro. Sin contraseña. Te contactamos directamente.</p>
+      </div>
     </div>
-  </section>
-</main>
+  </div>
+</section>
 
-<footer class="pub"><div class="in">
-  <div><a class="brand on-dark" href="index.html"><span class="word">HABINZA<small>LIVING &amp; ROOMS</small></span></a>
-  <p style="max-width:340px">Intermediación de habitaciones en España. Sin garantías de alquiler u ocupación: proceso profesional, resultado pactado.</p></div>
-  <div><h4>Legal</h4><a href="legal/terminos-intermediacion.html">Términos</a><a href="legal/privacidad.html">Privacidad</a><a href="legal/cookies.html">Cookies</a></div>
-</div></footer>
+<footer class="pub">
+  <div class="inner">
+    <div class="cols">
+      <div><a class="brand on-dark" href="index.html"><span class="logotype"><span class="name">HABINZA</span><span class="tagline">Living & Rooms</span></span></a></div>
+      <div><h4>Legal</h4><a href="legal/terminos-intermediacion.html">Cómo trabajamos</a><a href="legal/privacidad.html">Privacidad</a><a href="legal/aviso-legal.html">Aviso legal</a></div>
+    </div>
+    <div class="bottom"><span>© 2026 HABINZA</span><span>No somos arrendadores. Los honorarios se pactan individualmente.</span></div>
+  </div>
+</footer>
 
 <script src="assets/js/habinza.js"></script>
 <script>
-/* [CONFIGURAR] Sustituye por tu correo real: aquí llegan las solicitudes. */
-const CONTACT_EMAIL = 'contacto@habinza.es';
+const $ = id => document.getElementById(id);
+const ME = 'contacto@habinza.es'; // ← cambia a tu email real
 
-const $ = HABINZA.$;
 $('leadForm').onsubmit = e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(e.target));
-  const db = HABINZA.db;
-  db.owners.push({ id:HABINZA.uid(), userId:null, name:d.name, phone:d.phone, email:d.email,
-    city:d.city, address:'', roomCount:+d.roomCount||1, conditions:`Precio aprox. ${d.price||'—'} €/mes`,
-    availability:d.availability, docs:'Pendiente', captureDate:HABINZA.todayISO(),
-    status:'Nuevo contacto', source:'Landing propietarios', comms:[], nextAction:'Llamar para cualificar',
-    notes:[{date:HABINZA.todayISO(), text:'Solicitud desde landing: '+(d.desc||'sin descripción')}],
-    tasks:[{title:'Primer contacto telefónico', due:HABINZA.todayISO(), done:false}], tags:[] });
+  HABINZA.db.owners.push({
+    id: HABINZA.uid(), userId: null, name: d.name, phone: d.phone, email: d.email,
+    city: d.city, zone: d.zone||'', address: '', roomCount: +d.roomCount||1,
+    conditions: 'Precio aprox. '+(d.price||'—')+' €/mes',
+    availability: d.availability, docs: 'Pendiente',
+    captureDate: HABINZA.todayISO(), status: 'Nuevo contacto',
+    source: 'Landing propietarios',
+    comms: [], notes: [{ date: HABINZA.todayISO(), text: d.desc||'' }],
+    tasks: [{ id: HABINZA.uid(), title: 'Llamar para cualificar', due: HABINZA.todayISO(), done: false }],
+    tags: []
+  });
   HABINZA.save();
-  /* [BACKEND-PENDIENTE] sin servidor, además del registro local se abre un correo
-     predirigido con los datos para que llegue a tu bandeja. */
-  const body = encodeURIComponent(
-`Nueva solicitud de propietario (landing HABINZA)
-Nombre: ${d.name}
-Teléfono: ${d.phone}
-Email: ${d.email}
-Localidad: ${d.city}
-Habitaciones: ${d.roomCount}
-Precio aprox.: ${d.price} €/mes
-Disponibilidad: ${d.availability}
-Descripción: ${d.desc||'—'}`);
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Solicitud propietario — HABINZA')}&body=${body}`;
-  setTimeout(()=>{ location.href='gracias.html'; }, 1200);
+  const body = encodeURIComponent(`NUEVA SOLICITUD HABINZA\nNombre: ${d.name}\nTeléfono: ${d.phone}\nEmail: ${d.email}\nCiudad: ${d.city} · Zona: ${d.zone||'—'}\nHabitaciones: ${d.roomCount} · Precio: ${d.price||'—'} €/mes\nDisponibilidad: ${d.availability}\nDescripción: ${d.desc||'—'}`);
+  window.location.href = `mailto:${ME}?subject=${encodeURIComponent('⭐ Nuevo propietario - HABINZA')}&body=${body}`;
+  setTimeout(() => location.href='gracias.html', 1000);
 };
 </script>
 </body>
