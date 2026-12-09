@@ -647,6 +647,8 @@ function newEntry(type, editId){
   if(type==='room') h = f('city','Ciudad')+f('zone','Zona')+f('rent','Renta (€)','number')
     +f('deposit','Fianza (€)','number')+f('type','Tipo','select',['Individual','Doble','Suite','Estudio'])
     +f('availableFrom','Disponible desde','date')
+    +full('<label style="font-size:11px;color:var(--muted);font-weight:700">URL de fotografía (opcional)</label><input name="photo" type="url" placeholder="https://…">')
+    +full('<label style="font-size:11px;color:var(--muted);font-weight:700">Descripción (opcional)</label><textarea name="description" rows="3" placeholder="Luz natural, armario, escritorio…"></textarea>')
     +f('utilities','Gastos','select',['Incluidos','Excluidos','Parciales','Por confirmar'])
     +f('status','Estado','select',['Disponible','Reservada','Alquilada'])
     +f('ownerId','Propietario (ID)','select',db.owners.map(o=>o.id));
@@ -685,7 +687,8 @@ $('form').onsubmit = e => {
     else db.owners.push({id:HABINZA.uid(),...d, roomCount:+d.roomCount||0, comms:[], notes:[], tasks:[], tags:[]});
   }
   if(current==='room') db.rooms.push({id:HABINZA.uid(), ref:'HB-'+String(db.rooms.length+1).padStart(4,'0'),
-    ...d, rent:+d.rent, deposit:+d.deposit||0, utilitiesIncluded:d.utilities, verified:true,
+    ...d, desc:d.description||'', photos:d.photo?[d.photo]:[], rent:+d.rent, deposit:+d.deposit||0,
+    utilitiesIncluded:d.utilities, verified:true,
     credits:db.settings.baseViews, usedCredits:0, features:[], rules:'', desc:'', photos:[],
     createdAt:HABINZA.todayISO(), tags:[]});
   if(current==='seeker'){
