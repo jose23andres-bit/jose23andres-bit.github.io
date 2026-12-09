@@ -1,58 +1,80 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Portal del candidato — HABINZA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/habinza.css">
 <style>
-.siderole{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;padding:16px 22px;border-radius:0 0 18px 18px;margin:-8px -8px 22px;flex-wrap:wrap;gap:10px}
-.siderole .b{font-weight:800;letter-spacing:2px;color:#e8d5ad}
-.roomcard img, .roomcard .ph{width:100%;height:150px;border-radius:10px;object-fit:cover;display:block}
-.roomcard .ph{background:linear-gradient(140deg,#d9c39b,#6f7c82 55%,#1b2c43)}
-h2{font-size:20px;margin:26px 0 12px}
+.siderole{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  background:var(--navy);color:var(--cream);padding:16px 24px;border-radius:0 0 var(--r-l) var(--r-l);margin:-4px -8px 26px}
+.siderole .b{font-family:"Fraunces",serif;font-size:20px;color:var(--gold-soft)}
+h2{font-size:20px;margin:30px 0 12px;font-family:"Fraunces",serif}
+.feat label{display:inline-flex;gap:6px;align-items:center;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;margin:3px}
+.feat input{accent-color:var(--gold)}
 </style>
 </head>
 <body>
 <div class="wrap" style="padding-top:16px">
 
   <div class="siderole">
-    <div><div class="b">HABINZA</div><small style="color:#aab6c8">PORTAL DEL CANDIDATO</small></div>
+    <div><div class="b">HABINZA</div><small style="color:#8fa0b5;letter-spacing:2px">PORTAL DEL CANDIDATO</small></div>
     <div style="font-size:13px" id="whoami"></div>
-    <div><a class="btn small light" href="index.html">Web</a> <button class="btn small danger" onclick="HABINZA.logout()">Salir</button></div>
+    <div><a class="btn small ghost" href="index.html">Web</a> <button class="btn small danger" onclick="HABINZA.logout()">Salir</button></div>
   </div>
 
   <section>
     <div class="eyebrow">Tu búsqueda</div>
-    <h1 style="margin:6px 0 4px">Habitaciones verificadas para ti.</h1>
-    <p class="muted" style="margin-bottom:18px">Solo verás habitaciones autorizadas por su propietario y verificadas por HABINZA. Sin comisión de apertura: 0 € por registrarte y recibir propuestas.</p>
+    <h1 class="display" style="margin:6px 0">Habitaciones verificadas para ti.</h1>
+    <p class="muted" style="margin-bottom:18px">Solo verás habitaciones autorizadas por su propietario y verificadas por HABINZA. Sin comisión de apertura. El contacto del propietario aparece cuando ambos confirmáis la visita.</p>
     <button class="btn gold" onclick="openPrefModal()">✎ Ajustar mi búsqueda</button>
   </section>
 
   <h2>Tus preferencias</h2>
   <div id="prefs" class="grid3"></div>
 
-  <h2>Habitaciones que encajan contigo</h2>
+  <h2>Propuestas para ti</h2>
+  <div class="toolbar" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+    <select id="sortBy" class="search" onchange="render()" style="border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff">
+      <option value="match">Ordenar: mejor coincidencia</option>
+      <option value="price">Ordenar: precio</option>
+      <option value="avail">Ordenar: disponibilidad</option>
+    </select>
+  </div>
   <div id="rooms" class="grid3"></div>
 
   <h2>Mis visitas</h2>
   <div id="visits" class="grid2"></div>
 
-  <div class="notice legal"><b>Transparencia:</b> HABINZA no te cobra por encontrar habitación. El contrato lo firmas directamente con el propietario. Nunca te pediremos ingresos por adelantado: desconfía de quien lo haga.</div>
+  <div class="notice legal"><b>Transparencia:</b> HABINZA no te cobra por encontrar habitación (0 € de comisión de apertura). El contrato lo firmas directamente con el propietario. Nunca te pediremos ingresos por adelantado: desconfía de quien lo haga. La puntuación de compatibilidad es orientativa y no garantiza el cierre de ninguna operación.</div>
 
-  <p style="margin:36px 0;color:#9aa3b0;font-size:11px">HABINZA Living &amp; Rooms · Portal del candidato</p>
+  <p style="margin:40px 0;color:#9aa3b0;font-size:11px">HABINZA Living &amp; Rooms · Portal del candidato</p>
 </div>
 
 <!-- Modal preferencias -->
 <div class="modal" id="prefModal"><div class="modalbox">
   <div class="mhead"><h2>Mi búsqueda</h2><button class="btn small light" onclick="HABINZA.$('prefModal').classList.remove('open')">Cerrar</button></div>
   <form id="prefForm" class="fields">
-    <div class="field"><label>Zona buscada</label><input name="zone" placeholder="Ej.: Chamberí, Madrid"></div>
-    <div class="field"><label>Presupuesto máximo (€/mes)</label><input name="budget" type="number" min="0"></div>
+    <div class="field"><label>Ciudad</label><input name="city" placeholder="Madrid"></div>
+    <div class="field"><label>Zona(s) deseada(s)</label><input name="zones" placeholder="Chamberí, Centro"></div>
+    <div class="field"><label>Presupuesto mínimo (€/mes)</label><input name="budgetMin" type="number" min="0"></div>
+    <div class="field"><label>Presupuesto máximo (€/mes)</label><input name="budgetMax" type="number" min="0"></div>
     <div class="field"><label>Fecha de entrada</label><input name="date" type="date"></div>
     <div class="field"><label>Duración</label><select name="duration"><option>1-3 meses</option><option>3-6 meses</option><option>6-12 meses</option><option>Más de 12 meses</option></select></div>
-    <div class="field full"><label>Tipo preferido (opcional)</label><select name="typePref"><option value="">Indiferente</option><option>Individual</option><option>Doble</option><option>Suite</option><option>Estudio</option></select></div>
-    <div class="field full"><button class="btn gold" type="submit">Guardar preferencias</button></div>
+    <div class="field"><label>Número de ocupantes</label><input name="occupants" type="number" min="1" max="4" value="1"></div>
+    <div class="field"><label>Tipo preferido</label><select name="type"><option value="">Indiferente</option><option>Individual</option><option>Doble</option><option>Suite</option><option>Estudio</option></select></div>
+    <div class="field full"><label>Preferencias de alojamiento</label>
+      <div class="feat" id="prefFeats">
+        <label><input type="checkbox" value="Amueblada">Amueblada</label>
+        <label><input type="checkbox" value="Ventana exterior">Ventana exterior</label>
+        <label><input type="checkbox" value="Wifi">Wifi</label>
+        <label><input type="checkbox" value="Baño privado">Baño privado</label>
+        <label><input type="checkbox" value="Aire acondicionado">A/C</label>
+      </div></div>
+    <div class="field"><label>¿Mascotas?</label><select name="pets"><option value="">Sin mascotas</option><option value="si">Con mascota</option></select></div>
+    <div class="field"><label>¿Fumador/a?</label><select name="smoking"><option value="">No</option><option value="si">Sí</option></select></div>
+    <div class="field full"><button class="btn gold" type="submit" style="width:100%;justify-content:center">Guardar preferencias</button></div>
   </form>
 </div></div>
 
@@ -61,87 +83,111 @@ h2{font-size:20px;margin:26px 0 12px}
 const $ = HABINZA.$, esc = HABINZA.esc, euro = HABINZA.euro;
 const me = HABINZA.require('seeker');
 const db = HABINZA.db;
-$('whoami').textContent = me.name + ' · Cuenta de candidato';
+if(me) $('whoami').textContent = me.name + ' · Cuenta de candidato';
 
-function mySeeker(){ return db.seekers.find(s => s.userId === me.id) || null; }
+function mySeeker(){ return db.seekers.find(s => s.userId === me.id); }
 
 function render(){
   const s = mySeeker();
   if(s){
     $('prefs').innerHTML = `
-      <div class="card"><h3>Zona</h3><p class="muted">${esc(s.zone||'Indiferente')}</p></div>
-      <div class="card"><h3>Presupuesto</h3><p class="muted">${euro(s.budget)} máx./mes</p></div>
-      <div class="card"><h3>Entrada / duración</h3><p class="muted">${esc(s.date||'Flexible')} · ${esc(s.duration||'')}</p></div>`;
+      <div class="card"><h3>Dónde</h3><p class="muted">${esc(s.zones||s.zone||'Indiferente')}${s.city? ' · '+esc(s.city):''}</p></div>
+      <div class="card"><h3>Presupuesto</h3><p class="muted">${euro(s.budgetMin||0)} – ${euro(s.budgetMax||s.budget||0)} /mes</p></div>
+      <div class="card"><h3>Entrada y estancia</h3><p class="muted">${HABINZA.fmtDate(s.date)} · ${esc(s.duration||'')} · ${s.occupants||1} ocupante(s)</p></div>`;
   } else {
     $('prefs').innerHTML = '<div class="card muted">Define tu búsqueda para recibir propuestas.</div>';
   }
 
-  // Solo habitaciones verificadas y disponibles (nunca ficticias)
-  const avail = db.rooms.filter(r => r.verified && r.status === 'Disponible');
-  let out = '';
-  avail.forEach(r => {
-    const m = s ? HABINZA.match(s, r) : null;
-    const pct = m ? m.score : null;
-    out += `
-    <div class="card roomcard">
-      <div class="ph"></div>
-      <div style="display:flex;justify-content:space-between;align-items:baseline">
-        <b>${esc(r.zone)}</b><b style="font-size:18px">${euro(r.rent)}<small class="muted" style="font-size:11px">/mes</small></b>
-      </div>
-      <div class="muted" style="font-size:13px">${esc(r.type)} · disponible desde ${esc(r.availableFrom||'consultar')}</div>
-      <p class="muted" style="font-size:13px;margin:4px 0">${esc(r.desc||'')}</p>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
-        <span class="pill ok">Verificada por HABINZA</span>
-        ${pct!==null?`<span style="font-weight:800;color:var(--green)">${pct}% compatible</span>`:''}
-        <button class="btn small gold" onclick="requestVisit('${r.id}')">Me interesa</button>
-      </div>
-    </div>`;
-  });
-  $('rooms').innerHTML = out || '<div class="card muted">De momento no hay habitaciones verificadas publicadas. En cuanto un propietario autorice y verifiquemos una que encaje contigo, la verás aquí.</div>';
+  // Solo habitaciones verificadas y con cupo de visibilidad
+  let rooms = db.rooms.filter(r => HABINZA.roomVisibleToSeekers(r));
+  const scored = rooms.map(r => ({ r, m: s ? HABINZA.match(s, r) : null }))
+                      .filter(x => !s || (x.m && x.m.pct>0) || true); // sin sesión definida se muestran todas las visibles
+  const sort = $('sortBy').value;
+  if(sort==='price') scored.sort((a,b)=>a.r.rent-b.r.rent);
+  else if(sort==='avail') scored.sort((a,b)=>(a.r.availableFrom||'').localeCompare(b.r.availableFrom||''));
+  else scored.sort((a,b)=>((b.m&&b.m.pct)||0)-((a.m&&a.m.pct)||0));
 
-  const vis = db.visits.filter(v => v.seekerId === (s && s.id));
-  $('visits').innerHTML = vis.map(v => {
-    const room = db.rooms.find(r => r.id === v.roomId);
+  $('rooms').innerHTML = scored.map(({r,m})=>{
+    const unlocked = s && HABINZA.contactUnlocked(r.id, s.id);
+    const owner = db.owners.find(o=>o.id===r.ownerId);
+    return `<div class="card roomcard">
+      <div class="ph">${(r.photos&&r.photos[0])?`<img src="${esc(r.photos[0])}" alt="habitación">`:''}</div>
+      <div class="body">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <b>${esc(r.zone)}${r.city?', '+esc(r.city):''}</b>
+          <span class="price">${euro(r.rent)}<small class="muted" style="font-size:11px;font-family:Inter">/mes</small></span></div>
+        <div class="muted" style="font-size:13px">${esc(r.type)} · fianza ${r.deposit?euro(r.deposit):'—'} · gastos ${esc(r.utilitiesIncluded||'—')} · desde ${HABINZA.fmtDate(r.availableFrom)}</div>
+        <div class="chips">${(r.features||[]).map(f=>`<span class="chip">${esc(f)}</span>`).join('')}</div>
+        ${m?`<div class="muted" style="font-size:12.5px">✔ ${esc(m.why.join(' · ')||'')}</div>
+        ${m.unmet.length?`<div class="muted" style="font-size:12px">◦ ${esc(m.unmet[0])}</div>`:''}`:''}
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px">
+          <span class="pill">Verificada</span>
+          ${m?`<b class="score" style="font-size:18px">${m.pct}%</b>`:''}
+          ${unlocked
+            ? `<small class="muted">Contacto: ${esc(owner?owner.name:'propietario')}</small>`
+            : `<button class="btn small gold" onclick="requestVisit('${r.id}')">Me interesa</button>`}
+        </div></div></div>`;
+  }).join('') || '<div class="card muted">De momento no hay habitaciones verificadas con cupo de visibilidad. En cuanto un propietario autorice y verifiquemos una que encaje contigo, aparecerá aquí.</div>';
+
+  const vis = db.visits.filter(v => v.seekerId === (s&&s.id));
+  $('visits').innerHTML = vis.map(v=>{
+    const room = db.rooms.find(r=>r.id===v.roomId);
+    const both = v.confirmed && v.ownerConfirmed;
     return `<div class="card">
-      <span class="pill ${v.confirmed?'ok':'pending'}">${v.confirmed?'Confirmada':'Pendiente de confirmar'}</span>
-      <h3 style="margin:10px 0 4px">${v.date} · ${v.time}</h3>
-      <p class="muted">${esc(room? room.zone + ' · ' + room.type : 'Habitación')}</p>
+      <span class="pill ${both?'ok':'pending'}">${both?'Confirmada por ambos':'Pendiente'}</span>
+      <h3 style="margin:10px 0 4px;font-family:Inter;font-size:15px">${v.date} · ${v.time}</h3>
+      <p class="muted">${esc(room? room.zone+' · '+room.type : '')}</p>
       ${!v.confirmed?`<button class="btn small" onclick="confirmVisit('${v.id}')">Confirmar asistencia</button>`:''}
+      ${both?`<div class="notice legal" style="margin:8px 0 0;font-size:12px">Contacto desbloqueado. Coordinad los detalles directamente.</div>`:''}
     </div>`;
   }).join('') || '<div class="card muted">Sin visitas solicitadas.</div>';
 }
 
 function openPrefModal(){
   const s = mySeeker(); const f = $('prefForm');
-  if(s){ f.zone.value=s.zone||''; f.budget.value=s.budget||''; f.date.value=s.date||''; f.duration.value=s.duration||'3-6 meses'; f.typePref.value=s.typePref||''; }
+  if(s){
+    f.city.value=s.city||''; f.zones.value=s.zones||s.zone||''; f.budgetMin.value=s.budgetMin||0;
+    f.budgetMax.value=s.budgetMax||s.budget||''; f.date.value=s.date||'';
+    f.duration.value=s.duration||'3-6 meses'; f.occupants.value=s.occupants||1; f.type.value=(s.prefs&&s.prefs.type)||'';
+    [...$('prefFeats').querySelectorAll('input')].forEach(i=>i.checked=((s.prefs&&s.prefs.features)||[]).includes(i.value));
+    f.pets.value=(s.convivencia&&s.convivencia.pets)?'si':'';
+    f.smoking.value=(s.convivencia&&s.convivencia.smoking)?'si':'';
+  }
   $('prefModal').classList.add('open');
 }
 
 $('prefForm').onsubmit = e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(e.target));
+  const feats = [...$('prefFeats').querySelectorAll('input:checked')].map(i=>i.value);
   let s = mySeeker();
-  if(!s){ s = { id:HABINZA.uid(), userId:me.id, name:me.name, status:'Nuevo', source:'Web' }; db.seekers.push(s); }
-  Object.assign(s, { zone:d.zone, budget:+d.budget||0, date:d.date, duration:d.duration, typePref:d.typePref });
-  HABINZA.save();
-  $('prefModal').classList.remove('open');
-  render();
+  if(!s){ s = { id:HABINZA.uid(), userId:me.id, name:me.name, status:'Nuevo contacto', source:'Web', tags:[] }; db.seekers.push(s); }
+  Object.assign(s, { city:d.city, zones:d.zones, zone:d.zones, budgetMin:+d.budgetMin||0,
+    budgetMax:+d.budgetMax||0, budget:+d.budgetMax||0, date:d.date, duration:d.duration,
+    occupants:+d.occupants||1, prefs:{ type:d.type, features:feats },
+    convivencia:{ pets:d.pets==='si', smoking:d.smoking==='si' } });
+  HABINZA.save(); $('prefModal').classList.remove('open'); render();
   HABINZA.toast('Búsqueda actualizada.');
 };
 
-let pendingRoom = null;
 function requestVisit(roomId){
-  pendingRoom = roomId;
-  db.visits.push({ id:HABINZA.uid(), seekerId:(mySeeker()||{}).id, roomId, date:HABINZA.todayISO(),
-    time:'a convenir', note:'Solicitud del candidato: proponer fecha', confirmed:false, by:'seeker' });
+  const s = mySeeker();
+  if(!s){ HABINZA.toast('Ajusta antes tu búsqueda.'); return; }
+  // Protección de intermediación: la presentación queda registrada y consume un cupo
+  HABINZA.recordPresentation(roomId, s.id);
+  HABINZA.consumeViewCredit(roomId);
+  s.status = 'Candidato interesado';
+  db.visits.push({ id:HABINZA.uid(), seekerId:s.id, roomId, date:HABINZA.todayISO(),
+    time:'a convenir', note:'Interés del candidato', confirmed:false, ownerConfirmed:false, by:'seeker' });
   HABINZA.save(); render();
-  HABINZA.toast('Solicitud enviada. El propietario te propondrá fecha.');
+  HABINZA.toast('Interés registrado. El propietario te propondrá fecha.');
 }
 function confirmVisit(vid){
-  const v = db.visits.find(x => x.id === vid); if(v){ v.confirmed = true; HABINZA.save(); render(); HABINZA.toast('Visita confirmada.'); }
+  const v = db.visits.find(x=>x.id===vid);
+  if(v){ v.confirmed = true; HABINZA.save(); render();
+    HABINZA.toast(v.ownerConfirmed ? 'Contacto desbloqueado por ambas partes.' : 'Confirmado. A la espera del propietario.'); }
 }
-
-render();
+if(me) render();
 </script>
 </body>
 </html>

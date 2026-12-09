@@ -157,12 +157,16 @@ $('regForm').onsubmit = async e => {
   if(!res.ok){ HABINZA.toast(res.error); return; }
   const db = HABINZA.db;
   if(role==='seeker'){
-    db.seekers.push({ id:HABINZA.uid(), userId:res.user.id, name:d.name, zone:d.zone||'',
-      budget:+d.budget||0, date:d.date||'', duration:d.duration||'', status:'Nuevo', source:'Web' });
+    db.seekers.push({ id:HABINZA.uid(), userId:res.user.id, name:d.name, phone:d.phone, email:d.email,
+      budgetMin:0, budgetMax:+d.budget||0, budget:+d.budget||0, zones:d.zone||'', zone:d.zone||'',
+      city:'', date:d.date||'', duration:d.duration||'', occupants:1, prefs:{}, convivencia:{},
+      status:'Nuevo contacto', proposedRooms:[], history:[], tags:[], source:'Web' });
   } else {
     const oid = HABINZA.uid();
-    db.owners.push({ id:oid, userId:res.user.id, name:d.name, zone:d.zone||'', phone:d.phone,
-      count:0, status:'Nuevo', source:'Web' });
+    db.owners.push({ id:oid, userId:res.user.id, name:d.name, phone:d.phone, email:d.email,
+      city:'', address:'', zone:d.zone||'', roomCount:0, conditions:'', availability:'',
+      docs:'Pendiente', captureDate:HABINZA.todayISO(), status:'Nuevo contacto', source:'Web',
+      comms:[], nextAction:'Cualificar oferta', notes:[], tasks:[], tags:[] });
     res.user.ownerId = oid;
   }
   HABINZA.save();
