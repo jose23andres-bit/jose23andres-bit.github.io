@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mi búsqueda — HABINZA</title>
+<title>Mi búsqueda — NIDORA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/habinza.css">
@@ -16,9 +16,9 @@ h2.section { font-size:19px; margin:36px 0 14px; padding-bottom:10px; border-bot
 </head>
 <body>
 <div class="portal-header">
-  <div><div class="title">HABINZA</div><div class="sub">Portal del candidato</div></div>
+  <div><div class="title">NIDORA</div><div class="sub">Portal del candidato</div></div>
   <div id="whoami" style="font-size:13px"></div>
-  <div style="display:flex;gap:8px"><a class="btn xs outline-w" href="index.html">Web</a><button class="btn xs danger" onclick="HABINZA.logout()">Salir</button></div>
+  <div style="display:flex;gap:8px"><a class="btn xs outline-w" href="index.html">Web</a><button class="btn xs danger" onclick="NIDORA.logout()">Salir</button></div>
 </div>
 
 <div class="portal-wrap">
@@ -27,7 +27,7 @@ h2.section { font-size:19px; margin:36px 0 14px; padding-bottom:10px; border-bot
       <h1 style="font-size:clamp(22px,4vw,32px);margin-bottom:6px">Habitaciones para ti</h1>
       <p class="muted">Solo habitaciones verificadas. 0€ de comisión. Trato directo con el propietario.</p>
     </div>
-    <button class="btn gold" onclick="HABINZA.$('prefModal').classList.add('open')">✎ Editar búsqueda</button>
+    <button class="btn gold" onclick="NIDORA.$('prefModal').classList.add('open')">✎ Editar búsqueda</button>
   </div>
 
   <h2 class="section">Tus preferencias</h2>
@@ -46,12 +46,12 @@ h2.section { font-size:19px; margin:36px 0 14px; padding-bottom:10px; border-bot
   <h2 class="section">Mis visitas</h2>
   <div class="grid2" id="visits"></div>
 
-  <div class="notice info" style="margin-top:28px">HABINZA no te cobra comisión de apertura. El contrato lo firmas directamente con el propietario. El contacto se desbloquea solo cuando ambos confirmáis la visita.</div>
+  <div class="notice info" style="margin-top:28px">NIDORA no te cobra comisión de apertura. El contrato lo firmas directamente con el propietario. El contacto se desbloquea solo cuando ambos confirmáis la visita.</div>
 </div>
 
 <!-- Modal preferencias -->
 <div class="modal" id="prefModal"><div class="modal-box">
-  <div class="mhead"><h2>Mi búsqueda</h2><button class="btn xs light" onclick="HABINZA.$('prefModal').classList.remove('open')">✕</button></div>
+  <div class="mhead"><h2>Mi búsqueda</h2><button class="btn xs light" onclick="NIDORA.$('prefModal').classList.remove('open')">✕</button></div>
   <form id="prefForm" class="form-grid">
     <div class="f"><label>Ciudad</label><input name="city" placeholder="Madrid"></div>
     <div class="f"><label>Zonas</label><input name="zones" placeholder="Chamberí, Centro…"></div>
