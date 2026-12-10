@@ -546,3 +546,33 @@ footer.pub .bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 2
 /* check-row: evitar overflow en texto largo */
 .check-row { overflow-wrap: break-word; word-break: break-word; }
 .check-row span { min-width: 0; }
+
+
+/* NIDORA — identidad premium inmobiliaria */
+:root{--ink:#12392f;--ink-2:#1d4b3e;--gold:#c7a66a;--gold-l:#e2c995;--gold-xs:#f4eddf;--cream:#f7f3eb;--paper:#fffdfa;--bg:#f6f5f0;--muted:#69766f;--line:#e6e2d8;--green:#246b50;--sh:0 3px 16px rgba(18,57,47,.07);--sh-l:0 18px 48px rgba(18,57,47,.13)}
+h1,h2,h3,h4,.brand .logotype .name,.room-card .price,.kpi-card .value{font-family:"Playfair Display",Georgia,serif}
+.brand{gap:12px}
+.brand .logotype{position:relative;padding-left:44px;min-height:38px;justify-content:center}
+.brand .logotype:before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:34px;height:34px;background-color:var(--ink);border-radius:11px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M6 19 20 7l14 12v15H6z' fill='none' stroke='%23e2c995' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M14 34V22h12v12' fill='none' stroke='%23e2c995' stroke-width='2.6'/%3E%3C/svg%3E");background-position:center;background-repeat:no-repeat;background-size:27px}
+.brand .logotype .name{font-size:21px;letter-spacing:1.6px;color:var(--ink)}
+.brand .logotype .tagline{font-size:8px;letter-spacing:1.8px;color:var(--gold);margin-top:4px}
+.brand.on-dark .logotype .name{color:#fff}
+.nav-pub{background:rgba(250,248,242,.94);border-bottom-color:#e8e1d3}
+.nav-pub nav a:hover{background:rgba(18,57,47,.07)}
+.hero-main{background:var(--ink)}
+.hero-main .bg-overlay{background:linear-gradient(105deg,rgba(10,39,32,.94),rgba(14,48,39,.75) 58%,rgba(18,57,47,.28))}
+.hero-main h1 em{color:var(--gold-l)}
+.btn.primary{background:var(--ink-2)}
+.btn.gold{background:var(--gold);color:#18382f}
+.section-dark,footer.pub,.cta-banner{background:#12392f}
+.path-card{border-color:rgba(226,201,149,.24)}
+.path-card:hover{background:rgba(255,255,255,.13)}
+.section-label{color:#a9864d}
+.step-num,.why-icon{background:var(--gold-xs);color:#8e713f}
+.room-card .photo{background:linear-gradient(135deg,#12392f,#c7a66a)}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(199,166,106,.18)}
+.crm-side{background:#12392f}
+.crm-logo{color:var(--gold-l);letter-spacing:1px}
+.crm-nav button:hover,.crm-nav button.active{background:rgba(226,201,149,.14)}
+.portal-header{background:#12392f}
+@media(max-width:540px){.brand .logotype{padding-left:39px}.brand .logotype:before{width:31px;height:31px}.brand .logotype .name{font-size:18px}}
