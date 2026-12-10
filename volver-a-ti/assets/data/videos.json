@@ -1,8 +1,20 @@
 {
   "channelId": "UCTq2U_TT7BjBU3QTsp5ah0Q",
   "live": false,
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "videos": [
+    {
+      "id": "-5tcvNBrOZs",
+      "title": "Lluvia Suave para Dormir Profundamente 🌧️ Ondas Delta · 1 Hora para Dormir y Meditar",
+      "published": "2026-12-10T01:37:04+00:00",
+      "series": "dormir"
+    },
+    {
+      "id": "PVNbkyY-wo0",
+      "title": "Escucha esto antes de dormir 🌙 #Shorts",
+      "published": "2026-12-09T22:00:12+00:00",
+      "series": "dormir"
+    },
     {
       "id": "XWrm5b8VxuE",
       "title": "Qué hacer cuando estás estresada 💜 #Shorts",
@@ -62,18 +74,6 @@
       "title": "Lluvia Suave para Dormir Profundamente 🌧️ Ondas Delta · Sueño Reparador y Calma",
       "published": "2026-12-06T02:20:07+00:00",
       "series": "dormir"
-    },
-    {
-      "id": "DHrg_h_iQUo",
-      "title": "Cómo respirar para calmarte 💜 #Shorts",
-      "published": "2026-12-05T22:56:37+00:00",
-      "series": "guiada"
-    },
-    {
-      "id": "VRJvYcZtOlg",
-      "title": "Música 432 Hz para Calmar la Mente 🌲 Bosque al Amanecer · Deja de Pensar y Relájate",
-      "published": "2026-12-05T18:10:59+00:00",
-      "series": "paz"
     }
   ]
 }
