@@ -12,19 +12,18 @@ h2.section { font-size:19px; margin:36px 0 14px; padding-bottom:10px; border-bot
 .vis-bar { height:8px; background:var(--gold-xs); border-radius:8px; overflow:hidden; margin:8px 0; }
 .vis-bar span { display:block; height:100%; background:var(--gold); border-radius:8px; transition:width .5s; }
 </style>
-<link rel="icon" type="image/svg+xml" href="assets/nidora-mark.svg">
 </head>
 <body>
 <div class="portal-header">
   <div><div class="title">NIDORA</div><div class="sub">Portal del propietario</div></div>
   <div id="whoami" style="font-size:13px"></div>
-  <div style="display:flex;gap:8px"><a class="btn xs outline-w" href="index.html">Web</a><button class="btn xs danger" onclick="NIDORA.logout()">Salir</button></div>
+  <div style="display:flex;gap:8px"><a class="btn xs outline-w" href="index.html">Web</a><button class="btn xs danger" onclick="HABINZA.logout()">Salir</button></div>
 </div>
 
 <div class="portal-wrap">
   <div style="margin-top:28px">
     <h1 style="font-size:clamp(22px,4vw,32px);margin-bottom:6px">Tus habitaciones</h1>
-    <p class="muted">Publicas con tu autorización. NIDORA verifica y presenta candidatos. El contrato es entre tú y el inquilino.</p>
+    <p class="muted">Publicas con tu autorización. HABINZA verifica y presenta candidatos. El contrato es entre tú y el inquilino.</p>
     <button class="btn gold" onclick="openRoomModal()" style="margin-top:16px">＋ Publicar habitación</button>
   </div>
 
@@ -43,7 +42,7 @@ h2.section { font-size:19px; margin:36px 0 14px; padding-bottom:10px; border-bot
 
 <!-- Modal habitación -->
 <div class="modal" id="roomModal"><div class="modal-box">
-  <div class="mhead"><h2>Publicar habitación</h2><button class="btn xs light" onclick="NIDORA.$('roomModal').classList.remove('open')">✕</button></div>
+  <div class="mhead"><h2>Publicar habitación</h2><button class="btn xs light" onclick="HABINZA.$('roomModal').classList.remove('open')">✕</button></div>
   <form id="roomForm" class="form-grid">
     <div class="f"><label>Ciudad</label><input name="city" required placeholder="Madrid"></div>
     <div class="f"><label>Zona / barrio</label><input name="zone" required placeholder="Chamberí"></div>
@@ -65,15 +64,15 @@ h2.section { font-size:19px; margin:36px 0 14px; padding-bottom:10px; border-bot
     <div class="f full"><label>Normas</label><textarea name="rules" rows="2" placeholder="No fumar, sin mascotas, horarios…"></textarea></div>
     <div class="f full"><label>Descripción</label><textarea name="desc" rows="3" placeholder="Detalles del espacio…"></textarea></div>
     <div class="f full"><label>URL de foto (opcional)</label><input name="photo" type="url" placeholder="https://…"></div>
-    <div class="f full"><label class="check-row"><input type="checkbox" name="auth" required><span>Soy el propietario o tengo autorización para publicar esta habitación, y autorizo a NIDORA a publicarla.</span></label></div>
+    <div class="f full"><label class="check-row"><input type="checkbox" name="auth" required><span>Soy el propietario o tengo autorización para publicar esta habitación, y autorizo a HABINZA a publicarla.</span></label></div>
     <div class="f full"><button class="btn gold" type="submit" style="width:100%">Enviar a verificación →</button></div>
   </form>
-  <p class="muted" style="font-size:12px;text-align:center;margin-top:8px">No se publica hasta que NIDORA lo verifique.</p>
+  <p class="muted" style="font-size:12px;text-align:center;margin-top:8px">No se publica hasta que HABINZA lo verifique.</p>
 </div></div>
 
 <!-- Modal invitar visita -->
 <div class="modal" id="visitModal"><div class="modal-box">
-  <div class="mhead"><h2>Invitar a visita</h2><button class="btn xs light" onclick="NIDORA.$('visitModal').classList.remove('open')">✕</button></div>
+  <div class="mhead"><h2>Invitar a visita</h2><button class="btn xs light" onclick="HABINZA.$('visitModal').classList.remove('open')">✕</button></div>
   <form id="visitForm" class="form-grid">
     <div class="f"><label>Fecha</label><input name="date" type="date" required></div>
     <div class="f"><label>Hora</label><input name="time" type="time" required></div>
