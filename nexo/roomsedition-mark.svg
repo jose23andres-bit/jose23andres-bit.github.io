@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-labelledby="title"><title id="title">ROOMSEDITION RE monogram</title><rect x="12" y="12" width="336" height="336" fill="#fbf8f2" stroke="#a88b58" stroke-width="5"/><rect x="23" y="23" width="314" height="314" fill="none" stroke="#c6ad7d" stroke-width="2"/><g fill="#191916" font-family="Georgia,serif"><text x="72" y="220" font-size="218">R</text><text x="166" y="292" font-size="196">E</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect x="4" y="4" width="112" height="112" fill="none" stroke="#C9A84C" stroke-width="2.5"/>
+  <rect x="10" y="10" width="100" height="100" fill="none" stroke="#C9A84C" stroke-width="1"/>
+  <rect x="10" y="10" width="100" height="100" fill="#FAF8F3"/>
+  <text x="22" y="80" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="#0C0F0A" letter-spacing="-2">R</text>
+  <text x="62" y="80" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="#C9A84C" letter-spacing="-2">E</text>
+</svg>

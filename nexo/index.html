@@ -1,47 +1,350 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="NIDORA reúne habitaciones seleccionadas y espacios singulares para experiencias memorables. Descubre habitaciones y espacios en España.">
-<meta name="theme-color" content="#f7f4ee">
-<title>NIDORA — El espacio que necesitas</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ROOMSEDITION® — Luxury Living Spaces. Habitaciones seleccionadas y espacios exclusivos para eventos en España. Est. 2026.">
+<title>ROOMSEDITION® — Luxury Living Spaces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#191916;--muted:#77736a;--paper:#f7f4ee;--white:#fffefa;--gold:#a88b58;--line:#ded8cd;--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}.topline{height:3px;background:linear-gradient(90deg,#80633b,#d5bd8d,#80633b)}
-header{height:94px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,5vw,76px);border-bottom:1px solid rgba(30,28,24,.1);background:rgba(247,244,238,.94);position:relative;z-index:5}
-.navlinks{display:flex;gap:30px;align-items:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#514e47}.navlinks a:hover{color:var(--gold)}
-.brand{display:flex;align-items:center;gap:13px}.brand img{width:48px;height:48px}.brand-copy{display:flex;flex-direction:column;gap:4px}.brand-name{font:600 32px/1 var(--serif);letter-spacing:.12em}.brand-name .brand-dot{color:var(--gold);margin-left:4px}.brand-tag{font-family:'Inter',sans-serif;font-size:9px;font-weight:500;letter-spacing:.28em;color:var(--gold);text-transform:uppercase}.brand-tag .tsep{color:var(--gold);margin:0 6px}
-.contact{font-size:10px;letter-spacing:.15em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding:10px 0}
-.intro{text-align:center;padding:56px 20px 34px}.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}h1{font:500 clamp(42px,6vw,76px)/.95 var(--serif);letter-spacing:-.025em;margin:16px 0 14px}.intro p{font-size:13px;line-height:1.7;color:var(--muted);max-width:560px;margin:0 auto}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 clamp(18px,4vw,64px) 48px;max-width:1600px;margin:auto}
-.choice{min-height:570px;position:relative;overflow:hidden;background:#272820;color:white;display:flex;align-items:flex-end;isolation:isolate}
-.choice img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s cubic-bezier(.2,.7,.2,1);filter:saturate(.82)}
-.choice:hover img{transform:scale(1.045)}.choice:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,15,12,.04) 15%,rgba(13,15,12,.2) 45%,rgba(13,15,12,.84) 100%)}
-.choice-content{padding:clamp(28px,4vw,58px);width:100%}.number{font:italic 20px var(--serif);color:#e0c99d}.category{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#e4d4b5;margin:15px 0}
-.choice h2{font:500 clamp(42px,4.7vw,68px)/.9 var(--serif);margin:0 0 14px}.choice p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.78);max-width:410px;margin:0 0 25px}
-.cta{display:inline-flex;align-items:center;gap:28px;border:1px solid rgba(224,201,157,.85);padding:15px 19px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;transition:.25s}.cta span{font-size:18px;line-height:10px}.choice:hover .cta{background:#e2d1ae;color:#191916}
-footer{font-family:'Inter',sans-serif;padding:28px 5vw 36px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:#77736a;font-size:9px;letter-spacing:.16em;text-transform:uppercase}footer .fsep{color:var(--gold);margin:0 6px}
-@media(max-width:760px){header{height:78px;padding:0 18px}.navlinks{display:none}.brand img{width:40px;height:40px}.brand-name{font-size:26px}.intro{padding:44px 20px 28px}.choices{grid-template-columns:1fr;gap:12px;padding:0 12px 30px}.choice{min-height:500px}.choice-content{padding:28px}.choice h2{font-size:50px}footer{gap:12px;flex-direction:column;text-align:center}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* ═══════════════════════════════════════════
+   ROOMSEDITION® — Luxury Living Spaces
+   Entrada · Pantalla completa
+   ═══════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  background:#FAF8F3;
+  font-family:"Inter",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── Dos mitades ── */
+.split{
+  display:flex;
+  height:100vh;
+  position:relative;
+}
+.half{
+  flex:1;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:52px 56px;
+  text-decoration:none;
+  transition:flex .65s cubic-bezier(.22,.9,.32,1),
+             opacity .4s ease;
+}
+.split:has(.half-rooms:hover) .half-rooms{flex:1.42}
+.split:has(.half-rooms:hover) .half-events{flex:.58;opacity:.62}
+.split:has(.half-events:hover) .half-events{flex:1.42}
+.split:has(.half-events:hover) .half-rooms{flex:.58;opacity:.62}
+
+/* Fotos de fondo */
+.half-rooms .bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1400&q=85')
+    center/cover no-repeat;
+  transition:transform 8s ease-out;
+  transform:scale(1.04);
+}
+.half-events .bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1400&q=85')
+    center/cover no-repeat;
+  transition:transform 8s ease-out;
+  transform:scale(1.04);
+}
+.loaded .bg{transform:scale(1)!important}
+.half:hover .bg{transform:scale(1.02)!important}
+
+/* Overlays */
+.half-rooms .ov{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(12,15,10,.88) 0%,rgba(12,15,10,.35) 55%,rgba(12,15,10,.2) 100%);
+}
+.half-events .ov{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,11,13,.90) 0%,rgba(10,11,13,.4) 55%,rgba(10,11,13,.22) 100%);
+}
+
+/* Contenido inferior */
+.half .content{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;gap:14px;
+}
+.half .label{
+  font:700 10px/1 "Inter",sans-serif;letter-spacing:.24em;
+  text-transform:uppercase;display:block;margin-bottom:6px;
+}
+.half-rooms .label{color:rgba(201,168,76,.8)}
+.half-events .label{color:rgba(212,147,58,.8)}
+
+.half .title{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(32px,3.5vw,52px);
+  font-weight:600;line-height:1.08;letter-spacing:-.02em;
+  color:#fff;
+  transition:transform .4s cubic-bezier(.22,.9,.32,1);
+}
+.half:hover .title{transform:translateY(-4px)}
+
+.half .sub{
+  font-size:14px;color:rgba(255,255,255,.45);
+  line-height:1.55;max-width:340px;
+  opacity:0;transform:translateY(10px);
+  transition:opacity .35s .05s,transform .35s .05s;
+}
+.half:hover .sub{opacity:1;transform:none}
+
+.half .cta{
+  font:600 13px/1 "Inter",sans-serif;
+  display:inline-flex;align-items:center;gap:9px;
+  opacity:0;transform:translateY(10px);
+  transition:opacity .35s .1s,transform .35s .1s;
+  margin-top:6px;
+}
+.half-rooms .cta{color:#C9A84C}
+.half-events .cta{color:#D4933A}
+.half:hover .cta{opacity:1;transform:none}
+.cta .arr{
+  width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;font-size:17px;
+  transition:transform .25s;
+}
+.half-rooms .cta .arr{background:rgba(201,168,76,.18)}
+.half-events .cta .arr{background:rgba(212,147,58,.18)}
+.half:hover .cta .arr{transform:translateX(4px)}
+
+/* Mini-stats */
+.half .mini-stats{
+  display:flex;gap:16px;flex-wrap:wrap;
+  font-size:11px;color:rgba(255,255,255,.35);
+  letter-spacing:.06em;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .3s .15s,transform .3s .15s;
+  margin-top:4px;
+}
+.half:hover .mini-stats{opacity:1;transform:none}
+
+/* Badge de servicio en esquina superior */
+.corner-badge{
+  position:absolute;top:40px;z-index:3;
+  font:700 9.5px/1 "Inter",sans-serif;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.32);
+  transition:color .3s;
+}
+.half-rooms .corner-badge{left:52px}
+.half-events .corner-badge{right:52px;text-align:right}
+.half:hover .corner-badge{color:rgba(255,255,255,.65)}
+
+/* ── Divisor central ── */
+.divider{
+  position:absolute;top:0;bottom:0;left:50%;
+  width:1px;background:rgba(255,255,255,.1);
+  z-index:10;transform:translateX(-50%);
+  pointer-events:none;
+}
+/* Partícula de luz subiendo */
+.divider::before{
+  content:"";position:absolute;left:-1px;
+  width:3px;height:80px;
+  background:linear-gradient(to bottom,transparent,rgba(201,168,76,.7),transparent);
+  animation:lightUp 3.2s ease-in-out infinite;
+  border-radius:2px;
+}
+/* Partícula de luz bajando */
+.divider::after{
+  content:"";position:absolute;left:-1px;
+  width:3px;height:60px;
+  background:linear-gradient(to bottom,transparent,rgba(201,168,76,.4),transparent);
+  animation:lightDown 4s ease-in-out 1.6s infinite;
+  border-radius:2px;
+}
+@keyframes lightUp{0%{top:80%;opacity:0}30%{opacity:1}100%{top:5%;opacity:0}}
+@keyframes lightDown{0%{top:5%;opacity:0}30%{opacity:.7}100%{top:80%;opacity:0}}
+
+/* ── Logo central ROOMSEDITION ── */
+.center-logo{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  z-index:20;text-align:center;
+  pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:0;
+  transition:opacity .4s;
+}
+.split:has(.half:hover) .center-logo{opacity:.5}
+
+/* Monograma RE */
+.re-box{
+  width:68px;height:68px;
+  border:2px solid rgba(201,168,76,.7);
+  position:relative;display:grid;place-items:center;
+  background:rgba(250,248,243,.06);
+  backdrop-filter:blur(4px);
+  margin-bottom:14px;
+}
+.re-box::before{
+  content:"";position:absolute;inset:5px;
+  border:1px solid rgba(201,168,76,.4);
+}
+.re-letters{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:32px;font-weight:700;line-height:1;
+  display:flex;align-items:center;gap:0;
+  text-shadow:0 2px 16px rgba(0,0,0,.8);
+}
+.re-r{color:#fff}
+.re-e{color:#C9A84C}
+
+.brand-name{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(18px,2.2vw,26px);font-weight:600;
+  letter-spacing:.06em;color:#fff;line-height:1;
+  text-shadow:0 2px 20px rgba(0,0,0,.9);
+}
+.brand-name .gold{color:#C9A84C}
+.brand-sub{
+  font:700 8px/1 "Inter",sans-serif;
+  letter-spacing:.28em;text-transform:uppercase;
+  color:rgba(255,255,255,.35);margin-top:6px;
+}
+.brand-est{
+  font:600 8px/1 "Inter",sans-serif;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(201,168,76,.5);margin-top:4px;
+}
+/* Separadores horizontales dorados */
+.gold-line{
+  display:flex;align-items:center;gap:8px;
+  margin:6px 0;
+}
+.gold-line span{
+  flex:1;height:1px;width:30px;
+  background:rgba(201,168,76,.5);
+}
+.gold-line em{
+  font:600 8px/1 "Inter",sans-serif;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(201,168,76,.55);font-style:normal;
+}
+
+/* Badge "o" central */
+.or-badge{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%, 48px);
+  z-index:20;
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(14,15,12,.8);
+  border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(6px);
+  display:grid;place-items:center;
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;font-size:16px;
+  color:rgba(201,168,76,.7);
+  pointer-events:none;
+  transition:opacity .3s;
+}
+.split:has(.half:hover) .or-badge{opacity:0}
+
+/* ── MOBILE ── */
+@media(max-width:700px){
+  html,body{overflow:auto}
+  .split{flex-direction:column;height:100svh}
+  .half{flex:1;padding:36px 24px}
+  .half-rooms{flex:1.1}
+  .half-events{flex:.9}
+  .split:has(.half-rooms:hover) .half-rooms,
+  .split:has(.half-events:hover) .half-events,
+  .split:has(.half-rooms:hover) .half-events,
+  .split:has(.half-events:hover) .half-rooms{flex:1;opacity:1}
+  .half .sub,.half .cta,.half .mini-stats{opacity:1;transform:none}
+  .divider{top:50%;left:0;right:0;bottom:auto;width:100%;height:1px;transform:translateY(-50%)}
+  .divider::before,.divider::after{display:none}
+  .center-logo{top:50%;left:50%;transform:translate(-50%,-50%)}
+  .corner-badge{font-size:9px}
+  .or-badge{transform:translate(-50%,32px)}
+  .split:has(.half:hover) .center-logo{opacity:1}
+}
+@media(max-width:420px){
+  .half{padding:28px 20px}
+  .half .title{font-size:26px}
+  .re-box{width:52px;height:52px}
+  .re-letters{font-size:24px}
+  .brand-name{font-size:16px}
+}
 </style>
 </head>
-<body><div class="topline"></div>
-<header>
-<a class="brand" href="./" aria-label="NIDORA inicio"><img src="roomsedition-mark.svg" alt=""><span class="brand-copy"><span class="brand-name">NIDORA<span class="brand-dot" aria-hidden="true">·</span></span><span class="brand-tag">Habitaciones<span class="tsep">·</span>Espacios<span class="tsep">·</span>España</span></span></a>
-<nav class="navlinks"><a href="habitaciones/buscar.html">Habitaciones</a><a href="espacios/espacios.html">Espacios</a><a href="#seleccion">Descubrir</a></nav>
-<a class="contact" href="mailto:hola@roomsedition.com">Contacto</a>
-</header>
-<section class="intro" id="seleccion"><span class="eyebrow">Una colección de espacios escogidos</span><h1>Encuentra tu próximo<br><i>lugar extraordinario.</i></h1><p>Dos formas de vivir el espacio. Habitaciones seleccionadas para tu día a día y escenarios singulares para ocasiones que merecen algo especial.</p></section>
-<main class="choices">
-<a class="choice" href="habitaciones/buscar.html" aria-label="Descubrir habitaciones">
-<img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1800&q=88" alt="Interior residencial elegante y luminoso">
-<div class="choice-content"><span class="number">01 / COLLECTION</span><div class="category">NIDORA · HABITACIONES</div><h2>Habitaciones<br>con identidad.</h2><p>Una selección cuidada de habitaciones y estancias. Encuentra tu lugar con información clara, propietarios reales y un proceso acompañado.</p><span class="cta">Descubrir habitaciones <span>↗</span></span></div></a>
-<a class="choice" href="espacios/espacios.html" aria-label="Descubrir espacios">
-<img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1800&q=88" alt="Espacio arquitectónico preparado para un evento elegante">
-<div class="choice-content"><span class="number">02 / COLLECTION</span><div class="category">NIDORA · ESPACIOS</div><h2>Espacios<br>que dejan huella.</h2><p>Salas, fincas, rooftops y lugares singulares para celebrar, reunir o crear experiencias. El escenario adecuado empieza aquí.</p><span class="cta">Descubrir espacios <span>↗</span></span></div></a>
-</main>
-<footer><span>© 2026 NIDORA</span><span>Habitaciones<span class="fsep">·</span>Espacios<span class="fsep">·</span>España</span></footer>
-</body></html>
+<body>
+
+<div class="split" id="split">
+
+  <!-- ── IZQUIERDA: ROOMS ── -->
+  <a class="half half-rooms" href="../habinza/index.html">
+    <div class="bg"></div>
+    <div class="ov"></div>
+    <span class="corner-badge">ROOMSEDITION · Rooms</span>
+    <div class="content">
+      <span class="label">Habitaciones · Larga estancia · España</span>
+      <h2 class="title">Habitaciones<br>seleccionadas,<br>proceso <em style="font-style:italic;color:#C9A84C">impecable.</em></h2>
+      <p class="sub">Propietarios reales. Anuncios verificados. 0€ de comisión para quien busca.</p>
+      <div class="cta">Entrar a Rooms <span class="arr">→</span></div>
+      <div class="mini-stats">
+        <span>0€ comisión</span>
+        <span>·</span>
+        <span>Anuncios verificados</span>
+        <span>·</span>
+        <span>48h respuesta</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- ── Divisor + Logo central ── -->
+  <div class="divider"></div>
+
+  <div class="center-logo" id="cLogo">
+    <div class="re-box">
+      <div class="re-letters"><span class="re-r">R</span><span class="re-e">E</span></div>
+    </div>
+    <div class="brand-name">ROOMS<span class="gold">EDITION</span><sup style="font-size:10px;color:rgba(201,168,76,.6);vertical-align:super">®</sup></div>
+    <div class="gold-line"><span></span><em>Luxury Living Spaces</em><span></span></div>
+    <div class="brand-est">Est. · 2026</div>
+  </div>
+
+  <div class="or-badge">o</div>
+
+  <!-- ── DERECHA: EVENTS ── -->
+  <a class="half half-events" href="../venuzo/index.html">
+    <div class="bg"></div>
+    <div class="ov"></div>
+    <span class="corner-badge">ROOMSEDITION · Events</span>
+    <div class="content">
+      <span class="label">Espacios · Eventos · Celebraciones</span>
+      <h2 class="title">Espacios<br>exclusivos,<br>eventos <em style="font-style:italic;color:#D4933A">memorables.</em></h2>
+      <p class="sub">Salas. Discotecas. Rooftops. Fincas. Los mejores spaces no se anuncian. Los encontramos nosotros.</p>
+      <div class="cta">Entrar a Events <span class="arr">→</span></div>
+      <div class="mini-stats">
+        <span>0€ para el organizador</span>
+        <span>·</span>
+        <span>Acceso exclusivo</span>
+        <span>·</span>
+        <span>24h</span>
+      </div>
+    </div>
+  </a>
+
+</div>
+
+<script>
+// Animación de entrada: zoom suave de las fotos
+setTimeout(() => document.getElementById('split').classList.add('loaded'), 80);
+</script>
+</body>
+</html>

@@ -1,11 +1,11 @@
 /* ═══════════════════════════════════════════════════
-   NIDORA EVENTS · Design System v2 (antes VENUZO)
+   ROOMSEDITION EVENTS · Design System v2 (antes VENUZO)
    Cinematográfico · Nocturno · Obsidiana + Ámbar
    Cormorant Garamond (display) + Inter (UI)
    ═══════════════════════════════════════════════════ */
 
 :root {
-  /* ── Paleta NIDORA Events ── */
+  /* ── Paleta ROOMSEDITION Events ── */
   --obsidian:   #0A0B0D;
   --obsidian-2: #111318;
   --obsidian-3: #191D25;
@@ -546,7 +546,7 @@ footer.pub .back-NIDORA:hover{color:var(--amber-l)}
 .venue-card, .ev-cat, .faq-q, .proc-step { cursor: pointer; }
 
 /* ═══════════════════════════════════════════════════
-   NIDORA EVENTS v2 · Módulo Events
+   ROOMSEDITION EVENTS v2 · Módulo Events
    (añadido al final — no modifica reglas previas)
    ═══════════════════════════════════════════════════ */
 
@@ -665,7 +665,7 @@ footer.pub .back-NIDORA:hover{color:var(--amber-l)}
 }
 
 
-/* NIDORA ESPACIOS — warm editorial marketplace */
+/* ROOMSEDITION ESPACIOS — warm editorial marketplace */
 :root{--obsidian:#f7f4ee;--obsidian-2:#fffefa;--obsidian-3:#f0ece4;--amber:#a88b58;--amber-l:#bda274;--amber-xs:#f5efe4;--silver:#5f5b54;--chalk:#191916;--muted:#77736a;--line:#ded8cd;--line-l:#d2cabb;--sh:0 8px 30px rgba(25,25,22,.07);--sh-l:0 22px 60px rgba(25,25,22,.12)}
 body{background:#f7f4ee;color:#191916}
 .nav-ev.scrolled{background:rgba(247,244,238,.96);border-bottom-color:#ded8cd;backdrop-filter:blur(18px)}
@@ -696,5 +696,5 @@ footer.pub{background:#191916!important;color:#f7f4ee!important}
 @media(max-width:900px){.venue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.venue-grid{grid-template-columns:1fr}.venue-card .photo{height:260px!important}.sol-hero{padding-top:125px!important}}
 
-/* NIDORA — final unified brand system */
+/* ROOMSEDITION — final unified brand system */
 .brand,.brand-ev{display:inline-flex;align-items:center;gap:12px}.brand img,.brand-ev img{width:38px;height:38px;object-fit:contain;flex:0 0 38px}.brand .logotype,.brand-ev .logotype{display:flex;flex-direction:column;gap:4px}.brand .logotype>span:first-child,.brand-ev .brand-name{font-family:'Cormorant Garamond',Georgia,serif!important;font-size:23px!important;font-weight:500!important;letter-spacing:.12em!important;color:#191916!important;line-height:1!important}.brand .logotype .sub,.brand-ev .brand-sub{font-size:8px!important;letter-spacing:.24em!important;text-transform:uppercase!important;color:#a88b58!important}.brand .sep,.brand-ev .brand-sep{background:#a88b58!important}

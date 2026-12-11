@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Portal del propietario — NIDORA</title>
+<title>Portal del propietario — ROOMSEDITION</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@ body{background:var(--cream)}
 <body>
 
 <header class="phdr">
-  <a class="brand" href="index.html" aria-label="NIDORA HABITACIONES"><img src="../roomsedition-mark.svg" alt="" style="width:38px;height:38px;display:block"><div class="logotype"><span style="font-family:'Cormorant Garamond',serif;letter-spacing:.12em">NIDORA</span><span class="sep"></span><span class="sub">HABITACIONES</span></div></a>
+  <a class="brand" href="index.html" aria-label="ROOMSEDITION HABITACIONES"><img src="../roomsedition-mark.svg" alt="" style="width:38px;height:38px;display:block"><div class="logotype"><span style="font-family:'Cormorant Garamond',serif;letter-spacing:.12em">ROOMSEDITION</span><span class="sep"></span><span class="sub">HABITACIONES</span></div></a>
   <div id="whoami" style="font-size:13px;color:rgba(250,248,243,.7)"></div>
   <div style="display:flex;gap:8px">
     <a class="btn lgt xs" href="index.html">Web</a>
@@ -45,7 +45,7 @@ body{background:var(--cream)}
     <span class="es-label">Tu panel</span>
   </div>
   <h1 class="ph1">Tus habitaciones</h1>
-  <p class="muted" style="max-width:560px;line-height:1.65">Publicas con tu autorización. NIDORA verifica el anuncio, presenta candidatos filtrados y coordina las visitas. El contrato lo firmáis directamente tú y el inquilino.</p>
+  <p class="muted" style="max-width:560px;line-height:1.65">Publicas con tu autorización. ROOMSEDITION verifica el anuncio, presenta candidatos filtrados y coordina las visitas. El contrato lo firmáis directamente tú y el inquilino.</p>
   <button class="btn gold" onclick="openRoomModal()" style="margin-top:22px;font-size:15px">＋ Publicar habitación</button>
 
   <!-- Habitaciones -->
@@ -92,7 +92,7 @@ body{background:var(--cream)}
     <div class="g2" id="boostZone"></div>
   </div>
 
-  <div class="note" style="margin-top:44px">NIDORA es intermediador, no arrendador. No garantiza el pago de rentas ni gestiona fianzas. Los porcentajes de encaje son orientativos.</div>
+  <div class="note" style="margin-top:44px">ROOMSEDITION es intermediador, no arrendador. No garantiza el pago de rentas ni gestiona fianzas. Los porcentajes de encaje son orientativos.</div>
 </div>
 
 <!-- Modal publicar habitación -->
@@ -119,10 +119,10 @@ body{background:var(--cream)}
     <div class="f full"><label>Normas</label><textarea name="rules" rows="2" placeholder="No fumar, sin mascotas, horarios…"></textarea></div>
     <div class="f full"><label>Descripción</label><textarea name="desc" rows="3" placeholder="Detalles del espacio…"></textarea></div>
     <div class="f full"><label>URL de foto (opcional)</label><input name="photo" type="url" placeholder="https://…"></div>
-    <div class="f full"><label class="chk"><input type="checkbox" name="auth" required><span>Soy el propietario o tengo autorización para publicar esta habitación, y autorizo a NIDORA a publicarla.</span></label></div>
+    <div class="f full"><label class="chk"><input type="checkbox" name="auth" required><span>Soy el propietario o tengo autorización para publicar esta habitación, y autorizo a ROOMSEDITION a publicarla.</span></label></div>
     <div class="f full"><button class="btn gold" type="submit" style="width:100%;font-size:15px;padding:15px">Enviar a verificación →</button></div>
   </form>
-  <p class="muted" style="font-size:12px;text-align:center;margin-top:8px">No se publica hasta que NIDORA lo verifique.</p>
+  <p class="muted" style="font-size:12px;text-align:center;margin-top:8px">No se publica hasta que ROOMSEDITION lo verifique.</p>
 </div></div>
 
 <!-- Modal invitar a visita -->
@@ -239,7 +239,7 @@ $('roomForm').onsubmit = e => {
     status: 'Disponible', verified: false, credits: db.settings.baseViews, usedCredits: 0,
     createdAt: HABINZA.todayISO(), tags: [] });
   HABINZA.save(); HABINZA.$('roomModal').classList.remove('open'); e.target.reset(); render();
-  HABINZA.toast('Enviada a verificación. NIDORA lo revisará en breve.');
+  HABINZA.toast('Enviada a verificación. ROOMSEDITION lo revisará en breve.');
 };
 
 let pendingInvite = null;

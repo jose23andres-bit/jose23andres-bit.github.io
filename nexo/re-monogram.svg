@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="t"><title id="t">RE monogram</title><rect x="12" y="12" width="296" height="296" fill="none" stroke="#B49A69" stroke-width="2"/><rect x="21" y="21" width="278" height="278" fill="none" stroke="#B49A69" stroke-width="1"/><g fill="#171714" font-family="Georgia,serif"><text x="77" y="190" font-size="190" font-weight="400">R</text><text x="147" y="252" font-size="174" font-weight="400">E</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Marco exterior dorado -->
+  <rect x="4" y="4" width="112" height="112" fill="none" stroke="#C9A84C" stroke-width="2.5"/>
+  <!-- Marco interior dorado (efecto doble) -->
+  <rect x="10" y="10" width="100" height="100" fill="none" stroke="#C9A84C" stroke-width="1"/>
+  <!-- Fondo interior -->
+  <rect x="10" y="10" width="100" height="100" fill="#FAF8F3"/>
+  <!-- Letra R -->
+  <text x="22" y="80" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="#0C0F0A" letter-spacing="-2">R</text>
+  <!-- Letra E en dorado -->
+  <text x="62" y="80" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="#C9A84C" letter-spacing="-2">E</text>
+</svg>

@@ -1,13 +1,13 @@
-/* ═══ NIDORA · Catálogo de habitaciones (habinza/habitaciones.html) ═══
+/* ═══ ROOMSEDITION · Catálogo de habitaciones (habinza/habitaciones.html) ═══
    Mantiene la estructura de componentes del catálogo con la paleta
-   NIDORA: verde bosque #12392F · oro #C7A66A · marfil #FFFDFA. */
+   ROOMSEDITION: verde bosque #12392F · oro #C7A66A · marfil #FFFDFA. */
 
 .catalog-page { background: #F8F5EF; letter-spacing: normal; }
 .catalog-page * { letter-spacing: normal; }
 .catalog-page h1, .catalog-page h2, .catalog-page h3 { letter-spacing: -.03em; line-height: 1.16; word-break: normal; hyphens: none; }
 .catalog-wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px 65px; }
 
-/* Héroe del catálogo — verde bosque NIDORA */
+/* Héroe del catálogo — verde bosque ROOMSEDITION */
 .catalog-hero {
   margin: 28px 0 52px; padding: 58px 48px 34px;
   border-radius: 24px; position: relative; overflow: hidden;

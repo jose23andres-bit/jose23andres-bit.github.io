@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   NIDORA · Sistema de Diseño v8
+   ROOMSEDITION · Sistema de Diseño v8
    Referencias: JamesEdition · Spain Sotheby's Realty · BARNES
    Lujo editorial internacional: blanco/crema, serif Cormorant,
    acentos dorados suaves, verde sage. Sin relleno, sin iconos
@@ -823,12 +823,12 @@ img[loading="lazy"] { transition: opacity .4s; }
 }
 
 
-/* NIDORA — editorial refinement */
+/* ROOMSEDITION — editorial refinement */
 :root{--gold:#a88b58;--gold-l:#c6ad7d;--cream:#f7f4ee;--paper:#f1ede5;--sage:#34483d;--sage-2:#293a31;--line:#ded8cd}
 .nav.scrolled{background:rgba(247,244,238,.96);backdrop-filter:blur(18px);box-shadow:0 1px 0 var(--line)}
 .brand .logotype{letter-spacing:.12em}
 .bh-hero{padding:142px 20px 72px;background:#1a1b18}
-.bh-hero:after{content:"NIDORA · HABITACIONES";display:block;position:absolute;top:104px;left:0;right:0;text-align:center;color:#d4bd91;font:600 9px/1 "Inter",sans-serif;letter-spacing:.3em}
+.bh-hero:after{content:"ROOMSEDITION · HABITACIONES";display:block;position:absolute;top:104px;left:0;right:0;text-align:center;color:#d4bd91;font:600 9px/1 "Inter",sans-serif;letter-spacing:.3em}
 .bh-title{font-family:"Cormorant Garamond",serif;font-size:clamp(44px,5.6vw,66px);font-weight:500;letter-spacing:-.02em}
 .search-pill{border:1px solid rgba(168,139,88,.35)!important;border-radius:4px!important;box-shadow:0 22px 65px rgba(0,0,0,.2)!important}
 .chipbar{background:#f7f4ee!important;border-bottom:1px solid #ded8cd!important}
@@ -841,7 +841,7 @@ img[loading="lazy"] { transition: opacity .4s; }
 .empty-elegant{background:#f7f4ee}
 @media(max-width:980px){.bh-hero{padding-top:125px}}
 
-/* NIDORA — final unified brand system */
+/* ROOMSEDITION — final unified brand system */
 .brand,.brand-ev{display:inline-flex;align-items:center;gap:12px}.brand img,.brand-ev img{width:38px;height:38px;object-fit:contain;flex:0 0 38px}.brand .logotype,.brand-ev .logotype{display:flex;flex-direction:column;gap:4px}.brand .logotype>span:first-child,.brand-ev .brand-name{font-family:'Cormorant Garamond',Georgia,serif!important;font-size:23px!important;font-weight:500!important;letter-spacing:.12em!important;color:#191916!important;line-height:1!important}.brand .logotype .sub,.brand-ev .brand-sub{font-size:8px!important;letter-spacing:.24em!important;text-transform:uppercase!important;color:#a88b58!important}.brand .sep,.brand-ev .brand-sep{background:#a88b58!important}
 
 /* ═══════════════════════════════════════════════════════════

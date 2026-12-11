@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="¿Tienes una sala, discoteca, rooftop o finca? NIDORA Events te llena la agenda sin gastar en publicidad. Publicarte es gratis y solo pagas con resultado.">
-<title>Para venues — NIDORA</title>
+<meta name="description" content="¿Tienes una sala, discoteca, rooftop o finca? ROOMSEDITION Events te llena la agenda sin gastar en publicidad. Publicarte es gratis y solo pagas con resultado.">
+<title>Para venues — ROOMSEDITION</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/venuzo.css">
@@ -12,7 +12,7 @@
 
 <header class="nav-ev scrolled" id="navEv">
   <div class="inner">
-    <a class="brand-ev" href="index.html" aria-label="NIDORA ESPACIOS"><img src="../nexo/roomsedition-mark.svg" alt="" style="width:38px;height:38px;display:block"><div class="logotype"><span style="font-family:'Cormorant Garamond',serif;letter-spacing:.12em">NIDORA</span><span class="sep"></span><span class="sub">ESPACIOS</span></div></a>
+    <a class="brand-ev" href="index.html" aria-label="ROOMSEDITION ESPACIOS"><img src="../nexo/roomsedition-mark.svg" alt="" style="width:38px;height:38px;display:block"><div class="logotype"><span style="font-family:'Cormorant Garamond',serif;letter-spacing:.12em">ROOMSEDITION</span><span class="sep"></span><span class="sub">ESPACIOS</span></div></a>
     <nav>
       <a href="espacios.html">Explorar Espacios</a>
       <a href="solicitar.html">Para organizadores</a>
@@ -35,7 +35,7 @@
     <div class="glass-card">
       <p class="cap-lbl">Modelo económico</p>
       <div class="fee-line"><span class="fee-lbl">Si no hay reserva</span><span class="fee-val">0 €</span></div>
-      <div class="fee-line"><span class="fee-lbl">Publicarte en NIDORA Events</span><span class="fee-val">Gratis</span></div>
+      <div class="fee-line"><span class="fee-lbl">Publicarte en ROOMSEDITION Events</span><span class="fee-val">Gratis</span></div>
       <div class="fee-line"><span class="fee-lbl">Comisión</span><span class="fee-val">Solo con resultado</span></div>
       <p style="font-size:11.5px;color:rgba(200,205,214,.4);margin:16px 0 0;line-height:1.6">La comisión se pacta individualmente por escrito antes de cualquier presentación. El cliente paga el precio que tú decides cobrarle.</p>
     </div>
@@ -73,7 +73,7 @@
 <!-- Nombres ficticios de demostración; se sustituirán por venues reales del CRM -->
 <section class="section-sm section-darker">
   <div class="wrap center">
-    <span class="trust-lbl">Espacios que eligen trabajar con NIDORA Events</span>
+    <span class="trust-lbl">Espacios que eligen trabajar con ROOMSEDITION Events</span>
     <div class="venue-logos">
       <span class="venue-logo-name anim-ev">Sala Luna</span>
       <span class="venue-logo-name anim-ev">Club Noir</span>
@@ -143,20 +143,20 @@
           <button class="ev-btn amber" type="submit" style="width:100%;font-size:16px;padding:18px">Registrar mi espacio →</button>
         </div>
       </form>
-      <div class="notice" style="margin-top:18px">La comisión de NIDORA Events se acuerda contigo por escrito antes de cualquier presentación. Sin letra pequeña.</div>
+      <div class="notice" style="margin-top:18px">La comisión de ROOMSEDITION Events se acuerda contigo por escrito antes de cualquier presentación. Sin letra pequeña.</div>
     </div>
   </div>
 </section>
 
 <footer class="pub"><div class="inner"><div class="cols">
   <div>
-    <a class="brand-ev" href="index.html"><span class="brand-name">NIDORA</span><span class="brand-sep">·</span><span class="brand-sub">NIDORA · ESPACIOS</span></a>
+    <a class="brand-ev" href="index.html"><span class="brand-name">ROOMSEDITION</span><span class="brand-sep">·</span><span class="brand-sub">ROOMSEDITION · ESPACIOS</span></a>
     <p style="margin-top:14px">Intermediación de espacios para eventos. Publicarte es gratis; solo pagas con resultado.</p>
   </div>
   <div><h4>Plataforma</h4><a href="espacios.html">Explorar espacios</a><a href="index.html">Inicio</a></div>
   <div><h4>Para organizadores</h4><a href="solicitar.html">Solicitar espacio</a></div>
   <div><h4>Legal</h4><a href="legal/terminos.html">Cómo trabajamos</a><a href="legal/privacidad.html">Privacidad</a></div>
-</div><div class="bottom"><span>© 2026 NIDORA Events · Intermediación de espacios · España</span><a class="back-NIDORA" href="../nexo/index.html" style="display:inline">← NIDORA</a></div></div></footer>
+</div><div class="bottom"><span>© 2026 ROOMSEDITION Events · Intermediación de espacios · España</span><a class="back-NIDORA" href="../nexo/index.html" style="display:inline">← ROOMSEDITION</a></div></div></footer>
 
 <script src="assets/js/venuzo.js"></script>
 <script>
@@ -183,7 +183,7 @@ document.getElementById('venueForm').onsubmit = e => {
   });
   VENUZO.save();
 
-  const body = encodeURIComponent(`NUEVO VENUE — NIDORA NIDORA · ESPACIOS\n\nEspacio: ${d.name}\nContacto: ${d.contact}\nTeléfono: ${d.phone}\nEmail: ${d.email || '—'}\nCiudad: ${d.city}${d.zone ? ' · ' + d.zone : ''}\nCapacidad: ${d.capacity} personas\nPrecio mín.: ${d.priceFrom || '—'}€\nTipos: ${types.join(', ') || '—'}\nDisponibilidad: ${d.availability || '—'}\nNotas: ${d.notes || '—'}`);
+  const body = encodeURIComponent(`NUEVO VENUE — ROOMSEDITION ROOMSEDITION · ESPACIOS\n\nEspacio: ${d.name}\nContacto: ${d.contact}\nTeléfono: ${d.phone}\nEmail: ${d.email || '—'}\nCiudad: ${d.city}${d.zone ? ' · ' + d.zone : ''}\nCapacidad: ${d.capacity} personas\nPrecio mín.: ${d.priceFrom || '—'}€\nTipos: ${types.join(', ') || '—'}\nDisponibilidad: ${d.availability || '—'}\nNotas: ${d.notes || '—'}`);
   window.location.href = `mailto:${ME}?subject=${encodeURIComponent('🏛 Nuevo venue — ' + d.name)}&body=${body}`;
   setTimeout(() => location.href = 'gracias.html', 1000);
 };
