@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Habitaciones para ti — ROOMSEDITION</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/habinza.css">
+<style>
+body{background:var(--cream)}
+.phdr .logotype .sub{color:rgba(250,248,243,.4)}
+.pwrap{max-width:1100px;margin:0 auto;padding:40px 20px 96px}
+.ph1{font-family:"Cormorant Garamond",serif;font-size:clamp(34px,4vw,50px);font-weight:600;letter-spacing:-.03em;color:var(--ink);line-height:1.05;margin:6px 0 10px}
+.ph2{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,3vw,34px);font-weight:600;letter-spacing:-.02em;color:var(--ink);margin:6px 0 14px}
+.psec{margin-top:56px}
+.pref-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pref-card{background:var(--white);border:1px solid var(--line);border-radius:var(--rl);padding:22px;box-shadow:var(--sh)}
+.pref-card .pl{font:600 10px/1 "Inter",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.pref-card .pv{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;color:var(--sage);letter-spacing:-.01em}
+.pref-card .pv small{font:400 11.5px/1 "Inter",sans-serif;color:var(--muted)}
+.sort-sel{padding:10px 16px;border:1px solid var(--line);border-radius:30px;background:var(--white);font-size:13px;color:var(--ink);cursor:pointer}
+.match-badge{position:absolute;top:52px;right:14px;z-index:3;background:var(--ink);color:#9FC7AD;font-family:"Cormorant Garamond",serif;font-size:17px;font-weight:600;padding:4px 11px;border-radius:20px;letter-spacing:.01em}
+.match-note{font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.55}
+.pcard{background:var(--white);border:1px solid var(--line);border-radius:var(--rl);padding:24px;box-shadow:var(--sh)}
+.vdate{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;color:var(--sage)}
+.pcard .pc-meta{font-size:12.5px;color:var(--muted);line-height:1.6;margin:6px 0 14px}
+@media(max-width:900px){.pref-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="phdr">
+  <a class="brand" href="index.html" aria-label="ROOMSEDITION HABITACIONES"><img src="../roomsedition-mark.svg" alt="" style="width:38px;height:38px;display:block"><div class="logotype"><span style="font-family:'Cormorant Garamond',serif;letter-spacing:.12em">ROOMSEDITION</span><span class="sep"></span><span class="sub">HABITACIONES</span></div></a>
+  <div id="whoami" style="font-size:13px;color:rgba(250,248,243,.7)"></div>
+  <div style="display:flex;gap:8px">
+    <a class="btn lgt xs" href="index.html">Web</a>
+    <button class="btn danger xs" onclick="HABINZA.logout()">Salir</button>
+  </div>
+</header>
+
+<div class="pwrap">
+  <div class="editorial-sep">
+    <span class="es-num">01</span>
+    <div class="es-line"></div>
+    <span class="es-label">Tu panel</span>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap">
+    <div>
+      <h1 class="ph1">Habitaciones <i style="font-style:italic;color:var(--sage)">para ti</i></h1>
+      <p class="muted" style="max-width:560px;line-height:1.65">Solo habitaciones verificadas. 0€ de comisión. El contrato lo firmas directamente con el propietario.</p>
+    </div>
+    <button class="btn gold" onclick="HABINZA.$('prefModal').classList.add('open')" style="font-size:15px">✎ Editar preferencias</button>
+  </div>
+
+  <!-- Preferencias -->
+  <div class="psec">
+    <div class="editorial-sep">
+      <span class="es-num">02</span>
+      <div class="es-line"></div>
+      <span class="es-label">Tu búsqueda</span>
+    </div>
+    <h2 class="ph2">Preferencias activas</h2>
+    <div class="pref-grid" id="prefs"></div>
+  </div>
+
+  <!-- Propuestas -->
+  <div class="psec">
+    <div class="editorial-sep">
+      <span class="es-num">03</span>
+      <div class="es-line"></div>
+      <span class="es-label">Matching</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px">
+      <h2 class="ph2" style="margin:0">Propuestas para ti</h2>
+      <select class="sort-sel" id="sortBy" onchange="render()">
+        <option value="match">Mejor coincidencia</option>
+        <option value="price">Menor precio</option>
+        <option value="avail">Disponible antes</option>
+      </select>
+    </div>
+    <div class="prop-grid" id="rooms"></div>
+  </div>
+
+  <!-- Visitas -->
+  <div class="psec">
+    <div class="editorial-sep">
+      <span class="es-num">04</span>
+      <div class="es-line"></div>
+      <span class="es-label">Agenda</span>
+    </div>
+    <h2 class="ph2">Mis visitas</h2>
+    <div class="g2" id="visits"></div>
+  </div>
+
+  <div class="note" style="margin-top:44px">ROOMSEDITION no te cobra comisión de apertura. El contrato lo firmas directamente con el propietario. El contacto se desbloquea solo cuando ambos confirmáis la visita.</div>
+</div>
+
+<!-- Modal preferencias -->
+<div class="modal" id="prefModal"><div class="mbox">
+  <div class="mhd"><h2>Mi búsqueda</h2><button class="btn xs lgt" onclick="HABINZA.$('prefModal').classList.remove('open')">✕</button></div>
+  <form id="prefForm" class="form-grid" style="margin-top:12px">
+    <div class="f"><label>Ciudad</label><input name="city" placeholder="Madrid"></div>
+    <div class="f"><label>Zonas</label><input name="zones" placeholder="Chamberí, Centro…"></div>
+    <div class="f"><label>Presupuesto mín. (€)</label><input name="budgetMin" type="number" min="0"></div>
+    <div class="f"><label>Presupuesto máx. (€)</label><input name="budgetMax" type="number" min="0"></div>
+    <div class="f"><label>Fecha de entrada</label><input name="date" type="date"></div>
+    <div class="f"><label>Duración</label><select name="duration"><option>1-3 meses</option><option>3-6 meses</option><option>6-12 meses</option><option>Más de 12 meses</option></select></div>
+    <div class="f"><label>Personas</label><input name="occupants" type="number" min="1" max="4" value="1"></div>
+    <div class="f"><label>Tipo preferido</label><select name="type"><option value="">Indiferente</option><option>Individual</option><option>Doble</option><option>Suite</option><option>Estudio</option></select></div>
+    <div class="f full"><label>Preferencias</label>
+      <div class="fo" id="prefFeats">
+        <label><input type="checkbox" value="Amueblada"> Amueblada</label>
+        <label><input type="checkbox" value="Wifi"> Wifi</label>
+        <label><input type="checkbox" value="Baño privado"> Baño privado</label>
+        <label><input type="checkbox" value="Ventana exterior"> Ventana exterior</label>
+        <label><input type="checkbox" value="Aire acondicionado"> A/C</label>
+      </div>
+    </div>
+    <div class="f full"><button class="btn gold" type="submit" style="width:100%;font-size:15px;padding:15px">Guardar preferencias</button></div>
+  </form>
+</div></div>
+
+<script src="assets/js/habinza.js"></script>
+<script>
+const $ = id => document.getElementById(id), esc = HABINZA.esc, euro = HABINZA.euro, db = HABINZA.db;
+const me = HABINZA.require('seeker');
+if (me) $('whoami').textContent = me.name;
+
+function mySeeker(){ return db.seekers.find(s => s.userId === me.id); }
+
+function render(){
+  const s = mySeeker();
+  $('prefs').innerHTML = s ? `
+    <div class="pref-card"><div class="pl">Dónde</div><div class="pv">${esc(s.zones || s.zone || 'Sin definir')}</div></div>
+    <div class="pref-card"><div class="pl">Presupuesto</div><div class="pv">${euro(s.budgetMax || s.budget || 0)} <small>/mes máx</small></div></div>
+    <div class="pref-card"><div class="pl">Entrada</div><div class="pv">${HABINZA.fmtDate(s.date)} <small>· ${esc(s.duration || '')}</small></div></div>`
+    : '<div class="card muted" style="grid-column:1/-1">Define tu búsqueda con el botón «Editar preferencias».</div>';
+
+  const avail = db.rooms.filter(r => HABINZA.roomVisibleToSeekers(r));
+  const sort = $('sortBy').value;
+  const scored = avail.map(r => ({ r, m: s ? HABINZA.match(s, r) : null }));
+  if (sort === 'price') scored.sort((a, b) => a.r.rent - b.r.rent);
+  else if (sort === 'avail') scored.sort((a, b) => (a.r.availableFrom || '').localeCompare(b.r.availableFrom || ''));
+  else scored.sort((a, b) => ((b.m && b.m.pct) || 0) - ((a.m && a.m.pct) || 0));
+
+  $('rooms').innerHTML = scored.map(({ r, m }) => {
+    const unlocked = s && HABINZA.contactUnlocked(r.id, s.id);
+    const badge = m && m.pct >= 50 ? `<span class="match-badge">${m.pct}% encaje</span>` : '';
+    return `<div class="prop-card" ${unlocked ? '' : `onclick="requestVisit('${r.id}')"`}>
+      <div class="pc-photo" style="height:220px;background:var(--ink-3)">
+        ${(r.photos && r.photos[0]) ? `<img src="${esc(r.photos[0])}" alt="Habitación en ${esc(r.zone)}" loading="lazy">` : ''}
+        <span class="pc-tag">📍 ${esc(r.zone)}${r.city ? ', ' + esc(r.city) : ''}</span>
+        <span class="badge ok" style="position:absolute;top:52px;left:14px;z-index:3">✓ Verificada</span>
+        ${badge}
+      </div>
+      <div class="pc-body">
+        <div class="pc-city">Disponible ${HABINZA.fmtDate(r.availableFrom)}</div>
+        <div class="pc-name">${esc(r.type)} · ${esc(r.zone)}</div>
+        <div class="pc-details">${(r.features || []).slice(0, 3).map(f => `<span>${esc(f)}</span>`).join('')}</div>
+        ${m && m.why && m.why.length ? `<p class="match-note">✓ ${esc(m.why.slice(0, 2).join(' · '))}</p>` : ''}
+        <div class="pc-footer">
+          <div class="pc-price">${euro(r.rent)}<small> /mes</small></div>
+          ${unlocked ? '<span class="badge ok">Contacto desbloqueado</span>' : '<div class="pc-cta">→</div>'}
+        </div>
+      </div>
+    </div>`;
+  }).join('') || '<div class="card muted" style="grid-column:1/-1">En cuanto ROOMSEDITION verifique una habitación que encaje contigo, aparecerá aquí.</div>';
+
+  const vis = db.visits.filter(v => v.seekerId === (s && s.id));
+  $('visits').innerHTML = vis.map(v => {
+    const room = db.rooms.find(r => r.id === v.roomId);
+    const both = v.confirmed && v.ownerConfirmed;
+    return `<div class="pcard">
+      ${both ? '<span class="badge ok">✓ Visita confirmada</span>' : '<span class="badge pend">Pendiente de confirmar</span>'}
+      <div class="vdate" style="margin:14px 0 2px">${esc(v.date)} · ${esc(v.time)}</div>
+      <p class="pc-meta">${esc(room ? room.zone + ' · ' + room.type : 'Habitación')}</p>
+      ${!v.confirmed ? `<button class="btn sage xs" onclick="confirmVisit('${v.id}')">Confirmar asistencia</button>` : ''}
+    </div>`;
+  }).join('') || '<div class="card muted">Sin visitas concertadas aún.</div>';
+}
+
+$('prefForm').onsubmit = e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const feats = [...$('prefFeats').querySelectorAll('input:checked')].map(i => i.value);
+  let s = mySeeker();
+  if (!s) { s = { id: HABINZA.uid(), userId: me.id, name: me.name, status: 'Nuevo contacto', source: 'Web', tags: [] }; db.seekers.push(s); }
+  Object.assign(s, { city: d.city, zones: d.zones, zone: d.zones, budgetMin: +d.budgetMin || 0, budgetMax: +d.budgetMax || 0, budget: +d.budgetMax || 0, date: d.date, duration: d.duration, occupants: +d.occupants || 1, prefs: { type: d.type, features: feats }, convivencia: {} });
+  HABINZA.save(); HABINZA.$('prefModal').classList.remove('open'); render();
+  HABINZA.toast('Búsqueda actualizada.');
+};
+
+function requestVisit(roomId){
+  const s = mySeeker();
+  if (!s) return HABINZA.toast('Ajusta primero tu búsqueda.');
+  if (!confirm('¿Solicitar visita a esta habitación? Se registrará tu interés y el propietario propondrá fecha.')) return;
+  HABINZA.recordPresentation(roomId, s.id);
+  HABINZA.consumeViewCredit(roomId);
+  s.status = 'Candidato interesado';
+  db.visits.push({ id: HABINZA.uid(), seekerId: s.id, roomId, date: HABINZA.todayISO(), time: 'a convenir', note: 'Interés del candidato', confirmed: false, ownerConfirmed: false, by: 'seeker' });
+  HABINZA.save(); render();
+  HABINZA.toast('¡Listo! El propietario te propondrá fecha de visita.');
+}
+function confirmVisit(vid){
+  const v = db.visits.find(x => x.id === vid);
+  if (!v) return;
+  if (!confirm('Confirma que asistirás a la visita. Al confirmar ambas partes, se desbloquea el contacto.')) return;
+  v.confirmed = true; HABINZA.save(); render();
+  HABINZA.toast(v.ownerConfirmed ? '¡Visita confirmada! Contacto desbloqueado.' : 'Confirmado. Esperando al propietario.');
+}
+if (me) render();
+</script>
+</body>
+</html>
