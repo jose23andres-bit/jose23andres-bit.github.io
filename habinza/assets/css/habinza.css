@@ -1,7 +1,9 @@
 /* ═══════════════════════════════════════════════════════════
-   ROOMSEDITION · Sistema de Diseño v7
-   Inspiración: Compass · Sotheby's · Aurelle Estates · HavenPoint
-   Cinematográfico · Editorial · Sin artificios de IA
+   ROOMSEDITION · Sistema de Diseño v8
+   Referencias: JamesEdition · Spain Sotheby's Realty · BARNES
+   Lujo editorial internacional: blanco/crema, serif Cormorant,
+   acentos dorados suaves, verde sage. Sin relleno, sin iconos
+   decorativos: cada palabra y cada elemento cuentan.
    ═══════════════════════════════════════════════════════════ */
 
 /* ── 1. TOKENS ─────────────────────────────────────────────── */
@@ -225,14 +227,14 @@ h1,h2,h3,h4,h5{
 }
 .search-pill .sp-field select option{background:var(--white)}
 .search-pill .sp-btn{
-  background:var(--ink);color:var(--cream);
+  background:var(--sage);color:var(--cream);
   border:0;margin:7px;border-radius:50px;
   padding:0 28px;font:600 13.5px/1 "Inter",sans-serif;
   display:flex;align-items:center;gap:9px;
   white-space:nowrap;flex-shrink:0;cursor:pointer;
   transition:background .15s,transform .15s;
 }
-.search-pill .sp-btn:hover{background:var(--sage);transform:scale(1.02)}
+.search-pill .sp-btn:hover{background:var(--sage-2);transform:scale(1.02)}
 
 /* ── 8. SECCIONES ───────────────────────────────────────────── */
 .wrap{max-width:1240px;margin:0 auto;padding:0 36px}
@@ -593,7 +595,7 @@ footer.pub .fc{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:40px;mar
 footer.pub h4{font:600 10px/1 "Inter",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
 footer.pub a{display:block;color:rgba(250,248,243,.4);text-decoration:none;font-size:14px;margin-bottom:10px;transition:color .15s}
 footer.pub a:hover{color:var(--cream)}
-footer.pub .fb{border-top:1px solid rgba(255,255,255,.07);padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:13px}
+footer.pub .fb{border-top:1px solid rgba(191,160,106,.28);padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:13px;color:rgba(250,248,243,.38)}
 
 /* ── 24. RESPONSIVE ─────────────────────────────────────────── */
 @media(max-width:1100px){
@@ -841,3 +843,68 @@ img[loading="lazy"] { transition: opacity .4s; }
 
 /* ROOMSEDITION — final unified brand system */
 .brand,.brand-ev{display:inline-flex;align-items:center;gap:12px}.brand img,.brand-ev img{width:38px;height:38px;object-fit:contain;flex:0 0 38px}.brand .logotype,.brand-ev .logotype{display:flex;flex-direction:column;gap:4px}.brand .logotype>span:first-child,.brand-ev .brand-name{font-family:'Cormorant Garamond',Georgia,serif!important;font-size:23px!important;font-weight:500!important;letter-spacing:.12em!important;color:#191916!important;line-height:1!important}.brand .logotype .sub,.brand-ev .brand-sub{font-size:8px!important;letter-spacing:.24em!important;text-transform:uppercase!important;color:#a88b58!important}.brand .sep,.brand-ev .brand-sep{background:#a88b58!important}
+
+/* ═══════════════════════════════════════════════════════════
+   26. V8 — REDISEÑO INTERNACIONAL (JamesEdition + Sotheby's + BARNES)
+   Solo adiciones: ningún selector previo se elimina porque las
+   páginas internas (buscar, propietarios, portales, CRM, legal)
+   y el espejo nexo/habitaciones/ dependen del sistema compartido.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Stats de autoridad (línea blanca estilo JamesEdition) ── */
+.auth-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white)}
+.auth-stat{padding:28px;text-align:center;border-right:1px solid var(--line)}
+.auth-stat:last-child{border-right:0}
+.auth-stat .asn{font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:600;color:var(--sage);display:block;line-height:1}
+.auth-stat .asl{font-size:10.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:6px;display:block}
+
+/* ── Cards minimalistas estilo JamesEdition ── */
+.je-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.je-grid>*{min-width:0}
+.je-card{cursor:pointer;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.je-card:hover{transform:translateY(-4px)}
+.je-card .jc-photo{border-radius:12px;overflow:hidden;height:240px;background:var(--ink-3);margin-bottom:14px;position:relative}
+.je-card .jc-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.16,1,.3,1);display:block}
+.je-card:hover .jc-photo img{transform:scale(1.06)}
+.je-card .jc-city{font:600 10px/1 "Inter",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.je-card .jc-name{font-family:"Cormorant Garamond",serif;font-size:17px;font-weight:600;color:var(--ink);margin-bottom:6px;line-height:1.3}
+.je-card .jc-price{font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600;color:var(--sage)}
+.je-card .jc-price small{font-family:"Inter",sans-serif;font-size:12px;color:var(--muted);font-weight:400}
+
+/* ── En números (fondo sage, estilo BARNES) ── */
+.sage-stats{background:var(--sage-2);padding:60px 36px}
+.sage-stats .ss-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-width:1240px;margin:0 auto}
+.sage-stats .ss-grid>*{min-width:0}
+.sage-stat{text-align:center;padding:20px;border-right:1px solid rgba(250,248,243,.12)}
+.sage-stat:last-child{border-right:0}
+.sage-stat .sn{font-family:"Cormorant Garamond",serif;font-size:52px;font-weight:600;color:var(--gold-l);line-height:1}
+.sage-stat .sl{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(250,248,243,.45);margin-top:8px}
+
+/* ── Artículos editoriales (grid de noticias estilo BARNES) ── */
+.article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.article-grid>*{min-width:0}
+.art-card{cursor:pointer;text-decoration:none;display:block}
+.art-card .ac-photo{height:220px;border-radius:12px;overflow:hidden;margin-bottom:16px;background:var(--ink-3)}
+.art-card .ac-photo img{width:100%;height:100%;object-fit:cover;transition:transform .4s cubic-bezier(.16,1,.3,1);display:block}
+.art-card:hover .ac-photo img{transform:scale(1.05)}
+.art-card .ac-date{font:600 10px/1 "Inter",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.art-card .ac-title{font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600;color:var(--ink);line-height:1.3;margin-bottom:12px}
+.art-card .ac-cta{font:600 13px/1 "Inter",sans-serif;color:var(--sage);display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--gold);padding-bottom:3px;width:fit-content;transition:gap .2s}
+.art-card:hover .ac-cta{gap:10px}
+
+/* ── Responsive de las nuevas secciones ── */
+@media(max-width:1060px){
+  .je-grid,.auth-stats{grid-template-columns:repeat(2,1fr)}
+  .article-grid{grid-template-columns:1fr 1fr}
+  .sage-stats .ss-grid{grid-template-columns:repeat(2,1fr)}
+  .auth-stat:nth-child(2){border-right:0}
+  .auth-stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .sage-stat:nth-child(2){border-right:0}
+}
+@media(max-width:640px){
+  .je-grid,.article-grid,.auth-stats{grid-template-columns:1fr}
+  .sage-stats .ss-grid{grid-template-columns:1fr 1fr}
+  .auth-stat{border-right:0;border-bottom:1px solid var(--line)}
+  .auth-stat:last-child{border-bottom:0}
+  .sage-stat:nth-child(2){border-right:0}
+}

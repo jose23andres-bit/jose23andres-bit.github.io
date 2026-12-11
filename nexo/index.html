@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#f7f4ee">
 <title>ROOMSEDITION — Luxury Living Spaces</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#191916;--muted:#77736a;--paper:#f7f4ee;--white:#fffefa;--gold:#a88b58;--line:#ded8cd;--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}.topline{height:3px;background:linear-gradient(90deg,#80633b,#d5bd8d,#80633b)}
 header{height:94px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,5vw,76px);border-bottom:1px solid rgba(30,28,24,.1);background:rgba(247,244,238,.94);position:relative;z-index:5}
 .navlinks{display:flex;gap:30px;align-items:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#514e47}.navlinks a:hover{color:var(--gold)}
-.brand{display:flex;align-items:center;gap:13px}.brand img{width:48px;height:48px}.brand-copy{display:flex;flex-direction:column;gap:4px}.brand-name{font:600 25px/1 var(--serif);letter-spacing:.12em}.brand-tag{font-size:8px;letter-spacing:.25em;color:var(--gold);text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:13px}.brand img{width:48px;height:48px}.brand-copy{display:flex;flex-direction:column;gap:4px}.brand-name{font:600 32px/1 var(--serif);letter-spacing:.12em}.brand-name .brand-dot{color:var(--gold);margin-left:4px}.brand-tag{font-family:'Inter',sans-serif;font-size:9px;font-weight:500;letter-spacing:.28em;color:var(--gold);text-transform:uppercase}.brand-tag .tsep{color:var(--gold);margin:0 6px}
 .contact{font-size:10px;letter-spacing:.15em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding:10px 0}
 .intro{text-align:center;padding:56px 20px 34px}.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}h1{font:500 clamp(42px,6vw,76px)/.95 var(--serif);letter-spacing:-.025em;margin:16px 0 14px}.intro p{font-size:13px;line-height:1.7;color:var(--muted);max-width:560px;margin:0 auto}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 clamp(18px,4vw,64px) 48px;max-width:1600px;margin:auto}
@@ -23,14 +23,14 @@ header{height:94px;display:flex;align-items:center;justify-content:space-between
 .choice-content{padding:clamp(28px,4vw,58px);width:100%}.number{font:italic 20px var(--serif);color:#e0c99d}.category{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#e4d4b5;margin:15px 0}
 .choice h2{font:500 clamp(42px,4.7vw,68px)/.9 var(--serif);margin:0 0 14px}.choice p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.78);max-width:410px;margin:0 0 25px}
 .cta{display:inline-flex;align-items:center;gap:28px;border:1px solid rgba(224,201,157,.85);padding:15px 19px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;transition:.25s}.cta span{font-size:18px;line-height:10px}.choice:hover .cta{background:#e2d1ae;color:#191916}
-footer{padding:28px 5vw 36px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:#77736a;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
-@media(max-width:760px){header{height:78px;padding:0 18px}.navlinks{display:none}.brand img{width:40px;height:40px}.brand-name{font-size:22px}.intro{padding:44px 20px 28px}.choices{grid-template-columns:1fr;gap:12px;padding:0 12px 30px}.choice{min-height:500px}.choice-content{padding:28px}.choice h2{font-size:50px}footer{gap:12px;flex-direction:column;text-align:center}}
+footer{font-family:'Inter',sans-serif;padding:28px 5vw 36px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:#77736a;font-size:9px;letter-spacing:.16em;text-transform:uppercase}footer .fsep{color:var(--gold);margin:0 6px}
+@media(max-width:760px){header{height:78px;padding:0 18px}.navlinks{display:none}.brand img{width:40px;height:40px}.brand-name{font-size:26px}.intro{padding:44px 20px 28px}.choices{grid-template-columns:1fr;gap:12px;padding:0 12px 30px}.choice{min-height:500px}.choice-content{padding:28px}.choice h2{font-size:50px}footer{gap:12px;flex-direction:column;text-align:center}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body><div class="topline"></div>
 <header>
-<a class="brand" href="./" aria-label="ROOMSEDITION inicio"><img src="roomsedition-mark.svg" alt=""><span class="brand-copy"><span class="brand-name">ROOMSEDITION</span><span class="brand-tag">Luxury living spaces</span></span></a>
+<a class="brand" href="./" aria-label="ROOMSEDITION inicio"><img src="roomsedition-mark.svg" alt=""><span class="brand-copy"><span class="brand-name">ROOMSEDITION<span class="brand-dot" aria-hidden="true">·</span></span><span class="brand-tag">Habitaciones<span class="tsep">·</span>Espacios<span class="tsep">·</span>España</span></span></a>
 <nav class="navlinks"><a href="habitaciones/buscar.html">Habitaciones</a><a href="espacios/espacios.html">Espacios</a><a href="#seleccion">Descubrir</a></nav>
 <a class="contact" href="mailto:hola@roomsedition.com">Contacto</a>
 </header>
@@ -43,5 +43,5 @@ footer{padding:28px 5vw 36px;border-top:1px solid var(--line);display:flex;justi
 <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1800&q=88" alt="Espacio arquitectónico preparado para un evento elegante">
 <div class="choice-content"><span class="number">02 / COLLECTION</span><div class="category">ROOMSEDITION · ESPACIOS</div><h2>Espacios<br>que dejan huella.</h2><p>Salas, fincas, rooftops y lugares singulares para celebrar, reunir o crear experiencias. El escenario adecuado empieza aquí.</p><span class="cta">Descubrir espacios <span>↗</span></span></div></a>
 </main>
-<footer><span>© 2026 ROOMSEDITION</span><span>Habitaciones · Espacios · Experiencias</span><span>España</span></footer>
+<footer><span>© 2026 ROOMSEDITION</span><span>Habitaciones<span class="fsep">·</span>Espacios<span class="fsep">·</span>España</span></footer>
 </body></html>

@@ -3,124 +3,235 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ROOMSEDITION — Alquiler de habitaciones en España. Anuncios verificados en Madrid, Barcelona, Valencia, Sevilla y más. El proceso humano que faltaba en el mercado.">
-<title>ROOMSEDITION — Habitaciones en alquiler en España</title>
+<meta name="description" content="ROOMSEDITION — Habitaciones verificadas en alquiler en España. Proceso impecable: verificación, matching, visitas coordinadas. 0€ comisión para candidatos.">
+<title>ROOMSEDITION — Habitaciones verificadas en España</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/habinza.css">
 <style>
-/* ── Categorías ── */
-.cats{display:flex;gap:8px;flex-wrap:wrap}
-.cat{
-  padding:9px 18px;border-radius:30px;
-  font:500 13px/1 "Inter",sans-serif;text-decoration:none;
-  border:1px solid var(--line);color:var(--muted);background:var(--white);
-  transition:all .2s;white-space:nowrap;
-}
-.cat:hover,.cat.on{
-  background:var(--sage);border-color:var(--sage);color:var(--white);
-}
-/* ── Stats barra ── */
-.stats-row{
-  display:flex;border-top:1px solid var(--line);
+/* ═════════════════════════════════════════════════
+   INDEX v8 — estilos solo de esta página.
+   Sistema compartido: assets/css/habinza.css
+   Referencias: JamesEdition · Sotheby's · BARNES
+   ═════════════════════════════════════════════════ */
+
+/* ── HERO v8: 90vh, overlay verde oscuro desde la izquierda ── */
+.hero-v8{
+  min-height:90vh;
+  display:grid;
+  align-items:center;
+  position:relative;
   overflow:hidden;
+  background:var(--ink);
+  padding-top:72px; /* hueco del nav sticky */
 }
-.stat-box{
-  flex:1;padding:32px 28px;border-right:1px solid var(--line);
-  display:flex;flex-direction:column;gap:6px;
+.hero-v8 .bg-layer{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1920&q=85') center/cover no-repeat;
+  transform:scale(1.04);
+  transition:transform 8s ease-out;
 }
-.stat-box:last-child{border-right:0}
-.stat-box .sn{
+.hero-v8.loaded .bg-layer{transform:scale(1)}
+.hero-v8 .tint{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    to right,
+    rgba(20,34,26,.93) 0%,
+    rgba(20,34,26,.72) 46%,
+    rgba(12,15,10,.38) 100%
+  );
+}
+.hero-v8 .content{
+  position:relative;
+  width:100%;max-width:1240px;
+  margin:0 auto;padding:64px 36px 72px;
+}
+/* H1 muy grande, cuatro renglones escalonados */
+.hero-v8 h1{
+  font-size:clamp(56px,9vw,104px);
+  font-weight:600;color:var(--white);
+  line-height:.98;letter-spacing:-.035em;
+  max-width:900px;
+}
+.hero-v8 h1 .hl{
+  display:block;
+  opacity:0;transform:translateY(26px);
+  animation:hline .9s var(--ease) forwards;
+}
+.hero-v8 h1 .hl:nth-child(2){animation-delay:.14s}
+.hero-v8 h1 .hl:nth-child(3){animation-delay:.28s}
+.hero-v8 h1 .hl:nth-child(4){animation-delay:.42s}
+.hero-v8 h1 .hl em{font-style:italic;color:var(--gold-l)}
+@keyframes hline{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hero-v8 h1 .hl{animation:none;opacity:1;transform:none}}
+.hero-v8 .hero-sub{
+  font-size:17px;color:rgba(255,255,255,.62);
+  max-width:420px;margin:26px 0 34px;line-height:1.6;
+}
+.hero-v8 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
+.hero-v8 .hero-ctas .btn{font-size:15px;padding:15px 30px}
+/* Línea de stats bajo el buscador */
+.hero-line{
+  display:flex;flex-wrap:wrap;gap:6px 14px;
+  font-size:12.5px;font-weight:500;letter-spacing:.04em;
+  color:rgba(255,255,255,.6);
+  margin-top:22px;
+}
+.hero-line .dsep{color:var(--gold-l);opacity:.8}
+/* Buscador contenido, no full-width */
+.search-wrap{max-width:760px}
+
+/* ── Sección "El arte de alquilar" (BARNES Art de Vivre) ── */
+.arte{
+  background:var(--cream);
+  padding:104px 36px;text-align:center;
+}
+.arte .inner{max-width:760px;margin:0 auto}
+.arte h2{
+  font-size:clamp(34px,5vw,48px);
+  font-style:italic;font-weight:600;
+  letter-spacing:-.02em;color:var(--ink);
+  margin-bottom:26px;
+}
+.arte p{
+  font-size:17.5px;line-height:1.75;color:var(--muted);
+}
+.arte .firma{
+  font:600 11px/1 "Inter",sans-serif;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-top:30px;
+}
+
+/* ── CTA final con fotografía y overlay oscuro ── */
+.cta-final{
+  position:relative;overflow:hidden;
+  padding:132px 36px;text-align:center;
+  background:var(--ink);
+}
+.cta-final .bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1540518614846-7eded433c457?w=1600&q=80') center/cover no-repeat;
+  opacity:.55;
+}
+.cta-final .ov{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(12,15,10,.78),rgba(12,15,10,.66));
+}
+.cta-final .inner{
+  position:relative;max-width:820px;margin:0 auto;
+}
+.cta-final h2{
+  font-size:clamp(30px,4.6vw,54px);font-weight:600;
+  line-height:1.12;letter-spacing:-.03em;color:var(--white);
+  margin-bottom:34px;
+}
+.cta-final h2 em{font-style:italic;color:var(--gold-l)}
+.cta-final .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-final .cta-row .btn{font-size:15px;padding:15px 30px}
+
+/* ── Split ciudades: links tipográficos elegantes ── */
+.city-links{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px 36px;
+  margin:34px 0 38px;padding:0;border:0;
+}
+.city-links a{
+  display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+  padding:16px 4px;text-decoration:none;
+  border-bottom:1px solid var(--line);
+  transition:border-color .2s;
+}
+.city-links a:hover{border-color:var(--gold)}
+.city-links .cl-city{
   font-family:"Cormorant Garamond",serif;
-  font-size:40px;font-weight:600;color:var(--sage);line-height:1;
+  font-size:24px;font-weight:600;color:var(--sage);
+  letter-spacing:-.01em;
 }
-.stat-box .sl{font-size:13px;color:var(--muted);line-height:1.4}
-/* ── Manifesto ticker ── */
-.ticker{
-  display:flex;gap:48px;white-space:nowrap;
-  animation:tick 24s linear infinite;
+.city-links a:hover .cl-city{color:var(--ink)}
+.city-links .cl-zone{font-size:12px;color:var(--muted);text-align:right}
+.cta-sage{
+  font:600 14px/1 "Inter",sans-serif;color:var(--sage);
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  border-bottom:1px solid var(--gold);padding-bottom:4px;
 }
-.ticker-wrap{overflow:hidden;padding:16px 0;background:var(--ink)}
-@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.ticker-item{
-  font-family:"Cormorant Garamond",serif;
-  font-size:17px;font-style:italic;
-  color:rgba(250,248,243,.35);
-  display:flex;align-items:center;gap:48px;
-}
-.ticker-item::after{content:"·";color:var(--gold);margin-left:0}
-/* ── Why items ── */
-.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.why-item{padding:28px;border:1px solid var(--line);border-radius:var(--rl);background:var(--white);transition:box-shadow .2s,transform .2s}
-.why-item:hover{transform:translateY(-3px);box-shadow:var(--shm)}
-.why-item .wi-num{font-family:"Cormorant Garamond",serif;font-size:48px;font-weight:600;color:var(--gold-xs);line-height:1;margin-bottom:14px;display:block}
-.why-item h4{font-size:18px;color:var(--sage);margin-bottom:8px}
-.why-item p{font-size:14px;color:var(--muted);line-height:1.6;margin:0}
-/* ── Scroll hero fix ── */
-.hero-spacer{height:72px;background:var(--cream)}
-/* ── Buscador dentro del hero ── */
-.search-wrap{max-width:900px}
-@media(max-width:900px){
-  .stats-row{flex-wrap:wrap}
-  .stat-box{flex:1 1 calc(50% - 1px);border-bottom:1px solid var(--line)}
-  .why-grid{grid-template-columns:1fr}
-  .ticker{animation-duration:12s}
-}
+.cta-sage:hover{color:var(--ink)}
+/* Foto del split con dos stats flotantes */
+.ss-photo .stat-float{border-radius:14px}
+.ss-photo .sf2{top:28px;right:28px;left:auto}
+
+/* Título del split un punto más grande que el estándar */
+.split-v8 .ss-text h2{font-size:clamp(32px,4.8vw,44px)}
+.split-v8 .ss-text p{font-size:16px;color:var(--muted);line-height:1.7;max-width:440px}
+
 @media(max-width:640px){
-  .stats-row{flex-direction:column}
-  .stat-box{border-right:0}
+  .hero-v8{padding-top:62px}
+  .hero-v8 .content{padding:44px 20px 60px}
+  .hero-v8 h1{font-size:clamp(40px,11vw,60px)}
+  .hero-v8 .hero-ctas .btn{width:100%;justify-content:center}
+  .hero-line{font-size:11px}
+  .arte{padding:64px 20px}
+  .cta-final{padding:84px 20px}
+  .city-links{grid-template-columns:1fr}
+  .city-links .cl-zone{display:none}
+  /* Nav 390px: solo marca + CTA principal */
+  .nav .ni{padding:0 16px;height:62px;gap:10px}
+  .brand .logotype .sub{display:none}
+  .brand .logotype .sep{display:none}
+  .nr .btn.out{display:none}
+  .nr .btn.sm{padding:9px 14px;font-size:12px}
 }
 </style>
 </head>
 <body>
 
-<!-- ── NAV ── -->
-<header class="nav" id="mainNav">
+<!-- ── NAV (Sotheby's + JamesEdition: logo · links · acciones) ── -->
+<header class="nav solid" id="mainNav">
   <div class="ni">
-    <a class="brand" href="index.html">
-      <img src="../nexo/roomsedition-mark.svg" alt="" style="width:38px;height:38px;display:block"><div class="logotype"><span style="font-family:'Cormorant Garamond',serif;font-size:23px;letter-spacing:.12em;color:#191916">ROOMSEDITION</span><span class="sep"></span><span class="sub">HABITACIONES</span></div>
+    <a class="brand" href="index.html" aria-label="ROOMSEDITION HABITACIONES">
+      <img src="../nexo/roomsedition-mark.svg" alt="" style="width:38px;height:38px;display:block"><div class="logotype"><span style="font-family:'Cormorant Garamond',serif;letter-spacing:.12em">ROOMSEDITION</span><span class="sep"></span><span class="sub">HABITACIONES</span></div>
     </a>
     <nav>
-      <a href="index.html">Inicio</a>
       <a href="buscar.html">Buscar</a>
       <a href="propietarios.html">Propietarios</a>
-      <a href="#proceso">Cómo funciona</a>
+      <a href="#como-funciona">Cómo funciona</a>
     </nav>
     <div class="nr">
-      <a href="entrar.html" class="btn lgt sm">Entrar</a>
-      <a href="propietarios.html" class="btn gold sm">Publicar habitación</a>
+      <a href="entrar.html" class="btn out sm">Acceder</a>
+      <a href="propietarios.html" class="btn gold sm">Publicar</a>
     </div>
   </div>
 </header>
 
-<!-- ── HERO CINEMATOGRÁFICO ── -->
-<section class="hero-cinema" id="hero">
+<!-- ── HERO (JamesEdition + Sotheby's) ── -->
+<section class="hero-v8 hero-cinema" id="hero">
   <div class="bg-layer"></div>
   <div class="tint"></div>
   <div class="content">
-    <span class="label">Madrid · Barcelona · Valencia · Toda España</span>
-    <h1>Tu próxima<br>habitación<br>te <i>espera.</i></h1>
-    <p class="hero-sub">Habitaciones verificadas, propietarios reales y un proceso que no te hará perder el tiempo. Encontrar tu sitio no tiene por qué ser complicado.</p>
+    <h1>
+      <span class="hl">Habitaciones</span>
+      <span class="hl"><em>verificadas.</em></span>
+      <span class="hl">Proceso</span>
+      <span class="hl"><em>impecable.</em></span>
+    </h1>
+    <p class="hero-sub">Sin sorpresas. Sin complicaciones. Solo el lugar correcto.</p>
     <div class="hero-ctas">
-      <a href="buscar.html" class="btn gold">Buscar habitación</a>
+      <a href="buscar.html" class="btn gold">Busco habitación →</a>
       <a href="propietarios.html" class="btn ghost">Tengo una habitación</a>
     </div>
-    <!-- BUSCADOR -->
+    <!-- BUSCADOR: 3 campos + acción -->
     <div class="search-wrap">
       <div class="search-pill">
         <div class="sp-field">
-          <div class="sp-label">¿Dónde?</div>
-          <input id="sCity" type="text" placeholder="Ciudad o barrio">
+          <div class="sp-label">Ciudad</div>
+          <input id="sCity" type="text" placeholder="Madrid, Barcelona…">
         </div>
         <div class="sp-field">
           <div class="sp-label">Tipo</div>
           <select id="sType">
-            <option value="">Individual / Doble / Estudio</option>
+            <option value="">Cualquiera</option>
             <option>Individual</option>
             <option>Doble</option>
             <option>Estudio</option>
-            <option>Piso compartido</option>
           </select>
         </div>
         <div class="sp-field">
@@ -133,50 +244,36 @@
         </button>
       </div>
     </div>
-    <div class="scroll-hint">
-      <span>Explorar</span>
-      <div class="line"></div>
+    <!-- Línea de autoridad bajo el buscador -->
+    <div class="hero-line">
+      <span>650€ precio medio Madrid</span><span class="dsep">·</span>
+      <span>0€ comisión para candidatos</span><span class="dsep">·</span>
+      <span>100% anuncios verificados</span>
     </div>
   </div>
 </section>
-<div class="hero-spacer"></div>
 
-<!-- ── TICKER ── -->
-<div class="ticker-wrap" aria-hidden="true">
-  <div class="ticker">
-    <span class="ticker-item">Habitaciones verificadas</span>
-    <span class="ticker-item">Propietarios reales</span>
-    <span class="ticker-item">Visitas coordinadas</span>
-    <span class="ticker-item">Proceso transparente</span>
-    <span class="ticker-item">0€ para quien busca</span>
-    <span class="ticker-item">Madrid · Barcelona · Valencia</span>
-    <span class="ticker-item">Habitaciones verificadas</span>
-    <span class="ticker-item">Propietarios reales</span>
-    <span class="ticker-item">Visitas coordinadas</span>
-    <span class="ticker-item">Proceso transparente</span>
-    <span class="ticker-item">0€ para quien busca</span>
-    <span class="ticker-item">Madrid · Barcelona · Valencia</span>
+<!-- ── LÍNEA DE AUTORIDAD (JamesEdition) ── -->
+<div class="auth-stats" id="statsRow">
+  <div class="auth-stat anim">
+    <span class="asn" data-count="200" data-prefix="+" data-suffix="">+200</span>
+    <span class="asl">Propietarios</span>
+  </div>
+  <div class="auth-stat anim">
+    <span class="asn" data-count="12" data-suffix="">12</span>
+    <span class="asl">Ciudades</span>
+  </div>
+  <div class="auth-stat anim">
+    <span class="asn" data-count="600" data-suffix="">600</span>
+    <span class="asl">Visitas coordinadas</span>
+  </div>
+  <div class="auth-stat anim">
+    <span class="asn" data-count="100" data-suffix="%">100%</span>
+    <span class="asl">Verificados</span>
   </div>
 </div>
 
-<!-- ── CATEGORÍAS ── -->
-<section class="section-sm" style="background:var(--white);border-bottom:1px solid var(--line)">
-  <div class="wrap">
-    <div class="cats">
-      <a class="cat on" href="buscar.html">Todas</a>
-      <a class="cat" href="buscar.html?tipo=Individual">Individual</a>
-      <a class="cat" href="buscar.html?tipo=Doble">Doble</a>
-      <a class="cat" href="buscar.html?tipo=Estudio">Estudio</a>
-      <a class="cat" href="buscar.html?gastos=1">Gastos incluidos</a>
-      <a class="cat" href="buscar.html?bano=1">Baño privado</a>
-      <a class="cat" href="buscar.html?parejas=1">Para parejas</a>
-      <a class="cat" href="buscar.html?estudiantes=1">Para estudiantes</a>
-      <a class="cat" href="buscar.html?profesionales=1">Para profesionales</a>
-    </div>
-  </div>
-</section>
-
-<!-- ── HABITACIONES ── -->
+<!-- ── HABITACIONES SELECCIONADAS (cards JamesEdition) ── -->
 <section class="section" style="background:var(--paper)">
   <div class="wrap">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:44px">
@@ -188,214 +285,129 @@
         </div>
         <h2 class="section-h">Habitaciones <i>seleccionadas</i></h2>
       </div>
-      <a href="buscar.html" style="font:500 14px/1 'Inter',sans-serif;color:var(--sage);text-decoration:none;display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--gold);padding-bottom:3px">Ver todas <span>→</span></a>
+      <a class="cta-sage" href="buscar.html">Ver todas <span>→</span></a>
     </div>
-    <div class="prop-grid" id="roomsGrid"></div>
+    <!-- Habitaciones DEMO ficticias: solo si no hay reales en el store local.
+         Nunca se escriben en localStorage. Sin badge visible. -->
+    <div class="je-grid" id="roomsGrid"></div>
   </div>
 </section>
 
-<!-- ── STATS ── -->
-<div class="stats-row" id="statsRow" style="background:var(--white)">
-  <div class="stat-box anim">
-    <span class="sn" data-count="650" data-suffix="€">650€</span>
-    <span class="sl">Precio medio en Madrid<br>por habitación</span>
-  </div>
-  <div class="stat-box anim">
-    <span class="sn" data-count="48" data-suffix="h">48h</span>
-    <span class="sl">Tiempo de respuesta<br>garantizado</span>
-  </div>
-  <div class="stat-box anim">
-    <span class="sn" data-static="Gratis">0€</span>
-    <span class="sl">Comisión para quien<br>busca habitación</span>
-  </div>
-  <div class="stat-box anim">
-    <span class="sn" data-count="100" data-suffix="%">100%</span>
-    <span class="sl">Anuncios verificados<br>por nuestro equipo</span>
-  </div>
-</div>
-
-<!-- ── SPLIT: CIUDAD ── -->
-<section class="split-section" id="proceso">
+<!-- ── SPLIT CIUDADES (BARNES) ── -->
+<section class="split-section split-v8" id="como-funciona">
   <div class="ss-text">
     <div class="editorial-sep">
       <span class="es-num">02</span>
       <div class="es-line"></div>
-      <span class="es-label">Dónde buscamos</span>
+      <span class="es-label">Dónde estamos</span>
     </div>
-    <h2 class="section-h">Las mejores<br>ciudades de <i>España</i></h2>
-    <p class="section-sub">Estamos en Madrid, Barcelona, Valencia, Sevilla, Bilbao y Málaga. Y llegando a más.</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px">
-      <a class="anim" href="buscar.html?ciudad=Madrid" style="text-decoration:none;padding:16px;border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s,background .2s;display:block">
-        <div style="font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--sage)">Madrid</div>
-        <div style="font-size:12px;color:var(--muted);margin-top:4px">Chamberí · Malasaña · Lavapiés</div>
+    <h2 class="section-h">Estamos donde <i>vivís.</i></h2>
+    <p class="section-sub">Trabajamos ciudad por ciudad, barrio por barrio. Conocemos los precios reales, los barrios que funcionan y los propietarios que cuidan sus habitaciones. Cuando una ciudad entra en ROOMSEDITION, entra verificada.</p>
+    <div class="city-links">
+      <a class="anim" href="buscar.html?ciudad=Madrid">
+        <span class="cl-city">Madrid</span>
+        <span class="cl-zone">Chamberí · Malasaña · Lavapiés</span>
       </a>
-      <a class="anim" href="buscar.html?ciudad=Barcelona" style="text-decoration:none;padding:16px;border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s,background .2s;display:block">
-        <div style="font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--sage)">Barcelona</div>
-        <div style="font-size:12px;color:var(--muted);margin-top:4px">Eixample · Gràcia · Poblenou</div>
+      <a class="anim" href="buscar.html?ciudad=Barcelona">
+        <span class="cl-city">Barcelona</span>
+        <span class="cl-zone">Eixample · Gràcia · Poblenou</span>
       </a>
-      <a class="anim" href="buscar.html?ciudad=Valencia" style="text-decoration:none;padding:16px;border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s,background .2s;display:block">
-        <div style="font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--sage)">Valencia</div>
-        <div style="font-size:12px;color:var(--muted);margin-top:4px">Ruzafa · El Carmen · Benimaclet</div>
+      <a class="anim" href="buscar.html?ciudad=Valencia">
+        <span class="cl-city">Valencia</span>
+        <span class="cl-zone">Ruzafa · El Carmen · Benimaclet</span>
       </a>
-      <a class="anim" href="buscar.html?ciudad=Sevilla" style="text-decoration:none;padding:16px;border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s,background .2s;display:block">
-        <div style="font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--sage)">Sevilla</div>
-        <div style="font-size:12px;color:var(--muted);margin-top:4px">Triana · Centro · Los Remedios</div>
+      <a class="anim" href="buscar.html?ciudad=Sevilla">
+        <span class="cl-city">Sevilla</span>
+        <span class="cl-zone">Triana · Centro · Los Remedios</span>
       </a>
     </div>
-    <a href="buscar.html" class="btn prim" style="margin-top:36px;align-self:flex-start">Buscar habitación</a>
+    <a href="buscar.html" class="cta-sage" style="align-self:flex-start">Ver habitaciones disponibles <span>→</span></a>
   </div>
   <div class="ss-photo">
-    <img src="https://images.unsplash.com/photo-1543728069-a3f97c5a2f32?w=1200&q=85" alt="Madrid">
+    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=85" alt="Interior de habitación verificada">
     <div class="stat-float" style="bottom:28px;left:28px">
       <div class="sf-n">+5.800</div>
       <div class="sf-l">habitaciones en España</div>
     </div>
+    <div class="stat-float sf2">
+      <div class="sf-n">48h</div>
+      <div class="sf-l">respuesta media</div>
+    </div>
   </div>
 </section>
 
-<!-- ── TESTIMONIOS ── -->
-<!-- TESTIMONIOS FICTICIOS — solo para demostración visual -->
+<!-- ── EN NÚMEROS (BARNES) ── -->
+<div class="sage-stats" id="sageStats">
+  <div class="ss-grid">
+    <div class="sage-stat anim">
+      <span class="sn" data-count="200" data-suffix="+">200+</span>
+      <span class="sl">Propietarios</span>
+    </div>
+    <div class="sage-stat anim">
+      <span class="sn" data-count="12" data-suffix="">12</span>
+      <span class="sl">Ciudades</span>
+    </div>
+    <div class="sage-stat anim">
+      <span class="sn" data-count="48" data-suffix="h">48h</span>
+      <span class="sl">Respuesta</span>
+    </div>
+    <div class="sage-stat anim">
+      <span class="sn" data-static="0€">0€</span>
+      <span class="sl">Comisión</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── EL ARTE DE ALQUILAR (BARNES Art de Vivre) ── -->
+<section class="arte">
+  <div class="inner">
+    <h2>"El arte de alquilar"</h2>
+    <p>Alquilar bien no es solo encontrar el precio más bajo. Es encontrar el espacio donde vas a comer, dormir y empezar cada día durante los próximos meses. Eso merece criterio, no prisa.</p>
+    <div class="firma">— El equipo de ROOMSEDITION</div>
+  </div>
+</section>
+
+<!-- ── ARTÍCULOS EDITORIALES (BARNES noticias) ── -->
 <section class="section" style="background:var(--white)">
   <div class="wrap">
     <div style="margin-bottom:44px">
       <div class="editorial-sep">
         <span class="es-num">03</span>
         <div class="es-line"></div>
-        <span class="es-label">Quienes ya lo han vivido</span>
+        <span class="es-label">Guías y criterio</span>
       </div>
-      <h2 class="section-h">Lo que dicen quienes<br>ya <i>encontraron</i> sitio</h2>
+      <h2 class="section-h">Para que tomes mejores <i>decisiones</i></h2>
     </div>
-    <div class="testi-grid">
-      <div class="testi anim">
-        <div class="stars" aria-label="5 de 5">★★★★★</div>
-        <blockquote>"Encontré mi habitación en Chamberí en menos de una semana. El proceso fue exactamente como prometían: sin sorpresas y sin perder tiempo con anuncios que no eran lo que decían."</blockquote>
-        <div class="author">
-          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Laura M." loading="lazy">
-          <div>
-            <div class="name">Laura M.</div>
-            <div class="city">Madrid</div>
-          </div>
-        </div>
-      </div>
-      <div class="testi anim">
-        <div class="stars" aria-label="5 de 5">★★★★★</div>
-        <blockquote>"Alquilé mi habitación en tres semanas. Me presentaron cuatro candidatos, elegí al que me pareció más serio, y el contrato lo firmamos sin complicaciones."</blockquote>
-        <div class="author">
-          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Javier R." loading="lazy">
-          <div>
-            <div class="name">Javier R.</div>
-            <div class="city">Barcelona</div>
-          </div>
-        </div>
-      </div>
-      <div class="testi anim">
-        <div class="stars" aria-label="5 de 5">★★★★★</div>
-        <blockquote>"Busqué habitación en Valencia desde Bilbao. Me mandaron tres opciones que encajaban, visité dos y me quedé con la segunda. Nunca creí que fuera tan fácil."</blockquote>
-        <div class="author">
-          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Ana C." loading="lazy">
-          <div>
-            <div class="name">Ana C.</div>
-            <div class="city">Valencia</div>
-          </div>
-        </div>
-      </div>
+    <!-- ARTÍCULOS FICTICIOS — demo visual editorial, sin contenido real detrás -->
+    <div class="article-grid">
+      <a class="art-card anim" href="buscar.html">
+        <div class="ac-photo"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=75" alt="Guía de visitas" loading="lazy"></div>
+        <div class="ac-date">Enero 2026 · Guía</div>
+        <div class="ac-title">Lo que debes preguntar antes de visitar una habitación</div>
+        <div class="ac-cta">Leer <span>→</span></div>
+      </a>
+      <a class="art-card anim" href="propietarios.html">
+        <div class="ac-photo"><img src="https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?w=600&q=75" alt="Propietarios ROOMSEDITION" loading="lazy"></div>
+        <div class="ac-date">Enero 2026 · Propietarios</div>
+        <div class="ac-title">Por qué los propietarios eligen ROOMSEDITION antes que publicar por su cuenta</div>
+        <div class="ac-cta">Leer <span>→</span></div>
+      </a>
+      <a class="art-card anim" href="buscar.html?ciudad=Madrid">
+        <div class="ac-photo"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=75" alt="Precios Madrid" loading="lazy"></div>
+        <div class="ac-date">Enero 2026 · Mercados</div>
+        <div class="ac-title">Qué incluye el precio de una habitación en Madrid en 2026</div>
+        <div class="ac-cta">Leer <span>→</span></div>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ── MANIFIESTO ── -->
-<div class="manifesto">
-  <div class="mc anim">
-    <div style="font:600 10px/1 'Inter',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:28px">Nuestra forma de trabajar</div>
-    <blockquote>
-      "No somos un portal.<br>Somos el intermediario que<br>hace que todo<br><em>funcione.</em>"
-    </blockquote>
-    <p style="font-size:16px;color:rgba(250,248,243,.45);margin-top:28px;line-height:1.6">Verificamos cada anuncio. Filtramos a los candidatos. Coordinamos las visitas. Y cuando el propietario y el inquilino se ponen de acuerdo, nosotros cerramos el proceso. El contrato siempre entre ellos.</p>
-  </div>
-</div>
-
-<!-- ── POR QUÉ ROOMSEDITION ── -->
-<section class="section" style="background:var(--white)">
-  <div class="wrap">
-    <div style="margin-bottom:52px">
-      <div class="editorial-sep">
-        <span class="es-num">04</span>
-        <div class="es-line"></div>
-        <span class="es-label">La diferencia</span>
-      </div>
-      <h2 class="section-h">Por qué <i>ROOMSEDITION</i></h2>
-    </div>
-    <div class="why-grid">
-      <div class="why-item anim">
-        <span class="wi-num">01</span>
-        <h4>Solo anuncios reales</h4>
-        <p>Cada habitación tiene un propietario de verdad detrás. Sin ficticios, sin relleno, sin fotografías de archivo. Lo que ves es lo que hay.</p>
-      </div>
-      <div class="why-item anim">
-        <span class="wi-num">02</span>
-        <h4>Cero comisión para el inquilino</h4>
-        <p>Encontrar habitación no tiene coste. Ni al registrarte, ni al solicitar información, ni al visitar. Los honorarios los paga el propietario, solo si hay resultado.</p>
-      </div>
-      <div class="why-item anim">
-        <span class="wi-num">03</span>
-        <h4>Contacto solo cuando tiene sentido</h4>
-        <p>Los datos de cada parte se comparten cuando ambos confirman la visita. No antes. Así protegemos a propietarios e inquilinos.</p>
-      </div>
-      <div class="why-item anim">
-        <span class="wi-num">04</span>
-        <h4>El contrato es vuestro</h4>
-        <p>ROOMSEDITION no es el arrendador. No gestiona pagos de renta ni fianzas. El acuerdo se firma directamente entre propietario e inquilino. Siempre.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── COMPARATIVA ── -->
-<section class="section" style="background:var(--cream)">
-  <div class="wrap" style="max-width:1000px">
-    <div style="margin-bottom:44px">
-      <div class="editorial-sep">
-        <span class="es-num">05</span>
-        <div class="es-line"></div>
-        <span class="es-label">La comparativa honesta</span>
-      </div>
-      <h2 class="section-h">ROOMSEDITION frente a<br>las <i>alternativas.</i></h2>
-    </div>
-    <div class="compare-grid">
-      <div class="compare-col featured anim">
-        <div class="compare-h">ROOMSEDITION</div>
-        <div class="compare-row"><span>Anuncios verificados</span><span class="ck yes">✓</span></div>
-        <div class="compare-row"><span>0€ para el candidato</span><span class="ck yes">✓</span></div>
-        <div class="compare-row"><span>Visitas coordinadas</span><span class="ck yes">✓</span></div>
-        <div class="compare-row"><span>Proceso documentado</span><span class="ck yes">✓</span></div>
-        <div class="compare-row"><span>Atención personal</span><span class="ck yes">✓</span></div>
-      </div>
-      <div class="compare-col anim">
-        <div class="compare-h">Portal genérico</div>
-        <div class="compare-row"><span>Anuncios verificados</span><span class="ck no">✗</span></div>
-        <div class="compare-row"><span>0€ para el candidato</span><span class="ck no">✗</span></div>
-        <div class="compare-row"><span>Visitas coordinadas</span><span class="ck no">✗</span></div>
-        <div class="compare-row"><span>Proceso documentado</span><span class="ck no">✗</span></div>
-        <div class="compare-row"><span>Atención personal</span><span class="ck no">✗</span></div>
-      </div>
-      <div class="compare-col anim">
-        <div class="compare-h">Particular</div>
-        <div class="compare-row"><span>Anuncios verificados</span><span class="ck no">✗</span></div>
-        <div class="compare-row"><span>0€ para el candidato</span><span class="ck yes">✓</span></div>
-        <div class="compare-row"><span>Visitas coordinadas</span><span class="ck no">✗</span></div>
-        <div class="compare-row"><span>Proceso documentado</span><span class="ck no">✗</span></div>
-        <div class="compare-row"><span>Atención personal</span><span class="ck no">✗</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── FAQ ── -->
+<!-- ── FAQ (accordion editorial) ── -->
 <section class="section" style="background:var(--paper)">
   <div class="wrap" style="max-width:800px;margin:auto">
     <div style="margin-bottom:44px">
       <div class="editorial-sep">
-        <span class="es-num">06</span>
+        <span class="es-num">04</span>
         <div class="es-line"></div>
         <span class="es-label">Preguntas frecuentes</span>
       </div>
@@ -430,47 +442,43 @@
   </div>
 </section>
 
-<!-- ── CTA FINAL ── -->
-<div class="manifesto" style="padding:88px 36px">
-  <div class="mc" style="max-width:860px">
-    <div class="editorial-sep" style="justify-content:center;margin-bottom:28px">
-      <span class="es-num">07</span>
-      <div class="es-line" style="max-width:30px"></div>
-      <span class="es-label">El siguiente paso</span>
-    </div>
-    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,60px);font-weight:600;color:var(--white);line-height:1.1;letter-spacing:-.03em;margin-bottom:24px">
-      Alquila, encuentra<br>y vive con la confianza<br>de <em style="color:var(--gold-l)">ROOMSEDITION.</em>
-    </h2>
-    <p style="font-size:16px;color:rgba(250,248,243,.45);max-width:460px;margin:0 auto 36px;line-height:1.65">Habitaciones verificadas en toda España. Sin complicaciones ni letra pequeña.</p>
-    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
-      <a href="propietarios.html" class="btn gold" style="font-size:16px;padding:15px 32px">Publicar habitación gratis</a>
-      <a href="buscar.html" class="btn ghost" style="font-size:16px;padding:15px 32px">Buscar habitación</a>
+<!-- ── CTA FINAL (Sotheby's) ── -->
+<div class="cta-final">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="ov" aria-hidden="true"></div>
+  <div class="inner">
+    <h2>El espacio correcto cambia cómo te sientes <em>cada mañana.</em></h2>
+    <div class="cta-row">
+      <a href="buscar.html" class="btn gold">Busco habitación →</a>
+      <a href="propietarios.html" class="btn ghost">Tengo una habitación</a>
     </div>
   </div>
 </div>
 
-<!-- ── FOOTER ── -->
+<!-- ── FOOTER (BARNES + Sotheby's) ── -->
 <footer class="pub">
   <div class="fi">
     <div class="fc">
       <div>
         <a class="brand on-dark" href="index.html" style="margin-bottom:20px;display:inline-flex">
-          <div class="logotype"><span>ROOMSEDITION</span><span class="sep"></span><span class="sub">Habitaciones en alquiler</span></div>
+          <div class="logotype"><span style="color:var(--cream)!important">ROOMSEDITION</span><span class="sep"></span><span class="sub" style="color:var(--gold-l)!important">Habitaciones en alquiler</span></div>
         </a>
-        <p style="color:rgba(250,248,243,.35);font-size:14px;max-width:280px;line-height:1.65;margin-top:12px">Intermediación de habitaciones en alquiler en España. Proceso verificado, transparente y humano.</p>
+        <p style="color:rgba(250,248,243,.38);font-size:14px;max-width:280px;line-height:1.65;margin-top:12px">Intermediación de habitaciones en alquiler en España. Verificación, matching y visitas coordinadas. Proceso transparente y humano.</p>
       </div>
       <div>
-        <h4>Plataforma</h4>
+        <h4>Buscar</h4>
         <a href="buscar.html">Buscar habitaciones</a>
-        <a href="propietarios.html">Publicar habitación</a>
+        <a href="buscar.html?ciudad=Madrid">Madrid</a>
+        <a href="buscar.html?ciudad=Barcelona">Barcelona</a>
+        <a href="buscar.html?ciudad=Valencia">Valencia</a>
+        <a href="buscar.html?ciudad=Sevilla">Sevilla</a>
+      </div>
+      <div>
+        <h4>Propietarios</h4>
+        <a href="propietarios.html">Cómo funciona</a>
+        <a href="propietarios.html#form-captacion">Publicar habitación</a>
         <a href="entrar.html">Acceder</a>
         <a href="../nexo/index.html">← ROOMSEDITION Home</a>
-      </div>
-      <div>
-        <h4>Para propietarios</h4>
-        <a href="propietarios.html">Cómo funciona</a>
-        <a href="propietarios.html#form-captacion">Contactar</a>
-        <a href="legal/terminos-intermediacion.html">Términos</a>
       </div>
       <div>
         <h4>Legal</h4>
@@ -481,24 +489,23 @@
       </div>
     </div>
     <div class="fb">
-      <span>© 2026 ROOMSEDITION · Habitaciones en alquiler · España</span>
-      <span>Intermediación inmobiliaria · No somos arrendadores</span>
+      <span>© 2026 ROOMSEDITION · Habitaciones en alquiler · España · No somos arrendadores</span>
     </div>
   </div>
 </footer>
 
 <script src="assets/js/habinza.js"></script>
 <script>
-/* Nav: añadir clase scrolled */
+/* Nav: sombra sutil al hacer scroll (el nav ya es sólido crema) */
 const nav = document.getElementById('mainNav');
 const hero = document.getElementById('hero');
-const obs = new IntersectionObserver(([e]) => nav.classList.toggle('scrolled', !e.isIntersecting), {threshold:0});
-obs.observe(hero);
+const navObs = new IntersectionObserver(([e]) => nav.classList.toggle('scrolled', !e.isIntersecting), {threshold:0});
+navObs.observe(hero);
 
-/* Hero: activar animación de entrada */
+/* Hero: fade-in del fondo */
 setTimeout(() => document.getElementById('hero').classList.add('loaded'), 100);
 
-/* Buscador */
+/* Buscador del hero */
 function doSearch() {
   const p = new URLSearchParams();
   const c = document.getElementById('sCity').value.trim();
@@ -527,58 +534,40 @@ document.querySelectorAll('.faq-q').forEach(btn => {
   });
 });
 
-/* Habitaciones — DEMO estáticas (ficticias, NO en localStorage) */
+/* Habitaciones: primero las reales del store local, después relleno DEMO.
+   Los datos DEMO son FICTICIOS, viven solo en esta página y jamás
+   se escriben en localStorage ni en el motor de matching. */
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const euro = n => Number(n||0).toLocaleString('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0});
 
+/* FICTICIOS — relleno visual de la grid (demo editorial) */
 const DEMO_ROOMS = [
-  /* DATOS FICTICIOS — solo para demostración visual */
-  { zone:'Chamberí', city:'Madrid', type:'Habitación individual', rent:580, feat:['Amueblada','Wifi','Gastos incl.'], photo:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=700&q=80', from:'2027-01-15' },
-  { zone:'Eixample', city:'Barcelona', type:'Habitación doble', rent:650, feat:['Amueblada','Baño privado','Wifi'], photo:'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=700&q=80', from:'2027-02-01' },
-  { zone:'Ruzafa', city:'Valencia', type:'Estudio', rent:490, feat:['Amueblada','Wifi'], photo:'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=700&q=80', from:'2027-01-20' },
-  { zone:'Triana', city:'Sevilla', type:'Habitación individual', rent:420, feat:['Gastos incl.','Amueblada'], photo:'https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=700&q=80', from:'2027-03-01' },
+  { name:'Habitación en Chamberí', city:'Madrid', rent:580, photo:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=700&q=85' },
+  { name:'Habitación con balcón', city:'Barcelona', rent:650, photo:'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=700&q=85' },
+  { name:'Estudio luminoso', city:'Valencia', rent:490, photo:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&q=85' },
+  { name:'Habitación tranquila', city:'Sevilla', rent:420, photo:'https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=700&q=85' },
 ];
 
 function renderRooms() {
-  const real = HABINZA.db.rooms.filter(r => r.verified && r.status === 'Disponible' && HABINZA.roomVisibleToSeekers(r));
   const cards = [];
+  const real = HABINZA.db.rooms.filter(r => r.verified && r.status === 'Disponible' && HABINZA.roomVisibleToSeekers(r));
 
   real.forEach(r => cards.push(`
-    <div class="prop-card anim" onclick="location.href='buscar.html'">
-      <div class="pc-photo">
-        <img src="${esc(r.photos&&r.photos[0]||'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=700&q=80')}" alt="${esc(r.type)}" loading="lazy">
-        <span class="pc-tag">📍 ${esc(r.zone)}</span>
-        <button class="pc-fav" onclick="event.stopPropagation()">♡</button>
-      </div>
-      <div class="pc-body">
-        <div class="pc-city">✓ Verificada · ${esc(r.city||r.zone)}</div>
-        <div class="pc-name">${esc(r.type||'Habitación')}</div>
-        <div class="pc-details">${(r.features||[]).slice(0,3).map(f=>`<span>${esc(f)}</span>`).join('')}</div>
-        <div class="pc-footer">
-          <div class="pc-price">${euro(r.rent)}<small> /mes</small></div>
-          <div class="pc-cta">→</div>
-        </div>
-      </div>
+    <div class="je-card anim" onclick="location.href='buscar.html'">
+      <div class="jc-photo"><img src="${esc(r.photos&&r.photos[0]||'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=700&q=85')}" alt="${esc(r.type||'Habitación')}" loading="lazy"></div>
+      <div class="jc-city">${esc(r.city||r.zone||'España')}</div>
+      <div class="jc-name">${esc(r.type||'Habitación')}</div>
+      <div class="jc-price">${euro(r.rent)}<small> /mes</small></div>
     </div>`));
 
   const fill = Math.max(0, 4 - cards.length);
   DEMO_ROOMS.slice(0, fill).forEach(d => cards.push(`
-    <div class="prop-card anim" onclick="location.href='buscar.html'">
-      <div class="pc-photo">
-        <img src="${esc(d.photo)}" alt="${esc(d.type)}" loading="lazy">
-        <span class="pc-tag">📍 ${esc(d.zone)}, ${esc(d.city)}</span>
-        <button class="pc-fav" onclick="event.stopPropagation()">♡</button>
-        <span style="position:absolute;bottom:14px;right:14px;z-index:2;font-size:9.5px;font-weight:700;letter-spacing:.08em;background:rgba(12,15,10,.65);color:rgba(250,248,243,.5);padding:3px 8px;border-radius:20px">DEMO</span>
-      </div>
-      <div class="pc-body">
-        <div class="pc-city">${esc(d.city)} · disponible ${HABINZA.fmtDate(d.from)}</div>
-        <div class="pc-name">${esc(d.type)}</div>
-        <div class="pc-details">${d.feat.map(f=>`<span>${esc(f)}</span>`).join('')}</div>
-        <div class="pc-footer">
-          <div class="pc-price">${euro(d.rent)}<small> /mes</small></div>
-          <div class="pc-cta">→</div>
-        </div>
-      </div>
+    <!-- DATO FICTICIO — relleno visual, no es un anuncio real -->
+    <div class="je-card anim" onclick="location.href='buscar.html'">
+      <div class="jc-photo"><img src="${esc(d.photo)}" alt="${esc(d.name)}" loading="lazy"></div>
+      <div class="jc-city">${esc(d.city)}</div>
+      <div class="jc-name">${esc(d.name)}</div>
+      <div class="jc-price">${euro(d.rent)}<small> /mes</small></div>
     </div>`));
 
   document.getElementById('roomsGrid').innerHTML = cards.join('') ||
@@ -587,15 +576,14 @@ function renderRooms() {
       <p class="muted" style="margin-top:12px">¿Tienes una? <a href="propietarios.html" style="color:var(--sage)">Publícala gratis →</a></p>
     </div>`;
 }
-renderRooms();
 
-/* Contadores animados en los stats */
-function countUp(el, target, suffix='', duration=1800) {
+/* Contadores animados: línea de autoridad + sección en números */
+function countUp(el, target, {prefix='', suffix='', duration=1800}={}) {
   const start = performance.now();
   const update = now => {
     const p = Math.min((now-start)/duration, 1);
-    const val = Math.round(p * p * target); // ease-out cuadrático
-    el.textContent = val + suffix;
+    const val = Math.round(p * p * target); /* ease-out cuadrático */
+    el.textContent = prefix + val + suffix;
     if (p < 1) requestAnimationFrame(update);
   };
   requestAnimationFrame(update);
@@ -603,22 +591,26 @@ function countUp(el, target, suffix='', duration=1800) {
 const statsIO = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (!e.isIntersecting) return;
-    const sn = e.target.querySelector('.sn');
-    if (sn.dataset.count !== undefined) countUp(sn, +sn.dataset.count, sn.dataset.suffix || '');
+    const sn = e.target.querySelector('.sn') || e.target.querySelector('.asn');
+    if (sn.dataset.count !== undefined) countUp(sn, +sn.dataset.count, {prefix: sn.dataset.prefix||'', suffix: sn.dataset.suffix||''});
     else if (sn.dataset.static) sn.textContent = sn.dataset.static;
     statsIO.unobserve(e.target);
   });
 }, { threshold: 0.4 });
-document.querySelectorAll('#statsRow .stat-box').forEach(el => statsIO.observe(el));
+document.querySelectorAll('#statsRow .auth-stat, #sageStats .sage-stat').forEach(el => statsIO.observe(el));
 </script>
 <script>
-// Fade-up al entrar en viewport
-const io = new IntersectionObserver((entries) => {
+/* Fade-up al entrar en viewport (cards, stats, artículos) */
+const ioAnim = new IntersectionObserver((entries) => {
   entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    if (e.isIntersecting) { e.target.classList.add('visible'); ioAnim.unobserve(e.target); }
   });
 }, { threshold: 0.12 });
-document.querySelectorAll('.anim').forEach(el => io.observe(el));
+document.querySelectorAll('.anim').forEach(el => ioAnim.observe(el));
+
+/* Render de habitaciones tras preparar el observer de entrada */
+renderRooms();
+document.querySelectorAll('#roomsGrid .anim').forEach(el => ioAnim.observe(el));
 </script>
 </body>
 </html>
