@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Publica tu habitación en ROOMSEDITION. Candidatos filtrados, visitas coordinadas y honorarios solo con resultado. El contrato lo firmáis propietario e inquilino.">
+<title>Publicar habitación — ROOMSEDITION· Propietarios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/habinza.css">
+<style>
+/* ── Hero split propietarios ── */
+.ph-hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:82vh;position:relative;overflow:hidden}
+.ph-dark{background:var(--ink);display:flex;flex-direction:column;justify-content:center;padding:120px 64px 72px;position:relative;z-index:1}
+.ph-photo{position:relative;overflow:hidden;background:var(--ink-3)}
+.ph-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,15,10,.45) 0%,rgba(12,15,10,.08) 45%,rgba(12,15,10,.18) 100%)}
+.ph-eyebrow{font:600 11px/1 "Inter",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:26px}
+.ph-title{font-size:clamp(38px,4.6vw,64px);font-weight:600;color:var(--white);line-height:1.02;letter-spacing:-.03em;margin-bottom:24px}
+.ph-title i{font-style:italic;color:var(--gold-l)}
+.ph-lead{font-size:17px;line-height:1.65;color:rgba(255,255,255,.6);max-width:460px;margin-bottom:36px}
+.ph-promises{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px}
+.ph-promise{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:500;color:rgba(255,255,255,.55)}
+.ph-promise::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.ph-stat{position:absolute;left:28px;bottom:28px;z-index:3;background:rgba(12,15,10,.88);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08);border-radius:var(--rl);padding:22px 26px;max-width:240px}
+.ph-stat .n{font-family:"Cormorant Garamond",serif;font-size:52px;font-weight:600;color:var(--gold-l);line-height:1}
+.ph-stat .l{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:6px}
+/* ── Proceso editorial ── */
+.proc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:52px}
+.proc-num{font-family:"Cormorant Garamond",serif;font-size:clamp(72px,8vw,118px);font-weight:600;line-height:.85;color:var(--gold);opacity:.3;letter-spacing:-.04em;display:block;margin-bottom:14px}
+.proc-t{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;color:var(--ink);margin-bottom:10px;letter-spacing:-.01em}
+.proc-d{font-size:14.5px;color:var(--muted);line-height:1.65;max-width:300px}
+/* ── Comparativa honesta ── */
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:48px}
+.cmp-card{border-radius:var(--rl);padding:34px;position:relative;overflow:hidden}
+.cmp-yes{background:var(--sage);color:var(--cream)}
+.cmp-no{background:var(--white);border:1px solid var(--line);box-shadow:var(--sh)}
+.cmp-h{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;margin-bottom:20px;letter-spacing:-.01em}
+.cmp-yes .cmp-h{color:var(--white)}
+.cmp-no .cmp-h{color:var(--muted)}
+.cmp-li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;font-size:14.5px;line-height:1.55}
+.cmp-yes .cmp-li{color:rgba(250,248,243,.85);border-bottom:1px solid rgba(255,255,255,.1)}
+.cmp-no .cmp-li{color:var(--muted);border-bottom:1px solid var(--line)}
+.cmp-li:last-child{border-bottom:0!important}
+.cmp-li .mk{font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:600;flex-shrink:0;line-height:1.2}
+.cmp-yes .mk{color:var(--gold-l)}
+.cmp-no .mk{color:var(--muted)}
+/* ── Form card ── */
+.lead-card{background:var(--white);border-radius:var(--rl);box-shadow:var(--shl);padding:clamp(26px,4vw,46px)}
+/* ── CTA final ── */
+.endcta{position:relative;overflow:hidden;background:var(--ink);padding:112px 36px;text-align:center}
+.endcta::before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1600&q=70') center/cover;opacity:.15}
+.endcta .ec{position:relative;max-width:760px;margin:0 auto}
+@media(max-width:980px){
+  .ph-hero{grid-template-columns:1fr;min-height:auto}
+  .ph-dark{padding:120px 20px 56px}
+  .ph-photo{height:340px;order:2}
+  .proc-grid{grid-template-columns:1fr;gap:26px}
+  .cmp-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<header class="nav solid">
+  <div class="ni">
+    <a class="brand" href="index.html" aria-label="ROOMSEDITION HABITACIONES"><img src="../roomsedition-mark.svg" alt="" style="width:38px;height:38px;display:block"><div class="logotype"><span style="font-family:'Cormorant Garamond',serif;letter-spacing:.12em">ROOMSEDITION</span><span class="sep"></span><span class="sub">HABITACIONES</span></div></a>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="buscar.html">Buscar</a>
+      <a href="propietarios.html" class="on">Propietarios</a>
+      <a href="index.html#proceso">Cómo funciona</a>
+    </nav>
+    <div class="nr">
+      <a href="entrar.html" class="btn lgt sm">Entrar</a>
+      <a href="#form-captacion" class="btn gold sm">Publicar habitación</a>
+    </div>
+  </div>
+</header>
+
+<!-- ── HERO SPLIT OSCURO ── -->
+<section class="ph-hero">
+  <div class="ph-dark">
+    <span class="ph-eyebrow">Para propietarios</span>
+    <h1 class="ph-title">Tu habitación alquilada,<br><i>sin las complicaciones.</i></h1>
+    <p class="ph-lead">Te buscamos el inquilino. Tú lo eliges. El contrato os lo firmáis vosotros. Nosotros cobramos solo si funciona.</p>
+    <a href="#form-captacion" class="btn gold" style="font-size:16px;padding:16px 32px">Publicar mi habitación →</a>
+    <div class="ph-promises">
+      <span class="ph-promise">Candidatos filtrados</span>
+      <span class="ph-promise">Visitas coordinadas</span>
+      <span class="ph-promise">Sin resultado, sin coste</span>
+    </div>
+  </div>
+  <div class="ph-photo">
+    <img src="https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?w=1200&q=85" alt="Habitación luminosa lista para alquilar">
+    <div class="ph-stat">
+      <div class="n">0€</div>
+      <div class="l">si no hay resultado</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESO ── -->
+<section class="section" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="editorial-sep">
+      <span class="es-num">01</span>
+      <div class="es-line"></div>
+      <span class="es-label">Así de simple</span>
+    </div>
+    <h2 class="section-h">Tres pasos.<br>Ninguna <i>sorpresa.</i></h2>
+    <div class="proc-grid">
+      <div class="anim">
+        <span class="proc-num">01</span>
+        <div class="proc-t">Nos cuentas la habitación</div>
+        <p class="proc-d">Un formulario corto y una llamada en menos de 24h. Cualificamos la oferta y pactamos las condiciones por escrito antes de mover un dedo.</p>
+      </div>
+      <div class="anim">
+        <span class="proc-num">02</span>
+        <div class="proc-t">La publicamos, con tu autorización</div>
+        <p class="proc-d">Redactamos el anuncio, lo verificamos y solo se publica cuando tú lo confirmas. Nada sale a la web sin tu visto bueno.</p>
+      </div>
+      <div class="anim">
+        <span class="proc-num">03</span>
+        <div class="proc-t">Tú eliges al inquilino</div>
+        <p class="proc-d">Te presentamos candidatos filtrados, coordinamos las visitas y el contrato lo firmáis directamente vosotros. Siempre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPARATIVA HONESTA ── -->
+<section class="section" style="background:var(--white)">
+  <div class="wrap">
+    <div class="editorial-sep">
+      <span class="es-num">02</span>
+      <div class="es-line"></div>
+      <span class="es-label">Honestidad primero</span>
+    </div>
+    <h2 class="section-h">Qué hacemos —<br>y qué <i>no</i> hacemos.</h2>
+    <div class="cmp-grid">
+      <div class="cmp-card cmp-yes anim">
+        <div class="cmp-h">Lo que hace ROOMSEDITION</div>
+        <div class="cmp-li"><span class="mk">✓</span><span>Filtra candidatos por presupuesto, zona y fecha antes de presentarlos.</span></div>
+        <div class="cmp-li"><span class="mk">✓</span><span>Coordina las visitas y confirma la asistencia de ambas partes.</span></div>
+        <div class="cmp-li"><span class="mk">✓</span><span>Documenta cada presentación y cada paso del proceso.</span></div>
+        <div class="cmp-li"><span class="mk">✓</span><span>Cobra honorarios al propietario solo si el alquiler se cierra.</span></div>
+      </div>
+      <div class="cmp-card cmp-no anim">
+        <div class="cmp-h">Lo que NO hace ROOMSEDITION</div>
+        <div class="cmp-li"><span class="mk">✕</span><span>No garantiza el pago de las rentas del alquiler.</span></div>
+        <div class="cmp-li"><span class="mk">✕</span><span>No gestiona ni retiene la fianza.</span></div>
+        <div class="cmp-li"><span class="mk">✕</span><span>No es parte del contrato de arrendamiento.</span></div>
+        <div class="cmp-li"><span class="mk">✕</span><span>No es el arrendador: la relación es entre propietario e inquilino.</span></div>
+      </div>
+    </div>
+    <div class="note ok" style="margin-top:26px">ROOMSEDITION actúa como intermediador, no como arrendador. El contrato de alquiler se celebra <strong>directamente entre propietario e inquilino</strong>. <a href="legal/terminos-intermediacion.html">Ver términos completos →</a></div>
+  </div>
+</section>
+
+<!-- ── FORMULARIO ── -->
+<section class="section" id="form-captacion" style="background:var(--cream)">
+  <div class="wrap" style="max-width:780px">
+    <div class="editorial-sep">
+      <span class="es-num">03</span>
+      <div class="es-line"></div>
+      <span class="es-label">Primer paso</span>
+    </div>
+    <h2 class="section-h" style="margin-bottom:36px">Cuéntanos tu <i>habitación.</i></h2>
+    <div class="lead-card anim">
+      <p class="muted" style="font-size:14.5px;margin-bottom:26px">Solo los datos básicos. Te llamamos en menos de 24 horas para cualificar la oferta. Sin registro, sin contraseña, sin compromiso.</p>
+      <form id="leadForm" class="form-grid">
+        <div class="f"><label>Nombre y apellidos</label><input name="name" required placeholder="Tu nombre completo"></div>
+        <div class="f"><label>Teléfono</label><input name="phone" type="tel" required placeholder="+34 600 000 000"></div>
+        <div class="f"><label>Email</label><input name="email" type="email" placeholder="tu@correo.es"></div>
+        <div class="f"><label>Ciudad</label><input name="city" required placeholder="Madrid, Barcelona, Valencia…"></div>
+        <div class="f"><label>Zona / barrio</label><input name="zone" placeholder="Chamberí, Eixample…"></div>
+        <div class="f"><label>Número de habitaciones</label><input name="roomCount" type="number" min="1" required placeholder="1"></div>
+        <div class="f"><label>Precio orientativo (€/mes)</label><input name="price" type="number" min="0" placeholder="500"></div>
+        <div class="f"><label>Disponibilidad</label>
+          <select name="availability" required>
+            <option value="">Selecciona</option>
+            <option>Inmediata</option>
+            <option>En 2-4 semanas</option>
+            <option>En más de un mes</option>
+            <option>A convenir</option>
+          </select>
+        </div>
+        <div class="f full"><label>Descripción breve (opcional)</label>
+          <textarea name="desc" rows="3" placeholder="Tipo de inmueble, estado, gastos incluidos, normas de convivencia…"></textarea>
+        </div>
+        <div class="f full">
+          <label class="chk"><input type="checkbox" required>
+            <span>Acepto que ROOMSEDITION trate mis datos para gestionar esta solicitud según la <a href="legal/privacidad.html" target="_blank">política de privacidad</a>. Ningún anuncio se publicará sin mi confirmación expresa.</span>
+          </label>
+        </div>
+        <div class="f full">
+          <button class="btn gold" type="submit" style="width:100%;font-size:16px;padding:17px">Enviar solicitud — te llamamos en 24h →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ PROPIETARIOS ── -->
+<section class="section" style="background:var(--paper)">
+  <div class="wrap" style="max-width:800px;margin:auto">
+    <div style="margin-bottom:44px">
+      <div class="editorial-sep">
+        <span class="es-num">04</span>
+        <div class="es-line"></div>
+        <span class="es-label">Preguntas frecuentes</span>
+      </div>
+      <h2 class="section-h">Lo que preguntan<br>los <i>propietarios.</i></h2>
+    </div>
+    <div class="faq-list anim" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q"><span>¿Qué pasa si no encuentro inquilino?</span><span class="fq-icon">+</span></button>
+        <div class="faq-a"><p>Nada. No pagas nada. ROOMSEDITION solo cobra si cierra el alquiler.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>¿Puedo rechazar candidatos?</span><span class="fq-icon">+</span></button>
+        <div class="faq-a"><p>Sí, siempre. Tú eliges con quién firmas. ROOMSEDITION filtra, tú decides.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>¿El contrato lo gestiona ROOMSEDITION?</span><span class="fq-icon">+</span></button>
+        <div class="faq-a"><p>No. El contrato es entre tú y el inquilino directamente. Podemos recomendarte un modelo de contrato, pero nosotros no somos parte del acuerdo.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>¿Cuánto tiempo tarda en alquilarse?</span><span class="fq-icon">+</span></button>
+        <div class="faq-a"><p>Depende de la zona, el precio y la demanda. No prometemos plazos: trabajamos con criterio, no con prisa.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA FINAL ── -->
+<div class="endcta">
+  <div class="ec">
+    <div class="editorial-sep" style="justify-content:center;margin-bottom:26px">
+      <span class="es-num">05</span>
+      <div class="es-line" style="max-width:30px"></div>
+      <span class="es-label" style="color:rgba(255,255,255,.4)">El siguiente paso</span>
+    </div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,62px);font-weight:600;color:var(--white);line-height:1.08;letter-spacing:-.03em;margin-bottom:34px">
+      Alquila con cabeza.<br>Alquila con <em style="font-style:italic;color:var(--gold-l)">ROOMSEDITION.</em>
+    </h2>
+    <a href="#form-captacion" class="btn gold" style="font-size:16px;padding:16px 34px">Publicar mi habitación →</a>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer class="pub">
+  <div class="fi">
+    <div class="fc">
+      <div>
+        <a class="brand on-dark" href="index.html" style="margin-bottom:20px;display:inline-flex">
+          <div class="logotype"><span>ROOMSEDITION</span><span class="sep"></span><span class="sub">Habitaciones en alquiler</span></div>
+        </a>
+        <p style="color:rgba(250,248,243,.35);font-size:14px;max-width:280px;line-height:1.65;margin-top:12px">Intermediación de habitaciones en alquiler en España. Proceso verificado, transparente y humano.</p>
+      </div>
+      <div>
+        <h4>Plataforma</h4>
+        <a href="buscar.html">Buscar habitaciones</a>
+        <a href="propietarios.html">Publicar habitación</a>
+        <a href="entrar.html">Acceder</a>
+        <a href="../nexo/index.html">← ROOMSEDITION Home</a>
+      </div>
+      <div>
+        <h4>Para propietarios</h4>
+        <a href="propietarios.html#form-captacion">Publicar habitación</a>
+        <a href="legal/terminos-intermediacion.html">Términos de intermediación</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="legal/terminos-intermediacion.html">Intermediación</a>
+        <a href="legal/privacidad.html">Privacidad</a>
+        <a href="legal/aviso-legal.html">Aviso legal</a>
+      </div>
+    </div>
+    <div class="fb">
+      <span>© 2026 ROOMSEDITION · Habitaciones en alquiler · España</span>
+      <span>Solo pagas con resultado · 0€ para candidatos</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/habinza.js"></script>
+<script>
+const ME = 'contacto@ROOMSEDITION.es';
+document.getElementById('leadForm').onsubmit = e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  HABINZA.db.owners.push({
+    id: HABINZA.uid(), userId: null, name: d.name, phone: d.phone, email: d.email,
+    city: d.city, zone: d.zone || '', address: '', roomCount: +d.roomCount || 1,
+    conditions: `Precio aprox. ${d.price || '—'} €/mes`, availability: d.availability,
+    docs: 'Pendiente', captureDate: HABINZA.todayISO(), status: 'Nuevo contacto',
+    source: 'Landing propietarios', comms: [], nextAction: '',
+    notes: [{ date: HABINZA.todayISO(), text: d.desc || '' }],
+    tasks: [{ id: HABINZA.uid(), title: 'Llamar para cualificar', due: HABINZA.todayISO(), done: false }],
+    tags: []
+  });
+  HABINZA.save();
+  const body = encodeURIComponent(`NUEVA SOLICITUD ROOMSEDITION — PROPIETARIO\n\nNombre: ${d.name}\nTeléfono: ${d.phone}\nEmail: ${d.email || '—'}\nCiudad: ${d.city}${d.zone ? ' · ' + d.zone : ''}\nHabitaciones: ${d.roomCount} · Precio: ${d.price || '—'} €/mes\nDisponibilidad: ${d.availability}\nDescripción: ${d.desc || '—'}`);
+  window.location.href = `mailto:${ME}?subject=${encodeURIComponent('⭐ Nuevo propietario — ' + d.city + ' — ROOMSEDITION')}&body=${body}`;
+  setTimeout(() => location.href = 'gracias.html', 900);
+};
+
+/* FAQ accordion (mismo comportamiento que el index) */
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-a').style.maxHeight = '0';
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      const a = item.querySelector('.faq-a');
+      a.style.maxHeight = a.scrollHeight + 'px';
+    }
+  });
+});
+</script>
+<script>
+// Fade-up al entrar en viewport
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.anim').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
