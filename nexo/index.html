@@ -7,7 +7,7 @@
 <title>NIDORA — Rooms & Events · España</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 
 /* ══════════════════════════════════════════
@@ -37,8 +37,7 @@ body {
 
 /* ── Dos mitades ── */
 .split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
   height: 100vh;
   position: relative;
 }
@@ -51,15 +50,17 @@ body {
   flex-direction: column;
   justify-content: flex-end;
   padding: 52px 56px;
-  transition: flex 0.6s cubic-bezier(.22,.9,.32,1);
+  flex: 1 1 0;
+  opacity: 1;
+  transition: flex .6s cubic-bezier(.22,.9,.32,1), opacity .4s;
   text-decoration: none;
 }
 
-/* Hover: la mitad hovereada se expande */
+/* Hover: la mitad hovereada se expande y la otra se atenúa */
 .split:has(.half-rooms:hover) .half-rooms { flex: 1.4; }
-.split:has(.half-rooms:hover) .half-events { flex: 0.6; }
+.split:has(.half-rooms:hover) .half-events { flex: 0.6; opacity: .65; }
 .split:has(.half-events:hover) .half-events { flex: 1.4; }
-.split:has(.half-events:hover) .half-rooms { flex: 0.6; }
+.split:has(.half-events:hover) .half-rooms { flex: 0.6; opacity: .65; }
 
 /* Fondos con imagen real */
 .half .bg {
@@ -183,6 +184,26 @@ body {
 .half-events:hover .cta .arrow { background: rgba(232,179,97,.3); }
 .half:hover .cta .arrow { transform: translateX(4px); }
 
+/* Mini-stat junto al CTA */
+.half .mini-stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s 0.15s, transform 0.35s 0.15s;
+  flex-wrap: wrap;
+}
+.half:hover .mini-stat { opacity: 1; transform: translateY(0); }
+.half .mini-stat .sep { color: var(--gold); opacity: .8; font-size: 9px; }
+.half-rooms:hover .mini-stat { color: rgba(255,255,255,.78); }
+.half-events:hover .mini-stat { color: rgba(255,255,255,.78); }
+
 /* Divisor central */
 .divider-line {
   position: absolute;
@@ -194,18 +215,28 @@ body {
   transform: translateX(-50%);
   pointer-events: none;
 }
+/* Partículas de luz en el divisor: suben y bajan continuamente */
+.divider-line::before,
 .divider-line::after {
   content: "";
   position: absolute;
-  top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
   width: 1px;
-  height: 60px;
-  background: linear-gradient(to bottom, transparent, rgba(191,160,106,.6), transparent);
-  animation: slideDown 2s ease-in-out infinite;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  box-shadow: 0 0 12px 2px rgba(191,160,106,.55);
+  transform: translateX(-50%);
 }
-@keyframes slideDown { 0%{top:30%} 100%{top:70%} }
+.divider-line::after {
+  height: 120px;
+  animation: scanDown 3.2s ease-in-out infinite;
+}
+.divider-line::before {
+  height: 60px;
+  opacity: .5;
+  animation: scanUp 3.2s ease-in-out infinite;
+}
+@keyframes scanDown { 0%{top:18%} 50%{top:78%} 100%{top:18%} }
+@keyframes scanUp   { 0%{top:78%} 50%{top:18%} 100%{top:78%} }
 
 /* Logo NIDORA centrado arriba */
 .nexo-logo {
@@ -319,14 +350,16 @@ body {
 @media (max-width: 700px) {
   html, body { overflow: auto; }
   .split {
+    display: grid;
     grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1fr;
-    height: 100svh;
+    grid-template-rows: 55vh 45vh;
+    height: 100vh;
   }
-  .half { padding: 36px 28px; }
-  .divider-line { top: 50%; left: 0; right: 0; height: 1px; width: 100%; transform: translateY(-50%); }
+  .half { padding: 36px 28px; flex: none; opacity: 1; }
+  .divider-line { top: 55%; left: 0; right: 0; height: 1px; width: 100%; transform: translateY(-50%); }
   .divider-line::after { display: none; }
-  .nexo-logo { top: 50%; transform: translate(-50%, -50%); }
+  .divider-line::before { display: none; }
+  .nexo-logo { top: 55%; transform: translate(-50%, -50%); }
   .nexo-logo .dash { margin: 8px auto 6px; }
   .or-badge { display: none; }
   .half-rooms .corner-badge { top: 20px; left: 24px; }
@@ -335,10 +368,11 @@ body {
   .half-events .stat-float { top: auto; bottom: 108px; left: 24px; }
   .half .sub { opacity: 1; transform: none; font-size: 13px; }
   .half .cta { opacity: 1; transform: none; }
+  .half .mini-stat { opacity: 1; transform: none; font-size: 9.5px; letter-spacing: .1em; }
   .split:has(.half-rooms:hover) .half-rooms,
-  .split:has(.half-events:hover) .half-events { flex: 1; }
+  .split:has(.half-events:hover) .half-events { flex: none; }
   .split:has(.half-rooms:hover) .half-events,
-  .split:has(.half-events:hover) .half-rooms { flex: 1; }
+  .split:has(.half-events:hover) .half-rooms { flex: none; opacity: 1; }
 }
 
 @media (max-width: 400px) {
@@ -371,13 +405,20 @@ body {
       </span>
       <h2 class="title">
         <span class="brand-line">NIDORA · Rooms</span>
-        Tu próxima habitación,<br>sin dar vueltas.
+        Habitaciones verificadas.<br>Propietarios reales.<br>Proceso claro.
       </h2>
       <span class="subhead">Habitaciones en alquiler · España</span>
       <p class="sub">Anuncios verificados, candidatos filtrados y visitas coordinadas. El contrato lo firmáis propietario e inquilino, como debe ser.</p>
       <div class="cta">
         Entrar a NIDORA Rooms
         <span class="arrow">→</span>
+      </div>
+      <div class="mini-stat">
+        <span>0€ comisión</span>
+        <span class="sep">·</span>
+        <span>Verificados</span>
+        <span class="sep">·</span>
+        <span>48h respuesta</span>
       </div>
     </div>
   </a>
@@ -386,9 +427,10 @@ body {
   <div class="divider-line"></div>
 
   <div class="nexo-logo">
+    <div style="font:600 9px/1 'Inter',sans-serif;letter-spacing:.25em;color:rgba(255,255,255,.25);text-transform:uppercase;margin-bottom:10px">Elige tu espacio</div>
     <span class="name">NIDORA</span>
     <span class="dash" aria-hidden="true"></span>
-    <span class="tag">Rooms · Events</span>
+    <span class="tag">El espacio que necesitas</span>
   </div>
 
   <div class="or-badge">o</div>
@@ -412,13 +454,20 @@ body {
       </span>
       <h2 class="title">
         <span class="brand-line">NIDORA · Events</span>
-        Tu evento, en el espacio<br>que no se anuncia.
+        Salas. Discotecas.<br>Fincas. Rooftops.<br>Tu evento en el espacio correcto.
       </h2>
       <span class="subhead">Espacios para eventos · España</span>
       <p class="sub">Discotecas, salas, rooftops y fincas que no salen en los portales. Los encontramos, negociamos y coordinamos la visita contigo.</p>
       <div class="cta">
         Entrar a NIDORA Events
         <span class="arrow">→</span>
+      </div>
+      <div class="mini-stat">
+        <span>0€ para el organizador</span>
+        <span class="sep">·</span>
+        <span>Acceso exclusivo</span>
+        <span class="sep">·</span>
+        <span>24h</span>
       </div>
     </div>
   </a>

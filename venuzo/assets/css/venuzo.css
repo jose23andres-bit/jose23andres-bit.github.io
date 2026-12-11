@@ -545,25 +545,6 @@ footer.pub .back-nidora:hover{color:var(--amber-l)}
 /* ── Cursor pointer ──────────────────── */
 .venue-card, .ev-cat, .faq-q, .proc-step { cursor: pointer; }
 
-/* ── Hover refinados Events ──────────── */
-.venue-card:hover .pc-name { color: var(--amber-l); transition: color .2s; }
-
-/* ── Selection color ─────────────────── */
-::selection { background: rgba(212,147,58,.2); color: var(--chalk); }
-
-/* ── Focus visible ───────────────────── */
-*:focus-visible {
-  outline: 2px solid var(--amber);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* ── Smooth scroll ───────────────────── */
-@supports (scroll-behavior: smooth) { html { scroll-behavior: smooth; } }
-
-/* ── Cursor pointer ──────────────────── */
-.venue-card, .ev-cat, .faq-q, .proc-step { cursor: pointer; }
-
 /* ═══════════════════════════════════════════════════
    NIDORA EVENTS v2 · Módulo Events
    (añadido al final — no modifica reglas previas)
