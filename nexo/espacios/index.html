@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ROOMSEDITION Espacios — Accedemos a salas, discotecas, rooftops y fincas que no se anuncian. Tú eliges. Nosotros negociamos. Intermediación de espacios para eventos en España.">
+<title>ROOMSEDITION Espacios — Espacios exclusivos para eventos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/venuzo.css">
+</head>
+<body>
+
+<!-- NAV: transparente sobre el hero, negro al hacer scroll -->
+<header class="nav-ev" id="navEv">
+  <div class="inner">
+    <a class="brand-ev" href="index.html">
+      <img src="../roomsedition-mark.svg" alt="" style="width:38px;height:38px;display:block"><span class="brand-name" style="font-family:'Cormorant Garamond',serif;letter-spacing:.12em">ROOMSEDITION</span><span class="brand-sep">·</span><span class="brand-sub">ESPACIOS</span>
+    </a>
+    <nav>
+      <a href="espacios.html">Explorar Espacios</a>
+      <a href="venues.html">Para Venues</a>
+      <a href="#proceso">Cómo funciona</a>
+      <a class="ev-btn ghost sm" href="solicitar.html">Buscar espacio</a>
+      <a class="ev-btn amber sm" href="venues.html">Soy un venue</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO PANTALLA COMPLETA -->
+<section class="hero-ev">
+  <div class="bg"></div>
+  <div class="ov"></div>
+  <div class="content">
+    <span class="eyebrow">Madrid · Barcelona · València · España</span>
+    <h1 class="display-ev">Algunos eventos<br>se recuerdan<br>para <em>siempre.</em></h1>
+    <p class="sub">El espacio correcto no lo encuentras en Google. Lo encontramos nosotros.</p>
+
+    <!-- Mini-stats del hero -->
+    <div class="hero-mini-stats">
+      <div class="hms"><span class="hn">+120</span><span class="hl">espacios</span></div>
+      <div class="hms"><span class="hn">24h</span><span class="hl">respuesta</span></div>
+      <div class="hms"><span class="hn">0€</span><span class="hl">para ti</span></div>
+    </div>
+
+    <!-- Buscador pill del hero -->
+    <form class="hero-search" id="heroSearch" autocomplete="off">
+      <div class="hs-f">
+        <label for="hsDate">🗓 ¿Cuándo?</label>
+        <input id="hsDate" name="fecha" type="date">
+      </div>
+      <div class="hs-f">
+        <label for="hsPax">👥 ¿Cuántas personas?</label>
+        <input id="hsPax" name="pax" type="number" min="1" placeholder="80">
+      </div>
+      <div class="hs-f">
+        <label for="hsCity">📍 ¿Dónde?</label>
+        <input id="hsCity" name="ciudad" type="text" placeholder="Madrid">
+      </div>
+      <div class="hs-f">
+        <label for="hsType">🎉 Tipo de evento</label>
+        <select id="hsType" name="tipo">
+          <option value="">Cualquiera</option>
+          <option value="cumple">Cumpleaños</option>
+          <option value="boda">Boda / Celebración</option>
+          <option value="despedida">Despedida</option>
+          <option value="empresa">Corporativo</option>
+          <option value="fiesta">Fiesta privada</option>
+          <option value="concierto">Concierto</option>
+          <option value="cena">Cena privada</option>
+        </select>
+      </div>
+      <button class="ev-btn amber" type="submit">Buscar →</button>
+    </form>
+  </div>
+  <a class="scroll-cue" href="#categorias">
+    <span>Descubrir</span>
+    <i class="line"></i>
+  </a>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" id="ticker">
+  <div class="ticker-track">
+    <div class="ticker-seg"><span>Fiestas privadas · Bodas · Eventos corporativos · Despedidas · Cenas exclusivas · Cumpleaños · Conciertos privados · Cócteles ·</span></div>
+    <div class="ticker-seg" aria-hidden="true"><span>Fiestas privadas · Bodas · Eventos corporativos · Despedidas · Cenas exclusivas · Cumpleaños · Conciertos privados · Cócteles ·</span></div>
+  </div>
+</div>
+
+<!-- CATEGORÍAS DE EVENTOS CON FOTO -->
+<section class="section-sm section-darker" id="categorias">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:34px">
+      <span class="eyebrow">¿Qué celebras?</span>
+      <h2 class="section-title">Cada celebración, <em>su escenario.</em></h2>
+    </div>
+    <!-- Recuentos ilustrativos de demostración; se sustituirán por datos reales del CRM -->
+    <div class="ev-cats">
+      <a class="ev-cat anim-ev" href="solicitar.html?tipo=cumple">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1464349153735-7db50ed83c84?w=500&q=75" alt="Cumpleaños">
+        <span class="ec-tint"></span>
+        <span class="ec-info"><span class="ec-ico">🎂</span><span class="ec-name">Cumpleaños</span><span class="ec-count">18 espacios disponibles</span></span>
+      </a>
+      <a class="ev-cat anim-ev" href="solicitar.html?tipo=boda">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=500&q=75" alt="Boda">
+        <span class="ec-tint"></span>
+        <span class="ec-info"><span class="ec-ico">💍</span><span class="ec-name">Boda</span><span class="ec-count">12 espacios disponibles</span></span>
+      </a>
+      <a class="ev-cat anim-ev" href="solicitar.html?tipo=despedida">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?w=500&q=75" alt="Despedida">
+        <span class="ec-tint"></span>
+        <span class="ec-info"><span class="ec-ico">🥂</span><span class="ec-name">Despedida</span><span class="ec-count">15 espacios disponibles</span></span>
+      </a>
+      <a class="ev-cat anim-ev" href="solicitar.html?tipo=empresa">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500&q=75" alt="Corporativo">
+        <span class="ec-tint"></span>
+        <span class="ec-info"><span class="ec-ico">💼</span><span class="ec-name">Corporativo</span><span class="ec-count">9 espacios disponibles</span></span>
+      </a>
+      <a class="ev-cat anim-ev" href="solicitar.html?tipo=fiesta">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=500&q=75" alt="Fiesta">
+        <span class="ec-tint"></span>
+        <span class="ec-info"><span class="ec-ico">🎉</span><span class="ec-name">Fiesta</span><span class="ec-count">21 espacios disponibles</span></span>
+      </a>
+      <a class="ev-cat anim-ev" href="solicitar.html?tipo=cena">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=75" alt="Cena privada">
+        <span class="ec-tint"></span>
+        <span class="ec-info"><span class="ec-ico">🍽</span><span class="ec-name">Cena privada</span><span class="ec-count">14 espacios disponibles</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ESPACIOS DESTACADOS · MASONRY -->
+<section class="section section-dark">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:38px">
+      <div>
+        <span class="eyebrow">Selección</span>
+        <h2 class="section-title">Espacios <em>destacados.</em></h2>
+      </div>
+      <a class="ev-btn ghost sm" href="espacios.html">Ver todos los espacios →</a>
+    </div>
+
+    <!-- DATOS FICTICIOS — solo para demostración visual. No registradas en la base de datos. -->
+    <div class="masonry-grid">
+      <div class="masonry-left">
+        <a class="mcard mc-large anim-ev" href="solicitar.html?ciudad=Madrid&pax=200">
+          <img class="bg" loading="lazy" src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=800&q=85" alt="Sala Eclipse — demo">
+          <span class="mo"></span>
+          <span class="m-demo">DEMO</span>
+          <span class="m-cap">200 pax</span>
+          <span class="m-info">
+            <span class="m-cat">Discoteca / Club</span>
+            <h3>Sala Eclipse</h3>
+            <span class="m-city">Madrid</span>
+            <span class="m-price">desde <b>2.000&nbsp;€</b> por evento</span>
+          </span>
+        </a>
+        <a class="mcard mc-medium anim-ev" href="solicitar.html?ciudad=Valencia&pax=300">
+          <img class="bg" loading="lazy" src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=800&q=85" alt="Villa Dorada — demo">
+          <span class="mo"></span>
+          <span class="m-demo">DEMO</span>
+          <span class="m-cap">300 pax</span>
+          <span class="m-info">
+            <span class="m-cat">Finca / Villa</span>
+            <h3>Villa Dorada</h3>
+            <span class="m-city">Valencia</span>
+            <span class="m-price">desde <b>3.500&nbsp;€</b> por evento</span>
+          </span>
+        </a>
+      </div>
+      <div class="masonry-right">
+        <a class="mcard mc-small anim-ev" href="solicitar.html?ciudad=Madrid&pax=60">
+          <img class="bg" loading="lazy" src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=800&q=85" alt="Bar Velvet — demo">
+          <span class="mo"></span>
+          <span class="m-demo">DEMO</span>
+          <span class="m-cap">60 pax</span>
+          <span class="m-info">
+            <span class="m-cat">Coctelería privada</span>
+            <h3>Bar Velvet</h3>
+            <span class="m-city">Madrid · desde <b>800&nbsp;€</b></span>
+          </span>
+        </a>
+        <a class="mcard mc-small anim-ev" href="solicitar.html?ciudad=Sevilla&pax=150">
+          <img class="bg" loading="lazy" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=85" alt="Terraza Sol — demo">
+          <span class="mo"></span>
+          <span class="m-demo">DEMO</span>
+          <span class="m-cap">150 pax</span>
+          <span class="m-info">
+            <span class="m-cat">Rooftop</span>
+            <h3>Terraza Sol</h3>
+            <span class="m-city">Sevilla · desde <b>1.800&nbsp;€</b></span>
+          </span>
+        </a>
+        <a class="mcard mc-medium anim-ev" href="solicitar.html?ciudad=Barcelona&pax=120">
+          <img class="bg" loading="lazy" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=85" alt="Rooftop Cima — demo">
+          <span class="mo"></span>
+          <span class="m-demo">DEMO</span>
+          <span class="m-cap">120 pax</span>
+          <span class="m-info">
+            <span class="m-cat">Rooftop</span>
+            <h3>Rooftop Cima</h3>
+            <span class="m-city">Barcelona</span>
+            <span class="m-price">desde <b>1.500&nbsp;€</b> por evento</span>
+          </span>
+        </a>
+      </div>
+    </div>
+    <!-- /DATOS FICTICIOS -->
+
+    <!-- Venues reales activadas desde el CRM (lectura, nunca escritura en localStorage) -->
+    <div class="venue-grid" id="featuredVenues" style="margin-top:24px"></div>
+  </div>
+</section>
+
+<!-- VENUES QUE CONFÍAN EN NOSOTROS -->
+<!-- Nombres ficticios de demostración; se sustituirán por venues reales del CRM -->
+<section class="section-sm section-darker">
+  <div class="wrap center">
+    <span class="trust-lbl">Espacios que eligen trabajar con ROOMSEDITION Espacios</span>
+    <div class="venue-logos">
+      <span class="venue-logo-name anim-ev">Sala Luna</span>
+      <span class="venue-logo-name anim-ev">Club Noir</span>
+      <span class="venue-logo-name anim-ev">Rooftop Ibiza</span>
+      <span class="venue-logo-name anim-ev">Villa Carmen</span>
+      <span class="venue-logo-name anim-ev">Espacio Colón</span>
+      <span class="venue-logo-name anim-ev">Terraza Madrid</span>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFIESTO -->
+<section class="manifesto">
+  <div class="bg"></div>
+  <div class="rel">
+    <blockquote>Los mejores espacios<br>nunca llegan<br>a los <em>portales.</em></blockquote>
+    <p>Llevamos años construyendo relaciones con los venues que llenan su agenda sin anunciarse. Cuando nos das el encargo, abrimos esas puertas.</p>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="section section-dark" id="proceso">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:56px">
+      <span class="eyebrow">El proceso</span>
+      <h2 class="section-title">Tres pasos hasta la <em>puerta correcta.</em></h2>
+    </div>
+    <div class="proc">
+      <div class="step anim-ev">
+        <span class="num">01</span>
+        <h3>Nos cuentas tu evento</h3>
+        <p>Fecha, tipo, personas y ciudad. En 24h tienes opciones reales, no catálogos.</p>
+      </div>
+      <div class="step anim-ev">
+        <span class="num">02</span>
+        <h3>Te presentamos los espacios</h3>
+        <p>Solo los que encajan. Con precio, disponibilidad y lo que incluye cada uno.</p>
+      </div>
+      <div class="step anim-ev">
+        <span class="num">03</span>
+        <h3>Tú decides, nosotros cerramos</h3>
+        <p>Coordinamos la visita, negociamos las condiciones y acompañamos hasta la firma.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ ROOMSEDITION ESPACIOS (sección clara) -->
+<section class="section section-light">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:52px">
+      <span class="eyebrow">Por qué ROOMSEDITION Espacios</span>
+      <h2 class="section-title">La diferencia es el <em>acceso.</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item anim-ev">
+        <div class="why-ico">🔐</div>
+        <h3>Acceso exclusivo</h3>
+        <p>Espacios que no se anuncian en portales ni en Google. Solo se abren a través de nosotros, porque gestionamos su agenda.</p>
+      </div>
+      <div class="why-item anim-ev">
+        <div class="why-ico">0€</div>
+        <h3>0€ para el organizador</h3>
+        <p>Nuestro servicio no te cuesta nada: la comisión la cobramos al venue, pactada por escrito antes de cualquier presentación.</p>
+      </div>
+      <div class="why-item anim-ev">
+        <div class="why-ico">📋</div>
+        <h3>Proceso documentado</h3>
+        <p>Cada presentación queda registrada con fecha e identificador. Sin saltos, sin letra pequeña, sin intermediarios fantasma.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO PROTEGEMOS TU INTERMEDIACIÓN -->
+<section class="section section-dark" id="proteccion">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:52px">
+      <span class="eyebrow">Transparencia</span>
+      <h2 class="section-title">Cómo protegemos tu <em>intermediación.</em></h2>
+    </div>
+    <div class="prot-grid">
+      <div class="prot-item anim-ev">
+        <span class="pi-ico">🔐</span>
+        <h4>Presentaciones registradas</h4>
+        <p>Cada vez que presentamos un espacio a un grupo, queda registrado con fecha. Si luego intentan saltarse el proceso, tenemos la documentación.</p>
+      </div>
+      <div class="prot-item anim-ev">
+        <span class="pi-ico">🤝</span>
+        <h4>Acuerdo por escrito</h4>
+        <p>La comisión con cada venue se pacta por escrito antes de hacer ninguna presentación. Sin letra pequeña.</p>
+      </div>
+      <div class="prot-item anim-ev">
+        <span class="pi-ico">💼</span>
+        <h4>Solo cobramos al venue</h4>
+        <p>El grupo que busca espacio no paga nada. El venue paga una comisión pactada. Siempre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-darker">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:44px">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 class="section-title">Antes de que <em>preguntes.</em></h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-q" type="button">¿Qué tipos de espacios gestionáis?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Discotecas y clubs, salas de eventos, rooftops, bares y coctelerías privados, restaurantes completos, villas y fincas, galerías y espacios industriales, y salones de hotel. Si existe como escenario para una noche, lo gestionamos.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">¿Cuánto cuesta reservar un espacio a través de ROOMSEDITION Espacios?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Nada. El organizador paga únicamente el precio del espacio, directamente al venue. Nuestra comisión la paga el venue cuando hay reserva, nunca el grupo.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">¿Cómo funciona el proceso de reserva?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Envías tu solicitud, en 24 horas recibes opciones que encajan con fecha, precio y condiciones. Si te convence alguna, coordinamos la visita y acompañamos la negociación hasta la firma entre el grupo y el espacio.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">¿Con cuánta antelación debo contactaros?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Idealmente de dos semanas a tres meses antes. Para fechas señaladas (juniors de boda, Nochevieja, ferias) cuanto antes, porque los mejores espacios cierran agenda con meses de antelación. Y si es urgente: preguntad igualmente, a veces hay cancelaciones.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">¿ROOMSEDITION Espacios gestiona los pagos del evento?<span class="plus">+</span></button>
+        <div class="faq-a"><p>No. El contrato y el pago se celebran directamente entre el grupo y el venue. Nosotros intermediamos el encuentro y las condiciones; el dinero del evento nunca pasa por nosotros.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-photo">
+  <div class="bg"></div>
+  <div class="ov"></div>
+  <div class="rel">
+    <span class="eyebrow">¿Tienes una fecha en mente?</span>
+    <h2>Tu próximo evento,<br>en el espacio que <em>merece.</em></h2>
+    <div class="hero-cta" style="justify-content:center">
+      <a class="ev-btn amber" href="solicitar.html" style="padding:18px 38px;font-size:16px">Buscar espacio →</a>
+      <a class="ev-btn ghost" href="venues.html">Soy un venue</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="pub">
+  <div class="inner">
+    <div class="cols">
+      <div>
+        <a class="brand-ev" href="index.html" style="margin-bottom:18px">
+          <span class="brand-name">ROOMSEDITION</span>
+          <span class="brand-sep">·</span>
+          <span class="brand-sub">ESPACIOS</span>
+        </a>
+        <p>Intermediación de espacios para eventos en España. Salas, clubs, rooftops y fincas que no se anuncian. Tú eliges. Nosotros negociamos.</p>
+        <a class="back-ROOMSEDITION" href="../nexo/index.html">← ROOMSEDITION</a>
+      </div>
+      <div>
+        <h4>Plataforma</h4>
+        <a href="espacios.html">Explorar espacios</a>
+        <a href="solicitar.html">Solicitar espacio</a>
+        <a href="index.html#proceso">Cómo funciona</a>
+      </div>
+      <div>
+        <h4>Para venues</h4>
+        <a href="venues.html">Registrar mi espacio</a>
+        <a href="venues.html#modelo">Modelo económico</a>
+        <a href="venues.html#form-venue">Formulario de alta</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="legal/terminos.html">Cómo trabajamos</a>
+        <a href="legal/privacidad.html">Privacidad</a>
+        <a href="legal/aviso.html">Aviso legal</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 ROOMSEDITION Espacios · Intermediación de espacios · España</span>
+      <span>No somos el venue · 0€ para el organizador</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/venuzo.js"></script>
+<script>
+/* Nav transparente → negro al scroll */
+const navEv = document.getElementById('navEv');
+const onScroll = () => navEv.classList.toggle('scrolled', window.scrollY > 40);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* Acordeón FAQ */
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const open = item.classList.toggle('open');
+    const a = item.querySelector('.faq-a');
+    a.style.maxHeight = open ? a.scrollHeight + 'px' : '0px';
+  });
+});
+
+/* Buscador pill del hero → solicitar.html?ciudad=X&pax=Y&tipo=Z */
+document.getElementById('heroSearch').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = new URLSearchParams();
+  const city = document.getElementById('hsCity').value.trim();
+  const pax  = document.getElementById('hsPax').value;
+  const tipo = document.getElementById('hsType').value;
+  const fecha = document.getElementById('hsDate').value;
+  if (city)  q.set('ciudad', city);
+  if (pax)   q.set('pax', pax);
+  if (tipo)  q.set('tipo', tipo);
+  if (fecha) q.set('fecha', fecha);
+  location.href = 'solicitar.html' + (q.toString() ? '?' + q.toString() : '');
+});
+
+/* Animaciones de entrada al hacer scroll */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.anim-ev').forEach(el => io.observe(el));
+
+/* Venues reales activados en el CRM (solo lectura de localStorage; los DEMO de arriba son HTML estático) */
+const esc = VENUZO.esc, euro = VENUZO.euro;
+(function renderFeatured() {
+  const el = document.getElementById('featuredVenues');
+  if (!el) return;
+  const active = (VENUZO.db.venues || []).filter(v => v.active).slice(0, 6);
+  if (!active.length) { el.style.display = 'none'; return; }
+  el.innerHTML = active.map(v => `
+    <a class="venue-card" href="solicitar.html">
+      <div class="photo">
+        ${v.photos && v.photos[0] ? `<img src="${esc(v.photos[0])}" alt="${esc(v.name)}">` : ''}
+        <span class="cap">${esc(String(v.capacity || '—'))} pax</span>
+        <span class="cat">${esc((v.types || [])[0] || 'Espacio')}</span>
+      </div>
+      <div class="info info-body">
+        <div class="city">${esc(v.city)}${v.zone ? ' · ' + esc(v.zone) : ''}</div>
+        <h3>${esc(v.name)}</h3>
+        <div class="cta-row"><span class="pax">Desde <b>${euro(v.priceFrom)}</b></span><span style="color:var(--amber-l);font-size:14px">Ver espacio →</span></div>
+      </div>
+    </a>`).join('');
+})();
+</script>
+</body>
+</html>
