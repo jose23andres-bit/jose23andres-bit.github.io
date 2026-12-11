@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explora la cartera de espacios para eventos de ROOMSEDITION Espacios: salas, clubs, rooftops y fincas en España. Si no está publicado, lo encontramos.">
+<title>Explorar espacios — ROOMSEDITION Espacios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/venuzo.css">
+</head>
+<body>
+
+<header class="nav-ev scrolled">
+  <div class="inner">
+    <a class="brand-ev" href="index.html"><img src="../roomsedition-mark.svg" alt="" style="width:38px;height:38px;display:block"><span class="brand-name" style="font-family:'Cormorant Garamond',serif;letter-spacing:.12em">ROOMSEDITION</span><span class="brand-sep">·</span><span class="brand-sub">ESPACIOS</span></a>
+    <nav>
+      <a href="venues.html">Para Venues</a>
+      <a href="solicitar.html" class="ev-btn amber sm">Encontrar mi espacio →</a>
+    </nav>
+  </div>
+</header>
+
+<section class="sol-hero">
+  <div class="rel center">
+    <span class="eyebrow">Nuestra cartera</span>
+    <h1>Explorar <em style="color:var(--amber-l)">espacios.</em></h1>
+    <div class="sol-badge">Los publicados son solo una parte · El resto se abre al encargarnos la búsqueda</div>
+  </div>
+</section>
+
+<section class="section-sm section-darker">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:26px">
+      <h2 class="section-title" style="font-size:clamp(24px,3vw,34px)">Espacios para tu <em>evento.</em></h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <input id="qCity" placeholder="Ciudad…" style="padding:10px 14px;border:1.5px solid var(--line-l);border-radius:9px;background:var(--obsidian-3);color:var(--chalk);font-size:13.5px" oninput="renderVenues()">
+        <select id="qPax" style="padding:10px 14px;border:1.5px solid var(--line-l);border-radius:9px;background:var(--obsidian-3);color:var(--chalk);font-size:13.5px" onchange="renderVenues()">
+          <option value="">Cualquier aforo</option>
+          <option value="50">Hasta 50 personas</option>
+          <option value="100">Hasta 100 personas</option>
+          <option value="200">Hasta 200 personas</option>
+          <option value="500">Hasta 500 personas</option>
+        </select>
+      </div>
+    </div>
+    <div class="ev-pills" style="justify-content:flex-start" id="typeFilters"></div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <div class="venue-grid" id="venueGrid"></div>
+    <div id="emptyVenues" class="hidden" style="text-align:center;padding:80px 20px">
+      <div style="font-size:56px;margin-bottom:18px;color:var(--amber)">✦</div>
+      <h2 class="section-title" style="font-size:clamp(24px,3vw,34px);margin-bottom:14px">Tu espacio <em>existe.</em></h2>
+      <p style="color:rgba(200,205,214,.55);max-width:440px;margin:0 auto 28px">Aunque no esté publicado aquí, tenemos acceso a espacios que no se anuncian. Cuéntanos lo que buscas y lo encontramos en 24 horas.</p>
+      <a class="ev-btn amber" href="solicitar.html">Solicitar espacio personalizado →</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-photo section-sm" style="padding:110px 24px">
+  <div class="bg"></div><div class="ov"></div>
+  <div class="rel center">
+    <h2 style="font-size:clamp(28px,4vw,44px)">¿No encuentras lo que <em>buscas?</em></h2>
+    <p style="color:rgba(245,244,241,.55);max-width:460px;margin:16px auto 28px">Los mejores espacios no siempre están en catálogos. Danos el encargo y te presentamos opciones a medida en 24 horas.</p>
+    <a class="ev-btn amber" href="solicitar.html">Solicitar espacio a medida →</a>
+  </div>
+</section>
+
+<footer class="pub"><div class="inner"><div class="cols">
+  <div>
+    <a class="brand-ev" href="index.html"><span class="brand-name">ROOMSEDITION</span><span class="brand-sep">·</span><span class="brand-sub">ESPACIOS</span></a>
+    <p style="margin-top:14px">Intermediación de espacios para eventos en España.</p>
+  </div>
+  <div><h4>Plataforma</h4><a href="index.html">Inicio</a><a href="solicitar.html">Solicitar espacio</a></div>
+  <div><h4>Para venues</h4><a href="venues.html">Registrar mi espacio</a></div>
+  <div><h4>Legal</h4><a href="legal/terminos.html">Cómo trabajamos</a><a href="legal/privacidad.html">Privacidad</a></div>
+</div><div class="bottom"><span>© 2026 ROOMSEDITION · ESPACIOS · Intermediación de espacios · España</span><a class="back-ROOMSEDITION" href="../nexo/index.html" style="display:inline">← ROOMSEDITION</a></div></div></footer>
+
+<script src="assets/js/venuzo.js"></script>
+<script>
+const $ = id => document.getElementById(id), esc = VENUZO.esc, euro = VENUZO.euro;
+let activeType = '';
+const allTypes = VENUZO.TYPES;
+
+const emojiFor = t =>
+  t === 'Discoteca / Club' ? '🎵' :
+  t === 'Rooftop' ? '🌆' :
+  t === 'Sala de eventos' ? '🏛' :
+  t === 'Restaurante privado' ? '🍽' :
+  t === 'Bar / Coctelería' ? '🍸' :
+  t === 'Villa / Finca' ? '🏡' :
+  t === 'Hotel / Salón' ? '🏨' :
+  t === 'Galería / Espacio industrial' ? '🖼' : '⭐';
+
+$('typeFilters').innerHTML = ['Todos', ...allTypes].map(t =>
+  `<span class="filter-pill${t === 'Todos' ? ' active' : ''}" onclick="setType('${esc(t)}')">${t === 'Todos' ? '✦' : emojiFor(t)} ${t}</span>`
+).join('');
+
+function setType(t) {
+  activeType = t === 'Todos' ? '' : t;
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p.textContent.trim().endsWith(t) || (t === '' && p.textContent.includes('Todos'))));
+  renderVenues();
+}
+
+function renderVenues() {
+  const city = ($('qCity').value || '').toLowerCase();
+  const pax = +$('qPax').value || 0;
+  let venues = VENUZO.db.venues.filter(v => v.active);
+  if (city) venues = venues.filter(v => (v.city || '').toLowerCase().includes(city));
+  if (pax) venues = venues.filter(v => (+v.capacity || 0) <= pax || +v.capacity === 0);
+  if (activeType) venues = venues.filter(v => (v.types || []).includes(activeType));
+  if (!venues.length) { $('venueGrid').innerHTML = ''; $('emptyVenues').classList.remove('hidden'); return; }
+  $('emptyVenues').classList.add('hidden');
+  $('venueGrid').innerHTML = venues.map(v => `
+    <a class="venue-card" href="solicitar.html">
+      <div class="photo">
+        ${v.photos && v.photos[0] ? `<img src="${esc(v.photos[0])}" alt="${esc(v.name)}">` : ''}
+        <span class="cap">${esc(String(v.capacity || '—'))} pax</span>
+        <span class="cat">${esc((v.types || [])[0] || 'Espacio')}</span>
+      </div>
+      <div class="info info-body">
+        <div class="city">${esc(v.city)}${v.zone ? ' · ' + esc(v.zone) : ''}</div>
+        <h3>${esc(v.name)}</h3>
+        <div class="tags">${(v.perks || []).slice(0, 3).map(p => `<span class="tag">${esc(p)}</span>`).join('')}</div>
+        <div class="cta-row"><span class="pax">Desde <b>${euro(v.priceFrom)}</b></span><span style="color:var(--amber-l);font-size:14px">Me interesa →</span></div>
+      </div>
+    </a>`).join('');
+}
+renderVenues();
+</script>
+</body>
+</html>
