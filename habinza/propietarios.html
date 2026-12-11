@@ -118,17 +118,17 @@
     </div>
     <h2 class="section-h">Tres pasos.<br>Ninguna <i>sorpresa.</i></h2>
     <div class="proc-grid">
-      <div>
+      <div class="anim">
         <span class="proc-num">01</span>
         <div class="proc-t">Nos cuentas la habitación</div>
         <p class="proc-d">Un formulario corto y una llamada en menos de 24h. Cualificamos la oferta y pactamos las condiciones por escrito antes de mover un dedo.</p>
       </div>
-      <div>
+      <div class="anim">
         <span class="proc-num">02</span>
         <div class="proc-t">La publicamos, con tu autorización</div>
         <p class="proc-d">Redactamos el anuncio, lo verificamos y solo se publica cuando tú lo confirmas. Nada sale a la web sin tu visto bueno.</p>
       </div>
-      <div>
+      <div class="anim">
         <span class="proc-num">03</span>
         <div class="proc-t">Tú eliges al inquilino</div>
         <p class="proc-d">Te presentamos candidatos filtrados, coordinamos las visitas y el contrato lo firmáis directamente vosotros. Siempre.</p>
@@ -147,14 +147,14 @@
     </div>
     <h2 class="section-h">Qué hacemos —<br>y qué <i>no</i> hacemos.</h2>
     <div class="cmp-grid">
-      <div class="cmp-card cmp-yes">
+      <div class="cmp-card cmp-yes anim">
         <div class="cmp-h">Lo que hace NIDORA</div>
         <div class="cmp-li"><span class="mk">✓</span><span>Filtra candidatos por presupuesto, zona y fecha antes de presentarlos.</span></div>
         <div class="cmp-li"><span class="mk">✓</span><span>Coordina las visitas y confirma la asistencia de ambas partes.</span></div>
         <div class="cmp-li"><span class="mk">✓</span><span>Documenta cada presentación y cada paso del proceso.</span></div>
         <div class="cmp-li"><span class="mk">✓</span><span>Cobra honorarios al propietario solo si el alquiler se cierra.</span></div>
       </div>
-      <div class="cmp-card cmp-no">
+      <div class="cmp-card cmp-no anim">
         <div class="cmp-h">Lo que NO hace NIDORA</div>
         <div class="cmp-li"><span class="mk">✕</span><span>No garantiza el pago de las rentas del alquiler.</span></div>
         <div class="cmp-li"><span class="mk">✕</span><span>No gestiona ni retiene la fianza.</span></div>
@@ -175,7 +175,7 @@
       <span class="es-label">Primer paso</span>
     </div>
     <h2 class="section-h" style="margin-bottom:36px">Cuéntanos tu <i>habitación.</i></h2>
-    <div class="lead-card">
+    <div class="lead-card anim">
       <p class="muted" style="font-size:14.5px;margin-bottom:26px">Solo los datos básicos. Te llamamos en menos de 24 horas para cualificar la oferta. Sin registro, sin contraseña, sin compromiso.</p>
       <form id="leadForm" class="form-grid">
         <div class="f"><label>Nombre y apellidos</label><input name="name" required placeholder="Tu nombre completo"></div>
@@ -210,11 +210,43 @@
   </div>
 </section>
 
+<!-- ── FAQ PROPIETARIOS ── -->
+<section class="section" style="background:var(--paper)">
+  <div class="wrap" style="max-width:800px;margin:auto">
+    <div style="margin-bottom:44px">
+      <div class="editorial-sep">
+        <span class="es-num">04</span>
+        <div class="es-line"></div>
+        <span class="es-label">Preguntas frecuentes</span>
+      </div>
+      <h2 class="section-h">Lo que preguntan<br>los <i>propietarios.</i></h2>
+    </div>
+    <div class="faq-list anim" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q"><span>¿Qué pasa si no encuentro inquilino?</span><span class="fq-icon">+</span></button>
+        <div class="faq-a"><p>Nada. No pagas nada. NIDORA solo cobra si cierra el alquiler.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>¿Puedo rechazar candidatos?</span><span class="fq-icon">+</span></button>
+        <div class="faq-a"><p>Sí, siempre. Tú eliges con quién firmas. NIDORA filtra, tú decides.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>¿El contrato lo gestiona NIDORA?</span><span class="fq-icon">+</span></button>
+        <div class="faq-a"><p>No. El contrato es entre tú y el inquilino directamente. Podemos recomendarte un modelo de contrato, pero nosotros no somos parte del acuerdo.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>¿Cuánto tiempo tarda en alquilarse?</span><span class="fq-icon">+</span></button>
+        <div class="faq-a"><p>Depende de la zona, el precio y la demanda. No prometemos plazos: trabajamos con criterio, no con prisa.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ── CTA FINAL ── -->
 <div class="endcta">
   <div class="ec">
     <div class="editorial-sep" style="justify-content:center;margin-bottom:26px">
-      <span class="es-num">04</span>
+      <span class="es-num">05</span>
       <div class="es-line" style="max-width:30px"></div>
       <span class="es-label" style="color:rgba(255,255,255,.4)">El siguiente paso</span>
     </div>
@@ -282,6 +314,32 @@ document.getElementById('leadForm').onsubmit = e => {
   window.location.href = `mailto:${ME}?subject=${encodeURIComponent('⭐ Nuevo propietario — ' + d.city + ' — NIDORA')}&body=${body}`;
   setTimeout(() => location.href = 'gracias.html', 900);
 };
+
+/* FAQ accordion (mismo comportamiento que el index) */
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-a').style.maxHeight = '0';
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      const a = item.querySelector('.faq-a');
+      a.style.maxHeight = a.scrollHeight + 'px';
+    }
+  });
+});
+</script>
+<script>
+// Fade-up al entrar en viewport
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.anim').forEach(el => io.observe(el));
 </script>
 </body>
 </html>

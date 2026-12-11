@@ -100,8 +100,8 @@
         </select>
       </div>
       <div class="sp-field">
-        <div class="sp-label">Precio máx.</div>
-        <select id="sPrice">
+        <div class="sp-label">Presupuesto máx.</div>
+        <select id="sBudget">
           <option value="">Sin límite</option>
           <option value="400">Hasta 400€</option>
           <option value="500">Hasta 500€</option>
@@ -205,14 +205,14 @@
 
         <!-- Estado vacío elegante -->
         <div class="empty-elegant hidden" id="emptyState">
-          <h3>Tu habitación ideal <i style="font-style:italic;color:var(--sage)">existe.</i></h3>
-          <p class="muted" style="font-size:15px;line-height:1.65">Todavía no ha llegado a esta búsqueda. Déjanos tu contacto y te avisamos en cuanto entre algo que encaje contigo.</p>
+          <h3>Tu habitación <i style="font-style:italic;color:var(--sage)">existe.</i></h3>
+          <p class="muted" style="font-size:15px;line-height:1.65">Puede que no esté publicada todavía. Déjanos tu búsqueda y somos nosotros los que te llamamos.</p>
           <div class="alert-card">
             <form id="alertForm">
               <div class="alert-inline">
                 <div class="f" style="margin:0"><label>Nombre</label><input name="name" required placeholder="Tu nombre"></div>
-                <div class="f" style="margin:0"><label>Teléfono o email</label><input name="contact" required placeholder="+34 600 000 000"></div>
-                <button class="btn sage" type="submit" style="padding:14px 22px;white-space:nowrap">Avisarme →</button>
+                <div class="f" style="margin:0"><label>Teléfono</label><input name="contact" type="tel" required placeholder="+34 600 000 000"></div>
+                <button class="btn sage" type="submit" style="padding:14px 22px;white-space:nowrap">Avísame cuando llegue</button>
               </div>
             </form>
           </div>
@@ -313,7 +313,7 @@ function matchScore(r){
   let s = 50;
   const city = $('sCity').value.trim().toLowerCase();
   if (city && ((r.city||'') + ' ' + (r.zone||'')).toLowerCase().includes(city)) s += 25;
-  if (+$('sPrice').value && r.rent <= +$('sPrice').value) s += 15;
+  if (+$('sBudget').value && r.rent <= +$('sBudget').value) s += 15;
   if ($('sDate').value && (r.availableFrom||'') <= $('sDate').value) s += 10;
   const t = $('sType').value || $('fType').value;
   if (t && r.type === t) s += 10;
@@ -345,7 +345,7 @@ function cardHTML(r, demo){
 
 function applyFilters(){
   const city = $('sCity').value.trim().toLowerCase();
-  const price = +$('sPrice').value || 0;
+  const price = +$('sBudget').value || 0;
   const typeSel = $('sType').value || $('fType').value;
   const rMin = +$('rMin').value || 0, rMax = +$('rMax').value;
   const date = $('sDate').value || $('fDate').value;
@@ -382,7 +382,10 @@ function applyFilters(){
   else if (sort === 'avail') all.sort((a,b) => (a.availableFrom||'').localeCompare(b.availableFrom||''));
   else all.sort((a,b) => matchScore(b) - matchScore(a));
 
-  $('resultsCount').textContent = `${all.length} habitación${all.length !== 1 ? 'es' : ''} · ${all.filter(r => r._demo).length} de muestra`;
+  const demoN = all.filter(r => r._demo).length;
+  $('resultsCount').textContent = all.length === 1
+    ? '1 habitación encontrada'
+    : `${all.length} habitaciones encontradas${demoN ? ` · ${demoN} de muestra` : ''}`;
   $('resultsTitle').textContent = city
     ? `Habitaciones en ${city.charAt(0).toUpperCase() + city.slice(1)}`
     : 'Habitaciones disponibles';
@@ -397,7 +400,7 @@ function applyFilters(){
 }
 
 function resetAll(){
-  $('sCity').value = ''; $('sType').value = ''; $('sPrice').value = ''; $('sDate').value = '';
+  $('sCity').value = ''; $('sType').value = ''; $('sBudget').value = ''; $('sDate').value = '';
   $('rMin').value = 0; $('rMax').value = 1500; syncRange();
   $('fDate').value = ''; $('fDur').value = ''; $('fOcc').value = ''; $('fType').value = '';
   $('afFeats').querySelectorAll('input').forEach(i => i.checked = false);
@@ -419,8 +422,8 @@ $('alertForm').onsubmit = e => {
   db.seekers.push({
     id: HABINZA.uid(), userId: null, name: d.name,
     phone: /@/.test(d.contact) ? '' : d.contact, email: /@/.test(d.contact) ? d.contact : '',
-    budgetMin: +$('rMin').value || 0, budgetMax: +$('sPrice').value || 0,
-    budget: +$('sPrice').value || 0,
+    budgetMin: +$('rMin').value || 0, budgetMax: +$('sBudget').value || 0,
+    budget: +$('sBudget').value || 0,
     zones: city, zone: city, city: city,
     date: $('sDate').value || $('fDate').value || '', duration: $('fDur').value || '',
     occupants: +$('fOcc').value || 1,
@@ -428,7 +431,7 @@ $('alertForm').onsubmit = e => {
     convivencia: {}, status: 'Nuevo contacto', proposedRooms: [], history: [], tags: [], source: 'Buscar página'
   });
   HABINZA.save();
-  const body = encodeURIComponent(`NUEVA BÚSQUEDA — NIDORA\n\nNombre: ${d.name}\nContacto: ${d.contact}\nCiudad: ${city || '—'}\nPresupuesto: ${euro(+$('rMin').value||0)}–${$('sPrice').value ? euro(+$('sPrice').value) : 'sin límite'}\nTipo: ${$('sType').value || $('fType').value || 'Indiferente'}`);
+  const body = encodeURIComponent(`NUEVA BÚSQUEDA — NIDORA\n\nNombre: ${d.name}\nContacto: ${d.contact}\nCiudad: ${city || '—'}\nPresupuesto: ${euro(+$('rMin').value||0)}–${$('sBudget').value ? euro(+$('sBudget').value) : 'sin límite'}\nTipo: ${$('sType').value || $('fType').value || 'Indiferente'}`);
   window.location.href = `mailto:${ME}?subject=${encodeURIComponent('🔍 Nueva búsqueda — ' + (city || 'España') + ' — NIDORA')}&body=${body}`;
   location.href = 'gracias.html';
 };

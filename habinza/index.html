@@ -199,21 +199,21 @@
 </section>
 
 <!-- ── STATS ── -->
-<div class="stats-row" style="background:var(--white)">
-  <div class="stat-box">
-    <span class="sn">650€</span>
+<div class="stats-row" id="statsRow" style="background:var(--white)">
+  <div class="stat-box anim">
+    <span class="sn" data-count="650" data-suffix="€">650€</span>
     <span class="sl">Precio medio en Madrid<br>por habitación</span>
   </div>
-  <div class="stat-box">
-    <span class="sn">48h</span>
+  <div class="stat-box anim">
+    <span class="sn" data-count="48" data-suffix="h">48h</span>
     <span class="sl">Tiempo de respuesta<br>garantizado</span>
   </div>
-  <div class="stat-box">
-    <span class="sn">0€</span>
+  <div class="stat-box anim">
+    <span class="sn" data-static="Gratis">0€</span>
     <span class="sl">Comisión para quien<br>busca habitación</span>
   </div>
-  <div class="stat-box">
-    <span class="sn">100%</span>
+  <div class="stat-box anim">
+    <span class="sn" data-count="100" data-suffix="%">100%</span>
     <span class="sl">Anuncios verificados<br>por nuestro equipo</span>
   </div>
 </div>
@@ -229,19 +229,19 @@
     <h2 class="section-h">Las mejores<br>ciudades de <i>España</i></h2>
     <p class="section-sub">Estamos en Madrid, Barcelona, Valencia, Sevilla, Bilbao y Málaga. Y llegando a más.</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px">
-      <a href="buscar.html?ciudad=Madrid" style="text-decoration:none;padding:16px;border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s,background .2s;display:block">
+      <a class="anim" href="buscar.html?ciudad=Madrid" style="text-decoration:none;padding:16px;border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s,background .2s;display:block">
         <div style="font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--sage)">Madrid</div>
         <div style="font-size:12px;color:var(--muted);margin-top:4px">Chamberí · Malasaña · Lavapiés</div>
       </a>
-      <a href="buscar.html?ciudad=Barcelona" style="text-decoration:none;padding:16px;border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s,background .2s;display:block">
+      <a class="anim" href="buscar.html?ciudad=Barcelona" style="text-decoration:none;padding:16px;border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s,background .2s;display:block">
         <div style="font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--sage)">Barcelona</div>
         <div style="font-size:12px;color:var(--muted);margin-top:4px">Eixample · Gràcia · Poblenou</div>
       </a>
-      <a href="buscar.html?ciudad=Valencia" style="text-decoration:none;padding:16px;border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s,background .2s;display:block">
+      <a class="anim" href="buscar.html?ciudad=Valencia" style="text-decoration:none;padding:16px;border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s,background .2s;display:block">
         <div style="font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--sage)">Valencia</div>
         <div style="font-size:12px;color:var(--muted);margin-top:4px">Ruzafa · El Carmen · Benimaclet</div>
       </a>
-      <a href="buscar.html?ciudad=Sevilla" style="text-decoration:none;padding:16px;border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s,background .2s;display:block">
+      <a class="anim" href="buscar.html?ciudad=Sevilla" style="text-decoration:none;padding:16px;border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s,background .2s;display:block">
         <div style="font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--sage)">Sevilla</div>
         <div style="font-size:12px;color:var(--muted);margin-top:4px">Triana · Centro · Los Remedios</div>
       </a>
@@ -257,9 +257,59 @@
   </div>
 </section>
 
+<!-- ── TESTIMONIOS ── -->
+<!-- TESTIMONIOS FICTICIOS — solo para demostración visual -->
+<section class="section" style="background:var(--white)">
+  <div class="wrap">
+    <div style="margin-bottom:44px">
+      <div class="editorial-sep">
+        <span class="es-num">03</span>
+        <div class="es-line"></div>
+        <span class="es-label">Quienes ya lo han vivido</span>
+      </div>
+      <h2 class="section-h">Lo que dicen quienes<br>ya <i>encontraron</i> sitio</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi anim">
+        <div class="stars" aria-label="5 de 5">★★★★★</div>
+        <blockquote>"Encontré mi habitación en Chamberí en menos de una semana. El proceso fue exactamente como prometían: sin sorpresas y sin perder tiempo con anuncios que no eran lo que decían."</blockquote>
+        <div class="author">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Laura M." loading="lazy">
+          <div>
+            <div class="name">Laura M.</div>
+            <div class="city">Madrid</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi anim">
+        <div class="stars" aria-label="5 de 5">★★★★★</div>
+        <blockquote>"Alquilé mi habitación en tres semanas. Me presentaron cuatro candidatos, elegí al que me pareció más serio, y el contrato lo firmamos sin complicaciones."</blockquote>
+        <div class="author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Javier R." loading="lazy">
+          <div>
+            <div class="name">Javier R.</div>
+            <div class="city">Barcelona</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi anim">
+        <div class="stars" aria-label="5 de 5">★★★★★</div>
+        <blockquote>"Busqué habitación en Valencia desde Bilbao. Me mandaron tres opciones que encajaban, visité dos y me quedé con la segunda. Nunca creí que fuera tan fácil."</blockquote>
+        <div class="author">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Ana C." loading="lazy">
+          <div>
+            <div class="name">Ana C.</div>
+            <div class="city">Valencia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ── MANIFIESTO ── -->
 <div class="manifesto">
-  <div class="mc">
+  <div class="mc anim">
     <div style="font:600 10px/1 'Inter',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:28px">Nuestra forma de trabajar</div>
     <blockquote>
       "No somos un portal.<br>Somos el intermediario que<br>hace que todo<br><em>funcione.</em>"
@@ -273,32 +323,72 @@
   <div class="wrap">
     <div style="margin-bottom:52px">
       <div class="editorial-sep">
-        <span class="es-num">03</span>
+        <span class="es-num">04</span>
         <div class="es-line"></div>
         <span class="es-label">La diferencia</span>
       </div>
       <h2 class="section-h">Por qué <i>NIDORA</i></h2>
     </div>
     <div class="why-grid">
-      <div class="why-item">
+      <div class="why-item anim">
         <span class="wi-num">01</span>
         <h4>Solo anuncios reales</h4>
         <p>Cada habitación tiene un propietario de verdad detrás. Sin ficticios, sin relleno, sin fotografías de archivo. Lo que ves es lo que hay.</p>
       </div>
-      <div class="why-item">
+      <div class="why-item anim">
         <span class="wi-num">02</span>
         <h4>Cero comisión para el inquilino</h4>
         <p>Encontrar habitación no tiene coste. Ni al registrarte, ni al solicitar información, ni al visitar. Los honorarios los paga el propietario, solo si hay resultado.</p>
       </div>
-      <div class="why-item">
+      <div class="why-item anim">
         <span class="wi-num">03</span>
         <h4>Contacto solo cuando tiene sentido</h4>
         <p>Los datos de cada parte se comparten cuando ambos confirman la visita. No antes. Así protegemos a propietarios e inquilinos.</p>
       </div>
-      <div class="why-item">
+      <div class="why-item anim">
         <span class="wi-num">04</span>
         <h4>El contrato es vuestro</h4>
         <p>NIDORA no es el arrendador. No gestiona pagos de renta ni fianzas. El acuerdo se firma directamente entre propietario e inquilino. Siempre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPARATIVA ── -->
+<section class="section" style="background:var(--cream)">
+  <div class="wrap" style="max-width:1000px">
+    <div style="margin-bottom:44px">
+      <div class="editorial-sep">
+        <span class="es-num">05</span>
+        <div class="es-line"></div>
+        <span class="es-label">La comparativa honesta</span>
+      </div>
+      <h2 class="section-h">NIDORA frente a<br>las <i>alternativas.</i></h2>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-col featured anim">
+        <div class="compare-h">NIDORA</div>
+        <div class="compare-row"><span>Anuncios verificados</span><span class="ck yes">✓</span></div>
+        <div class="compare-row"><span>0€ para el candidato</span><span class="ck yes">✓</span></div>
+        <div class="compare-row"><span>Visitas coordinadas</span><span class="ck yes">✓</span></div>
+        <div class="compare-row"><span>Proceso documentado</span><span class="ck yes">✓</span></div>
+        <div class="compare-row"><span>Atención personal</span><span class="ck yes">✓</span></div>
+      </div>
+      <div class="compare-col anim">
+        <div class="compare-h">Portal genérico</div>
+        <div class="compare-row"><span>Anuncios verificados</span><span class="ck no">✗</span></div>
+        <div class="compare-row"><span>0€ para el candidato</span><span class="ck no">✗</span></div>
+        <div class="compare-row"><span>Visitas coordinadas</span><span class="ck no">✗</span></div>
+        <div class="compare-row"><span>Proceso documentado</span><span class="ck no">✗</span></div>
+        <div class="compare-row"><span>Atención personal</span><span class="ck no">✗</span></div>
+      </div>
+      <div class="compare-col anim">
+        <div class="compare-h">Particular</div>
+        <div class="compare-row"><span>Anuncios verificados</span><span class="ck no">✗</span></div>
+        <div class="compare-row"><span>0€ para el candidato</span><span class="ck yes">✓</span></div>
+        <div class="compare-row"><span>Visitas coordinadas</span><span class="ck no">✗</span></div>
+        <div class="compare-row"><span>Proceso documentado</span><span class="ck no">✗</span></div>
+        <div class="compare-row"><span>Atención personal</span><span class="ck no">✗</span></div>
       </div>
     </div>
   </div>
@@ -309,7 +399,7 @@
   <div class="wrap" style="max-width:800px;margin:auto">
     <div style="margin-bottom:44px">
       <div class="editorial-sep">
-        <span class="es-num">04</span>
+        <span class="es-num">06</span>
         <div class="es-line"></div>
         <span class="es-label">Preguntas frecuentes</span>
       </div>
@@ -348,7 +438,7 @@
 <div class="manifesto" style="padding:88px 36px">
   <div class="mc" style="max-width:860px">
     <div class="editorial-sep" style="justify-content:center;margin-bottom:28px">
-      <span class="es-num">05</span>
+      <span class="es-num">07</span>
       <div class="es-line" style="max-width:30px"></div>
       <span class="es-label">El siguiente paso</span>
     </div>
@@ -458,7 +548,7 @@ function renderRooms() {
   const cards = [];
 
   real.forEach(r => cards.push(`
-    <div class="prop-card" onclick="location.href='buscar.html'">
+    <div class="prop-card anim" onclick="location.href='buscar.html'">
       <div class="pc-photo">
         <img src="${esc(r.photos&&r.photos[0]||'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=700&q=80')}" alt="${esc(r.type)}" loading="lazy">
         <span class="pc-tag">📍 ${esc(r.zone)}</span>
@@ -477,7 +567,7 @@ function renderRooms() {
 
   const fill = Math.max(0, 4 - cards.length);
   DEMO_ROOMS.slice(0, fill).forEach(d => cards.push(`
-    <div class="prop-card" onclick="location.href='buscar.html'">
+    <div class="prop-card anim" onclick="location.href='buscar.html'">
       <div class="pc-photo">
         <img src="${esc(d.photo)}" alt="${esc(d.type)}" loading="lazy">
         <span class="pc-tag">📍 ${esc(d.zone)}, ${esc(d.city)}</span>
@@ -502,6 +592,37 @@ function renderRooms() {
     </div>`;
 }
 renderRooms();
+
+/* Contadores animados en los stats */
+function countUp(el, target, suffix='', duration=1800) {
+  const start = performance.now();
+  const update = now => {
+    const p = Math.min((now-start)/duration, 1);
+    const val = Math.round(p * p * target); // ease-out cuadrático
+    el.textContent = val + suffix;
+    if (p < 1) requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
+}
+const statsIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const sn = e.target.querySelector('.sn');
+    if (sn.dataset.count !== undefined) countUp(sn, +sn.dataset.count, sn.dataset.suffix || '');
+    else if (sn.dataset.static) sn.textContent = sn.dataset.static;
+    statsIO.unobserve(e.target);
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('#statsRow .stat-box').forEach(el => statsIO.observe(el));
+</script>
+<script>
+// Fade-up al entrar en viewport
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.anim').forEach(el => io.observe(el));
 </script>
 </body>
 </html>
