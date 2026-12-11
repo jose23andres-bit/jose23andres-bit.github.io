@@ -34,6 +34,7 @@
       <h1>Llena tu agenda.<br>Sin gastar en <em style="color:var(--amber-l)">publicidad.</em></h1>
       <p style="color:rgba(245,244,241,.55);font-size:16.5px;line-height:1.7;max-width:470px;margin-bottom:30px">Traemos los grupos que buscan exactamente lo que ofreces: aforo, tipo de noche y presupuesto compatibles. Tú decides aceptar o no. Sin campañas, sin comisiones de agencia, sin sorpresas.</p>
       <a class="ev-btn amber" href="#form-venue">Registrar mi espacio →</a>
+      <a class="ev-btn ghost" href="espacios.html">Ver espacios activos</a>
     </div>
     <div class="glass-card">
       <p class="cap-lbl">Modelo económico</p>
@@ -53,17 +54,17 @@
       <h2 class="section-title">Lo que pasa después de <em>registrarte.</em></h2>
     </div>
     <div class="proc">
-      <div class="step">
+      <div class="step anim-ev">
         <span class="num">01</span>
         <h3>Registras tu espacio</h3>
         <p>Aforo, precio mínimo, tipos de evento, qué incluye y disponibilidad. Te llamamos para cerrar el acuerdo de comisión por escrito.</p>
       </div>
-      <div class="step">
+      <div class="step anim-ev">
         <span class="num">02</span>
         <h3>Te presentamos grupos</h3>
         <p>Solo grupos verificados que encajan con tu espacio y tu agenda. Cada presentación queda registrada con fecha e identificador.</p>
       </div>
-      <div class="step">
+      <div class="step anim-ev">
         <span class="num">03</span>
         <h3>Tú aceptas o no</h3>
         <p>Si hay reserva, cobramos la comisión pactada. Si no la hay, no debes nada. El contrato es siempre directo entre grupo y venue.</p>
@@ -72,10 +73,26 @@
   </div>
 </section>
 
+<!-- VENUES QUE CONFÍAN EN NOSOTROS -->
+<!-- Nombres ficticios de demostración; se sustituirán por venues reales del CRM -->
+<section class="section-sm section-darker">
+  <div class="wrap center">
+    <span class="trust-lbl">Espacios que eligen trabajar con NIDORA Events</span>
+    <div class="venue-logos">
+      <span class="venue-logo-name anim-ev">Sala Luna</span>
+      <span class="venue-logo-name anim-ev">Club Noir</span>
+      <span class="venue-logo-name anim-ev">Rooftop Ibiza</span>
+      <span class="venue-logo-name anim-ev">Villa Carmen</span>
+      <span class="venue-logo-name anim-ev">Espacio Colón</span>
+      <span class="venue-logo-name anim-ev">Terraza Madrid</span>
+    </div>
+  </div>
+</section>
+
 <!-- FORMULARIO DE CAPTACIÓN -->
 <section class="section section-darker" id="form-venue">
   <div class="wrap" style="max-width:780px">
-    <div class="form-dark">
+    <div class="form-dark anim-ev">
       <span class="eyebrow">Primer paso</span>
       <h2 style="color:var(--chalk);margin:6px 0 8px">Cuéntanos tu espacio.</h2>
       <p class="muted" style="margin:0 0 28px;font-size:14px">Te llamamos en menos de 24 horas para cerrar el acuerdo. Sin compromiso previo.</p>
@@ -149,6 +166,12 @@
 <script>
 /* Email de envío (placeholder del propietario): contacto@nidora.es */
 const ME = 'contacto@nidora.es'; // ← EMAIL DEL PROPIETARIO — cambiar en producción
+
+/* Animaciones de entrada al hacer scroll */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.anim-ev').forEach(el => io.observe(el));
 
 document.getElementById('venueForm').onsubmit = e => {
   e.preventDefault();
