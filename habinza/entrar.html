@@ -7,98 +7,150 @@
 <title>Acceder — NIDORA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/habinza.css">
 <style>
-.auth-page { background: var(--paper); min-height: 100vh; }
-.auth-hero { background: var(--green); padding: 42px 24px 90px; text-align: center; position: relative; overflow: hidden; }
-.auth-hero .bg-photo { position: absolute; inset: 0; opacity: .14; background: url("https://images.unsplash.com/photo-1540518614846-7eded433c457?w=1600&q=80") center/cover no-repeat; }
-.auth-hero .inner { position: relative; }
-.auth-hero h1 { color: var(--ivory); font-size: clamp(26px, 4vw, 36px); margin-top: 14px; }
-.auth-hero p { color: rgba(255,253,250,.68); font-size: 14.5px; max-width: 420px; margin: 10px auto 0; }
-.auth-card { max-width: 480px; margin: -58px auto 90px; padding: 0 20px; position: relative; z-index: 2; }
-.auth-card > .card { padding: 32px; }
-details summary::-webkit-details-marker { display: none; }
+html,body{min-height:100%}
+.auth-split{display:grid;grid-template-columns:40% 1fr;min-height:100svh}
+/* Columna foto */
+.auth-photo{position:relative;overflow:hidden;background:var(--ink)}
+.auth-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.auth-photo::after{content:"";position:absolute;inset:0;background:rgba(12,15,10,.6)}
+.auth-photo .ap-top{position:absolute;top:36px;left:36px;z-index:2}
+.auth-photo .ap-quote{position:absolute;left:36px;right:36px;bottom:52px;z-index:2}
+.auth-photo .ap-quote p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(26px,2.6vw,38px);font-weight:500;line-height:1.2;color:var(--white);letter-spacing:-.01em}
+.auth-photo .ap-quote span{display:block;margin-top:18px;font:600 10px/1 "Inter",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.auth-photo .brand .logotype{color:var(--white)}
+/* Columna formulario */
+.auth-form-col{background:var(--cream);display:flex;flex-direction:column;padding:40px clamp(24px,5vw,72px) 64px;overflow-x:hidden}
+.auth-inner{width:100%;max-width:520px;margin:auto}
+.auth-mobile-brand{display:none;margin-bottom:28px}
+.auth-h{font-size:clamp(32px,4vw,44px);font-weight:600;letter-spacing:-.03em;color:var(--ink);margin-bottom:6px}
+.auth-sub{font-size:15px;color:var(--muted);margin-bottom:28px;line-height:1.6}
+/* Tabs */
+.auth-tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.auth-tabs button{background:none;border:0;padding:0 0 14px;font:600 14px/1 "Inter",sans-serif;color:var(--muted);cursor:pointer;position:relative;letter-spacing:.02em}
+.auth-tabs button.active{color:var(--ink)}
+.auth-tabs button.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--sage)}
+/* Selector de rol */
+.role-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.role-card{border:1px solid var(--line);background:var(--white);border-radius:var(--r);padding:16px 18px;cursor:pointer;text-align:left;transition:border-color .15s,background .15s,box-shadow .15s}
+.role-card .rc-t{font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:600;color:var(--ink);display:block;margin-bottom:4px}
+.role-card .rc-s{font-size:12px;color:var(--muted)}
+.role-card.active{border-color:var(--sage);background:rgba(58,82,68,.05);box-shadow:0 0 0 3px rgba(58,82,68,.08)}
+.role-card.active .rc-t{color:var(--sage)}
+/* Admin details sutil */
+details.adm summary{cursor:pointer;font:500 12.5px/1 "Inter",sans-serif;color:var(--muted);list-style:none;display:inline-flex;align-items:center;gap:8px}
+details.adm summary::-webkit-details-marker{display:none}
+details.adm summary::before{content:"·";color:var(--gold);font-size:20px;line-height:1}
+details.adm[open] summary{color:var(--sage)}
+@media(max-width:940px){
+  .auth-split{grid-template-columns:1fr}
+  .auth-photo{display:none}
+  .auth-mobile-brand{display:block}
+  .auth-form-col{padding:36px 20px 72px}
+}
+@media(max-width:460px){.role-cards{grid-template-columns:1fr}}
 </style>
 </head>
-<body class="auth-page">
+<body>
 
-<header class="nav">
-  <div class="inner">
-    <a class="brand" href="index.html" aria-label="NIDORA, inicio">
-      <svg class="logo-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#12392F"/><path d="M20 8L8 18h4v14h7v-8h2v8h7V18h4L20 8z" fill="#C7A66A"/><path d="M17 24a3 3 0 0 1 6 0" stroke="#FFFDFA" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
-      <span class="logo-text"><span class="name">NIDORA</span><span class="sub">Habitaciones &amp; Espacios</span></span>
-    </a>
-    <nav aria-label="Navegación"><a href="index.html">← Volver al inicio</a></nav>
-    <div class="nav-ctas"><a href="propietarios.html" class="btn gold sm">＋ Publicar</a></div>
-  </div>
-</header>
+<div class="auth-split">
 
-<section class="auth-hero">
-  <div class="bg-photo" aria-hidden="true"></div>
-  <div class="inner">
-    <span class="section-label">Acceso a portales</span>
-    <h1>Tu espacio, tu portal</h1>
-    <p>Gestiona tu búsqueda o tus habitaciones publicadas con el acompañamiento de NIDORA.</p>
-  </div>
-</section>
-
-<div class="auth-card">
-  <div class="auth-tabs" role="tablist">
-    <button id="tabLogin" class="active" onclick="showTab('login')">Acceder</button>
-    <button id="tabReg" onclick="showTab('reg')">Crear cuenta</button>
-  </div>
-
-  <!-- LOGIN -->
-  <div id="paneLogin" class="card">
-    <h3 style="font-size:20px;margin-bottom:18px">Accede a tu portal</h3>
-    <form id="loginForm" class="form-grid">
-      <div class="f full"><label>Correo electrónico</label><input type="email" name="email" required placeholder="tu@correo.es"></div>
-      <div class="f full"><label>Contraseña</label><input type="password" name="password" required minlength="6" placeholder="Mínimo 6 caracteres"></div>
-      <div class="f full"><button class="btn gold" type="submit" style="width:100%;font-size:16px;padding:16px">Entrar →</button></div>
-    </form>
-    <hr class="divider">
-    <details>
-      <summary style="cursor:pointer;font-size:13px;color:var(--muted);font-weight:600">Administrador · acceso con PIN</summary>
-      <form id="adminForm" class="form-grid" style="margin-top:14px">
-        <div class="f full"><label>PIN de administrador</label><input type="password" id="adminPin" inputmode="numeric" placeholder="4-8 dígitos"></div>
-        <div class="f full"><button class="btn outline" type="submit" style="width:100%">Abrir CRM</button></div>
-      </form>
-      <p id="adminSetup" style="font-size:12px;color:var(--muted);margin-top:8px"></p>
-    </details>
-  </div>
-
-  <!-- REGISTRO -->
-  <div id="paneReg" class="card hidden">
-    <h3 style="font-size:20px;margin-bottom:14px">Crear cuenta</h3>
-    <div class="role-sel">
-      <button id="rSeeker" class="role-btn active" onclick="pickRole('seeker')">Busco habitación<small>Gratis · 0€ comisión</small></button>
-      <button id="rOwner" class="role-btn" onclick="pickRole('owner')">Tengo una habitación<small>Publicar con verificación</small></button>
+  <!-- Izquierda: foto + quote -->
+  <div class="auth-photo">
+    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=85" alt="Habitación premium con luz natural">
+    <div class="ap-top">
+      <a class="brand on-dark" href="index.html">
+        <div class="logotype"><span>NIDORA</span><span class="sep"></span><span class="sub">Habitaciones en alquiler</span></div>
+      </a>
     </div>
-    <form id="regForm" class="form-grid">
-      <div class="f"><label>Nombre y apellidos</label><input name="name" required></div>
-      <div class="f"><label>Teléfono</label><input name="phone" type="tel" required></div>
-      <div class="f full"><label>Correo electrónico</label><input name="email" type="email" required></div>
-      <div class="f"><label>Contraseña</label><input name="password" type="password" required minlength="6"></div>
-      <div class="f"><label>Repetir contraseña</label><input name="password2" type="password" required></div>
-      <div id="seekerExtra">
-        <div class="form-grid" style="margin-top:4px">
-          <div class="f"><label>Zona buscada</label><input name="zone" placeholder="Chamberí, Madrid"></div>
-          <div class="f"><label>Presupuesto máx. (€)</label><input name="budget" type="number" min="0"></div>
-          <div class="f"><label>Fecha de entrada</label><input name="date" type="date"></div>
-          <div class="f"><label>Duración estimada</label><select name="duration"><option>1-3 meses</option><option>3-6 meses</option><option>6-12 meses</option><option>Más de 12 meses</option></select></div>
+    <div class="ap-quote">
+      <p>"El lugar correcto cambia cómo te sientes cada mañana."</p>
+      <span>NIDORA · Rooms</span>
+    </div>
+  </div>
+
+  <!-- Derecha: formulario -->
+  <div class="auth-form-col">
+    <div class="auth-inner">
+
+      <div class="auth-mobile-brand">
+        <a class="brand" href="index.html">
+          <div class="logotype"><span>NIDORA</span><span class="sep"></span><span class="sub">Habitaciones en alquiler</span></div>
+        </a>
+      </div>
+
+      <h1 class="auth-h">Tu portal</h1>
+      <p class="auth-sub">Gestiona tu búsqueda o tus habitaciones publicadas con el acompañamiento de NIDORA. 0€ para quien busca.</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button id="tabLogin" class="active" onclick="showTab('login')">Acceder</button>
+        <button id="tabReg" onclick="showTab('reg')">Crear cuenta</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div id="paneLogin">
+        <form id="loginForm" class="form-grid">
+          <div class="f full"><label>Correo electrónico</label><input type="email" name="email" required placeholder="tu@correo.es"></div>
+          <div class="f full"><label>Contraseña</label><input type="password" name="password" required minlength="6" placeholder="Mínimo 6 caracteres"></div>
+          <div class="f full"><button class="btn gold" type="submit" style="width:100%;font-size:16px;padding:16px">Entrar →</button></div>
+        </form>
+        <hr class="divider">
+        <details class="adm">
+          <summary>Administración del CRM</summary>
+          <form id="adminForm" class="form-grid" style="margin-top:14px">
+            <div class="f full"><label>PIN de administrador</label><input type="password" id="adminPin" inputmode="numeric" placeholder="4-8 dígitos"></div>
+            <div class="f full"><button class="btn out" type="submit" style="width:100%">Abrir CRM</button></div>
+          </form>
+          <p id="adminSetup" style="font-size:12px;color:var(--muted);margin-top:8px"></p>
+        </details>
+      </div>
+
+      <!-- REGISTRO -->
+      <div id="paneReg" class="hidden">
+        <div class="role-cards">
+          <button type="button" id="rSeeker" class="role-card active" onclick="pickRole('seeker')">
+            <span class="rc-t">Busco habitación</span>
+            <span class="rc-s">Gratis · 0€ de comisión</span>
+          </button>
+          <button type="button" id="rOwner" class="role-card" onclick="pickRole('owner')">
+            <span class="rc-t">Tengo una habitación</span>
+            <span class="rc-s">Publicar con verificación</span>
+          </button>
         </div>
+        <form id="regForm" class="form-grid">
+          <div class="f"><label>Nombre y apellidos</label><input name="name" required></div>
+          <div class="f"><label>Teléfono</label><input name="phone" type="tel" required></div>
+          <div class="f full"><label>Correo electrónico</label><input name="email" type="email" required></div>
+          <div class="f"><label>Contraseña</label><input name="password" type="password" required minlength="6"></div>
+          <div class="f"><label>Repetir contraseña</label><input name="password2" type="password" required></div>
+          <div id="seekerExtra" class="full" style="grid-column:1/-1">
+            <div class="form-grid">
+              <div class="f"><label>Zona buscada</label><input name="zone" placeholder="Chamberí, Madrid"></div>
+              <div class="f"><label>Presupuesto máx. (€)</label><input name="budget" type="number" min="0"></div>
+              <div class="f"><label>Fecha de entrada</label><input name="date" type="date"></div>
+              <div class="f"><label>Duración estimada</label><select name="duration"><option>1-3 meses</option><option>3-6 meses</option><option>6-12 meses</option><option>Más de 12 meses</option></select></div>
+            </div>
+          </div>
+          <div id="ownerExtra" class="hidden" style="grid-column:1/-1">
+            <div class="form-grid">
+              <div class="f full"><label>Zona de la vivienda</label><input name="zone" placeholder="Malasaña, Madrid"></div>
+            </div>
+          </div>
+          <div class="f full">
+            <label class="chk"><input type="checkbox" required>
+              <span>Acepto los <a href="legal/terminos-intermediacion.html" target="_blank">términos</a> y la <a href="legal/privacidad.html" target="_blank">política de privacidad</a>.</span>
+            </label>
+          </div>
+          <div class="f full"><button class="btn gold" type="submit" style="width:100%;font-size:16px;padding:16px">Crear cuenta →</button></div>
+        </form>
       </div>
-      <div id="ownerExtra" class="hidden">
-        <div class="form-grid" style="margin-top:4px">
-          <div class="f full"><label>Zona de la vivienda</label><input name="zone" placeholder="Malasaña, Madrid"></div>
-        </div>
-      </div>
-      <div class="f full">
-        <label class="check-row"><input type="checkbox" required><span>Acepto los <a href="legal/terminos-intermediacion.html" target="_blank">términos</a> y la <a href="legal/privacidad.html" target="_blank">política de privacidad</a>.</span></label>
-      </div>
-      <div class="f full"><button class="btn gold" type="submit" style="width:100%;font-size:16px;padding:16px">Crear cuenta →</button></div>
-    </form>
+
+      <p style="font-size:12.5px;color:var(--muted);margin-top:26px;text-align:center">
+        ¿Solo quieres mirar? <a href="buscar.html" style="color:var(--sage)">Explora las habitaciones →</a>
+      </p>
+    </div>
   </div>
 </div>
 

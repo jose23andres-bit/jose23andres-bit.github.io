@@ -647,3 +647,112 @@ footer.pub .fb{border-top:1px solid rgba(255,255,255,.07);padding-top:28px;displ
   box-sizing: border-box;
   max-width: 100%;
 }
+
+/* ═══════════════════════════════════════════════════════════
+   25. ADD-ONS v7.1 — páginas secundarias (solo adiciones)
+   ═══════════════════════════════════════════════════════════ */
+
+/* Alias de color para plantillas internas */
+:root{--green:#3A5244;--red:#B03030;--amber:#D4933A}
+
+/* Nav variante sólida (páginas internas) */
+.nav.solid{background:rgba(250,248,243,.97);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+.nav.solid .brand .logotype{color:var(--ink)}
+.nav.solid nav a{color:var(--ink)}
+.nav.solid nav a:hover{background:rgba(12,15,10,.05);color:var(--sage)}
+.nav nav a.on{color:var(--gold-l)}
+.nav.solid nav a.on{color:var(--sage)}
+.nav.scrolled nav a.on{color:var(--sage)}
+
+/* Botones adicionales */
+.btn.sage{background:var(--sage);color:var(--cream)}
+.btn.sage:hover{background:var(--sage-2)}
+.btn.primary{background:var(--sage);color:var(--cream)}
+.btn.primary:hover{background:var(--sage-2)}
+.btn.light{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.light:hover{background:var(--fog)}
+.btn.light.active{background:var(--sage);color:var(--cream);box-shadow:none}
+
+/* ── Portales (propietario / candidato) ── */
+.pwrap{max-width:960px;margin:0 auto;padding:40px 20px 96px}
+.ph2{font-family:"Cormorant Garamond","Playfair Display",serif;font-size:clamp(24px,3vw,34px);font-weight:600;letter-spacing:-.02em;color:var(--ink);margin:6px 0 14px}
+.mkcard{background:var(--ink);color:var(--cream);border-radius:var(--rl);padding:22px;box-shadow:var(--sh)}
+.mkcard .mk-name{font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:600;color:var(--cream)}
+.mkcard .mk-meta{font-size:12.5px;color:rgba(250,248,243,.5);margin-top:3px}
+.mkcard .mk-why{font-size:12.5px;color:rgba(250,248,243,.42);margin-top:10px;line-height:1.55}
+.mkpct{font-family:"Cormorant Garamond",serif;font-size:44px;font-weight:600;color:#9FC7AD;line-height:1;letter-spacing:-.02em}
+.mkpct small{font-family:"Inter",sans-serif;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,248,243,.35)}
+.vbar{height:6px;background:var(--gold-xs);border-radius:8px;overflow:hidden}
+.vbar span{display:block;height:100%;background:var(--gold);border-radius:8px;transition:width .6s var(--ease)}
+.vdate{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;color:var(--sage)}
+
+/* ── Chips de filtro (buscar) ── */
+.chipbar{position:sticky;top:72px;z-index:60;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:14px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:9px 18px;border-radius:30px;font:500 13px/1 "Inter",sans-serif;border:1px solid var(--line);color:var(--muted);background:var(--white);cursor:pointer;transition:all .2s;white-space:nowrap}
+.chip:hover{border-color:var(--sage);color:var(--sage)}
+.chip.on{background:var(--sage);border-color:var(--sage);color:var(--white)}
+
+/* ── Compat CRM/admin (los selectores viven en el JS, no se renombran) ── */
+body.crm-body{background:var(--cream)}
+.crm-layout{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.crm-side{background:var(--ink-2);padding:28px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow-y:auto;border-right:1px solid rgba(255,255,255,.06)}
+.crm-logo{font-family:"Cormorant Garamond","Playfair Display",serif;font-size:22px;color:var(--gold-l);padding:0 10px;margin-bottom:28px;letter-spacing:.06em}
+.crm-logo small{display:block;font:600 8.5px/1 "Inter",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-top:5px}
+.crm-nav{display:grid;gap:3px}
+.crm-nav button{background:transparent;border:0;color:rgba(255,255,255,.4);text-align:left;padding:10px 12px;border-radius:9px;font-size:13.5px;cursor:pointer;transition:background .15s,color .15s}
+.crm-nav button:hover{background:rgba(191,160,106,.12);color:var(--cream)}
+.crm-nav button.active{background:var(--sage);color:var(--cream)}
+.crm-side .foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.06);font-size:11px;color:rgba(255,255,255,.28);line-height:1.7}
+.crm-side .foot a{color:var(--gold-l);text-decoration:none}
+.crm-top{height:60px;background:var(--cream);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+.crm-content{padding:28px;max-width:1400px}
+.crm-page{display:none}
+.crm-page.active{display:block}
+.crm-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.crm-head h1{font-size:28px;color:var(--sage)}
+.crm-head p{margin:4px 0 0}
+.toolbar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.toolbar input,.toolbar select{padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:var(--white);font-size:13.5px;color:var(--ink)}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi-card{background:var(--white);border:1px solid var(--line);border-radius:var(--rl);padding:20px}
+.kpi-card .label{font:600 10px/1 "Inter",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kpi-card .value{font-family:"Cormorant Garamond",serif;font-size:32px;font-weight:600;color:var(--sage);margin-top:8px;line-height:1}
+.kpi-card .delta{font-size:11.5px;color:var(--muted);margin-top:4px}
+.pill{display:inline-block;padding:4px 11px;border-radius:30px;font:600 11px/1 "Inter",sans-serif;letter-spacing:.05em;white-space:nowrap;background:rgba(58,82,68,.1);color:var(--sage)}
+.pill.pend{background:rgba(191,160,106,.16);color:#7a5f2a}
+.pill.off{background:var(--fog);color:var(--muted)}
+.pill.alert{background:rgba(176,48,48,.1);color:#8a2020}
+.notice{background:var(--gold-xs);border-left:2px solid var(--gold);padding:14px 18px;border-radius:var(--r);color:#6b5020;font-size:13.5px;margin:16px 0;line-height:1.6}
+.notice.info{background:rgba(58,82,68,.06);border-left-color:var(--sage);color:var(--sage-2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2>*,.grid3>*{min-width:0}
+.modal-box{background:var(--cream);border-radius:var(--rl);padding:32px;width:min(640px,100%);max-height:92vh;overflow-y:auto;box-shadow:var(--shl)}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+@media(max-width:900px){
+  .crm-layout{grid-template-columns:1fr}
+  .crm-side{height:auto;position:relative;padding:14px}
+  .crm-nav{display:flex;overflow-x:auto;gap:4px;padding-bottom:4px}
+  .crm-nav button{white-space:nowrap;font-size:12.5px}
+  .crm-side .foot{display:none}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .grid3{grid-template-columns:1fr}
+  .crm-content{padding:18px}
+}
+@media(max-width:640px){
+  .grid2{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .chipbar{top:62px}
+}
+
+/* ── Compat legal (páginas del directorio legal/) ── */
+.pubnav{background:var(--ink);padding:16px 20px}
+.pubnav .in{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pubnav .brand{display:inline-flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--white);font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600;letter-spacing:.08em}
+.pubnav .brand small{font:600 9px/1 "Inter",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.pubnav nav{display:flex;gap:16px}
+.pubnav nav a{color:rgba(250,248,243,.6);font-size:13.5px;text-decoration:none}
+.pubnav nav a:hover{color:var(--cream)}
+.eyebrow{font:600 10px/1 "Inter",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:16px}

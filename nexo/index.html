@@ -3,17 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="NIDORA — Habitaciones y espacios para eventos en España. Elige lo que necesitas: habitación de larga estancia o espacio para tu evento.">
-<title>NIDORA — Habitaciones & Eventos · España</title>
+<meta name="description" content="NIDORA — Habitaciones en alquiler y espacios para eventos en España. Elige tu espacio: habitación de larga estancia o espacio para tu evento.">
+<title>NIDORA — Rooms & Events · España</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 
 /* ══════════════════════════════════════════
-   NEXO — Página de entrada
+   NEXO — Entrada NIDORA
    Pantalla completa. Dos mitades. Una elección.
+   Izquierda: Rooms (sage) · Derecha: Events (ámbar)
    ══════════════════════════════════════════ */
+
+:root{
+  --ink:#0C0F0A;
+  --sage:#3A5244;
+  --sage-l:#9FC7AD;
+  --amber:#D4933A;
+  --amber-l:#E8B361;
+  --gold:#BFA06A;
+  --cream:#FAF8F3;
+}
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100%; height: 100%; overflow: hidden; }
@@ -21,7 +32,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 body {
   font-family: "Inter", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  background: #080C10;
+  background: var(--ink);
 }
 
 /* ── Dos mitades ── */
@@ -51,26 +62,29 @@ body {
 .split:has(.half-events:hover) .half-rooms { flex: 0.6; }
 
 /* Fondos con imagen real */
-.half-rooms .bg {
+.half .bg {
   position: absolute; inset: 0;
-  background: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&q=75') center/cover no-repeat;
   transition: transform 0.7s cubic-bezier(.22,.9,.32,1), opacity 0.4s;
 }
+.half-rooms .bg {
+  background: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&q=75') center/cover no-repeat;
+}
 .half-events .bg {
-  position: absolute; inset: 0;
   background: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&q=75') center/cover no-repeat;
-  transition: transform 0.7s cubic-bezier(.22,.9,.32,1), opacity 0.4s;
 }
 .half:hover .bg { transform: scale(1.04); }
 
-/* Gradiente sobre la foto */
-.half-rooms .grad {
+/* Gradiente base + tinte propio de cada mitad al hover */
+.half .grad {
   position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(8,12,16,.92) 0%, rgba(8,12,16,.4) 55%, rgba(8,12,16,.15) 100%);
+  background: linear-gradient(to top, rgba(12,15,10,.94) 0%, rgba(12,15,10,.45) 55%, rgba(12,15,10,.18) 100%);
+  transition: background 0.5s;
 }
-.half-events .grad {
-  position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(8,12,16,.92) 0%, rgba(8,12,16,.4) 55%, rgba(8,12,16,.15) 100%);
+.half-rooms:hover .grad {
+  background: linear-gradient(to top, rgba(46,66,56,.94) 0%, rgba(46,66,56,.5) 55%, rgba(12,15,10,.2) 100%);
+}
+.half-events:hover .grad {
+  background: linear-gradient(to top, rgba(126,84,32,.9) 0%, rgba(126,84,32,.45) 55%, rgba(12,15,10,.2) 100%);
 }
 
 /* Contenido de cada mitad */
@@ -79,7 +93,7 @@ body {
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .half .service-tag {
@@ -93,32 +107,50 @@ body {
   color: rgba(255,255,255,.45);
   transition: color 0.3s;
 }
-.half:hover .service-tag { color: rgba(255,255,255,.7); }
+.half:hover .service-tag { color: rgba(255,255,255,.75); }
+.half-rooms:hover .service-tag { color: var(--sage-l); }
+.half-events:hover .service-tag { color: var(--amber-l); }
 
-.half-rooms .service-tag .dot { background: #C6A15B; }
-.half-events .service-tag .dot { background: #D4A843; }
-
-.service-tag .dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  animation: pulse 2s infinite;
-}
+.service-tag .dot { width: 8px; height: 8px; border-radius: 50%; animation: pulse 2s infinite; }
+.half-rooms .service-tag .dot { background: var(--sage-l); }
+.half-events .service-tag .dot { background: var(--amber-l); }
 @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
 
 .half .title {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(32px, 3.5vw, 52px);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(30px, 3.3vw, 50px);
   color: #fff;
-  line-height: 1.1;
-  font-weight: 700;
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -.02em;
   transition: transform 0.4s cubic-bezier(.22,.9,.32,1);
 }
 .half:hover .title { transform: translateY(-4px); }
+.half .title .brand-line {
+  display: block;
+  font-size: .38em;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.42);
+  margin-bottom: 12px;
+}
+.half-rooms:hover .title .brand-line { color: var(--sage-l); }
+.half-events:hover .title .brand-line { color: var(--amber-l); }
 
+.half .subhead {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.55);
+}
 .half .sub {
-  font-size: 15px;
+  font-size: 14.5px;
   color: rgba(255,255,255,.5);
-  line-height: 1.6;
-  max-width: 380px;
+  line-height: 1.65;
+  max-width: 400px;
   opacity: 0;
   transform: translateY(10px);
   transition: opacity 0.35s 0.05s, transform 0.35s 0.05s;
@@ -134,19 +166,21 @@ body {
   color: #fff;
   opacity: 0;
   transform: translateY(10px);
-  transition: opacity 0.35s 0.1s, transform 0.35s 0.1s;
-  margin-top: 4px;
+  transition: opacity 0.35s 0.1s, transform 0.35s 0.1s, color 0.3s;
+  margin-top: 6px;
 }
-.half-rooms .cta { color: #D4B678; }
-.half-events .cta { color: #ECC86E; }
+.half-rooms .cta { color: var(--sage-l); }
+.half-events .cta { color: var(--amber-l); }
 .half:hover .cta { opacity: 1; transform: translateY(0); }
 .cta .arrow {
   width: 36px; height: 36px; border-radius: 50%;
   display: grid; place-items: center;
-  font-size: 18px; transition: transform 0.25s;
+  font-size: 18px; transition: transform 0.25s, background 0.3s;
 }
-.half-rooms .cta .arrow { background: rgba(214,180,120,.18); }
-.half-events .cta .arrow { background: rgba(236,200,110,.18); }
+.half-rooms .cta .arrow { background: rgba(159,199,173,.16); }
+.half-events .cta .arrow { background: rgba(232,179,97,.16); }
+.half-rooms:hover .cta .arrow { background: rgba(159,199,173,.3); }
+.half-events:hover .cta .arrow { background: rgba(232,179,97,.3); }
 .half:hover .cta .arrow { transform: translateX(4px); }
 
 /* Divisor central */
@@ -168,15 +202,15 @@ body {
   transform: translate(-50%, -50%);
   width: 1px;
   height: 60px;
-  background: linear-gradient(to bottom, transparent, rgba(255,255,255,.4), transparent);
+  background: linear-gradient(to bottom, transparent, rgba(191,160,106,.6), transparent);
   animation: slideDown 2s ease-in-out infinite;
 }
 @keyframes slideDown { 0%{top:30%} 100%{top:70%} }
 
-/* Logo NEXO centrado arriba */
+/* Logo NIDORA centrado arriba */
 .nexo-logo {
   position: absolute;
-  top: 40px;
+  top: 44px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 20;
@@ -184,24 +218,33 @@ body {
   pointer-events: none;
 }
 .nexo-logo .name {
-  font-family: "Playfair Display", serif;
-  font-size: 28px;
-  font-weight: 800;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 30px;
+  font-weight: 600;
   color: #fff;
-  letter-spacing: 4px;
+  letter-spacing: .3em;
   display: block;
   line-height: 1;
   text-shadow: 0 2px 20px rgba(0,0,0,.8);
+  padding-left: .3em; /* compensa el letter-spacing final */
+}
+.nexo-logo .dash {
+  display: block;
+  width: 34px; height: 1px;
+  background: var(--gold);
+  margin: 10px auto 8px;
+  opacity: .8;
 }
 .nexo-logo .tag {
   font-size: 9px;
   letter-spacing: 3px;
   font-weight: 600;
-  color: rgba(255,255,255,.35);
+  color: rgba(255,255,255,.38);
   text-transform: uppercase;
-  margin-top: 5px;
+  margin-top: 2px;
   display: block;
 }
+
 /* Badges esquinas superiores */
 .corner-badge {
   position: absolute;
@@ -216,26 +259,28 @@ body {
 }
 .half-rooms .corner-badge { left: 48px; }
 .half-events .corner-badge { right: 48px; }
-.half:hover .corner-badge { color: rgba(255,255,255,.65); }
+.half:hover .corner-badge { color: rgba(255,255,255,.7); }
+.half-rooms:hover .corner-badge { color: var(--sage-l); }
+.half-events:hover .corner-badge { color: var(--amber-l); }
 
-/* Indicador "o" en el divisor */
+/* Indicador "o" en el divisor — Cormorant itálica */
 .or-badge {
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
   z-index: 20;
-  width: 48px; height: 48px;
+  width: 54px; height: 54px;
   border-radius: 50%;
-  background: rgba(14,19,24,.85);
-  border: 1px solid rgba(255,255,255,.15);
+  background: rgba(12,15,10,.86);
+  border: 1px solid rgba(191,160,106,.35);
   backdrop-filter: blur(8px);
   display: grid;
   place-items: center;
-  font-size: 12px;
-  font-weight: 600;
-  color: rgba(255,255,255,.5);
-  letter-spacing: 1px;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 21px;
+  color: var(--gold);
   pointer-events: none;
   transition: opacity 0.3s;
 }
@@ -253,15 +298,14 @@ body {
 .half-rooms .stat-float { top: 36%; right: 32px; }
 .half-events .stat-float { top: 36%; left: 32px; }
 .stat-float .num {
-  font-family: "Playfair Display", serif;
-  font-size: 36px;
-  color: rgba(255,255,255,.9);
-  font-weight: 700;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 38px;
+  font-weight: 600;
   display: block;
   line-height: 1;
 }
-.half-rooms .stat-float .num { color: #D4B678; }
-.half-events .stat-float .num { color: #ECC86E; }
+.half-rooms .stat-float .num { color: var(--sage-l); }
+.half-events .stat-float .num { color: var(--amber-l); }
 .stat-float .lbl {
   font-size: 11px;
   color: rgba(255,255,255,.4);
@@ -283,13 +327,13 @@ body {
   .divider-line { top: 50%; left: 0; right: 0; height: 1px; width: 100%; transform: translateY(-50%); }
   .divider-line::after { display: none; }
   .nexo-logo { top: 50%; transform: translate(-50%, -50%); }
+  .nexo-logo .dash { margin: 8px auto 6px; }
   .or-badge { display: none; }
   .half-rooms .corner-badge { top: 20px; left: 24px; }
   .half-events .corner-badge { top: 20px; right: 24px; }
-  .half-rooms .stat-float { top: auto; bottom: 100px; right: 24px; }
-  .half-events .stat-float { top: auto; bottom: 100px; left: 24px; }
-  /* En móvil mostrar el sub siempre visible */
-  .half .sub { opacity: 1; transform: none; font-size: 14px; }
+  .half-rooms .stat-float { top: auto; bottom: 108px; right: 24px; }
+  .half-events .stat-float { top: auto; bottom: 108px; left: 24px; }
+  .half .sub { opacity: 1; transform: none; font-size: 13px; }
   .half .cta { opacity: 1; transform: none; }
   .split:has(.half-rooms:hover) .half-rooms,
   .split:has(.half-events:hover) .half-events { flex: 1; }
@@ -299,7 +343,8 @@ body {
 
 @media (max-width: 400px) {
   .half { padding: 28px 20px; }
-  .half .title { font-size: 28px; }
+  .half .title { font-size: 26px; }
+  .half .sub { max-width: 100%; }
 }
 </style>
 </head>
@@ -312,7 +357,7 @@ body {
     <div class="bg"></div>
     <div class="grad"></div>
 
-    <span class="corner-badge">NIDORA · Habitaciones</span>
+    <span class="corner-badge">NIDORA · Rooms</span>
 
     <div class="stat-float">
       <span class="num">0€</span>
@@ -324,8 +369,12 @@ body {
         <span class="dot"></span>
         Habitaciones · Larga estancia
       </span>
-      <h2 class="title">Alquila o encuentra<br>tu habitación.</h2>
-      <p class="sub">Propietarios con habitaciones libres. Personas buscando su próximo sitio. Proceso verificado, candidatos filtrados, acuerdo directo.</p>
+      <h2 class="title">
+        <span class="brand-line">NIDORA · Rooms</span>
+        Tu próxima habitación,<br>sin dar vueltas.
+      </h2>
+      <span class="subhead">Habitaciones en alquiler · España</span>
+      <p class="sub">Anuncios verificados, candidatos filtrados y visitas coordinadas. El contrato lo firmáis propietario e inquilino, como debe ser.</p>
       <div class="cta">
         Entrar a NIDORA Rooms
         <span class="arrow">→</span>
@@ -338,7 +387,8 @@ body {
 
   <div class="nexo-logo">
     <span class="name">NIDORA</span>
-    <span class="tag">Elige tu espacio</span>
+    <span class="dash" aria-hidden="true"></span>
+    <span class="tag">Rooms · Events</span>
   </div>
 
   <div class="or-badge">o</div>
@@ -348,7 +398,7 @@ body {
     <div class="bg"></div>
     <div class="grad"></div>
 
-    <span class="corner-badge">NIDORA · Eventos</span>
+    <span class="corner-badge">NIDORA · Events</span>
 
     <div class="stat-float">
       <span class="num">0€</span>
@@ -360,8 +410,12 @@ body {
         <span class="dot"></span>
         Eventos · Fiestas · Celebraciones
       </span>
-      <h2 class="title">Tu evento en el<br>espacio perfecto.</h2>
-      <p class="sub">Discotecas, salas, rooftops y fincas que no se anuncian. Los encontramos, negociamos y coordinamos la visita.</p>
+      <h2 class="title">
+        <span class="brand-line">NIDORA · Events</span>
+        Tu evento, en el espacio<br>que no se anuncia.
+      </h2>
+      <span class="subhead">Espacios para eventos · España</span>
+      <p class="sub">Discotecas, salas, rooftops y fincas que no salen en los portales. Los encontramos, negociamos y coordinamos la visita contigo.</p>
       <div class="cta">
         Entrar a NIDORA Events
         <span class="arrow">→</span>

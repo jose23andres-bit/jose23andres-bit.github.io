@@ -3,101 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#12392F">
-<meta name="description" content="Explora habitaciones publicadas y verificadas por NIDORA en España. Filtra por ciudad, zona y presupuesto.">
+<meta name="robots" content="noindex,follow">
+<meta http-equiv="refresh" content="0; url=buscar.html">
 <title>Habitaciones — NIDORA</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/habinza.css">
-<link rel="stylesheet" href="assets/css/catalog.css">
 </head>
-<body class="catalog-page">
-
-<header class="nav">
-  <div class="inner">
-    <a class="brand" href="index.html" aria-label="NIDORA, inicio">
-      <svg class="logo-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#12392F"/><path d="M20 8L8 18h4v14h7v-8h2v8h7V18h4L20 8z" fill="#C7A66A"/><path d="M17 24a3 3 0 0 1 6 0" stroke="#FFFDFA" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
-      <span class="logo-text"><span class="name">NIDORA</span><span class="sub">Habitaciones &amp; Espacios</span></span>
-    </a>
-    <nav aria-label="Navegación principal">
-      <a href="index.html">Inicio</a>
-      <a href="habitaciones.html" aria-current="page" class="active">Habitaciones</a>
-      <a href="propietarios.html">Propietarios</a>
-    </nav>
-    <div class="nav-ctas">
-      <a href="entrar.html" class="btn outline sm">Acceso</a>
-      <a href="entrar.html#registro" class="btn gold sm">Crear cuenta</a>
-    </div>
+<body style="background:var(--cream)">
+<main style="min-height:100svh;display:flex;align-items:center;justify-content:center;padding:40px 20px;text-align:center">
+  <div style="max-width:460px">
+    <span class="eyebrow" style="justify-content:center">NIDORA · Rooms</span>
+    <h1 style="font-size:clamp(30px,5vw,44px)">El catálogo ahora vive en <i style="font-style:italic;color:var(--sage)">Buscar.</i></h1>
+    <p class="muted" style="margin:18px 0 30px;line-height:1.65">Hemos unificado la exploración de habitaciones en una sola experiencia de búsqueda.</p>
+    <a class="btn gold" href="buscar.html" style="font-size:16px;padding:15px 30px">Ir a buscar habitación →</a>
   </div>
-</header>
-
-<main class="catalog-wrap">
-  <section class="catalog-hero">
-    <div class="catalog-eyebrow">NIDORA · HABITACIONES VERIFICADAS</div>
-    <h1>Encuentra una habitación<br><span>que encaje contigo.</span></h1>
-    <p>Busca por ciudad, zona y presupuesto. Solo aparecerán anuncios autorizados y verificados por NIDORA.</p>
-    <div class="catalog-search">
-      <label class="search-field"><span>Ciudad o zona</span><input id="cityFilter" type="search" placeholder="Ej. Madrid, Chamberí"></label>
-      <label class="search-field"><span>Precio máximo / mes</span><input id="priceFilter" type="number" min="0" placeholder="Ej. 650"></label>
-      <label class="search-field"><span>Tipo de habitación</span><select id="typeFilter"><option value="">Cualquier tipo</option><option value="individual">Individual</option><option value="doble">Doble</option><option value="suite">Suite</option></select></label>
-      <button id="clearFilters" class="clear-filter" type="button">Limpiar</button>
-    </div>
-  </section>
-
-  <section class="results-head">
-    <div>
-      <div class="catalog-eyebrow">INVENTARIO PUBLICADO</div>
-      <h2 id="resultsTitle">Habitaciones disponibles</h2>
-    </div>
-    <span id="resultCount" class="result-count">0 resultados</span>
-  </section>
-
-  <div id="roomGrid" class="room-grid" aria-live="polite"></div>
-
-  <section id="emptyState" class="empty-state" hidden>
-    <div class="empty-icon">⌂</div>
-    <h3>Aún no hay habitaciones publicadas</h3>
-    <p>Estamos incorporando espacios. Vuelve pronto o déjanos tus preferencias para avisarte cuando haya una coincidencia.</p>
-    <a class="btn gold" href="entrar.html#registro">Crear mi búsqueda <span>↗</span></a>
-  </section>
-
-  <section id="noMatch" class="empty-state" hidden>
-    <div class="empty-icon">⌕</div>
-    <h3>No encontramos coincidencias con esos filtros</h3>
-    <p>Prueba ampliando la zona o aumentando un poco el presupuesto.</p>
-    <button class="btn gold" id="resetFromEmpty" type="button">Ver todas las habitaciones</button>
-  </section>
-
-  <section class="catalog-note">
-    <b>Transparencia NIDORA</b>
-    <span>La disponibilidad puede cambiar. La información de cada habitación se confirma con el propietario antes de coordinar una visita. El contrato se firma directamente entre propietario e inquilino.</span>
-  </section>
 </main>
-
-<footer class="pub">
-  <div class="in">
-    <div>
-      <a class="brand on-dark" href="index.html">
-        <svg class="logo-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#1D4B3E"/><path d="M20 8L8 18h4v14h7v-8h2v8h7V18h4L20 8z" fill="#C7A66A"/><path d="M17 24a3 3 0 0 1 6 0" stroke="#FFFDFA" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
-        <span class="logo-text"><span class="name">NIDORA</span><span class="sub">Habitaciones &amp; Espacios</span></span>
-      </a>
-      <p>Intermediación de habitaciones en España. Proceso claro, transparente y documentado.</p>
-    </div>
-    <div><h4>Plataforma</h4><a href="index.html">Inicio</a><a href="entrar.html">Acceder</a><a href="entrar.html#registro">Registrarse</a></div>
-    <div><h4>Legal</h4><a href="legal/terminos-intermediacion.html">Términos</a><a href="legal/privacidad.html">Privacidad</a><a href="legal/cookies.html">Cookies</a></div>
-  </div>
-</footer>
-
-<div id="roomModal" class="room-modal" hidden>
-  <div class="room-modal-backdrop" data-close></div>
-  <article class="room-modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="modal-close" type="button" aria-label="Cerrar" data-close>×</button>
-    <div id="modalContent"></div>
-  </article>
-</div>
-
-<script src="assets/js/habinza.js"></script>
-<script src="assets/js/catalog.js"></script>
+<script>location.replace('buscar.html');</script>
 </body>
 </html>
