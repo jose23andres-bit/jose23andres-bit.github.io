@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CRM privado — ROOMSEDITION</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/venuzo.css">
+<style>
+body{background:var(--black)}
+#gate{max-width:400px;margin:100px auto;padding:0 20px}
+.crm-page{display:none}.crm-page.active{display:block}
+.pact-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;flex-wrap:wrap;gap:8px}
+.pact-row:last-child{border:0}
+.pact-fee{font-family:"Cormorant Garamond","Playfair Display",serif;font-style:italic;font-size:22px;color:var(--gold-l);font-weight:600}
+/* ⚠ PRIVADO: tu comisión NO sale en ninguna página pública */
+.private-badge{background:rgba(124,92,204,.2);color:#A78BFA;font-size:10px;font-weight:700;letter-spacing:1px;padding:3px 8px;border-radius:6px;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<!-- VALLA -->
+<div id="gate" class="hidden">
+  <div class="card">
+    <a class="brand-ev" href="../index.html" aria-label="ROOMSEDITION ESPACIOS"><img src="../../roomsedition-mark.svg" alt="" style="width:38px;height:38px;display:block"><div class="logotype"><span style="font-family:'Cormorant Garamond',serif;letter-spacing:.12em">ROOMSEDITION</span><span class="sep"></span><span class="sub">ESPACIOS</span></div></a>
+    <p class="muted" style="font-size:13px;margin-bottom:20px">Acceso exclusivo. Tu comisión y datos son 100% privados.</p>
+    <form id="gateForm" class="fg">
+      <div class="f full"><label>PIN</label><input id="gatePin" type="password" inputmode="numeric" autofocus placeholder="4-8 dígitos"></div>
+      <div id="gateHint" style="font-size:12px;color:var(--muted);margin:-4px 0 4px"></div>
+      <div class="f full"><button class="btn gold" type="submit" style="width:100%;font-size:16px">Entrar →</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- PANEL -->
+<div id="panel" class="crm-layout hidden">
+  <aside class="crm-side">
+    <div class="crm-logo">ROOMSEDITION&nbsp;ROOMSEDITION · ESPACIOS<small>CRM Privado</small></div>
+    <div class="crm-nav" id="crmNav">
+      <button class="active" data-page="dash">🏠 Panel</button>
+      <button data-page="venues">🏛 Venues</button>
+      <button data-page="groups">🎉 Grupos</button>
+      <button data-page="match">⚡ Matching</button>
+      <button data-page="deals">💰 Acuerdos</button>
+      <button data-page="finance">📈 Finanzas</button>
+      <button data-page="tasks">✅ Tareas</button>
+      <button data-page="settings">⚙ Ajustes</button>
+    </div>
+    <div class="foot">Datos locales (este navegador)<br><a href="../index.html">Ver web →</a></div>
+  </aside>
+  <main>
+    <div class="crm-top">
+      <span style="font-size:14px">ROOMSEDITION ROOMSEDITION · ESPACIOS / <b id="crumb">Panel</b></span>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="private-badge">🔒 Comisión privada</span>
+        <button class="btn xs danger" onclick="VENUZO.adminLogout()">Salir</button>
+      </div>
+    </div>
+    <div class="crm-content">
+
+      <!-- PANEL -->
+      <section class="crm-page active" id="dash">
+        <div class="crm-head">
+          <div><h1>Panel de control</h1></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn sm dark" onclick="VENUZO.seedDemo();render()">＋ Demo</button>
+            <button class="btn sm gold" onclick="open_new('venue')">＋ Venue</button>
+            <button class="btn sm dark" onclick="open_new('group')">＋ Grupo</button>
+          </div>
+        </div>
+        <div class="kpi-grid" id="kpis"></div>
+        <div class="grid2" style="margin-top:16px">
+          <div class="card"><h3>Facturación mensual</h3><div id="monthBars"></div></div>
+          <div class="card"><h3>Pendientes de revisión</h3><div id="pendingList"></div></div>
+        </div>
+        <div class="notice" style="margin-top:16px">
+          <span class="private-badge">🔒 Privado</span> &nbsp;Tu comisión (<span id="commPct"></span>) y tus honorarios nunca aparecen en ninguna página pública. Solo tú los ves aquí.
+        </div>
+        <div class="notice" style="margin-top:8px">Datos en este navegador. Exporta backups regularmente.</div>
+      </section>
+
+      <!-- VENUES -->
+      <section class="crm-page" id="venues">
+        <div class="crm-head"><div><h1>Venues</h1><p class="muted" style="font-size:13px">Los acuerdos de comisión son privados entre tú y cada venue.</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn sm dark" onclick="exportCSV('venues')">↓ CSV</button>
+            <button class="btn sm gold" onclick="open_new('venue')">＋ Añadir</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input id="qV" placeholder="Buscar nombre, ciudad…" oninput="render()">
+          <select id="fV" onchange="render()"><option value="">Todos</option><option value="1">Activos</option><option value="0">Pendientes</option></select>
+        </div>
+        <div class="tablewrap"><table><thead><tr><th>Nombre</th><th>Ciudad</th><th>Tipo</th><th>Cap.</th><th>Desde</th><th>Comisión</th><th>Estado</th><th></th></tr></thead><tbody id="venueRows"></tbody></table></div>
+        <div class="notice" style="margin-top:14px"><span class="private-badge">🔒 Privado</span> &nbsp;La columna "Comisión" es tuya. No sale en ninguna página pública.</div>
+      </section>
+
+      <!-- GRUPOS -->
+      <section class="crm-page" id="groups">
+        <div class="crm-head"><div><h1>Grupos</h1><p class="muted" style="font-size:13px">Los grupos nunca ven el margen que ganas.</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn sm dark" onclick="exportCSV('groups')">↓ CSV</button>
+            <button class="btn sm gold" onclick="open_new('group')">＋ Añadir</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input id="qG" placeholder="Buscar nombre, evento…" oninput="render()">
+          <select id="fG" onchange="render()"><option value="">Todos los estados</option></select>
+        </div>
+        <div class="tablewrap"><table><thead><tr><th>Grupo</th><th>Evento</th><th>Ciudad</th><th>Fecha</th><th>Pax</th><th>Presupuesto</th><th>Estado</th><th>Presentaciones</th><th></th></tr></thead><tbody id="groupRows"></tbody></table></div>
+      </section>
+
+      <!-- MATCHING -->
+      <section class="crm-page" id="match">
+        <div class="crm-head">
+          <div><h1>Matching</h1><p class="muted" style="font-size:13px">Cruza grupos con venues. Cuando presentes uno, queda registrado (protección de intermediación).</p></div>
+          <select id="mSort" onchange="renderMatches()" style="padding:9px 14px;border:1.5px solid var(--line-l);border-radius:9px;background:var(--dark-3);color:var(--white);font-size:13.5px">
+            <option value="match">Mejor coincidencia</option><option value="pax">Capacidad</option><option value="price">Precio</option>
+          </select>
+        </div>
+        <div id="matchGrid" class="grid3"></div>
+      </section>
+
+      <!-- ACUERDOS -->
+      <section class="crm-page" id="deals">
+        <div class="crm-head">
+          <div><h1>Acuerdos cerrados</h1><p class="muted" style="font-size:13px"><span class="private-badge">🔒 Privado</span> Tu comisión en cada acuerdo — solo visible aquí.</p></div>
+          <button class="btn sm gold" onclick="open_new('deal')">＋ Nuevo acuerdo</button>
+        </div>
+        <div class="tablewrap"><table><thead><tr><th>Grupo</th><th>Venue</th><th>Valor del evento (€)</th><th>Tu comisión</th><th>Cobrado</th><th>Estado</th><th></th></tr></thead><tbody id="dealRows"></tbody></table></div>
+      </section>
+
+      <!-- FINANZAS -->
+      <section class="crm-page" id="finance">
+        <div class="crm-head">
+          <div><h1>Finanzas</h1><p class="muted" style="font-size:13px"><span class="private-badge">🔒 Privado</span> Tu comisión real — invisible para clientes y venues.</p></div>
+        </div>
+        <div class="kpi-grid" id="finKpi"></div>
+        <div class="grid2" style="margin-top:16px">
+          <div class="card">
+            <h3 style="margin-bottom:14px">Simulador de comisión</h3>
+            <div class="fg">
+              <div class="f"><label>Valor del evento (€)</label><input id="simVal" type="number" value="3000" oninput="sim()"></div>
+              <div class="f"><label>Comisión (%)</label><input id="simPct" type="number" oninput="sim()"></div>
+            </div>
+            <div style="margin-top:16px;display:grid;gap:8px">
+              <div class="pact-row"><span class="muted">El cliente paga al venue</span><span style="color:var(--white);font-weight:600" id="simClient">—</span></div>
+              <div class="pact-row"><span class="muted">Tu comisión (te paga el venue)</span><span class="pact-fee" id="simFee">—</span></div>
+            </div>
+            <div class="notice" style="margin-top:14px">El cliente solo ve el precio del venue. Tu comisión la paga el venue directamente a ti, invisible para el grupo.</div>
+          </div>
+          <div class="card"><h3 style="margin-bottom:14px">Cobros registrados</h3><div id="payList"></div>
+            <button class="btn xs dark" onclick="exportCSV('payments')" style="margin-top:10px">↓ CSV cobros</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAREAS -->
+      <section class="crm-page" id="tasks">
+        <div class="crm-head"><div><h1>Tareas</h1></div>
+          <button class="btn sm gold" onclick="open_new('task')">＋ Tarea</button></div>
+        <div class="grid2">
+          <div class="card"><h3>Pendientes</h3><div id="taskOpen"></div></div>
+          <div class="card"><h3>Completadas</h3><div id="taskDone"></div></div>
+        </div>
+      </section>
+
+      <!-- AJUSTES -->
+      <section class="crm-page" id="settings">
+        <div class="crm-head"><div><h1>Ajustes</h1></div></div>
+        <div class="grid2">
+          <div class="card">
+            <h3 style="margin-bottom:16px">Tu negocio <span class="private-badge">🔒 Privado</span></h3>
+            <form id="setForm" class="fg">
+              <div class="f"><label>Tu Bizum</label><input name="bizum" id="sBizum" placeholder="+34 600…"></div>
+              <div class="f"><label>Email de contacto</label><input name="email" id="sEmail" type="email"></div>
+              <div class="f"><label>Comisión por defecto (%)</label><input name="myCommission" id="sCom" type="number" min="0" max="100"></div>
+              <div class="f"><label>Comisión fija por defecto (€)</label><input name="commissionFixed" id="sComF" type="number" min="0"></div>
+              <div class="f full"><label>Tipo de comisión por defecto</label>
+                <select name="commissionType" id="sComT">
+                  <option value="percent">Porcentaje del valor del evento</option>
+                  <option value="fixed">Importe fijo por acuerdo</option>
+                </select>
+              </div>
+              <div class="f full"><button class="btn gold" type="submit" style="width:100%">Guardar</button></div>
+            </form>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:16px">Respaldo</h3>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn sm dark" onclick="VENUZO.exportJSON()">↓ Exportar JSON</button>
+              <label class="btn sm dark">↑ Importar<input type="file" id="importFile" accept=".json" hidden></label>
+              <button class="btn sm danger" onclick="if(confirm('¿Borrar TODOS los datos?')){localStorage.removeItem('venuzo_v1');location.reload()}">Borrar todo</button>
+            </div>
+            <hr class="divider">
+            <h3 style="margin-bottom:14px">PIN</h3>
+            <form id="pinForm" class="fg">
+              <div class="f full"><label>Nuevo PIN (4-8 dígitos)</label><input id="newPin" type="password" inputmode="numeric"></div>
+              <div class="f full"><button class="btn dark" type="submit" style="width:100%">Actualizar PIN</button></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- Modal alta -->
+<div class="modal" id="modal"><div class="modal-box">
+  <div class="mhead"><h2 id="mt">—</h2><button class="btn xs dark" onclick="VENUZO.$('modal').classList.remove('open')">✕</button></div>
+  <form id="mform" class="fg" style="margin-top:4px"></form>
+</div></div>
+
+<!-- Modal cobro -->
+<div class="modal" id="payModal"><div class="modal-box">
+  <div class="mhead"><h2>Registrar cobro <span class="private-badge">🔒 Privado</span></h2><button class="btn xs dark" onclick="VENUZO.$('payModal').classList.remove('open')">✕</button></div>
+  <div id="payDetail" class="notice" style="margin-bottom:14px"></div>
+  <form id="payForm" class="fg">
+    <div class="f"><label>Importe cobrado (€)</label><input name="amount" type="number" min="0" step="0.01" required></div>
+    <div class="f"><label>Fecha</label><input name="date" type="date" required></div>
+    <div class="f full"><label>Método</label><select name="method"><option>Bizum</option><option>Transferencia</option><option>Efectivo</option></select></div>
+    <div class="f full"><button class="btn gold" type="submit" style="width:100%">Registrar cobro</button></div>
+  </form>
+  <div class="notice info" style="margin-top:12px">Este cobro solo se ve en tu CRM. Recuerda emitir factura al venue.</div>
+</div></div>
+
+<script src="../assets/js/venuzo.js"></script>
+<script>
+const $ = id => document.getElementById(id), esc = VENUZO.esc, euro = VENUZO.euro, db = VENUZO.db;
+let cur = '';
+
+/* ─── Valla ─── */
+(async () => {
+  if (VENUZO.isAdmin()) { $('gate').classList.add('hidden'); $('panel').classList.remove('hidden'); boot(); return; }
+  $('gate').classList.remove('hidden');
+  $('gateHint').textContent = VENUZO.pinSet() ? 'Introduce tu PIN.' : 'Primer uso: escribe un PIN (4-8 dígitos) para crearlo.';
+})();
+$('gateForm').onsubmit = async e => {
+  e.preventDefault();
+  const pin = $('gatePin').value.trim();
+  if (!VENUZO.pinSet()) { if (!await VENUZO.setPin(pin)) return VENUZO.toast('PIN no válido.'); VENUZO.toast('PIN creado.'); }
+  else if (!await VENUZO.adminLogin(pin)) return VENUZO.toast('PIN incorrecto.');
+  $('gate').classList.add('hidden'); $('panel').classList.remove('hidden'); boot();
+};
+
+function boot() {
+  const s = db.settings;
+  $('sBizum').value = s.bizum||''; $('sEmail').value = s.email||'';
+  $('sCom').value = s.myCommission||20; $('sComF').value = s.commissionFixed||500;
+  $('sComT').value = s.commissionType||'percent';
+  $('commPct').textContent = s.commissionType==='fixed' ? euro(s.commissionFixed)+' fijo' : s.myCommission+'%';
+  fillSelects(); render(); sim();
+}
+function fillSelects() {
+  const sopts = VENUZO.STAGES.map(s=>`<option>${s}</option>`).join('');
+  $('fG').innerHTML = '<option value="">Todos</option>' + sopts;
+}
+
+/* ─── RENDER ─── */
+function render() {
+  const fin = VENUZO.finance();
+  $('kpis').innerHTML = `
+    <div class="kpi"><div class="lbl">Cobrado</div><div class="val" style="color:var(--green)">${euro(fin.collected)}</div></div>
+    <div class="kpi"><div class="lbl">Devengado</div><div class="val">${euro(fin.accrued)}</div></div>
+    <div class="kpi"><div class="lbl">Previsto</div><div class="val">${euro(fin.expected)}</div></div>
+    <div class="kpi"><div class="lbl">Acuerdos cerrados</div><div class="val">${fin.closedCount}</div></div>`;
+  const months = VENUZO.monthly(); const mk = Object.keys(months).sort().slice(-6);
+  const mmx = Math.max(1,...mk.map(k=>months[k]));
+  $('monthBars').innerHTML = mk.map(k=>`<div class="bar-row"><span>${k}</span><div class="bar"><span style="width:${months[k]/mmx*100}%"></span></div><b style="color:var(--white)">${euro(months[k])}</b></div>`).join('') || '<p class="muted" style="font-size:13px">Sin cobros aún.</p>';
+
+  const pend = [
+    ...db.venues.filter(v=>!v.active).map(v=>`🏛 Activar venue: ${esc(v.name)}`),
+    ...db.groups.filter(g=>g.status==='Nuevo contacto').map(g=>`🎉 Contactar grupo: ${esc(g.name)}`),
+    ...db.deals.filter(d=>/cerrado/i.test(d.status)).filter(d=>!db.payments.some(p=>p.dealId===d.id)).map(d=>`💰 Cobrar: ${esc(d.groupName)}`),
+    ...db.tasks.filter(t=>!t.done).map(t=>`✅ ${esc(t.title)}`)
+  ];
+  $('pendingList').innerHTML = pend.map(p=>`<div style="font-size:13px;padding:6px 0;border-bottom:1px solid var(--line)">${p}</div>`).join('') || '<p class="muted" style="font-size:13px">Nada pendiente. 🎉</p>';
+
+  // Venues
+  const qv = ($('qV').value||'').toLowerCase(), fv = $('fV').value;
+  $('venueRows').innerHTML = db.venues.filter(v=>(!qv||(v.name+' '+(v.city||'')).toLowerCase().includes(qv))&&(fv===''||(fv==='1'&&v.active)||(fv==='0'&&!v.active)))
+    .map(v=>`<tr>
+      <td><b style="color:var(--white)">${esc(v.name)}</b>${(v.tags||[]).includes('DEMO')?'<span class="pill pend" style="margin-left:6px;font-size:10px">DEMO</span>':''}</td>
+      <td>${esc(v.city||'—')}</td>
+      <td>${esc((v.types||[]).slice(0,1).join('')||'—')}</td>
+      <td>${v.capacity||'—'} pax</td>
+      <td>${euro(v.priceFrom)}</td>
+      <td><b style="color:var(--gold-l)">${v.commissionType==='fixed'?euro(v.commission||db.settings.commissionFixed):((v.commission||db.settings.myCommission)+'%')}</b></td>
+      <td>${v.active?'<span class="pill">Activo</span>':'<span class="pill pend">Pendiente</span>'}</td>
+      <td>
+        <button class="act ${v.active?'r':'g'}" onclick="toggleVenue('${v.id}')">${v.active?'Desactivar':'Activar'}</button>
+        <button class="act" onclick="open_new('venue','${v.id}')">✎</button>
+        <button class="act r" onclick="del('venues','${v.id}')">✕</button>
+      </td></tr>`)
+    .join('') || '<tr><td colspan="8" class="muted">Sin venues.</td></tr>';
+
+  // Grupos
+  const qg = ($('qG').value||'').toLowerCase(), fg = $('fG').value;
+  $('groupRows').innerHTML = db.groups.filter(g=>(!qg||(g.name+' '+(g.eventType||'')+' '+(g.city||'')).toLowerCase().includes(qg))&&(!fg||g.status===fg))
+    .map(g=>`<tr>
+      <td><b style="color:var(--white)">${esc(g.name)}</b>${(g.tags||[]).includes('DEMO')?'<span class="pill pend" style="margin-left:6px;font-size:10px">DEMO</span>':''}</td>
+      <td>${esc(g.eventType||'—')}</td><td>${esc(g.city||'—')}</td>
+      <td>${VENUZO.fmt(g.date)}</td><td>${g.pax||'—'}</td>
+      <td>${euro(g.budget)}</td>
+      <td><span class="pill pend">${esc(g.status||'—')}</span></td>
+      <td>${db.presentations.filter(p=>p.groupId===g.id).length}</td>
+      <td>
+        <button class="act" onclick="open_new('group','${g.id}')">✎</button>
+        <button class="act r" onclick="del('groups','${g.id}')">✕</button>
+      </td></tr>`)
+    .join('') || '<tr><td colspan="9" class="muted">Sin grupos.</td></tr>';
+
+  renderMatches();
+
+  // Acuerdos — TU COMISIÓN SOLO AQUÍ
+  $('dealRows').innerHTML = db.deals.map(d => {
+    const myFee = VENUZO.myFee(d.venueValue);
+    const paid = db.payments.filter(p=>p.dealId===d.id).reduce((a,p)=>a+(+p.amount||0),0);
+    return `<tr>
+      <td>${esc(d.groupName||'—')}</td>
+      <td>${esc(d.venueName||'—')}</td>
+      <td>${euro(d.venueValue)}</td>
+      <td><b style="color:var(--gold-l)">${euro(myFee)}</b> <span class="private-badge">🔒</span></td>
+      <td style="color:${paid>=myFee?'var(--green)':'inherit'}">${euro(paid)}${paid<myFee?` / ${euro(myFee)}`:' ✓'}</td>
+      <td><span class="pill ${/cerrado|cobrado/i.test(d.status)?'':'pend'}">${esc(d.status||'—')}</span></td>
+      <td>
+        <button class="act g" onclick="openPay('${d.id}')">€ Cobrar</button>
+        <button class="act r" onclick="del('deals','${d.id}')">✕</button>
+      </td></tr>`;
+  }).join('') || '<tr><td colspan="7" class="muted">Sin acuerdos registrados.</td></tr>';
+
+  // Finanzas KPI
+  const fin2 = VENUZO.finance();
+  $('finKpi').innerHTML = `
+    <div class="kpi"><div class="lbl">Previsto</div><div class="val">${euro(fin2.expected)}</div></div>
+    <div class="kpi"><div class="lbl">Devengado</div><div class="val">${euro(fin2.accrued)}</div></div>
+    <div class="kpi"><div class="lbl">Cobrado</div><div class="val" style="color:var(--green)">${euro(fin2.collected)}</div></div>
+    <div class="kpi"><div class="lbl">Pendiente</div><div class="val" style="color:var(--gold-l)">${euro(fin2.pending)}</div></div>`;
+  $('payList').innerHTML = db.payments.map(p=>`<div class="pact-row"><div><b style="color:var(--white)">${euro(p.amount)}</b> · ${esc(p.method)} · ${esc(p.date)}</div><span class="pill">Cobrado</span></div>`).join('') || '<p class="muted" style="font-size:13px">Sin cobros registrados.</p>';
+
+  // Tareas
+  const tr = t => `<div class="pact-row"><div style="font-size:13.5px"><b style="color:var(--white)">${esc(t.title)}</b><br><small class="muted">${t.entity||''} · ${VENUZO.fmt(t.due)}</small></div><button class="act ${t.done?'r':'g'}" onclick="ttask('${t.id}')">${t.done?'Reabrir':'✓'}</button></div>`;
+  $('taskOpen').innerHTML = db.tasks.filter(x=>!x.done).map(tr).join('') || '<p class="muted" style="font-size:13px">Nada pendiente.</p>';
+  $('taskDone').innerHTML = db.tasks.filter(x=>x.done).map(tr).join('') || '<p class="muted" style="font-size:13px">—</p>';
+  sim();
+}
+
+function renderMatches() {
+  const groups = db.groups.filter(g=>!/perdido/i.test(g.status||''));
+  let arr = [];
+  groups.forEach(g => db.venues.filter(v=>v.active).forEach(v => {
+    const m = VENUZO.match(g, v);
+    if (m && m.pct > 0) arr.push({g, v, m});
+  }));
+  const sort = $('mSort').value;
+  if(sort==='pax') arr.sort((a,b)=>a.v.capacity-b.v.capacity);
+  else if(sort==='price') arr.sort((a,b)=>a.v.priceFrom-b.v.priceFrom);
+  else arr.sort((a,b)=>b.m.pct-a.m.pct);
+  $('matchGrid').innerHTML = arr.slice(0,24).map(({g,v,m})=>`
+    <div class="card">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:6px">${esc(g.name)} → ${esc(v.name)}</div>
+      <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--green)">${m.pct}%</div>
+      <b style="font-size:14px;color:var(--white)">${esc(v.city)} · ${euro(v.priceFrom)} mín.</b>
+      <div style="font-size:12px;color:var(--muted);margin:4px 0">✓ ${esc(m.met.join(', '))}</div>
+      <div style="font-size:12px;color:var(--muted)">${esc(m.why.slice(0,2).join(' · '))}</div>
+      ${m.unmet.length?`<div style="font-size:12px;color:var(--red)">◦ ${esc(m.unmet[0])}</div>`:''}
+      <div class="notice info" style="margin:8px 0 0;padding:8px 10px;font-size:12px"><b>Siguiente:</b> ${esc(m.next)}</div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn xs gold" style="flex:1" onclick="presentar('${g.id}','${v.id}')">Presentar →</button>
+        <button class="btn xs dark" onclick="open_deal('${g.id}','${v.id}')">+ Acuerdo</button>
+      </div>
+    </div>`).join('') || '<div class="card muted">Añade venues y grupos para ver coincidencias.</div>';
+}
+
+/* ─── Acciones ─── */
+function toggleVenue(id){const v=db.venues.find(x=>x.id===id);if(v){v.active=!v.active;VENUZO.save();render();VENUZO.toast(v.active?'Venue activado y público.':'Venue desactivado.');}}
+function del(c,id){if(!confirm('¿Eliminar?'))return;VENUZO.db[c]=VENUZO.db[c].filter(x=>x.id!==id);VENUZO.save();render();}
+function ttask(id){const x=db.tasks.find(t=>t.id===id);if(x){x.done=!x.done;VENUZO.save();render();}}
+function presentar(gid,vid){
+  VENUZO.recordPresentation(vid,gid);
+  const g=db.groups.find(x=>x.id===gid);if(g&&g.status==='Nuevo contacto')g.status='Presentado';
+  VENUZO.save();render();VENUZO.toast('Presentación registrada. El grupo no sabe cómo accediste al venue.');
+}
+function open_deal(gid,vid){
+  const g=db.groups.find(x=>x.id===gid),v=db.venues.find(x=>x.id===vid);
+  if(!g||!v)return;
+  // Usar modal en lugar de prompt nativo para evitar bloqueos
+  VENUZO.$('mt').textContent='Registrar acuerdo';
+  VENUZO.$('mform').innerHTML=`
+    <div class="f full"><div style="font-size:13px;color:rgba(255,255,255,.65);margin-bottom:10px">
+      <b style="color:var(--white)">${esc(g.name)}</b> → <b style="color:var(--white)">${esc(v.name)}</b>
+    </div></div>
+    <div class="f"><label>Valor del evento (€ que el venue cobra al grupo)</label><input name="venueValue" type="number" min="0" value="${v.priceFrom||0}" required></div>
+    <div class="f"><label>Fecha del evento</label><input name="date" type="date" value="${g.date||VENUZO.today()}"></div>
+    <div class="f full"><label>Estado inicial</label><select name="status"><option>Negociación</option><option>Acuerdo cerrado</option></select></div>
+    <div class="f full" style="background:rgba(212,168,67,.08);border:1px solid rgba(212,168,67,.2);border-radius:10px;padding:12px">
+      <span style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold)">🔒 Tu comisión (privada)</span><br>
+      <span class="muted" style="font-size:12px">Calculada automáticamente al guardar. No sale en ninguna página pública.</span>
+    </div>
+    <div class="f full"><button class="btn gold" type="button" style="width:100%" onclick="saveDeal('${gid}','${vid}')">Registrar acuerdo</button></div>`;
+  cur='_deal_direct';
+  VENUZO.$('modal').classList.add('open');
+}
+
+let payDeal=null;
+function openPay(id){
+  payDeal=db.deals.find(d=>d.id===id);if(!payDeal)return;
+  const fee=VENUZO.myFee(payDeal.venueValue);
+  $('payDetail').innerHTML=`<b style="color:var(--white)">${esc(payDeal.groupName)}</b> → <b style="color:var(--white)">${esc(payDeal.venueName)}</b><br>Valor del evento: ${euro(payDeal.venueValue)} · <b style="color:var(--gold-l)">Tu comisión: ${euro(fee)}</b><br>Bizum: <b>${esc(db.settings.bizum||'configura en Ajustes')}</b>`;
+  const f=$('payForm');f.reset();f.amount.value=fee.toFixed(2);f.date.value=VENUZO.today();
+  VENUZO.$('payModal').classList.add('open');
+}
+$('payForm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  db.payments.push({id:VENUZO.uid(),dealId:payDeal&&payDeal.id,amount:+d.amount,method:d.method,date:d.date,desc:(payDeal?payDeal.groupName+' — '+payDeal.venueName:''),status:'Cobrado'});
+  if(payDeal)payDeal.status='Cobrado';VENUZO.save();VENUZO.$('payModal').classList.remove('open');VENUZO.toast('Cobrado: '+euro(+d.amount));render();};
+
+function sim(){
+  const val=+$('simVal').value||0,pct=+$('simPct').value||0;
+  $('simClient').textContent=euro(val);$('simFee').textContent=euro(Math.round(val*pct/100));
+}
+
+/* ─── Alta genérica ─── */
+function open_new(type, editId) {
+  cur=type;
+  VENUZO.$('mt').textContent={venue:editId?'Editar venue':'Nuevo venue',group:editId?'Editar grupo':'Nuevo grupo',deal:'Nuevo acuerdo',task:'Nueva tarea'}[type];
+  const f=(n,l,t='text',opts=[])=>`<div class="f"><label>${l}</label>${t==='select'?`<select name="${n}">${opts.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input name="${n}" type="${t}" required>`}</div>`;
+  const ff=(n,l,t='text')=>`<div class="f full"><label>${l}</label><input name="${n}" type="${t}"></div>`;
+  let h='';
+  if(type==='venue') h=f('name','Nombre del venue')+f('contact','Contacto')+f('phone','Teléfono','tel')+f('email','Email','email')+f('city','Ciudad')+f('zone','Zona')+f('capacity','Capacidad','number')+f('priceFrom','Precio mínimo (€)','number')+f('commission','Tu comisión (% o €)','number')+f('commissionType','Tipo comisión','select',['percent','fixed'])+ff('notes','Notas privadas');
+  if(type==='group') h=f('name','Nombre del grupo')+f('contact','Contacto')+f('pax','Personas','number')+f('city','Ciudad')+f('eventType','Tipo de evento','select',VENUZO.EVENT_TYPES)+f('date','Fecha','date')+f('budget','Presupuesto (€)','number')+f('status','Estado','select',VENUZO.STAGES)+ff('notes','Notas');
+  if(type==='deal') h=f('groupName','Nombre del grupo')+f('venueName','Nombre del venue')+f('venueValue','Valor del evento (€)','number')+f('date','Fecha','date')+f('status','Estado','select',['Negociación','Acuerdo cerrado','Cobrado','Perdido']);
+  if(type==='task') h=f('title','Tarea')+f('due','Vence','date')+ff('entity','Relacionada con');
+  VENUZO.$('mform').innerHTML=h+`<div class="f full"><button class="btn gold" type="submit" style="width:100%">Guardar</button></div>`;
+  if(editId&&type==='venue'){const v=db.venues.find(x=>x.id===editId);const fm=VENUZO.$('mform');['name','contact','phone','email','city','zone','capacity','priceFrom','commission','notes'].forEach(k=>{if(fm[k])fm[k].value=v[k]||'';});if(fm.commissionType)fm.commissionType.value=v.commissionType||'percent';VENUZO.$('mform').dataset.editId=editId;}
+  if(editId&&type==='group'){const g=db.groups.find(x=>x.id===editId);const fm=VENUZO.$('mform');['name','contact','city','notes'].forEach(k=>{if(fm[k])fm[k].value=g[k]||'';});if(fm.pax)fm.pax.value=g.pax||'';if(fm.budget)fm.budget.value=g.budget||'';if(fm.date)fm.date.value=g.date||'';if(fm.eventType)fm.eventType.value=g.eventType||'';if(fm.status)fm.status.value=g.status||'';VENUZO.$('mform').dataset.editId=editId;}
+  VENUZO.$('modal').classList.add('open');
+}
+function saveDeal(gid,vid){
+  const d2=Object.fromEntries(new FormData(VENUZO.$('mform')));
+  const g=db.groups.find(x=>x.id===gid),v=db.venues.find(x=>x.id===vid);
+  db.deals.push({id:VENUZO.uid(),groupId:gid,venueId:vid,groupName:g.name,venueName:v.name,venueValue:+d2.venueValue||0,status:d2.status||'Acuerdo cerrado',date:d2.date||VENUZO.today(),commission:v.commission||null,commissionType:v.commissionType||null});
+  VENUZO.save();VENUZO.$('modal').classList.remove('open');render();
+  VENUZO.toast('Acuerdo registrado. Tu comisión: '+euro(VENUZO.myFee(+d2.venueValue)));
+}
+VENUZO.$('mform').onsubmit=e=>{  e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const eid=e.target.dataset.editId;
+  if(cur==='venue'){if(eid){const v=db.venues.find(x=>x.id===eid);Object.assign(v,d,{capacity:+d.capacity||0,priceFrom:+d.priceFrom||0,commission:+d.commission||null});delete e.target.dataset.editId;}else db.venues.push({id:VENUZO.uid(),...d,capacity:+d.capacity||0,priceFrom:+d.priceFrom||0,commission:+d.commission||null,active:false,photos:[],types:[],perks:[],tags:[]});}
+  if(cur==='group'){if(eid){const g=db.groups.find(x=>x.id===eid);Object.assign(g,d,{pax:+d.pax||0,budget:+d.budget||0});delete e.target.dataset.editId;}else db.groups.push({id:VENUZO.uid(),...d,pax:+d.pax||0,budget:+d.budget||0,createdAt:VENUZO.today(),tags:[]});}
+  if(cur==='deal') db.deals.push({id:VENUZO.uid(),...d,venueValue:+d.venueValue||0,date:d.date||VENUZO.today()});
+  if(cur==='task') db.tasks.push({id:VENUZO.uid(),...d,done:false});
+  VENUZO.save();VENUZO.$('modal').classList.remove('open');render();VENUZO.toast('Guardado.');
+};
+
+/* ─── Ajustes ─── */
+$('setForm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));Object.assign(db.settings,{bizum:d.bizum,email:d.email,myCommission:+d.myCommission||20,commissionFixed:+d.commissionFixed||500,commissionType:d.commissionType});VENUZO.save();VENUZO.toast('Ajustes guardados.');boot();};
+$('pinForm').onsubmit=async e=>{e.preventDefault();const ok=await VENUZO.setPin($('newPin').value.trim());VENUZO.toast(ok?'PIN actualizado.':'PIN no válido.');if(ok)$('newPin').value='';};
+$('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!d.venues||!d.groups)throw 0;localStorage.setItem('venuzo_v1',fr.result);VENUZO.toast('Importado. Recargando…');setTimeout(()=>location.reload(),700);}catch(err){VENUZO.toast('Archivo no válido.');}};fr.readAsText(f);};
+
+function exportCSV(k){if(k==='venues')VENUZO.download('venues',db.venues,[['Nombre',v=>v.name],['Ciudad',v=>v.city],['Capacidad',v=>v.capacity],['Precio mín',v=>v.priceFrom],['Activo',v=>v.active?'Sí':'No']]);if(k==='groups')VENUZO.download('grupos',db.groups,[['Nombre',g=>g.name],['Evento',g=>g.eventType],['Ciudad',g=>g.city],['Fecha',g=>g.date],['Pax',g=>g.pax],['Presupuesto',g=>g.budget],['Estado',g=>g.status]]);if(k==='payments')VENUZO.download('cobros',db.payments,[['Importe',p=>p.amount],['Método',p=>p.method],['Fecha',p=>p.date]]);}
+
+/* ─── Nav ─── */
+document.querySelectorAll('.crm-nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function go(id){document.querySelectorAll('.crm-nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.querySelectorAll('.crm-page').forEach(x=>x.classList.toggle('active',x.id===id));$('crumb').textContent=document.querySelector(`[data-page="${id}"]`).textContent.trim();}
+if(VENUZO.isAdmin())go('dash');
+</script>
+</body>
+</html>
