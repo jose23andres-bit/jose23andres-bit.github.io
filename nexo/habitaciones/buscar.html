@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Busca habitaciones en alquiler en Madrid, Barcelona, Valencia y toda España. Anuncios verificados, 0€ de comisión para candidatos.">
+<title>Buscar habitaciones — ROOMSEDITION</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/habinza.css">
+<style>
+/* ── Hero compacto oscuro ── */
+.bh-hero{position:relative;overflow:hidden;background:var(--ink);padding:128px 20px 64px;text-align:center}
+.bh-hero::before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?w=1600&q=60') center/cover;opacity:.12}
+.bh-hero .bhc{position:relative;max-width:900px;margin:0 auto}
+.bh-badge{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:30px;border:1px solid rgba(191,160,106,.4);background:rgba(191,160,106,.08);font:600 11px/1 "Inter",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-l);margin-bottom:22px}
+.bh-title{font-size:clamp(36px,4.6vw,48px);font-weight:600;color:var(--white);line-height:1.04;letter-spacing:-.03em;margin-bottom:14px}
+.bh-title i{font-style:italic;color:var(--gold-l)}
+.bh-hero .search-pill{margin:34px auto 0;max-width:860px;text-align:left}
+/* ── Layout resultados ── */
+.res-layout{display:grid;grid-template-columns:290px 1fr;gap:34px;align-items:start}
+.af-panel{position:sticky;top:96px;background:var(--white);border:1px solid var(--line);border-radius:var(--rl);padding:24px;box-shadow:var(--sh)}
+.af-h{font:600 10.5px/1 "Inter",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:22px 0 12px;display:flex;justify-content:space-between;align-items:center}
+.af-h:first-child{margin-top:0}
+.af-panel .f{margin-bottom:4px}
+.range-row{display:grid;gap:10px;padding:4px 0}
+.range-row input[type=range]{width:100%;accent-color:var(--sage)}
+.range-vals{display:flex;justify-content:space-between;font:600 12px/1 "Inter",sans-serif;color:var(--sage)}
+.res-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.sort-sel{padding:10px 16px;border:1px solid var(--line);border-radius:30px;background:var(--white);font-size:13px;color:var(--ink);cursor:pointer}
+/* ── Empty elegante ── */
+.empty-elegant{text-align:center;padding:72px 20px 30px;max-width:560px;margin:0 auto}
+.empty-elegant h3{font-family:"Cormorant Garamond",serif;font-size:clamp(30px,4vw,44px);font-weight:600;color:var(--ink);letter-spacing:-.02em;margin-bottom:14px}
+.alert-card{background:var(--white);border:1px solid var(--line);border-radius:var(--rl);box-shadow:var(--shm);padding:26px;margin-top:26px;text-align:left}
+.alert-inline{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.alert-inline input{padding:13px 15px;border:1px solid var(--line);border-radius:var(--r);background:var(--white);font-size:14px;width:100%}
+.alert-inline input:focus{outline:0;border-color:var(--sage);box-shadow:0 0 0 3px rgba(58,82,68,.12)}
+/* ── Drawer móvil ── */
+.fab{display:none;position:fixed;right:18px;bottom:18px;z-index:120;box-shadow:var(--shl)}
+.drawer-veil{display:none}
+@media(max-width:980px){
+  .res-layout{grid-template-columns:1fr}
+  .af-panel{position:fixed;inset:auto 0 0 0;top:auto;z-index:200;border-radius:var(--rl) var(--rl) 0 0;max-height:78vh;overflow-y:auto;transform:translateY(105%);transition:transform .35s var(--ease);box-shadow:var(--shl)}
+  .af-panel.open{transform:translateY(0)}
+  .drawer-veil{display:block;position:fixed;inset:0;background:rgba(12,15,10,.5);z-index:150;opacity:0;pointer-events:none;transition:opacity .3s}
+  .drawer-veil.on{opacity:1;pointer-events:auto}
+  .fab{display:inline-flex}
+  .res-grid{grid-template-columns:repeat(2,1fr)}
+  .alert-inline{grid-template-columns:1fr}
+}
+@media(min-width:1500px){.res-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:640px){.res-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<header class="nav" id="mainNav">
+  <div class="ni">
+    <a class="brand" href="../index.html">
+      <img src="../../roomsedition-mark.svg" alt="" style="width:38px;height:38px;display:block"><div class="logotype"><span style="font-family:'Cormorant Garamond',serif;font-size:23px;letter-spacing:.12em;color:#191916">ROOMSEDITION</span><span class="sep"></span><span class="sub">HABITACIONES</span></div>
+    </a>
+    <nav>
+      <a href="../index.html">Inicio</a>
+      <a href="buscar.html" class="on">Buscar</a>
+      <a href="propietarios.html">Propietarios</a>
+      <a href="index.html#proceso">Cómo funciona</a>
+    </nav>
+    <div class="nr">
+      <a href="entrar.html" class="btn lgt sm">Entrar</a>
+      <a href="propietarios.html" class="btn gold sm">Publicar habitación</a>
+    </div>
+  </div>
+</header>
+
+<!-- ── HERO BÚSQUEDA ── -->
+<section class="bh-hero" id="hero"><div class="re-kicker">ROOMSEDITION · HABITACIONES</div>
+  <div class="bhc">
+    <span class="bh-badge">0€ de comisión · Anuncios verificados</span>
+    <h1 class="bh-title">Encuentra tu <i>habitación</i></h1>
+    <div class="search-pill">
+      <div class="sp-field">
+        <div class="sp-label">¿Dónde?</div>
+        <input id="sCity" type="text" placeholder="Ciudad o barrio">
+      </div>
+      <div class="sp-field">
+        <div class="sp-label">Tipo</div>
+        <select id="sType">
+          <option value="">Cualquiera</option>
+          <option>Individual</option>
+          <option>Doble</option>
+          <option>Estudio</option>
+          <option>Piso compartido</option>
+        </select>
+      </div>
+      <div class="sp-field">
+        <div class="sp-label">Presupuesto máx.</div>
+        <select id="sBudget">
+          <option value="">Sin límite</option>
+          <option value="400">Hasta 400€</option>
+          <option value="500">Hasta 500€</option>
+          <option value="600">Hasta 600€</option>
+          <option value="800">Hasta 800€</option>
+          <option value="1000">Hasta 1.000€</option>
+        </select>
+      </div>
+      <div class="sp-field">
+        <div class="sp-label">Entrada</div>
+        <input id="sDate" type="date">
+      </div>
+      <button class="sp-btn" onclick="applyFilters()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Buscar
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ── CHIPS STICKY ── -->
+<div class="chipbar">
+  <div class="wrap">
+    <div class="chips" id="chipRow">
+      <button class="chip on" data-filter="">Todas</button>
+      <button class="chip" data-filter="tipo:Individual">Individual</button>
+      <button class="chip" data-filter="tipo:Doble">Doble</button>
+      <button class="chip" data-filter="tipo:Estudio">Estudio</button>
+      <button class="chip" data-filter="gastos">Gastos incl.</button>
+      <button class="chip" data-filter="bano">Baño privado</button>
+      <button class="chip" data-filter="wifi">Wifi</button>
+      <button class="chip" data-filter="amueblada">Amueblada</button>
+      <button class="chip" data-filter="parejas">Parejas</button>
+      <button class="chip" data-filter="estudiantes">Estudiantes</button>
+      <button class="chip" data-filter="profesionales">Profesionales</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── RESULTADOS ── -->
+<section class="section-sm" style="padding-bottom:96px">
+  <div class="wrap">
+    <div class="res-layout">
+
+      <!-- Panel avanzado -->
+      <aside class="af-panel" id="afPanel">
+        <div class="af-h">Búsqueda avanzada</div>
+        <div class="f">
+          <label>Presupuesto (€/mes)</label>
+          <div class="range-row">
+            <input id="rMin" type="range" min="0" max="1500" step="25" value="0" oninput="syncRange()">
+            <input id="rMax" type="range" min="0" max="1500" step="25" value="1500" oninput="syncRange()">
+            <div class="range-vals"><span id="rvMin">0€</span><span id="rvMax">Sin límite</span></div>
+          </div>
+        </div>
+        <div class="f"><label>Fecha de entrada</label><input id="fDate" type="date" onchange="applyFilters()"></div>
+        <div class="f"><label>Duración</label>
+          <select id="fDur" onchange="applyFilters()">
+            <option value="">Indiferente</option>
+            <option>1-3 meses</option><option>3-6 meses</option><option>6-12 meses</option><option>Más de 12 meses</option>
+          </select>
+        </div>
+        <div class="f"><label>Nº de personas</label>
+          <select id="fOcc" onchange="applyFilters()">
+            <option value="">Indiferente</option><option value="1">1</option><option value="2">2</option><option value="3">3+</option>
+          </select>
+        </div>
+        <div class="f"><label>Tipo</label>
+          <select id="fType" onchange="applyFilters()">
+            <option value="">Cualquiera</option><option>Individual</option><option>Doble</option><option>Suite</option><option>Estudio</option>
+          </select>
+        </div>
+        <div class="af-h" style="margin-top:18px">Características</div>
+        <div class="fo" id="afFeats">
+          <label><input type="checkbox" value="Amueblada" onchange="applyFilters()"> Amueblada</label>
+          <label><input type="checkbox" value="Wifi" onchange="applyFilters()"> Wifi</label>
+          <label><input type="checkbox" value="Baño privado" onchange="applyFilters()"> Baño privado</label>
+          <label><input type="checkbox" value="Gastos incluidos" onchange="applyFilters()"> Gastos incl.</label>
+          <label><input type="checkbox" value="Aire acondicionado" onchange="applyFilters()"> A/C</label>
+          <label><input type="checkbox" value="Balcón / Terraza" onchange="applyFilters()"> Balcón</label>
+        </div>
+        <button class="btn out sm" style="width:100%;margin-top:18px" onclick="resetAll()">Limpiar filtros</button>
+      </aside>
+
+      <!-- Columna de resultados -->
+      <div>
+        <div class="res-head">
+          <div>
+            <h2 class="ph2" id="resultsTitle" style="margin:0">Habitaciones disponibles</h2>
+            <p class="muted" id="resultsCount" style="font-size:13.5px;margin:6px 0 0"></p>
+          </div>
+          <select class="sort-sel" id="sortBy" onchange="applyFilters()">
+            <option value="match">Mejor coincidencia</option>
+            <option value="price_asc">Precio: menor a mayor</option>
+            <option value="price_desc">Precio: mayor a menor</option>
+            <option value="avail">Disponible antes</option>
+          </select>
+        </div>
+
+        <div class="res-grid" id="resultsGrid" style="margin-top:22px"></div>
+
+        <!-- Estado vacío elegante -->
+        <div class="empty-elegant hidden" id="emptyState">
+          <h3>Tu habitación <i style="font-style:italic;color:var(--sage)">existe.</i></h3>
+          <p class="muted" style="font-size:15px;line-height:1.65">Puede que no esté publicada todavía. Déjanos tu búsqueda y somos nosotros los que te llamamos.</p>
+          <div class="alert-card">
+            <form id="alertForm">
+              <div class="alert-inline">
+                <div class="f" style="margin:0"><label>Nombre</label><input name="name" required placeholder="Tu nombre"></div>
+                <div class="f" style="margin:0"><label>Teléfono</label><input name="contact" type="tel" required placeholder="+34 600 000 000"></div>
+                <button class="btn sage" type="submit" style="padding:14px 22px;white-space:nowrap">Avísame cuando llegue</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<button class="btn gold fab" onclick="openDrawer()">☰ Filtros</button>
+<div class="drawer-veil" id="drawerVeil" onclick="closeDrawer()"></div>
+
+<!-- ── FOOTER ── -->
+<footer class="pub">
+  <div class="fi">
+    <div class="fc">
+      <div>
+        <a class="brand on-dark" href="../index.html" style="margin-bottom:20px;display:inline-flex">
+          <div class="logotype"><span>ROOMSEDITION</span><span class="sep"></span><span class="sub">Habitaciones en alquiler</span></div>
+        </a>
+        <p style="color:rgba(250,248,243,.35);font-size:14px;max-width:280px;line-height:1.65;margin-top:12px">Intermediación de habitaciones en alquiler en España. Proceso verificado, transparente y humano.</p>
+      </div>
+      <div>
+        <h4>Plataforma</h4>
+        <a href="../index.html">Inicio</a>
+        <a href="propietarios.html">Publicar habitación</a>
+        <a href="entrar.html">Acceder</a>
+        <a href="../nexo/index.html">← ROOMSEDITION Home</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="legal/terminos-intermediacion.html">Intermediación</a>
+        <a href="legal/privacidad.html">Privacidad</a>
+        <a href="legal/cookies.html">Cookies</a>
+      </div>
+      <div>
+        <h4>Nota</h4>
+        <a href="legal/terminos-intermediacion.html">El contrato es entre las partes</a>
+        <a href="propietarios.html">0€ para quien busca</a>
+      </div>
+    </div>
+    <div class="fb">
+      <span>© 2026 ROOMSEDITION · Habitaciones en alquiler · España</span>
+      <span>Anuncios verificados · Habitaciones DEMO marcadas como tales</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/habinza.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = HABINZA.esc, euro = HABINZA.euro, db = HABINZA.db;
+const ME = 'contacto@ROOMSEDITION.es';
+
+/* Nav solid al hacer scroll */
+const nav = $('mainNav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
+
+/* Drawer móvil */
+function openDrawer(){ $('afPanel').classList.add('open'); $('drawerVeil').classList.add('on'); }
+function closeDrawer(){ $('afPanel').classList.remove('open'); $('drawerVeil').classList.remove('on'); }
+
+/* Rangos visuales */
+function syncRange(){
+  let a = +$('rMin').value, b = +$('rMax').value;
+  if (a > b - 50) { a = Math.max(0, b - 50); $('rMin').value = a; }
+  $('rvMin').textContent = euro(a);
+  $('rvMax').textContent = b >= 1500 ? 'Sin límite' : euro(b);
+}
+syncRange();
+
+/* Prellenado desde URL */
+const P = new URLSearchParams(location.search);
+if (P.get('ciudad')) $('sCity').value = P.get('ciudad');
+if (P.get('tipo')) { const o = [...$('sType').options].find(x => x.value === P.get('tipo')); if (o) o.selected = true; }
+if (P.get('fecha')) $('sDate').value = P.get('fecha');
+
+/* Chips */
+let chipFilter = '';
+$('chipRow').querySelectorAll('.chip').forEach(c => c.onclick = () => {
+  $('chipRow').querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+  c.classList.add('on'); chipFilter = c.dataset.filter; applyFilters();
+});
+
+/* Habitaciones DEMO — ficticias, solo HTML, NUNCA en localStorage */
+const DEMO = [
+  { zone:'Chamberí', city:'Madrid', type:'Individual', rent:580, features:['Amueblada','Wifi','Gastos incluidos'], photo:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=700&q=80', availableFrom:'2027-01-15', applicants:'Estudiantes · Profesionales' },
+  { zone:'Eixample', city:'Barcelona', type:'Doble', rent:650, features:['Amueblada','Wifi','Baño privado'], photo:'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=700&q=80', availableFrom:'2027-02-01', applicants:'Profesionales' },
+  { zone:'Ruzafa', city:'Valencia', type:'Estudio', rent:490, features:['Amueblada','Wifi'], photo:'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=700&q=80', availableFrom:'2027-01-20', applicants:'Parejas' },
+  { zone:'Triana', city:'Sevilla', type:'Individual', rent:420, features:['Amueblada','Gastos incluidos'], photo:'https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=700&q=80', availableFrom:'2027-03-01', applicants:'Estudiantes' },
+  { zone:'Lavapiés', city:'Madrid', type:'Individual', rent:520, features:['Wifi','Balcón / Terraza'], photo:'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=700&q=80', availableFrom:'2027-01-10', applicants:'Estudiantes · Profesionales' },
+  { zone:'Gràcia', city:'Barcelona', type:'Doble', rent:700, features:['Amueblada','Wifi','Aire acondicionado','Baño privado'], photo:'https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=700&q=80', availableFrom:'2027-02-15', applicants:'Parejas · Profesionales' },
+  { zone:'Benimaclet', city:'Valencia', type:'Individual', rent:445, features:['Amueblada','Wifi','Gastos incluidos'], photo:'https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=700&q=80', availableFrom:'2027-02-05', applicants:'Estudiantes' },
+  { zone:'Centro', city:'Sevilla', type:'Estudio', rent:560, features:['Amueblada','Aire acondicionado'], photo:'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=700&q=80', availableFrom:'2027-01-25', applicants:'Profesionales' }
+];
+
+function matchScore(r){
+  let s = 50;
+  const city = $('sCity').value.trim().toLowerCase();
+  if (city && ((r.city||'') + ' ' + (r.zone||'')).toLowerCase().includes(city)) s += 25;
+  if (+$('sBudget').value && r.rent <= +$('sBudget').value) s += 15;
+  if ($('sDate').value && (r.availableFrom||'') <= $('sDate').value) s += 10;
+  const t = $('sType').value || $('fType').value;
+  if (t && r.type === t) s += 10;
+  return Math.min(100, s);
+}
+
+function cardHTML(r, demo){
+  const feats = (r.features||[]).slice(0,3);
+  const tag = demo ? '<span class="badge demo" style="position:absolute;bottom:14px;right:14px;z-index:2">DEMO</span>'
+                   : '<span class="badge ok" style="position:absolute;bottom:14px;right:14px;z-index:2">✓ Verificada</span>';
+  return `<div class="prop-card" onclick="focusAlert()">
+    <div class="pc-photo">
+      <img src="${esc(r.photo || (r.photos && r.photos[0]) || '')}" alt="${esc(r.type)} en ${esc(r.zone)}" loading="lazy">
+      <span class="pc-tag">📍 ${esc(r.zone)}${r.city ? ', ' + esc(r.city) : ''}</span>
+      <button class="pc-fav" onclick="event.stopPropagation()">♡</button>
+      ${tag}
+    </div>
+    <div class="pc-body">
+      <div class="pc-city">${demo ? esc(r.city) : '✓ Verificada · ' + esc(r.city || r.zone)}</div>
+      <div class="pc-name">${esc(r.type || 'Habitación')}${r.applicants ? ' · ' + esc(r.applicants.split(' · ')[0]) : ''}</div>
+      <div class="pc-details">${feats.map(f => `<span>${esc(f)}</span>`).join('')}${r.availableFrom ? `<span>Desde ${HABINZA.fmtDate(r.availableFrom)}</span>` : ''}</div>
+      <div class="pc-footer">
+        <div class="pc-price">${euro(r.rent)}<small> /mes</small></div>
+        <div class="pc-cta">→</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function applyFilters(){
+  const city = $('sCity').value.trim().toLowerCase();
+  const price = +$('sBudget').value || 0;
+  const typeSel = $('sType').value || $('fType').value;
+  const rMin = +$('rMin').value || 0, rMax = +$('rMax').value;
+  const date = $('sDate').value || $('fDate').value;
+  const dur = $('fDur').value, occ = $('fOcc').value;
+  const feats = [...$('afFeats').querySelectorAll('input:checked')].map(i => i.value);
+  const sort = $('sortBy').value;
+
+  const real = db.rooms.filter(r => HABINZA.roomVisibleToSeekers(r))
+    .map(r => ({ ...r, _demo:false }));
+  let all = [...real, ...DEMO.map(d => ({ ...d, _demo:true }))];
+
+  if (city) all = all.filter(r => ((r.city||'') + ' ' + (r.zone||'')).toLowerCase().includes(city));
+  if (price) all = all.filter(r => r.rent <= price);
+  if (rMin) all = all.filter(r => r.rent >= rMin);
+  if (rMax < 1500) all = all.filter(r => r.rent <= rMax);
+  if (typeSel) all = all.filter(r => r.type === typeSel);
+  if (date) all = all.filter(r => (r.availableFrom||'') <= date);
+  if (dur) all = all.filter(r => (r.stayType === 'Larga' && /Más de 12/.test(dur)) || (r.stayType === 'Corta' && /1-3/.test(dur)) || r.stayType === 'Flexible' || !r.stayType);
+  if (occ === '1') all = all.filter(r => r.type !== 'Estudio' || true);
+  if (occ && +occ > 1) all = all.filter(r => ['Doble','Suite','Estudio'].includes(r.type));
+
+  if (chipFilter.startsWith('tipo:')) all = all.filter(r => r.type === chipFilter.slice(5));
+  if (chipFilter === 'gastos') all = all.filter(r => (r.features||[]).some(f => /gastos/i.test(f)) || r.utilitiesIncluded === 'Incluidos');
+  if (chipFilter === 'bano') all = all.filter(r => (r.features||[]).some(f => /baño/i.test(f)));
+  if (chipFilter === 'wifi') all = all.filter(r => (r.features||[]).some(f => /wifi/i.test(f)));
+  if (chipFilter === 'amueblada') all = all.filter(r => (r.features||[]).some(f => /amueb/i.test(f)));
+  if (chipFilter === 'parejas') all = all.filter(r => /parejas/i.test(r.applicants||'') || r.type === 'Doble' || r.type === 'Estudio');
+  if (chipFilter === 'estudiantes') all = all.filter(r => /estudiantes/i.test(r.applicants||''));
+  if (chipFilter === 'profesionales') all = all.filter(r => /profesionales/i.test(r.applicants||''));
+  if (feats.length) all = all.filter(r => feats.every(f => (r.features||[]).includes(f)));
+
+  if (sort === 'price_asc') all.sort((a,b) => a.rent - b.rent);
+  else if (sort === 'price_desc') all.sort((a,b) => b.rent - a.rent);
+  else if (sort === 'avail') all.sort((a,b) => (a.availableFrom||'').localeCompare(b.availableFrom||''));
+  else all.sort((a,b) => matchScore(b) - matchScore(a));
+
+  const demoN = all.filter(r => r._demo).length;
+  $('resultsCount').textContent = all.length === 1
+    ? '1 habitación encontrada'
+    : `${all.length} habitaciones encontradas${demoN ? ` · ${demoN} de muestra` : ''}`;
+  $('resultsTitle').textContent = city
+    ? `Habitaciones en ${city.charAt(0).toUpperCase() + city.slice(1)}`
+    : 'Habitaciones disponibles';
+
+  if (!all.length) {
+    $('resultsGrid').innerHTML = '';
+    $('emptyState').classList.remove('hidden');
+    return;
+  }
+  $('emptyState').classList.add('hidden');
+  $('resultsGrid').innerHTML = all.map(r => cardHTML(r, r._demo)).join('');
+}
+
+function resetAll(){
+  $('sCity').value = ''; $('sType').value = ''; $('sBudget').value = ''; $('sDate').value = '';
+  $('rMin').value = 0; $('rMax').value = 1500; syncRange();
+  $('fDate').value = ''; $('fDur').value = ''; $('fOcc').value = ''; $('fType').value = '';
+  $('afFeats').querySelectorAll('input').forEach(i => i.checked = false);
+  $('chipRow').querySelectorAll('.chip').forEach((c,i) => c.classList.toggle('on', i === 0));
+  chipFilter = '';
+  applyFilters();
+}
+
+function focusAlert(){
+  $('emptyState').classList.remove('hidden');
+  $('emptyState').scrollIntoView({ behavior:'smooth', block:'center' });
+  HABINZA.toast('Déjanos tu contacto y te avisamos cuando llegue algo que encaje.');
+}
+
+$('alertForm').onsubmit = e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const city = $('sCity').value.trim() || '';
+  db.seekers.push({
+    id: HABINZA.uid(), userId: null, name: d.name,
+    phone: /@/.test(d.contact) ? '' : d.contact, email: /@/.test(d.contact) ? d.contact : '',
+    budgetMin: +$('rMin').value || 0, budgetMax: +$('sBudget').value || 0,
+    budget: +$('sBudget').value || 0,
+    zones: city, zone: city, city: city,
+    date: $('sDate').value || $('fDate').value || '', duration: $('fDur').value || '',
+    occupants: +$('fOcc').value || 1,
+    prefs: { type: $('sType').value || $('fType').value || '', features: [...$('afFeats').querySelectorAll('input:checked')].map(i => i.value) },
+    convivencia: {}, status: 'Nuevo contacto', proposedRooms: [], history: [], tags: [], source: 'Buscar página'
+  });
+  HABINZA.save();
+  const body = encodeURIComponent(`NUEVA BÚSQUEDA — ROOMSEDITION\n\nNombre: ${d.name}\nContacto: ${d.contact}\nCiudad: ${city || '—'}\nPresupuesto: ${euro(+$('rMin').value||0)}–${$('sBudget').value ? euro(+$('sBudget').value) : 'sin límite'}\nTipo: ${$('sType').value || $('fType').value || 'Indiferente'}`);
+  window.location.href = `mailto:${ME}?subject=${encodeURIComponent('🔍 Nueva búsqueda — ' + (city || 'España') + ' — ROOMSEDITION')}&body=${body}`;
+  location.href = 'gracias.html';
+};
+
+applyFilters();
+</script>
+</body>
+</html>
