@@ -1,29 +1,71 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Solicitud recibida — HABINZA</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Solicitud recibida. El equipo de NIDORA se pone en contacto contigo en las próximas horas.">
+<title>Solicitud recibida — NIDORA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/habinza.css">
 </head>
 <body>
-<header class="nav-pub"><div class="inner"><a class="brand" href="index.html"><span class="logotype"><span class="name">HABINZA</span><span class="tagline">Living & Rooms</span></span></a></div></header>
-<section style="min-height:70vh;display:flex;align-items:center;justify-content:center;padding:40px 24px">
-  <div style="max-width:520px;text-align:center">
-    <div style="font-size:56px;margin-bottom:20px">🎉</div>
-    <h1 style="font-size:clamp(28px,5vw,42px);margin-bottom:16px">Recibido. <span style="color:var(--gold)">Te llamamos.</span></h1>
-    <p class="muted" style="font-size:16px;line-height:1.65;margin-bottom:28px">Tu solicitud está registrada. Nos ponemos en contacto contigo en las próximas horas para cualificar la oferta, pactar los términos y, si todo encaja, publicar tu habitación.</p>
-    <div class="card" style="text-align:left;margin-bottom:28px">
-      <p style="font-weight:600;margin:0 0 12px">¿Qué pasa ahora?</p>
-      <div style="display:grid;gap:10px">
-        <div style="display:flex;gap:12px"><span style="color:var(--gold);font-weight:700;flex-shrink:0">1.</span><span class="muted">Te llamamos para conocer tu habitación y confirmar los detalles.</span></div>
-        <div style="display:flex;gap:12px"><span style="color:var(--gold);font-weight:700;flex-shrink:0">2.</span><span class="muted">Pactamos las condiciones por escrito antes de publicar nada.</span></div>
-        <div style="display:flex;gap:12px"><span style="color:var(--gold);font-weight:700;flex-shrink:0">3.</span><span class="muted">Con tu autorización, publicamos el anuncio y empezamos a filtrar candidatos.</span></div>
-      </div>
-    </div>
-    <a class="btn primary" href="index.html">Volver al inicio</a>
+
+<header class="nav">
+  <div class="inner">
+    <a class="brand" href="index.html" aria-label="NIDORA, inicio">
+      <svg class="logo-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#12392F"/><path d="M20 8L8 18h4v14h7v-8h2v8h7V18h4L20 8z" fill="#C7A66A"/><path d="M17 24a3 3 0 0 1 6 0" stroke="#FFFDFA" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      <span class="logo-text"><span class="name">NIDORA</span><span class="sub">Habitaciones &amp; Espacios</span></span>
+    </a>
+    <nav aria-label="Navegación"><a href="index.html">Inicio</a></nav>
+    <div class="nav-ctas"><a href="index.html" class="btn gold sm">Volver al inicio</a></div>
+  </div>
+</header>
+
+<section class="page-hero" style="padding:72px 24px 120px">
+  <div class="bg-photo" aria-hidden="true"></div>
+  <div class="content">
+    <span class="badge-hero">Solicitud registrada</span>
+    <h1>Recibido. <em>Te llamamos.</em></h1>
+    <p>Tu solicitud está registrada. Nos ponemos en contacto contigo en las próximas horas para cualificar la oferta, pactar los términos y, si todo encaja, publicar tu habitación.</p>
   </div>
 </section>
+
+<section class="section">
+  <div class="wrap">
+    <div style="max-width:640px;margin:auto">
+      <span class="section-label">Siguientes pasos</span>
+      <h2 class="section-title" style="margin-bottom:26px">¿Qué pasa ahora?</h2>
+      <div class="card" style="display:grid;gap:16px">
+        <div style="display:flex;gap:14px;align-items:flex-start">
+          <span style="width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--green-3);display:grid;place-items:center;font-weight:700;flex-shrink:0">1</span>
+          <div><strong style="color:var(--green)">Te llamamos</strong><p class="muted" style="font-size:13.5px;margin:4px 0 0">Para conocer tu habitación y confirmar los detalles.</p></div>
+        </div>
+        <div style="display:flex;gap:14px;align-items:flex-start">
+          <span style="width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--green-3);display:grid;place-items:center;font-weight:700;flex-shrink:0">2</span>
+          <div><strong style="color:var(--green)">Pactamos condiciones</strong><p class="muted" style="font-size:13.5px;margin:4px 0 0">Por escrito y antes de publicar nada. Sin sorpresas.</p></div>
+        </div>
+        <div style="display:flex;gap:14px;align-items:flex-start">
+          <span style="width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--green-3);display:grid;place-items:center;font-weight:700;flex-shrink:0">3</span>
+          <div><strong style="color:var(--green)">Publicamos y filtramos</strong><p class="muted" style="font-size:13.5px;margin:4px 0 0">Con tu autorización, publicamos el anuncio y empezamos a seleccionar candidatos.</p></div>
+        </div>
+      </div>
+      <div class="center" style="margin-top:28px">
+        <a class="btn primary" href="index.html">Volver al inicio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="pub">
+  <div class="inner">
+    <div class="bottom" style="border:0;padding-top:0">
+      <span>© 2026 NIDORA · Habitaciones &amp; Espacios · España</span>
+      <span>Intermediación inmobiliaria · No somos arrendadores</span>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>

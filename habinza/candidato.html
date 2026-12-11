@@ -1,41 +1,54 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mi búsqueda — NIDORA</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/habinza.css">
 <style>
-.portal-wrap { max-width:960px; margin:auto; padding:24px 20px 80px; }
-h2.section { font-size:19px; margin:36px 0 14px; padding-bottom:10px; border-bottom:1px solid var(--line); }
-.rooms-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-@media(max-width:760px){ .rooms-grid{grid-template-columns:1fr 1fr} }
-@media(max-width:500px){ .rooms-grid{grid-template-columns:1fr} }
+.portal-wrap { max-width: 960px; margin: auto; padding: 30px 20px 90px; }
+.portal-title { font-size: clamp(26px, 4vw, 36px); }
+.portal-title em { color: var(--gold); }
+.rooms-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+.pref-label { font: 700 10px/1 var(--font-sans); letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.pref-value { font-family: var(--font-serif); font-size: 19px; font-weight: 700; color: var(--green); }
+@media (max-width: 860px) { .rooms-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .rooms-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<div class="portal-header">
-  <div><div class="title">NIDORA</div><div class="sub">Portal del candidato</div></div>
-  <div id="whoami" style="font-size:13px"></div>
-  <div style="display:flex;gap:8px"><a class="btn xs outline-w" href="index.html">Web</a><button class="btn xs danger" onclick="HABINZA.logout()">Salir</button></div>
-</div>
+
+<header class="portal-header">
+  <a class="brand on-dark" href="index.html" style="text-decoration:none">
+    <svg class="logo-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#1D4B3E"/><path d="M20 8L8 18h4v14h7v-8h2v8h7V18h4L20 8z" fill="#C7A66A"/><path d="M17 24a3 3 0 0 1 6 0" stroke="#FFFDFA" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+    <span class="logo-text"><span class="name">NIDORA</span><span class="sub">Portal del candidato</span></span>
+  </a>
+  <div id="whoami" style="font-size:13px;color:rgba(255,253,250,.8)"></div>
+  <div style="display:flex;gap:8px">
+    <a class="btn xs outline-w" href="index.html">Web</a>
+    <button class="btn xs danger" onclick="HABINZA.logout()">Salir</button>
+  </div>
+</header>
 
 <div class="portal-wrap">
-  <div style="margin-top:28px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px">
+  <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:18px">
     <div>
-      <h1 style="font-size:clamp(22px,4vw,32px);margin-bottom:6px">Habitaciones para ti</h1>
+      <span class="section-label">Tu panel</span>
+      <h1 class="portal-title" style="margin:10px 0 8px">Habitaciones <em>para ti</em></h1>
       <p class="muted">Solo habitaciones verificadas. 0€ de comisión. Trato directo con el propietario.</p>
     </div>
-    <button class="btn gold" onclick="HABINZA.$('prefModal').classList.add('open')">✎ Editar búsqueda</button>
+    <button class="btn gold" onclick="HABINZA.$('prefModal').classList.add('open')" style="font-size:15px">✎ Editar búsqueda</button>
   </div>
 
   <h2 class="section">Tus preferencias</h2>
   <div class="grid3" id="prefs"></div>
 
   <h2 class="section">Propuestas para ti</h2>
-  <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap">
-    <select id="sortBy" style="padding:9px 14px;border:1.5px solid var(--line);border-radius:9px;background:#fff;font-size:13.5px" onchange="render()">
+  <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+    <select id="sortBy" aria-label="Ordenar propuestas" style="padding:10px 16px;border:1.5px solid var(--line-2);border-radius:50px;background:var(--ivory);font-size:13.5px" onchange="render()">
       <option value="match">Mejor coincidencia</option>
       <option value="price">Menor precio</option>
       <option value="avail">Disponible antes</option>
@@ -46,7 +59,7 @@ h2.section { font-size:19px; margin:36px 0 14px; padding-bottom:10px; border-bot
   <h2 class="section">Mis visitas</h2>
   <div class="grid2" id="visits"></div>
 
-  <div class="notice info" style="margin-top:28px">HABINZA no te cobra comisión de apertura. El contrato lo firmas directamente con el propietario. El contacto se desbloquea solo cuando ambos confirmáis la visita.</div>
+  <div class="notice info" style="margin-top:30px">NIDORA no te cobra comisión de apertura. El contrato lo firmas directamente con el propietario. El contacto se desbloquea solo cuando ambos confirmáis la visita.</div>
 </div>
 
 <!-- Modal preferencias -->
@@ -70,7 +83,7 @@ h2.section { font-size:19px; margin:36px 0 14px; padding-bottom:10px; border-bot
         <label><input type="checkbox" value="Aire acondicionado"> A/C</label>
       </div>
     </div>
-    <div class="f full"><button class="btn gold" type="submit" style="width:100%">Guardar preferencias</button></div>
+    <div class="f full"><button class="btn gold" type="submit" style="width:100%;font-size:15px;padding:15px">Guardar preferencias</button></div>
   </form>
 </div></div>
 
@@ -85,49 +98,55 @@ function mySeeker() { return db.seekers.find(s => s.userId === me.id); }
 function render() {
   const s = mySeeker();
   $('prefs').innerHTML = s ? `
-    <div class="card"><p style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Dónde</p><p style="margin:0;font-weight:600">${esc(s.zones||s.zone||'Sin definir')}</p></div>
-    <div class="card"><p style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Presupuesto</p><p style="margin:0;font-family:'Playfair Display',serif;font-size:19px;font-weight:700">${euro(s.budgetMax||s.budget||0)}<small style="font-family:Inter;font-size:12px;font-weight:400;color:var(--muted)">/mes máx</small></p></div>
-    <div class="card"><p style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Entrada</p><p style="margin:0;font-weight:600">${HABINZA.fmtDate(s.date)||'Flexible'} · ${esc(s.duration||'')}</p></div>`
-    : '<div class="card muted" style="grid-column:1/-1">Define tu búsqueda con el botón de arriba.</div>';
+    <div class="card"><div class="pref-label">Dónde</div><p style="margin:0;font-weight:600">${esc(s.zones || s.zone || 'Sin definir')}</p></div>
+    <div class="card"><div class="pref-label">Presupuesto</div><p class="pref-value" style="margin:0">${euro(s.budgetMax || s.budget || 0)}<small class="muted" style="font-family:var(--font-sans);font-size:12px;font-weight:500">/mes máx</small></p></div>
+    <div class="card"><div class="pref-label">Entrada</div><p style="margin:0;font-weight:600">${HABINZA.fmtDate(s.date) || 'Flexible'} · ${esc(s.duration || '')}</p></div>`
+    : '<div class="card muted" style="grid-column:1/-1">Define tu búsqueda con el botón «Editar búsqueda».</div>';
 
   const avail = db.rooms.filter(r => HABINZA.roomVisibleToSeekers(r));
   const sort = $('sortBy').value;
-  const scored = avail.map(r => ({r, m: s ? HABINZA.match(s, r) : null}));
-  if (sort === 'price') scored.sort((a,b) => a.r.rent - b.r.rent);
-  else if (sort === 'avail') scored.sort((a,b) => (a.r.availableFrom||'').localeCompare(b.r.availableFrom||''));
-  else scored.sort((a,b) => ((b.m&&b.m.pct)||0) - ((a.m&&a.m.pct)||0));
+  const scored = avail.map(r => ({ r, m: s ? HABINZA.match(s, r) : null }));
+  if (sort === 'price') scored.sort((a, b) => a.r.rent - b.r.rent);
+  else if (sort === 'avail') scored.sort((a, b) => (a.r.availableFrom || '').localeCompare(b.r.availableFrom || ''));
+  else scored.sort((a, b) => ((b.m && b.m.pct) || 0) - ((a.m && a.m.pct) || 0));
 
-  $('rooms').innerHTML = scored.map(({r,m}) => {
+  $('rooms').innerHTML = scored.map(({ r, m }) => {
     const unlocked = s && HABINZA.contactUnlocked(r.id, s.id);
     return `<div class="room-card">
       <div class="photo">
-        ${(r.photos&&r.photos[0]) ? `<img src="${esc(r.photos[0])}" alt="habitación">` : ''}
+        ${(r.photos && r.photos[0]) ? `<img src="${esc(r.photos[0])}" alt="habitación en ${esc(r.zone)}" loading="lazy">` : ''}
         <span class="badge-ver">✓ Verificada</span>
-        ${m&&m.pct>=65?`<span style="position:absolute;top:12px;right:12px;background:var(--gold);color:var(--ink);font-size:10px;font-weight:700;padding:4px 9px;border-radius:20px">${m.pct}%</span>`:''}
+        ${m && m.pct >= 65 ? `<span class="badge-match">${m.pct}%</span>` : ''}
       </div>
-      <div class="info">
-        <div class="location">${esc(r.city||'España')}</div>
-        <div class="title-row"><span class="zone">${esc(r.zone)}</span><span class="price">${euro(r.rent)}<small>/mes</small></span></div>
-        <div class="tags">${(r.features||[]).slice(0,3).map(f=>`<span class="tag">${esc(f)}</span>`).join('')}<span class="tag">${esc(r.type)}</span></div>
-        ${m&&m.why&&m.why.length?`<p style="font-size:12.5px;color:var(--muted);margin:0">✓ ${esc(m.why.slice(0,2).join(' · '))}</p>`:''}
+      <div class="body">
+        <div class="location">${esc(r.city || 'España')}</div>
+        <div class="room-name">${esc(r.type)} · ${esc(r.zone)}</div>
+        <div class="room-meta"><span>🛏 ${esc(r.type)}</span><span>◷ ${HABINZA.fmtDate(r.availableFrom)}</span></div>
+        ${m && m.why && m.why.length ? `<p style="font-size:12.5px;color:var(--muted);margin:0">✓ ${esc(m.why.slice(0, 2).join(' · '))}</p>` : ''}
+        <div class="price-row">
+          <div class="price">${euro(r.rent)}<small>/mes</small></div>
+          ${unlocked
+            ? `<span class="pill info">Contacto desbloqueado</span>`
+            : `<button class="arrow-btn" style="border:0" aria-label="Me interesa" onclick="requestVisit('${r.id}')">→</button>`}
+        </div>
         <div class="cta-row">
           ${unlocked
-            ? `<span class="pill info" style="font-size:12px">Contacto desbloqueado</span>`
-            : `<button class="btn sm primary" onclick="requestVisit('${r.id}')">Me interesa →</button>`}
+            ? `<span class="pill info">Contacto desbloqueado</span>`
+            : `<button class="btn sm gold" onclick="requestVisit('${r.id}')">Me interesa →</button>`}
         </div>
       </div>
     </div>`;
-  }).join('') || '<div class="card muted" style="grid-column:1/-1">En cuanto HABINZA verifique una habitación que encaje, aparecerá aquí.</div>';
+  }).join('') || '<div class="card muted" style="grid-column:1/-1">En cuanto NIDORA verifique una habitación que encaje contigo, aparecerá aquí.</div>';
 
-  const vis = db.visits.filter(v => v.seekerId === (s&&s.id));
+  const vis = db.visits.filter(v => v.seekerId === (s && s.id));
   $('visits').innerHTML = vis.map(v => {
     const room = db.rooms.find(r => r.id === v.roomId);
     const both = v.confirmed && v.ownerConfirmed;
     return `<div class="card">
-      <span class="pill ${both?'':'pend'}">${both?'Visita confirmada':'Pendiente de confirmar'}</span>
-      <p style="font-size:16px;font-weight:600;margin:10px 0 4px">${v.date} · ${v.time}</p>
-      <p class="muted" style="font-size:13px">${esc(room?room.zone+' · '+room.type:'Habitación')}</p>
-      ${!v.confirmed?`<button class="btn xs primary" onclick="confirmVisit('${v.id}')">Confirmar asistencia</button>`:''}
+      <span class="pill ${both ? 'gold' : 'pend'}">${both ? '✓ Visita confirmada' : 'Pendiente de confirmar'}</span>
+      <p style="font-size:17px;font-weight:600;margin:12px 0 4px;color:var(--green)">${v.date} · ${v.time}</p>
+      <p class="muted" style="font-size:13px;margin:0">${esc(room ? room.zone + ' · ' + room.type : 'Habitación')}</p>
+      ${!v.confirmed ? `<button class="btn xs primary" onclick="confirmVisit('${v.id}')">Confirmar asistencia</button>` : ''}
     </div>`;
   }).join('') || '<div class="card muted">Sin visitas concertadas aún.</div>';
 }
@@ -137,8 +156,8 @@ $('prefForm').onsubmit = e => {
   const d = Object.fromEntries(new FormData(e.target));
   const feats = [...$('prefFeats').querySelectorAll('input:checked')].map(i => i.value);
   let s = mySeeker();
-  if (!s) { s = { id:HABINZA.uid(), userId:me.id, name:me.name, status:'Nuevo contacto', source:'Web', tags:[] }; db.seekers.push(s); }
-  Object.assign(s, { city:d.city, zones:d.zones, zone:d.zones, budgetMin:+d.budgetMin||0, budgetMax:+d.budgetMax||0, budget:+d.budgetMax||0, date:d.date, duration:d.duration, occupants:+d.occupants||1, prefs:{type:d.type, features:feats}, convivencia:{} });
+  if (!s) { s = { id: HABINZA.uid(), userId: me.id, name: me.name, status: 'Nuevo contacto', source: 'Web', tags: [] }; db.seekers.push(s); }
+  Object.assign(s, { city: d.city, zones: d.zones, zone: d.zones, budgetMin: +d.budgetMin || 0, budgetMax: +d.budgetMax || 0, budget: +d.budgetMax || 0, date: d.date, duration: d.duration, occupants: +d.occupants || 1, prefs: { type: d.type, features: feats }, convivencia: {} });
   HABINZA.save(); HABINZA.$('prefModal').classList.remove('open'); render();
   HABINZA.toast('Búsqueda actualizada.');
 };
@@ -149,7 +168,7 @@ function requestVisit(roomId) {
   HABINZA.recordPresentation(roomId, s.id);
   HABINZA.consumeViewCredit(roomId);
   s.status = 'Candidato interesado';
-  db.visits.push({ id:HABINZA.uid(), seekerId:s.id, roomId, date:HABINZA.todayISO(), time:'a convenir', note:'Interés del candidato', confirmed:false, ownerConfirmed:false, by:'seeker' });
+  db.visits.push({ id: HABINZA.uid(), seekerId: s.id, roomId, date: HABINZA.todayISO(), time: 'a convenir', note: 'Interés del candidato', confirmed: false, ownerConfirmed: false, by: 'seeker' });
   HABINZA.save(); render();
   HABINZA.toast('¡Listo! El propietario te propondrá fecha de visita.');
 }

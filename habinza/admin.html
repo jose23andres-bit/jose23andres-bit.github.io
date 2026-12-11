@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/habinza.css">
 <style>
-body { background: #0D1520; }
+body { background: #0E2E25; }
 #gate { max-width:400px; margin:100px auto; padding:0 20px; }
 .crm-page { display:none; } .crm-page.active { display:block; }
 .toolbar { display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
@@ -20,12 +20,18 @@ body { background: #0D1520; }
 .deals-table td:nth-child(6), .deals-table td:nth-child(7), .deals-table td:nth-child(8) { font-weight:700; }
 </style>
 </head>
-<body>
+<body class="crm-body">
 
 <!-- VALLA -->
 <div id="gate" class="hidden">
   <div class="card">
-    <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:6px">NIDORA</div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#12392F"/><path d="M20 8L8 18h4v14h7v-8h2v8h7V18h4L20 8z" fill="#C7A66A"/><path d="M17 24a3 3 0 0 1 6 0" stroke="#FFFDFA" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:24px;color:var(--green)">NIDORA</div>
+        <div style="font:700 8px/1 'Inter',sans-serif;letter-spacing:2.5px;color:var(--gold)">CRM PRIVADO</div>
+      </div>
+    </div>
     <p class="muted" style="font-size:13px;margin-bottom:20px">Panel privado de gestión. Solo tú tienes acceso.</p>
     <form id="gateForm" class="form-grid">
       <div class="f full"><label>PIN de administrador</label><input id="gatePin" type="password" inputmode="numeric" autofocus placeholder="4-8 dígitos"></div>
@@ -38,7 +44,7 @@ body { background: #0D1520; }
 <!-- CRM -->
 <div id="panel" class="crm-layout hidden">
   <aside class="crm-side">
-    <div class="crm-logo">NIDORA<small>CRM PRIVADO</small></div>
+    <div class="crm-logo"><span style="display:inline-flex;align-items:center;gap:9px"><svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#1D4B3E"/><path d="M20 8L8 18h4v14h7v-8h2v8h7V18h4L20 8z" fill="#C7A66A"/><path d="M17 24a3 3 0 0 1 6 0" stroke="#FFFDFA" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>NIDORA</span><small>CRM PRIVADO</small></div>
     <div class="crm-nav" id="crmNav">
       <button class="active" data-page="dashboard">🏠 Panel</button>
       <button data-page="owners">👤 Propietarios</button>
@@ -56,7 +62,7 @@ body { background: #0D1520; }
   </aside>
   <main>
     <div class="crm-top">
-      <span style="font-size:14px">HABINZA / <b id="crumb">Panel</b></span>
+      <span style="font-size:14px">NIDORA / <b id="crumb">Panel</b></span>
       <button class="btn xs danger" onclick="HABINZA.logout()">Salir</button>
     </div>
     <div class="crm-content">

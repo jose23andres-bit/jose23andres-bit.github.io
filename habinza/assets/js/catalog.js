@@ -21,14 +21,14 @@ function render(){
  $('roomGrid').innerHTML=list.map((r,i)=>{
   const photo=photoOf(r),loc=[r.zone,r.city].filter(Boolean).join(', ')||'Ubicación por confirmar';
   const rent=Number(r.rent||r.price||0),typeLabel=r.type||r.roomType||'Habitación';
-  const desc=r.description||r.details||'Consulta los detalles y condiciones con HABINZA.';
+  const desc=r.description||r.details||'Consulta los detalles y condiciones con NIDORA.';
   return '<article class="room-card"><div class="room-photo">'+(photo?'<img loading="lazy" src="'+esc(photo)+'" alt="Fotografía de '+esc(titleOf(r))+'">':'<div class="room-photo-label">Fotografía pendiente de incorporar</div>')+'<span class="room-status">✓ Verificada</span></div><div class="room-info"><div class="room-location">'+esc(loc)+'</div><h3>'+esc(titleOf(r))+'</h3><div class="room-meta"><span>⌂ '+esc(typeLabel)+'</span>'+(r.availableFrom?'<span>◷ Desde '+esc(r.availableFrom)+'</span>':'')+(r.furnished?' <span>✓ Amueblada</span>':'')+'</div><div class="room-bottom"><div class="room-price">'+money(rent)+' <small>/ mes</small></div><button class="room-detail-btn" data-room="'+esc(r.id||i)+'">Ver detalles ↗</button></div></div></article>';
  }).join('');
 }
 function showDetail(id){
  const data=db(),r=(data.rooms||[]).find(x=>String(x.id)===String(id));if(!r)return;
  const photo=photoOf(r),loc=[r.zone,r.city].filter(Boolean).join(', ')||'Ubicación por confirmar';
- $('modalContent').innerHTML='<div class="catalog-eyebrow">HABINZA · HABITACIÓN VERIFICADA</div><h2 class="modal-room-title" id="modalTitle">'+esc(titleOf(r))+'</h2>'+(photo?'<img class="modal-room-image" src="'+esc(photo)+'" alt="Fotografía de la habitación">':'')+'<div class="modal-facts"><span>⌖ '+esc(loc)+'</span><span>⌂ '+esc(r.type||r.roomType||'Habitación')+'</span><span>€ '+money(r.rent||r.price||0)+' / mes</span></div><p class="modal-room-copy">'+esc(r.description||r.details||'Solicita información para conocer las características y condiciones completas de esta habitación.')+'</p><p class="modal-room-copy">La disponibilidad y las condiciones se confirman con el propietario antes de coordinar una visita. El contrato se celebra directamente entre propietario e inquilino.</p><a class="btn gold" href="entrar.html#registro">Solicitar información ↗</a>';
+ $('modalContent').innerHTML='<div class="catalog-eyebrow">NIDORA · HABITACIÓN VERIFICADA</div><h2 class="modal-room-title" id="modalTitle">'+esc(titleOf(r))+'</h2>'+(photo?'<img class="modal-room-image" src="'+esc(photo)+'" alt="Fotografía de la habitación">':'')+'<div class="modal-facts"><span>⌖ '+esc(loc)+'</span><span>⌂ '+esc(r.type||r.roomType||'Habitación')+'</span><span>€ '+money(r.rent||r.price||0)+' / mes</span></div><p class="modal-room-copy">'+esc(r.description||r.details||'Solicita información para conocer las características y condiciones completas de esta habitación.')+'</p><p class="modal-room-copy">La disponibilidad y las condiciones se confirman con el propietario antes de coordinar una visita. El contrato se celebra directamente entre propietario e inquilino.</p><a class="btn gold" href="entrar.html#registro">Solicitar información ↗</a>';
  $('roomModal').hidden=false;document.body.style.overflow='hidden';
 }
 function close(){ $('roomModal').hidden=true;document.body.style.overflow=''}
