@@ -819,3 +819,22 @@ img[loading="lazy"] { transition: opacity .4s; }
   .nav, footer.pub, .hero-cinema { display: none; }
   body { background: white; color: black; }
 }
+
+
+/* ROOMSEDITION — editorial refinement */
+:root{--gold:#a88b58;--gold-l:#c6ad7d;--cream:#f7f4ee;--paper:#f1ede5;--sage:#34483d;--sage-2:#293a31;--line:#ded8cd}
+.nav.scrolled{background:rgba(247,244,238,.96);backdrop-filter:blur(18px);box-shadow:0 1px 0 var(--line)}
+.brand .logotype{letter-spacing:.12em}
+.bh-hero{padding:142px 20px 72px;background:#1a1b18}
+.bh-hero:after{content:"ROOMSEDITION · HABITACIONES";display:block;position:absolute;top:104px;left:0;right:0;text-align:center;color:#d4bd91;font:600 9px/1 "Inter",sans-serif;letter-spacing:.3em}
+.bh-title{font-family:"Cormorant Garamond",serif;font-size:clamp(44px,5.6vw,66px);font-weight:500;letter-spacing:-.02em}
+.search-pill{border:1px solid rgba(168,139,88,.35)!important;border-radius:4px!important;box-shadow:0 22px 65px rgba(0,0,0,.2)!important}
+.chipbar{background:#f7f4ee!important;border-bottom:1px solid #ded8cd!important}
+.chip{border-radius:2px!important}
+.af-panel{border-radius:3px!important;box-shadow:0 12px 35px rgba(25,25,22,.06)!important}
+.res-grid{gap:26px!important}
+.prop-card,.room-card,.res-card{border-radius:3px!important;box-shadow:0 8px 26px rgba(25,25,22,.07)!important;border:1px solid #e4ded3!important}
+.prop-card img,.room-card img{transition:transform .7s ease}
+.prop-card:hover img,.room-card:hover img{transform:scale(1.035)}
+.empty-elegant{background:#f7f4ee}
+@media(max-width:980px){.bh-hero{padding-top:125px}}
