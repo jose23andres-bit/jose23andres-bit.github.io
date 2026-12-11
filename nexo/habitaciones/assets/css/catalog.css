@@ -1,0 +1,147 @@
+/* ═══ ROOMSEDITION · Catálogo de habitaciones (habinza/habitaciones.html) ═══
+   Mantiene la estructura de componentes del catálogo con la paleta
+   ROOMSEDITION: verde bosque #12392F · oro #C7A66A · marfil #FFFDFA. */
+
+.catalog-page { background: #F8F5EF; letter-spacing: normal; }
+.catalog-page * { letter-spacing: normal; }
+.catalog-page h1, .catalog-page h2, .catalog-page h3 { letter-spacing: -.03em; line-height: 1.16; word-break: normal; hyphens: none; }
+.catalog-wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px 65px; }
+
+/* Héroe del catálogo — verde bosque ROOMSEDITION */
+.catalog-hero {
+  margin: 28px 0 52px; padding: 58px 48px 34px;
+  border-radius: 24px; position: relative; overflow: hidden;
+  background: linear-gradient(125deg, #0E2E25, #1D4B3E);
+  color: #FFFDFA;
+}
+.catalog-hero:after {
+  content: "N"; position: absolute; right: 7%; top: -75px;
+  font: 300 320px/1 Georgia, serif; color: #fff; opacity: .04; pointer-events: none;
+}
+.catalog-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 2px !important; text-transform: uppercase; color: #C7A66A; }
+.catalog-hero .catalog-eyebrow { color: #D9BC8A; }
+.catalog-hero h1 { font-size: clamp(34px, 5vw, 54px); margin: 18px 0 12px; max-width: 700px; color: #FFFDFA; }
+.catalog-hero h1 span { color: #D9BC8A; font-style: italic; }
+.catalog-hero > p { color: rgba(255,253,250,.72); max-width: 590px; font-size: 15px; line-height: 1.75; }
+
+/* Buscador del catálogo */
+.catalog-search {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1.3fr 1fr 1fr auto; gap: 10px;
+  margin-top: 30px; padding: 12px;
+  background: #FFFDFA; border: 1px solid #E5E0D6; border-radius: 16px;
+  box-shadow: 0 18px 45px rgba(18,57,47,.16);
+}
+.search-field { display: flex; flex-direction: column; gap: 5px; padding: 4px 10px; border-right: 1px solid #EFEBE3; min-width: 0; }
+.search-field span { font-size: 10px; font-weight: 700; color: #6B7280; letter-spacing: .4px; }
+.search-field input, .search-field select {
+  border: 0; outline: 0; background: transparent; color: #1A1A18;
+  font: 500 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-width: 0; width: 100%; letter-spacing: normal;
+}
+.search-field input::placeholder { color: #9CA3AF; }
+.clear-filter {
+  border: 0; background: #C7A66A; color: #12392F;
+  padding: 0 18px; border-radius: 10px; font-weight: 700; font-size: 12px;
+  transition: background .15s;
+}
+.clear-filter:hover { background: #D9BC8A; }
+
+/* Cabecera de resultados */
+.results-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 20px; gap: 15px; }
+.results-head h2 { font-size: 29px; margin: 8px 0 0; color: #12392F; }
+.result-count { font-size: 12px; color: #6B7280; background: #FFFDFA; border: 1px solid #E5E0D6; padding: 8px 12px; border-radius: 30px; }
+
+/* Rejilla y tarjeta */
+.room-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+.room-card {
+  min-width: 0; background: #FFFDFA; border: 1px solid #E5E0D6;
+  border-radius: 18px; overflow: hidden;
+  box-shadow: 0 8px 25px rgba(18,57,47,.07);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.room-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(18,57,47,.14); border-color: #D9BC8A; }
+.room-photo { height: 220px; position: relative; background: linear-gradient(140deg, #1D4B3E, #12392F); overflow: hidden; }
+.room-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.room-photo:after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(18,57,47,.3), transparent 55%); pointer-events: none; }
+.room-status {
+  position: absolute; top: 13px; left: 13px; z-index: 1;
+  background: #12392F; color: #FFFDFA; border-radius: 30px;
+  padding: 6px 10px; font-size: 9px; font-weight: 800; letter-spacing: .7px !important; text-transform: uppercase;
+}
+.room-photo-label { position: absolute; bottom: 12px; left: 14px; z-index: 1; color: #FFFDFA; font-size: 9px; text-shadow: 0 1px 5px #000; }
+.room-info { padding: 18px; }
+.room-location { font-size: 10px; text-transform: uppercase; letter-spacing: 1.4px !important; color: #C7A66A; font-weight: 800; }
+.room-info h3 { font-size: 19px; margin: 7px 0 8px; line-height: 1.25; color: #1A1A18; }
+.room-meta {
+  display: flex; gap: 12px; flex-wrap: wrap; color: #6B7280; font-size: 11px;
+  padding: 10px 0; border-top: 1px solid #EFEBE3; border-bottom: 1px solid #EFEBE3;
+}
+.room-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+.room-price { font-family: "Playfair Display", Georgia, serif; font-size: 23px; font-weight: 700; color: #12392F; white-space: nowrap; }
+.room-price small { font: 500 10px/1 "Inter", sans-serif; color: #6B7280; }
+.room-detail-btn {
+  border: 0; background: #C7A66A; color: #12392F;
+  padding: 10px 14px; border-radius: 30px; font-size: 11px; font-weight: 700;
+  transition: background .15s;
+}
+.room-detail-btn:hover { background: #D9BC8A; }
+
+/* Estados vacíos y nota */
+.empty-state { text-align: center; background: #FFFDFA; border: 1px dashed #D4CFC5; border-radius: 18px; padding: 52px 22px; margin: 25px 0; }
+.empty-state[hidden] { display: none; }
+.empty-icon { width: 55px; height: 55px; margin: 0 auto 15px; border-radius: 16px; background: #FBF6EC; color: #C7A66A; display: grid; place-items: center; font-size: 28px; }
+.empty-state h3 { font-size: 22px; margin: 0 0 10px; color: #12392F; }
+.empty-state p { max-width: 510px; margin: 0 auto 20px; color: #6B7280; font-size: 13px; line-height: 1.75; }
+.catalog-note {
+  display: flex; gap: 15px; align-items: flex-start;
+  background: #FBF6EC; border-left: 3px solid #C7A66A;
+  padding: 17px 19px; border-radius: 12px; margin-top: 35px;
+  color: #5d5a4c; font-size: 12px; line-height: 1.7;
+}
+.catalog-note b { white-space: nowrap; color: #12392F; }
+
+/* Modal detalle */
+.room-modal[hidden] { display: none; }
+.room-modal { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; padding: 20px; }
+.room-modal-backdrop { position: absolute; inset: 0; background: rgba(14,46,37,.7); backdrop-filter: blur(4px); }
+.room-modal-panel {
+  position: relative; width: min(650px, 100%); max-height: 90vh; overflow: auto;
+  background: #FFFDFA; border-radius: 20px; padding: 24px;
+  border-top: 4px solid #C7A66A;
+  box-shadow: 0 25px 90px rgba(18,57,47,.35);
+}
+.modal-close {
+  position: absolute; right: 13px; top: 9px; border: 0;
+  background: #F8F5EF; width: 34px; height: 34px; border-radius: 50%;
+  font-size: 22px; color: #12392F; cursor: pointer;
+}
+.modal-close:hover { background: #FBF6EC; }
+.modal-room-image { width: 100%; height: 260px; object-fit: cover; border-radius: 12px; margin: 18px 0; }
+.modal-room-title { font-size: 27px; margin: 8px 0; color: #12392F; }
+.modal-room-copy { font-size: 13px; color: #6B7280; line-height: 1.8; }
+.modal-facts { display: flex; gap: 10px; flex-wrap: wrap; margin: 15px 0; }
+.modal-facts span { background: #FBF6EC; padding: 8px 11px; border-radius: 8px; font-size: 11px; color: #5d5a4c; }
+
+/* Responsive catálogo */
+@media (max-width: 850px) {
+  .room-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .catalog-search { grid-template-columns: 1fr 1fr; }
+  .search-field:nth-child(2) { border: 0; }
+  .clear-filter { min-height: 44px; }
+}
+@media (max-width: 600px) {
+  .catalog-wrap { padding: 0 14px 45px; }
+  .catalog-hero { margin: 15px 0 38px; padding: 36px 20px 20px; border-radius: 18px; }
+  .catalog-hero h1 { font-size: 34px; }
+  .catalog-hero > p { font-size: 13px; }
+  .catalog-search { grid-template-columns: 1fr; gap: 5px; padding: 10px; }
+  .search-field { border: 0; border-bottom: 1px solid #EFEBE3; padding: 9px 8px; }
+  .room-grid { grid-template-columns: 1fr; gap: 14px; }
+  .room-photo { height: 225px; }
+  .results-head h2 { font-size: 24px; }
+  .catalog-note { display: block; }
+  .catalog-note b { display: block; margin-bottom: 5px; }
+  .room-modal-panel { padding: 17px; }
+  .modal-room-image { height: 200px; }
+}
