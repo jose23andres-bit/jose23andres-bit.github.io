@@ -663,3 +663,35 @@ footer.pub .back-nidora:hover{color:var(--amber-l)}
   .mcard h3,.mc-medium h3{font-size:20px}
   .wiz-nav .ev-btn{width:100%}
 }
+
+
+/* ROOMSEDITION ESPACIOS — warm editorial marketplace */
+:root{--obsidian:#f7f4ee;--obsidian-2:#fffefa;--obsidian-3:#f0ece4;--amber:#a88b58;--amber-l:#bda274;--amber-xs:#f5efe4;--silver:#5f5b54;--chalk:#191916;--muted:#77736a;--line:#ded8cd;--line-l:#d2cabb;--sh:0 8px 30px rgba(25,25,22,.07);--sh-l:0 22px 60px rgba(25,25,22,.12)}
+body{background:#f7f4ee;color:#191916}
+.nav-ev.scrolled{background:rgba(247,244,238,.96);border-bottom-color:#ded8cd;backdrop-filter:blur(18px)}
+.nav-ev nav a{color:#514e47}.nav-ev nav a:hover{color:#191916;background:rgba(25,25,22,.05)}
+.brand-ev .brand-name{color:#191916}.brand-ev .brand-sub{color:#a88b58}
+.sol-hero{background:#f1ede5!important;color:#191916!important;padding-top:150px!important;padding-bottom:58px!important}
+.sol-hero .sol-badge{background:#fffefa!important;color:#6b6253!important;border:1px solid #ded8cd!important}
+.sol-hero h1{color:#191916!important;font-size:clamp(48px,6vw,76px)!important;font-weight:500!important}
+.section-darker,.section-dark{background:#f7f4ee!important}
+.section-darker .section-title,.section-dark .section-title{color:#191916!important}
+.wrap .ev-pills{justify-content:flex-start}
+.filter-pill{background:#fffefa!important;border:1px solid #ded8cd!important;color:#625d53!important;border-radius:2px!important}
+.filter-pill.active,.filter-pill:hover{background:#191916!important;border-color:#191916!important;color:#f7f4ee!important}
+.venue-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.venue-card{background:#fffefa!important;border:1px solid #e3ddd2!important;border-radius:3px!important;box-shadow:0 8px 28px rgba(25,25,22,.06)!important}
+.venue-card:hover{border-color:#a88b58!important;box-shadow:0 18px 42px rgba(25,25,22,.12)!important}
+.venue-card .photo{height:290px!important;background:#e8e1d5!important}
+.venue-card .photo:after{background:linear-gradient(to top,rgba(20,20,17,.64),transparent 52%)!important}
+.venue-card .info{background:#fffefa!important}
+.venue-card .city{color:#92836a!important;letter-spacing:1.5px!important}
+.venue-card h3{color:#191916!important;font-style:normal!important;font-size:25px!important}
+.venue-card .tag{background:#f1ede5!important;color:#6b6253!important}
+.venue-card .pax{color:#77736a!important}.venue-card .pax b{color:#a88b58!important}
+.emptyVenues,.cta-photo{color:#191916}
+.cta-photo{background:#e9e3d8!important}
+.cta-photo .ov{background:rgba(25,25,22,.48)!important}
+footer.pub{background:#191916!important;color:#f7f4ee!important}
+@media(max-width:900px){.venue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.venue-grid{grid-template-columns:1fr}.venue-card .photo{height:260px!important}.sol-hero{padding-top:125px!important}}
