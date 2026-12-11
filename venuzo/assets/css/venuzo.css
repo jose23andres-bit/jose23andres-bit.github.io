@@ -695,3 +695,6 @@ body{background:#f7f4ee;color:#191916}
 footer.pub{background:#191916!important;color:#f7f4ee!important}
 @media(max-width:900px){.venue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.venue-grid{grid-template-columns:1fr}.venue-card .photo{height:260px!important}.sol-hero{padding-top:125px!important}}
+
+/* ROOMSEDITION — final unified brand system */
+.brand,.brand-ev{display:inline-flex;align-items:center;gap:12px}.brand img,.brand-ev img{width:38px;height:38px;object-fit:contain;flex:0 0 38px}.brand .logotype,.brand-ev .logotype{display:flex;flex-direction:column;gap:4px}.brand .logotype>span:first-child,.brand-ev .brand-name{font-family:'Cormorant Garamond',Georgia,serif!important;font-size:23px!important;font-weight:500!important;letter-spacing:.12em!important;color:#191916!important;line-height:1!important}.brand .logotype .sub,.brand-ev .brand-sub{font-size:8px!important;letter-spacing:.24em!important;text-transform:uppercase!important;color:#a88b58!important}.brand .sep,.brand-ev .brand-sep{background:#a88b58!important}
