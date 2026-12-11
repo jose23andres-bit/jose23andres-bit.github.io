@@ -1,198 +1,170 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Publica tu habitación con NIDORA. Verificamos el anuncio, filtramos candidatos y coordinamos visitas. Tú siempre decides.">
-<title>Publica tu habitación — NIDORA</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Publica tu habitación en NIDORA. Candidatos verificados, proceso guiado, comisión solo con resultado. Alquila tu habitación con seguridad.">
+<title>Publicar habitación — NIDORA · Propietarios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/habinza.css">
 <style>
-/* Héroe de captación: verde bosque + foto tenue de fondo */
-.lp-hero { position: relative; overflow: hidden; background: var(--green); }
-.lp-hero .bg-photo { position: absolute; inset: 0; opacity: .16; background: url("https://images.unsplash.com/photo-1540518614846-7eded433c457?w=1600&q=80") center/cover no-repeat; }
-.lp-hero .grid { position: relative; max-width: 1200px; margin: auto; padding: 96px 24px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
-.glass-box { background: rgba(255,253,250,.08); border: 1px solid rgba(255,253,250,.16); border-radius: 20px; padding: 30px; backdrop-filter: blur(8px); }
-.glass-box .lead { font: 700 10.5px/1 var(--font-sans); letter-spacing: 2.4px; text-transform: uppercase; color: rgba(255,253,250,.45); margin: 0 0 18px; }
-.glass-box h3 { color: var(--ivory); font-size: 21px; margin-bottom: 12px; }
-.glass-box p { color: rgba(255,253,250,.72); font-size: 13.5px; line-height: 1.7; margin: 0 0 10px; }
-.glass-box .rule { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(255,253,250,.12); font-size: 13.5px; color: rgba(255,253,250,.85); }
-.glass-box .rule b { color: var(--gold-l); font-family: var(--font-serif); font-size: 16px; }
-@media (max-width: 880px) { .lp-hero .grid { grid-template-columns: 1fr; padding: 66px 20px; } }
+.lhero{position:relative;overflow:hidden;background:var(--g3);min-height:420px;display:flex;align-items:center}
+.lhero .lb{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?w=1600&q=70') center/cover no-repeat;opacity:.2}
+.lhero .lo{position:absolute;inset:0;background:linear-gradient(100deg,rgba(14,46,37,.95) 0%,rgba(18,57,47,.7) 100%)}
+.lhero .lc{position:relative;max-width:1200px;margin:auto;padding:80px 24px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;width:100%}
+.glass{background:rgba(255,253,250,.06);border:1px solid rgba(255,253,250,.12);border-radius:var(--r);padding:28px;backdrop-filter:blur(6px)}
+.gline{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,253,250,.1)}
+.gline:last-child{border:0}
+.gl{font-size:14px;color:rgba(255,253,250,.55)}
+.gv{font-family:"Playfair Display",serif;font-size:20px;color:var(--gol);font-weight:700}
+.steps{display:grid;gap:0}
+.step{display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--lin)}
+.step:last-child{border:0}
+.snum{width:40px;height:40px;border-radius:50%;background:var(--g1);color:var(--gol);display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:18px;flex-shrink:0}
+@media(max-width:760px){.lhero .lc{grid-template-columns:1fr;padding:52px 20px}}
 </style>
 </head>
 <body>
 
 <header class="nav">
-  <div class="inner">
-    <a class="brand" href="index.html" aria-label="NIDORA, inicio">
-      <svg class="logo-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#12392F"/><path d="M20 8L8 18h4v14h7v-8h2v8h7V18h4L20 8z" fill="#C7A66A"/><path d="M17 24a3 3 0 0 1 6 0" stroke="#FFFDFA" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
-      <span class="logo-text"><span class="name">NIDORA</span><span class="sub">Habitaciones &amp; Espacios</span></span>
+  <div class="ni">
+    <a class="brand" href="index.html">
+      <svg class="logo-icon" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="#12392F"/><path d="M20 8L8 18h4v14h7v-8h2v8h7V18h4L20 8z" fill="#C7A66A"/><path d="M17 24a3 3 0 0 1 6 0" stroke="#FFFDFA" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      <span><span class="nm">NIDORA</span><span class="sb">Habitaciones & Espacios</span></span>
     </a>
-    <nav aria-label="Navegación">
-      <a href="buscar.html">Busco habitación</a>
-      <a href="entrar.html" class="active">Acceso</a>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="buscar.html">Buscar</a>
+      <a href="propietarios.html" class="on">Propietarios</a>
     </nav>
-    <div class="nav-ctas">
-      <a href="entrar.html" class="btn outline sm">Acceso</a>
-      <a href="#form-captacion" class="btn gold sm">＋ Publicar</a>
+    <div class="nav-r">
+      <a href="entrar.html" class="btn lgt sm">Acceder</a>
     </div>
   </div>
 </header>
 
-<!-- ══ HÉROE PROPIETARIOS ══ -->
-<section class="lp-hero">
-  <div class="bg-photo" aria-hidden="true"></div>
-  <div class="grid">
+<!-- HERO -->
+<section class="lhero">
+  <div class="lb"></div>
+  <div class="lo"></div>
+  <div class="lc">
     <div>
-      <span class="eyebrow">Para propietarios</span>
-      <h1 style="color:var(--ivory);font-size:clamp(32px,4.6vw,52px);margin:16px 0 18px">Tu habitación alquilada,<br><em>tú siempre decides.</em></h1>
-      <p style="color:rgba(255,253,250,.72);font-size:16px;line-height:1.7;max-width:470px;margin:0 0 30px">Publicamos con tu autorización, filtramos candidatos por zona, presupuesto y fecha, y coordinamos las visitas. El contrato lo firmas directamente con el inquilino.</p>
-      <a class="btn gold" href="#form-captacion" style="font-size:15.5px;padding:16px 30px">Publicar mi habitación gratis →</a>
+      <span style="font:700 10.5px/1 'Inter',sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:var(--gol);display:block;margin-bottom:16px">Para propietarios</span>
+      <h1 style="font-size:clamp(28px,4vw,46px);color:var(--ivor);margin-bottom:18px">Tu habitación alquilada,<br>tú siempre decides.</h1>
+      <p style="color:rgba(255,253,250,.6);font-size:16px;line-height:1.65;max-width:460px;margin-bottom:28px">Publicas una vez. NIDORA filtra candidatos, coordina visitas y te acompaña hasta cerrar el acuerdo. El contrato lo firmas directamente con el inquilino.</p>
+      <a class="btn gold" href="#form-captacion" style="font-size:16px;padding:14px 28px">Publicar mi habitación gratis →</a>
     </div>
-    <aside class="glass-box">
-      <p class="lead">Modelo de honorarios</p>
-      <h3>Solo pagas con resultado</h3>
-      <p>Ningún pago por publicar, por enseñar la habitación ni por gestionar visitas. Los honorarios se pactan por escrito antes de empezar y solo se devengan si la operación se cierra.</p>
-      <div class="rule"><b>0€</b> Publicar y verificar el anuncio</div>
-      <div class="rule"><b>0€</b> Selección de candidatos y visitas</div>
-      <div class="rule"><b>✓</b> Honorarios únicamente con alquiler cerrado</div>
-    </aside>
+    <div class="glass">
+      <p style="font:700 10px/1 'Inter',sans-serif;letter-spacing:2px;text-transform:uppercase;color:rgba(255,253,250,.3);margin:0 0 14px">¿Cuánto te cuesta?</p>
+      <div class="gline"><span class="gl">Si no hay resultado</span><span class="gv">0 €</span></div>
+      <div class="gline"><span class="gl">Publicar tu habitación</span><span class="gv">Gratis</span></div>
+      <div class="gline"><span class="gl">Comisión de apertura al inquilino</span><span class="gv">0 €</span></div>
+      <div class="gline"><span class="gl">Honorarios de intermediación</span><span class="gv">Solo con éxito</span></div>
+      <p style="font-size:11px;color:rgba(255,253,250,.22);margin:14px 0 0;line-height:1.6">Los honorarios se acuerdan por escrito antes de empezar. Sin sorpresas. El inquilino paga el alquiler directamente a ti.</p>
+    </div>
   </div>
 </section>
 
-<!-- ══ LO QUE GESTIONAMOS ══ -->
-<section class="section">
+<!-- LO QUE HACEMOS -->
+<section class="section" style="background:var(--ivor)">
   <div class="wrap">
-    <div class="center" style="margin-bottom:46px">
-      <span class="section-label">El proceso</span>
-      <h2 class="section-title">Lo que gestionamos por ti</h2>
+    <div class="center" style="margin-bottom:44px">
+      <span class="sec-lbl">El proceso</span>
+      <h2 class="sec-t">Lo que gestionamos por ti</h2>
     </div>
-    <div class="grid3">
-      <div class="card">
-        <div style="width:52px;height:52px;border-radius:16px;background:var(--gold-xs);border:1px solid var(--gold-l);display:grid;place-items:center;font-size:23px;margin-bottom:16px">📢</div>
-        <h3>Publicación verificada</h3>
-        <p class="muted">Revisamos los datos, preparamos el anuncio y lo activamos solo con tu autorización. Nada se publica sin tu visto bueno.</p>
-      </div>
-      <div class="card">
-        <div style="width:52px;height:52px;border-radius:16px;background:var(--gold-xs);border:1px solid var(--gold-l);display:grid;place-items:center;font-size:23px;margin-bottom:16px">🎯</div>
-        <h3>Selección de candidatos</h3>
-        <p class="muted">Filtramos por zona, presupuesto y fecha. Solo te presentamos a quien encaja de verdad. Tú eliges con quién sigues.</p>
-      </div>
-      <div class="card">
-        <div style="width:52px;height:52px;border-radius:16px;background:var(--gold-xs);border:1px solid var(--gold-l);display:grid;place-items:center;font-size:23px;margin-bottom:16px">📅</div>
-        <h3>Coordinación de visitas</h3>
-        <p class="muted">Organizamos la agenda, confirmamos asistencia y te avisamos. Sin llamadas a desconocidos ni pérdidas de tiempo.</p>
-      </div>
+    <div class="g3">
+      <div class="card"><div style="font-size:28px;margin-bottom:12px">📢</div><h3>Publicación verificada</h3><p class="muted">Tu anuncio se publica con tus datos, revisado antes de estar visible. Solo con tu autorización.</p></div>
+      <div class="card"><div style="font-size:28px;margin-bottom:12px">🎯</div><h3>Selección de candidatos</h3><p class="muted">Filtramos por zona, presupuesto y fecha. Solo te presentamos a quien encaja de verdad.</p></div>
+      <div class="card"><div style="font-size:28px;margin-bottom:12px">📅</div><h3>Coordinación de visitas</h3><p class="muted">Organizamos la agenda, confirmamos asistencia y te mantenemos informado en cada paso.</p></div>
     </div>
-    <div class="notice info" style="margin-top:22px">NIDORA facilita el proceso de intermediación. El contrato de alquiler lo firmas directamente con el inquilino. No somos arrendadores ni gestionamos los pagos de renta. <a href="legal/terminos-intermediacion.html">Cómo trabajamos →</a></div>
+    <div class="note ok" style="margin-top:20px">NIDORA es intermediador, no arrendador. No garantiza el pago de rentas ni gestiona fianzas. El contrato de alquiler se celebra <strong>directamente entre propietario e inquilino</strong>. <a href="legal/terminos-intermediacion.html">Ver términos completos →</a></div>
   </div>
 </section>
 
-<!-- ══ FORMULARIO DE CAPTACIÓN ══ -->
-<section class="section section-paper" id="form-captacion">
-  <div class="wrap">
-    <div style="max-width:760px;margin:auto">
-      <div class="center" style="margin-bottom:10px">
-        <span class="section-label">Primer paso</span>
-      </div>
-      <h2 class="section-title" style="margin-bottom:10px">Cuéntanos tu habitación</h2>
-      <p class="muted" style="margin:0 auto 30px;max-width:520px;text-align:center">Solo los datos básicos. Te contactamos en menos de 24 horas.</p>
-      <div class="card" style="padding:38px">
-        <form id="leadForm" class="form-grid">
-          <div class="f"><label>Nombre y apellidos</label><input name="name" required placeholder="Tu nombre completo"></div>
-          <div class="f"><label>Teléfono</label><input name="phone" type="tel" required placeholder="+34 600 000 000"></div>
-          <div class="f"><label>Email</label><input name="email" type="email" required placeholder="tu@correo.es"></div>
-          <div class="f"><label>Ciudad</label><input name="city" required placeholder="Ej.: Madrid, Barcelona"></div>
-          <div class="f"><label>Número de habitaciones</label><input name="roomCount" type="number" min="1" required placeholder="1"></div>
-          <div class="f"><label>Precio orientativo (€/mes)</label><input name="price" type="number" min="0" placeholder="500"></div>
-          <div class="f"><label>Disponibilidad</label>
-            <select name="availability" required>
-              <option value="">Selecciona</option>
-              <option>Inmediata</option>
-              <option>En 2-4 semanas</option>
-              <option>En más de un mes</option>
-              <option>A convenir</option>
-            </select>
-          </div>
-          <div class="f"><label>Zona / barrio</label><input name="zone" placeholder="Ej.: Chamberí"></div>
-          <div class="f full"><label>Descripción breve</label><textarea name="desc" rows="3" placeholder="Tipo de inmueble, estado, habitaciones amuebladas, gastos incluidos…"></textarea></div>
-          <div class="f full">
-            <label class="check-row">
-              <input type="checkbox" required>
-              <span>Acepto que NIDORA trate mis datos para gestionar esta solicitud. <a href="legal/privacidad.html" target="_blank">Privacidad</a>.</span>
-            </label>
-          </div>
-          <div class="f full">
-            <button class="btn gold" type="submit" style="width:100%;font-size:16px;padding:17px">Enviar solicitud →</button>
-          </div>
-        </form>
-        <p style="font-size:12px;color:var(--muted);text-align:center;margin:14px 0 0">Sin registro. Sin contraseña. Te contactamos directamente.</p>
+<!-- PASOS -->
+<section class="section" style="background:var(--pap)">
+  <div class="wrap" style="max-width:720px;margin:auto">
+    <div class="center" style="margin-bottom:36px">
+      <span class="sec-lbl">En 3 pasos</span>
+      <h2 class="sec-t">Cómo funciona</h2>
+    </div>
+    <div class="card">
+      <div class="steps">
+        <div class="step"><div class="snum">1</div><div><strong style="color:var(--g1);font-size:15px;display:block;margin-bottom:5px">Nos cuentas tu habitación</strong><p class="muted" style="font-size:13.5px;margin:0">Rellenas el formulario de abajo. Te llamamos en menos de 24h para cualificar la oferta y pactar las condiciones.</p></div></div>
+        <div class="step"><div class="snum">2</div><div><strong style="color:var(--g1);font-size:15px;display:block;margin-bottom:5px">Publicamos con tu autorización</strong><p class="muted" style="font-size:13.5px;margin:0">Solo se publica cuando tú lo confirmas. Verificamos los datos y presentamos tu habitación a candidatos que encajan.</p></div></div>
+        <div class="step"><div class="snum">3</div><div><strong style="color:var(--g1);font-size:15px;display:block;margin-bottom:5px">Tú eliges, nosotros coordinamos</strong><p class="muted" style="font-size:13.5px;margin:0">Organizamos las visitas. Tú eliges el inquilino. El contrato lo firmáis vosotros directamente.</p></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<footer class="pub">
-  <div class="inner">
-    <div class="cols">
-      <div>
-        <a class="brand on-dark" href="index.html" style="margin-bottom:12px;display:inline-flex">
-          <svg class="logo-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#1D4B3E"/><path d="M20 8L8 18h4v14h7v-8h2v8h7V18h4L20 8z" fill="#C7A66A"/><path d="M17 24a3 3 0 0 1 6 0" stroke="#FFFDFA" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
-          <span class="logo-text"><span class="name">NIDORA</span><span class="sub">Habitaciones &amp; Espacios</span></span>
-        </a>
-        <p style="margin-top:14px;max-width:300px">Intermediación profesional de habitaciones en España.</p>
-      </div>
-      <div>
-        <h4>Plataforma</h4>
-        <a href="index.html">Inicio</a>
-        <a href="buscar.html">Buscar habitaciones</a>
-        <a href="entrar.html">Acceder</a>
-      </div>
-      <div>
-        <h4>Propietarios</h4>
-        <a href="propietarios.html#form-captacion">Publicar habitación</a>
-        <a href="legal/terminos-intermediacion.html">Cómo trabajamos</a>
-      </div>
-      <div>
-        <h4>Legal</h4>
-        <a href="legal/terminos-intermediacion.html">Intermediación</a>
-        <a href="legal/privacidad.html">Privacidad</a>
-        <a href="legal/aviso-legal.html">Aviso legal</a>
-      </div>
-    </div>
-    <div class="bottom">
-      <span>© 2026 NIDORA · Habitaciones &amp; Espacios · España</span>
-      <span>No somos arrendadores. Los honorarios se pactan individualmente y solo con resultado.</span>
+<!-- FORMULARIO -->
+<section class="section" id="form-captacion" style="background:var(--ivor);border-top:1px solid var(--lin)">
+  <div class="wrap" style="max-width:760px">
+    <div class="card" style="padding:clamp(24px,4vw,42px)">
+      <span class="sec-lbl">Primer paso</span>
+      <h2 style="color:var(--g1);font-size:clamp(22px,3vw,30px);margin:8px 0 6px">Cuéntanos tu habitación</h2>
+      <p class="muted" style="margin-bottom:24px;font-size:14px">Solo los datos básicos. Te contactamos en menos de 24h.</p>
+      <form id="leadForm" class="fg">
+        <div class="f"><label>Nombre y apellidos</label><input name="name" required placeholder="Tu nombre completo"></div>
+        <div class="f"><label>Teléfono</label><input name="phone" type="tel" required placeholder="+34 600 000 000"></div>
+        <div class="f"><label>Email</label><input name="email" type="email" placeholder="tu@correo.es"></div>
+        <div class="f"><label>Ciudad</label><input name="city" required placeholder="Madrid, Barcelona, Valencia…"></div>
+        <div class="f"><label>Zona / barrio</label><input name="zone" placeholder="Chamberí, Eixample…"></div>
+        <div class="f"><label>Número de habitaciones</label><input name="roomCount" type="number" min="1" required placeholder="1"></div>
+        <div class="f"><label>Precio orientativo (€/mes)</label><input name="price" type="number" min="0" placeholder="500"></div>
+        <div class="f"><label>Disponibilidad</label>
+          <select name="availability" required>
+            <option value="">Selecciona</option>
+            <option>Inmediata</option>
+            <option>En 2-4 semanas</option>
+            <option>En más de un mes</option>
+            <option>A convenir</option>
+          </select>
+        </div>
+        <div class="f full"><label>Descripción breve (opcional)</label>
+          <textarea name="desc" rows="3" placeholder="Tipo de inmueble, estado, gastos incluidos, normas de convivencia…"></textarea>
+        </div>
+        <div class="f full">
+          <label class="chk"><input type="checkbox" required>
+            <span>Acepto que NIDORA trate mis datos para gestionar esta solicitud. <a href="legal/privacidad.html" target="_blank">Política de privacidad</a>. Ningún anuncio se publicará sin mi confirmación expresa.</span>
+          </label>
+        </div>
+        <div class="f full">
+          <button class="btn gold" type="submit" style="width:100%;font-size:16px;padding:16px">Enviar solicitud — te llamamos en 24h →</button>
+        </div>
+      </form>
+      <p style="font-size:12px;color:var(--mut);text-align:center;margin-top:12px">Sin registro. Sin contraseña. Sin compromiso previo.</p>
     </div>
   </div>
-</footer>
+</section>
+
+<footer class="pub"><div class="fi">
+  <div class="fc">
+    <div><a class="brand dk" href="index.html" style="display:inline-flex"><svg class="logo-icon" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="#1D4B3E"/><path d="M20 8L8 18h4v14h7v-8h2v8h7V18h4L20 8z" fill="#C7A66A"/><path d="M17 24a3 3 0 0 1 6 0" stroke="#FFFDFA" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg><span><span class="nm">NIDORA</span><span class="sb">Habitaciones & Espacios</span></span></a></div>
+    <div><h4>Legal</h4><a href="legal/terminos-intermediacion.html">Cómo trabajamos</a><a href="legal/privacidad.html">Privacidad</a><a href="legal/aviso-legal.html">Aviso legal</a></div>
+  </div>
+  <div class="fb"><span>© 2026 NIDORA</span><span>Solo pagas con resultado. 0€ de comisión para candidatos.</span></div>
+</div></footer>
 
 <script src="assets/js/habinza.js"></script>
 <script>
-const $ = id => document.getElementById(id);
-const ME = 'contacto@habinza.es'; // ← dirección de destino del aviso por email
-
-/* Alta del propietario en el CRM local + aviso por correo (mailto:) */
-$('leadForm').onsubmit = e => {
+const ME = 'contacto@nidora.es'; // ← TU EMAIL REAL
+document.getElementById('leadForm').onsubmit = e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(e.target));
   HABINZA.db.owners.push({
-    id: HABINZA.uid(), userId: null, name: d.name, phone: d.phone, email: d.email,
-    city: d.city, zone: d.zone||'', address: '', roomCount: +d.roomCount||1,
-    conditions: 'Precio aprox. '+(d.price||'—')+' €/mes',
-    availability: d.availability, docs: 'Pendiente',
-    captureDate: HABINZA.todayISO(), status: 'Nuevo contacto',
-    source: 'Landing propietarios',
-    comms: [], notes: [{ date: HABINZA.todayISO(), text: d.desc||'' }],
-    tasks: [{ id: HABINZA.uid(), title: 'Llamar para cualificar', due: HABINZA.todayISO(), done: false }],
-    tags: []
+    id:HABINZA.uid(), userId:null, name:d.name, phone:d.phone, email:d.email,
+    city:d.city, zone:d.zone||'', address:'', roomCount:+d.roomCount||1,
+    conditions:`Precio aprox. ${d.price||'—'} €/mes`, availability:d.availability,
+    docs:'Pendiente', captureDate:HABINZA.today(), status:'Nuevo contacto',
+    source:'Landing propietarios',
+    comms:[], notes:[{date:HABINZA.today(), text:d.desc||''}],
+    tasks:[{id:HABINZA.uid(), title:'Llamar para cualificar', due:HABINZA.today(), done:false}], tags:[]
   });
   HABINZA.save();
-  const body = encodeURIComponent(`NUEVA SOLICITUD NIDORA\nNombre: ${d.name}\nTeléfono: ${d.phone}\nEmail: ${d.email}\nCiudad: ${d.city} · Zona: ${d.zone||'—'}\nHabitaciones: ${d.roomCount} · Precio: ${d.price||'—'} €/mes\nDisponibilidad: ${d.availability}\nDescripción: ${d.desc||'—'}`);
-  window.location.href = `mailto:${ME}?subject=${encodeURIComponent('Nuevo propietario — NIDORA')}&body=${body}`;
+  const body = encodeURIComponent(`NUEVA SOLICITUD NIDORA — PROPIETARIO\n\nNombre: ${d.name}\nTeléfono: ${d.phone}\nEmail: ${d.email||'—'}\nCiudad: ${d.city}${d.zone?' · '+d.zone:''}\nHabitaciones: ${d.roomCount} · Precio: ${d.price||'—'} €/mes\nDisponibilidad: ${d.availability}\nDescripción: ${d.desc||'—'}`);
+  window.location.href = `mailto:${ME}?subject=${encodeURIComponent('⭐ Nuevo propietario — '+d.city+' — NIDORA')}&body=${body}`;
   setTimeout(() => location.href='gracias.html', 1000);
 };
 </script>

@@ -3,207 +3,327 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="NIDORA — Habitaciones verificadas en España. Conectamos propietarios y candidatos con proceso profesional. 0€ para quien busca.">
-<title>NIDORA — Habitaciones & Espacios · España</title>
+<meta name="description" content="NIDORA — Alquiler de habitaciones y pisos compartidos en España. Habitaciones verificadas en Madrid, Barcelona, Valencia y toda España. Encuentra tu próximo hogar.">
+<title>NIDORA — Alquiler de habitaciones en España | Habitaciones verificadas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/habinza.css">
+<style>
+/* Sección "Habitaciones destacadas" header */
+.dest-hdr{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.dest-hdr h2{font-size:clamp(24px,3vw,32px);color:var(--g1)}
+.dest-hdr h2 span{display:block;width:48px;height:3px;background:var(--gold);border-radius:2px;margin-top:8px}
+.dest-hdr a{font:600 14px/1 "Inter",sans-serif;color:var(--g1);text-decoration:none;display:flex;align-items:center;gap:6px;transition:gap .2s}
+.dest-hdr a:hover{gap:10px}
+/* Categorías rápidas */
+.cats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.cat{padding:9px 18px;border-radius:30px;font:600 13px/1 "Inter",sans-serif;text-decoration:none;border:1.5px solid var(--li2);color:var(--mut);background:var(--ivor);transition:all .2s}
+.cat:hover,.cat.on{background:var(--g1);border-color:var(--g1);color:var(--ivor)}
+/* Sección stats */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--li2)}
+.stat-box{background:var(--ivor);padding:28px 24px;text-align:center}
+.stat-box .sn{font-family:"Playfair Display",serif;font-size:36px;font-weight:700;color:var(--g1);display:block}
+.stat-box .sl{font-size:13px;color:var(--mut);margin-top:5px}
+/* Zonas populares */
+.zonas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.zona-card{position:relative;border-radius:var(--r);overflow:hidden;height:160px;cursor:pointer;text-decoration:none}
+.zona-card img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
+.zona-card:hover img{transform:scale(1.06)}
+.zona-card .zt{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,46,37,.85) 0%,rgba(14,46,37,.2) 60%,transparent 100%)}
+.zona-card .zc{position:absolute;bottom:14px;left:16px}
+.zona-card .zc h4{color:var(--ivor);font-size:17px;margin-bottom:3px}
+.zona-card .zc small{color:rgba(255,253,250,.65);font-size:12px}
+/* Por qué NIDORA */
+.why-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.why-item{display:flex;gap:16px;align-items:flex-start;min-width:0}
+.why-item > div{min-width:0;overflow-wrap:break-word}
+.why-ico{width:48px;height:48px;border-radius:12px;background:var(--gox);border:1px solid var(--gold);display:grid;place-items:center;font-size:22px;flex-shrink:0}
+@media(max-width:860px){.zonas{grid-template-columns:1fr 1fr}.stats-row{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.zonas{grid-template-columns:1fr}.stats-row{grid-template-columns:1fr 1fr}.why-row{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
-<!-- ══ NAVEGACIÓN ══ -->
+<!-- ══ NAV ══ -->
 <header class="nav">
-  <div class="inner">
-    <a class="brand" href="index.html" aria-label="NIDORA, inicio">
-      <svg class="logo-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <div class="ni">
+    <a class="brand" href="index.html">
+      <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
         <rect width="40" height="40" rx="8" fill="#12392F"/>
         <path d="M20 8L8 18h4v14h7v-8h2v8h7V18h4L20 8z" fill="#C7A66A"/>
         <path d="M17 24a3 3 0 0 1 6 0" stroke="#FFFDFA" stroke-width="1.5" fill="none" stroke-linecap="round"/>
       </svg>
-      <span class="logo-text">
-        <span class="name">NIDORA</span>
-        <span class="sub">Habitaciones &amp; Espacios</span>
-      </span>
+      <span><span class="nm">NIDORA</span><span class="sb">Habitaciones & Espacios</span></span>
     </a>
-    <nav aria-label="Navegación principal">
-      <a href="index.html" class="active">Inicio</a>
+    <nav>
+      <a href="index.html" class="on">Inicio</a>
       <a href="buscar.html">Buscar Habitaciones</a>
       <a href="propietarios.html">Propietarios</a>
       <a href="entrar.html">Candidatos</a>
       <a href="#servicios">Servicios</a>
       <a href="#sobre">Sobre NIDORA</a>
     </nav>
-    <div class="nav-ctas">
-      <a href="entrar.html" class="btn outline sm">Acceso</a>
-      <a href="propietarios.html" class="btn gold sm"><span class="icon">＋</span> Publicar Habitación</a>
+    <div class="nav-r">
+      <a href="entrar.html" class="btn lgt sm">👤 Acceso</a>
+      <a href="propietarios.html" class="btn gold sm">＋ Publicar Habitación</a>
     </div>
   </div>
 </header>
 
 <!-- ══ HERO ══ -->
 <section class="hero">
-  <div class="bg-photo" role="img" aria-label="Salón luminoso de una vivienda en España"></div>
-  <div class="bg-overlay"></div>
-  <div class="content">
-    <span class="eyebrow-hero">Habitaciones · Alquiler · España</span>
-    <h1>Encuentra tu<br><em>próximo espacio</em></h1>
-    <p class="sub-hero">Habitaciones verificadas en toda España. Proceso profesional, contacto directo con el propietario y cero comisión para quien busca.</p>
-    <div class="trust-badges">
-      <div class="trust-badge"><span class="ico">🛡</span> Anuncios verificados</div>
-      <div class="trust-badge"><span class="ico">⚡</span> Contacto directo</div>
-      <div class="trust-badge"><span class="ico">📋</span> Gestión rápida</div>
-      <div class="trust-badge"><span class="ico">🤝</span> Soporte personalizado</div>
+  <div class="hbg"></div>
+  <div class="hov"></div>
+  <div class="hc">
+    <div class="heyebrow">
+      <span class="dot"></span>
+      Habitaciones · Alquiler · España
     </div>
-
-    <!-- BUSCADOR -->
-    <div class="search-bar" role="search">
-      <div class="sf">
-        <label for="s-city">📍 ¿Dónde buscas?</label>
-        <input id="s-city" type="text" placeholder="Toda España">
+    <h1>Encuentra tu<br><em>próximo espacio</em></h1>
+    <p class="hsub">Habitaciones verificadas, seguras y sin complicaciones.<br>Conecta con propietarios y personas que buscan un hogar en toda España.</p>
+    <div class="tbadges">
+      <div class="tbadge"><div class="ti">🛡</div>Anuncios verificados</div>
+      <div class="tbadge"><div class="ti">⚡</div>Contacto directo</div>
+      <div class="tbadge"><div class="ti">📋</div>Gestión rápida</div>
+      <div class="tbadge"><div class="ti">🤝</div>Soporte personalizado</div>
+    </div>
+  </div>
+  <!-- BUSCADOR flotando abajo del hero -->
+  <div class="sbar-wrap">
+    <div class="sbar-inner">
+      <div class="sbar">
+        <div class="sf">
+          <div class="sl">📍 ¿Dónde buscas?</div>
+          <input id="sCity" type="text" placeholder="Toda España">
+        </div>
+        <div class="sf">
+          <div class="sl">🛏 Tipo de espacio</div>
+          <select id="sType">
+            <option value="">Habitación / Piso / Estudio</option>
+            <option>Habitación individual</option>
+            <option>Habitación doble</option>
+            <option>Estudio</option>
+            <option>Piso completo</option>
+            <option>Piso compartido</option>
+          </select>
+        </div>
+        <div class="sf">
+          <div class="sl">📅 Fecha de entrada</div>
+          <input id="sDate" type="date">
+        </div>
+        <button class="sbtn" onclick="doSearch()">🔍 Buscar</button>
       </div>
-      <div class="sf">
-        <label for="s-type">🛏 Tipo de espacio</label>
-        <select id="s-type">
-          <option value="">Habitación / Piso / Estudio</option>
-          <option>Individual</option>
-          <option>Doble</option>
-          <option>Estudio</option>
-          <option>Piso completo</option>
-        </select>
-      </div>
-      <div class="sf">
-        <label for="s-date">📅 Fecha de entrada</label>
-        <input id="s-date" type="date">
-      </div>
-      <button class="search-btn" onclick="doSearch()">🔍 Buscar</button>
     </div>
   </div>
 </section>
 
-<!-- ══ 4 PROPUESTAS DE VALOR ══ -->
-<section class="section-paper" id="servicios">
-  <div class="vp-grid">
-    <div class="vp-item">
-      <div class="vp-icon">🏠</div>
-      <div>
-        <h4>Para inquilinos</h4>
-        <p>Encuentra tu habitación ideal. Sin comisión de apertura: 0€.</p>
-      </div>
-    </div>
-    <div class="vp-item">
-      <div class="vp-icon">🔑</div>
-      <div>
-        <h4>Para propietarios</h4>
-        <p>Publica y alquila con seguridad. Candidatos filtrados y verificados.</p>
-      </div>
-    </div>
-    <div class="vp-item">
-      <div class="vp-icon">📊</div>
-      <div>
-        <h4>Gestión profesional</h4>
-        <p>Te acompañamos en todo el proceso con un equipo experto.</p>
-      </div>
-    </div>
-    <div class="vp-item">
-      <div class="vp-icon">✅</div>
-      <div>
-        <h4>Confianza NIDORA</h4>
-        <p>Alquileres verificados y seguros en toda España.</p>
-      </div>
+  <!-- SPACER para el buscador flotante -->
+  <div style="height:50px;background:var(--ivor)"></div>
+
+<!-- ══ 4 VALUE PROPS ══ -->
+<div class="vps" id="servicios">
+  <div class="vp"><div class="vi">🏠</div><div><h4>Para inquilinos</h4><p>Encuentra tu habitación ideal. Sin comisión de apertura.</p></div></div>
+  <div class="vp"><div class="vi">🔑</div><div><h4>Para propietarios</h4><p>Publica y alquila con seguridad. Candidatos filtrados.</p></div></div>
+  <div class="vp"><div class="vi">📊</div><div><h4>Gestión profesional</h4><p>Te acompañamos en todo el proceso.</p></div></div>
+  <div class="vp"><div class="vi">✅</div><div><h4>Confianza NIDORA</h4><p>Alquileres verificados y seguros.</p></div></div>
+</div>
+
+<!-- ══ CATEGORÍAS RÁPIDAS ══ -->
+<section class="ssm" style="background:var(--ivor);border-bottom:1px solid var(--lin)">
+  <div class="wrap">
+    <div class="cats">
+      <a class="cat on" href="buscar.html">🏠 Todas</a>
+      <a class="cat" href="buscar.html?tipo=individual">🛏 Individual</a>
+      <a class="cat" href="buscar.html?tipo=doble">👥 Doble</a>
+      <a class="cat" href="buscar.html?tipo=estudio">🏢 Estudio</a>
+      <a class="cat" href="buscar.html?tipo=compartido">🤝 Piso compartido</a>
+      <a class="cat" href="buscar.html?tipo=parejas">💑 Para parejas</a>
+      <a class="cat" href="buscar.html?tipo=estudiantes">🎓 Para estudiantes</a>
+      <a class="cat" href="buscar.html?tipo=profesionales">💼 Para profesionales</a>
+      <a class="cat" href="buscar.html?gastos=incluidos">💡 Gastos incluidos</a>
+      <a class="cat" href="buscar.html?bano=privado">🚿 Baño privado</a>
     </div>
   </div>
 </section>
 
 <!-- ══ HABITACIONES DESTACADAS ══ -->
-<section class="section">
+<section class="section" style="background:var(--pap)">
   <div class="wrap">
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:34px">
+    <div class="dest-hdr">
       <div>
-        <span class="section-label">Destacadas</span>
-        <h2 class="section-title" style="margin-bottom:0">Habitaciones destacadas</h2>
+        <h2 class="gold-line">Habitaciones destacadas<span></span></h2>
       </div>
-      <a href="buscar.html" style="font-size:14px;font-weight:600;color:var(--green);text-decoration:none;display:inline-flex;align-items:center;gap:6px;border-bottom:2px solid var(--gold);padding-bottom:3px">
-        Ver todas las habitaciones →
+      <a href="buscar.html">Ver todas las habitaciones →</a>
+    </div>
+    <div class="rooms-grid" id="roomsGrid"></div>
+  </div>
+</section>
+
+<!-- ══ STATS ══ -->
+<div class="stats-row">
+  <div class="stat-box"><span class="sn">+5.800</span><div class="sl">Habitaciones disponibles en España</div></div>
+  <div class="stat-box"><span class="sn">650€</span><div class="sl">Precio medio Madrid (nov. 2026)</div></div>
+  <div class="stat-box"><span class="sn">48h</span><div class="sl">Tiempo medio de respuesta</div></div>
+  <div class="stat-box"><span class="sn">0€</span><div class="sl">Comisión para candidatos</div></div>
+</div>
+
+<!-- ══ ZONAS POPULARES ══ -->
+<section class="section" style="background:var(--ivor)">
+  <div class="wrap">
+    <div style="margin-bottom:28px">
+      <span class="sec-lbl">Por zonas</span>
+      <h2 class="sec-t">Las zonas más buscadas</h2>
+    </div>
+    <div class="zonas">
+      <a class="zona-card" href="buscar.html?ciudad=Madrid">
+        <img src="https://images.unsplash.com/photo-1543728069-a3f97c5a2f32?w=600&q=75" alt="Madrid">
+        <div class="zt"></div>
+        <div class="zc"><h4>Madrid</h4><small>Chamberí · Malasaña · Lavapiés · Retiro</small></div>
+      </a>
+      <a class="zona-card" href="buscar.html?ciudad=Barcelona">
+        <img src="https://images.unsplash.com/photo-1583422409516-2895a77efded?w=600&q=75" alt="Barcelona">
+        <div class="zt"></div>
+        <div class="zc"><h4>Barcelona</h4><small>Eixample · Gràcia · Poblenou · Barceloneta</small></div>
+      </a>
+      <a class="zona-card" href="buscar.html?ciudad=Valencia">
+        <img src="https://images.unsplash.com/photo-1580137189272-c9379f8864fd?w=600&q=75" alt="Valencia">
+        <div class="zt"></div>
+        <div class="zc"><h4>Valencia</h4><small>Ruzafa · El Carmen · Benimaclet</small></div>
+      </a>
+      <a class="zona-card" href="buscar.html?ciudad=Sevilla">
+        <img src="https://images.unsplash.com/photo-1562574351-519e4e5e0a35?w=600&q=75" alt="Sevilla">
+        <div class="zt"></div>
+        <div class="zc"><h4>Sevilla</h4><small>Triana · Centro · Los Remedios</small></div>
+      </a>
+      <a class="zona-card" href="buscar.html?ciudad=Bilbao">
+        <img src="https://images.unsplash.com/photo-1601465182540-d9f1fc3bdc1a?w=600&q=75" alt="Bilbao">
+        <div class="zt"></div>
+        <div class="zc"><h4>Bilbao</h4><small>Casco Viejo · Ensanche · Deusto</small></div>
+      </a>
+      <a class="zona-card" href="buscar.html?ciudad=Malaga">
+        <img src="https://images.unsplash.com/photo-1555985601-bbd7c10d6c5e?w=600&q=75" alt="Málaga">
+        <div class="zt"></div>
+        <div class="zc"><h4>Málaga</h4><small>Centro · Soho · El Perchel</small></div>
       </a>
     </div>
-    <div class="rooms-grid" id="featRooms"></div>
-    <p class="muted" id="demoNote" style="font-size:12px;margin-top:18px"></p>
   </div>
 </section>
 
-<!-- ══ SOBRE NIDORA ══ -->
-<section class="section section-paper" id="sobre">
+<!-- ══ POR QUÉ NIDORA ══ -->
+<section class="section" id="sobre">
   <div class="wrap">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center" class="about-grid">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center">
       <div>
-        <span class="section-label">Quiénes somos</span>
-        <h2 class="section-title">Intermediación profesional, proceso humano</h2>
-        <p class="section-sub" style="margin-bottom:26px">En NIDORA verificamos cada anuncio, filtramos a los candidatos y acompañamos el proceso de principio a fin. El contrato lo firma el propietario directamente con el inquilino.</p>
-        <div style="display:grid;gap:16px">
-          <div style="display:flex;gap:13px;align-items:flex-start">
-            <div style="width:38px;height:38px;border-radius:12px;background:var(--gold-xs);border:1px solid var(--gold-l);display:grid;place-items:center;flex-shrink:0;font-size:17px">🛡</div>
-            <div><strong style="color:var(--green);font-size:14px">Verificación manual</strong><p class="muted" style="font-size:13px;margin:3px 0 0">Cada habitación se verifica antes de publicarse.</p></div>
+        <span class="sec-lbl">Por qué elegirnos</span>
+        <h2 class="sec-t" style="margin-bottom:16px">Intermediación profesional,<br>proceso humano</h2>
+        <p class="sec-sub" style="margin-bottom:28px">En NIDORA no somos un portal más. Verificamos cada anuncio, filtramos a los candidatos y acompañamos el proceso de principio a fin. El contrato lo firma el propietario directamente con el inquilino.</p>
+        <div class="why-row" style="margin-bottom:28px">
+          <div class="why-item">
+            <div class="why-ico">🛡</div>
+            <div><strong style="color:var(--g1);font-size:14px;display:block;margin-bottom:4px">Verificación manual</strong><p class="muted" style="font-size:13px;margin:0">Cada habitación revisada antes de publicarse.</p></div>
           </div>
-          <div style="display:flex;gap:13px;align-items:flex-start">
-            <div style="width:38px;height:38px;border-radius:12px;background:var(--gold-xs);border:1px solid var(--gold-l);display:grid;place-items:center;flex-shrink:0;font-size:17px">🎯</div>
-            <div><strong style="color:var(--green);font-size:14px">Matching inteligente</strong><p class="muted" style="font-size:13px;margin:3px 0 0">Zona, presupuesto y fecha. Solo propuestas que encajan.</p></div>
+          <div class="why-item">
+            <div class="why-ico">🎯</div>
+            <div><strong style="color:var(--g1);font-size:14px;display:block;margin-bottom:4px">Matching inteligente</strong><p class="muted" style="font-size:13px;margin:0">Zona, presupuesto y fecha. Solo propuestas reales.</p></div>
           </div>
-          <div style="display:flex;gap:13px;align-items:flex-start">
-            <div style="width:38px;height:38px;border-radius:12px;background:var(--gold-xs);border:1px solid var(--gold-l);display:grid;place-items:center;flex-shrink:0;font-size:17px">💬</div>
-            <div><strong style="color:var(--green);font-size:14px">Atención directa</strong><p class="muted" style="font-size:13px;margin:3px 0 0">Seguimiento personal en cada operación.</p></div>
+          <div class="why-item">
+            <div class="why-ico">📞</div>
+            <div><strong style="color:var(--g1);font-size:14px;display:block;margin-bottom:4px">Contacto directo</strong><p class="muted" style="font-size:13px;margin:0">Sin bots. Una persona real te ayuda.</p></div>
+          </div>
+          <div class="why-item">
+            <div class="why-ico">📋</div>
+            <div><strong style="color:var(--g1);font-size:14px;display:block;margin-bottom:4px">Proceso documentado</strong><p class="muted" style="font-size:13px;margin:0">Visitas coordinadas y acuerdos por escrito.</p></div>
           </div>
         </div>
+        <a class="btn gold" href="buscar.html">Buscar habitación gratis →</a>
       </div>
-      <div style="position:relative" class="about-media">
-        <div style="border-radius:20px;overflow:hidden;height:400px;background:linear-gradient(135deg,var(--green-2),var(--green))">
-          <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80" alt="Habitación verificada NIDORA" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:.8">
+      <div style="position:relative">
+        <div style="border-radius:20px;overflow:hidden;height:420px">
+          <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80" alt="Habitación NIDORA" style="width:100%;height:100%;object-fit:cover">
         </div>
-        <div style="position:absolute;bottom:-18px;left:-18px;background:var(--ivory);border-radius:16px;padding:16px 20px;box-shadow:var(--sh-l);border:1px solid var(--line)">
-          <div style="font-family:var(--font-serif);font-size:28px;font-weight:700;color:var(--green)">+600</div>
-          <div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1.4px">VISITAS COORDINADAS</div>
+        <div style="position:absolute;bottom:-18px;left:-18px;background:var(--ivor);border-radius:16px;padding:16px 20px;box-shadow:var(--shl);border:1px solid var(--lin)">
+          <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--g1)">+600</div>
+          <div style="font-size:12px;color:var(--mut);font-weight:600;letter-spacing:.5px;margin-top:3px">VISITAS COORDINADAS</div>
         </div>
-        <div style="position:absolute;top:-16px;right:-16px;background:var(--green);border-radius:16px;padding:14px 18px;box-shadow:var(--sh-l)">
-          <div style="font-family:var(--font-serif);font-size:24px;font-weight:700;color:var(--gold-l)">0€</div>
-          <div style="font-size:10.5px;color:rgba(255,253,250,.65);font-weight:700;letter-spacing:1.2px">PARA EL CANDIDATO</div>
+        <div style="position:absolute;top:-16px;right:-16px;background:var(--g1);border-radius:16px;padding:14px 18px;box-shadow:var(--shl)">
+          <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--gol)">0€</div>
+          <div style="font-size:11px;color:rgba(255,253,250,.55);font-weight:600;letter-spacing:.5px;margin-top:3px">PARA EL CANDIDATO</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══ CTA FINAL ══ -->
-<div class="cta-banner">
-  <div class="bg-photo" aria-hidden="true"></div>
-  <div>
-    <h2>Alquila, encuentra y vive<br>con la confianza de <em>NIDORA</em></h2>
-    <p style="color:rgba(255,253,250,.65);margin-top:10px;font-size:15px">Sin complicaciones. Proceso verificado de principio a fin.</p>
+<!-- ══ FAQ SEMÁNTICO ══ -->
+<section class="section" style="background:var(--pap)">
+  <div class="wrap" style="max-width:800px;margin:auto">
+    <div class="center" style="margin-bottom:36px">
+      <span class="sec-lbl">Preguntas frecuentes</span>
+      <h2 class="sec-t">Todo lo que necesitas saber</h2>
+    </div>
+    <div style="display:grid;gap:14px" id="faqList">
+      <details style="background:var(--ivor);border:1px solid var(--lin);border-radius:var(--r);padding:18px 20px;cursor:pointer">
+        <summary style="font-weight:600;font-size:15px;color:var(--g1);list-style:none;display:flex;justify-content:space-between">¿Cuánto cuesta alquilar una habitación en Madrid? <span>+</span></summary>
+        <p class="muted" style="font-size:14px;margin-top:12px;line-height:1.65">El precio medio de una habitación en Madrid es de 650–700€/mes según la zona. Los barrios más demandados como Chamberí, Salamanca o Malasaña superan esa media. NIDORA te ayuda a encontrar la mejor opción dentro de tu presupuesto.</p>
+      </details>
+      <details style="background:var(--ivor);border:1px solid var(--lin);border-radius:var(--r);padding:18px 20px;cursor:pointer">
+        <summary style="font-weight:600;font-size:15px;color:var(--g1);list-style:none;display:flex;justify-content:space-between">¿Se paga fianza? <span>+</span></summary>
+        <p class="muted" style="font-size:14px;margin-top:12px;line-height:1.65">Depende de cada propietario. En NIDORA indicamos claramente si la habitación requiere fianza y cuánto es. La fianza la gestiona directamente el propietario, no NIDORA.</p>
+      </details>
+      <details style="background:var(--ivor);border:1px solid var(--lin);border-radius:var(--r);padding:18px 20px;cursor:pointer">
+        <summary style="font-weight:600;font-size:15px;color:var(--g1);list-style:none;display:flex;justify-content:space-between">¿Los gastos están incluidos? <span>+</span></summary>
+        <p class="muted" style="font-size:14px;margin-top:12px;line-height:1.65">Muchas habitaciones incluyen gastos (luz, agua, gas, wifi). En cada anuncio se indica claramente qué está incluido. Puedes filtrarlo desde el buscador.</p>
+      </details>
+      <details style="background:var(--ivor);border:1px solid var(--lin);border-radius:var(--r);padding:18px 20px;cursor:pointer">
+        <summary style="font-weight:600;font-size:15px;color:var(--g1);list-style:none;display:flex;justify-content:space-between">¿Puedo alquilar como pareja? <span>+</span></summary>
+        <p class="muted" style="font-size:14px;margin-top:12px;line-height:1.65">Sí. Puedes filtrar habitaciones que aceptan parejas. El propietario establece las condiciones de convivencia y número de ocupantes.</p>
+      </details>
+      <details style="background:var(--ivor);border:1px solid var(--lin);border-radius:var(--r);padding:18px 20px;cursor:pointer">
+        <summary style="font-weight:600;font-size:15px;color:var(--g1);list-style:none;display:flex;justify-content:space-between">¿Cuánto cobra NIDORA al candidato? <span>+</span></summary>
+        <p class="muted" style="font-size:14px;margin-top:12px;line-height:1.65"><strong style="color:var(--g1)">0€.</strong> El servicio de búsqueda y presentación de habitaciones es completamente gratuito para quien busca. NIDORA cobra al propietario una comisión de intermediación, solo si se cierra el alquiler.</p>
+      </details>
+    </div>
   </div>
-  <a class="btn gold" href="propietarios.html">Publicar habitación gratis →</a>
+</section>
+
+<!-- ══ CTA BANNER ══ -->
+<div class="cta-ban">
+  <div class="cbg"></div>
+  <div class="cov"></div>
+  <div class="cc">
+    <div>
+      <h2>Alquila, encuentra y vive<br>con la confianza de <em>NIDORA</em></h2>
+      <p>Habitaciones verificadas en toda España. Sin complicaciones.</p>
+    </div>
+    <a class="btn gold" href="propietarios.html" style="font-size:16px;padding:16px 32px">
+      Publicar habitación gratis →
+    </a>
+  </div>
 </div>
 
 <!-- ══ FOOTER ══ -->
 <footer class="pub">
-  <div class="inner">
-    <div class="cols">
+  <div class="fi">
+    <div class="fc">
       <div>
-        <a class="brand on-dark" href="index.html" style="margin-bottom:14px;display:inline-flex">
-          <svg class="logo-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#1D4B3E"/><path d="M20 8L8 18h4v14h7v-8h2v8h7V18h4L20 8z" fill="#C7A66A"/><path d="M17 24a3 3 0 0 1 6 0" stroke="#FFFDFA" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
-          <span class="logo-text"><span class="name">NIDORA</span><span class="sub">Habitaciones &amp; Espacios</span></span>
+        <a class="brand dk" href="index.html" style="margin-bottom:16px;display:inline-flex">
+          <svg class="logo-icon" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="#1D4B3E"/><path d="M20 8L8 18h4v14h7v-8h2v8h7V18h4L20 8z" fill="#C7A66A"/><path d="M17 24a3 3 0 0 1 6 0" stroke="#FFFDFA" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+          <span><span class="nm">NIDORA</span><span class="sb">Habitaciones & Espacios</span></span>
         </a>
-        <p style="margin-top:14px;max-width:300px">Intermediación profesional de habitaciones en España. Proceso verificado, transparente y humano.</p>
+        <p style="color:rgba(255,253,250,.38);font-size:14px;max-width:280px;line-height:1.65;margin-top:12px">Intermediación profesional de habitaciones en España. Proceso verificado, transparente y humano.</p>
       </div>
       <div>
         <h4>Plataforma</h4>
         <a href="buscar.html">Buscar habitaciones</a>
-        <a href="habitaciones.html">Catálogo</a>
         <a href="propietarios.html">Publicar habitación</a>
         <a href="entrar.html">Acceder</a>
+        <a href="../nexo/index.html">← NIDORA Home</a>
       </div>
       <div>
         <h4>Propietarios</h4>
         <a href="propietarios.html">Cómo funciona</a>
-        <a href="propietarios.html#form-captacion">Publicar habitación</a>
+        <a href="propietarios.html#form-captacion">Contactar</a>
         <a href="legal/terminos-intermediacion.html">Términos</a>
       </div>
       <div>
@@ -214,9 +334,9 @@
         <a href="legal/aviso-legal.html">Aviso legal</a>
       </div>
     </div>
-    <div class="bottom">
-      <span>© 2026 NIDORA · Habitaciones &amp; Espacios · España</span>
-      <span>Intermediación inmobiliaria · No somos arrendadores</span>
+    <div class="fb">
+      <span>© 2026 NIDORA · Habitaciones & Espacios · España</span>
+      <span>Intermediación inmobiliaria · No somos arrendadores · 0€ para candidatos</span>
     </div>
   </div>
 </footer>
@@ -224,91 +344,92 @@
 <script src="assets/js/habinza.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const esc = HABINZA.esc, euro = HABINZA.euro, db = HABINZA.db;
 
-/* Redirigir si ya hay sesión activa */
+/* Redirigir si ya hay sesión */
 if (HABINZA.currentUser()) {
   const u = HABINZA.currentUser();
-  if (u.role === 'owner') location.href = 'propietario.html';
-  else if (u.role === 'seeker') location.href = 'candidato.html';
+  location.href = u.role === 'owner' ? 'propietario.html' : 'candidato.html';
 }
 
-/* Buscador del hero */
+/* Buscador */
 function doSearch() {
-  const city = $('s-city').value.trim();
-  const type = $('s-type').value;
-  const date = $('s-date').value;
-  const params = new URLSearchParams();
-  if (city) params.set('ciudad', city);
-  if (type) params.set('tipo', type);
-  if (date) params.set('fecha', date);
-  location.href = 'buscar.html' + (params.toString() ? '?' + params.toString() : '');
+  const p = new URLSearchParams();
+  const c = $('sCity').value.trim();
+  const t = $('sType').value;
+  const d = $('sDate').value;
+  if (c) p.set('ciudad', c);
+  if (t) p.set('tipo', t);
+  if (d) p.set('fecha', d);
+  location.href = 'buscar.html' + (p.toString() ? '?' + p.toString() : '');
 }
-$('s-city').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
-$('s-date').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && (document.activeElement.id === 'sCity' || document.activeElement.id === 'sDate')) doSearch(); });
 
-/* ─────────────────────────────────────────────────────────────
-   HABITACIONES DEMO — DATOS FICTICIOS DE DEMOSTRACIÓN.
-   Estas 4 habitaciones NO son anuncios reales: solo se pintan
-   como HTML estático para mostrar el diseño de las tarjetas.
-   NO se registran en localStorage ni entran en el inventario,
-   el matching, el CRM ni las búsquedas reales.
-   ───────────────────────────────────────────────────────────── */
-const DEMO_ROOMS = [
-  { name: 'Habitación premium', city: 'Madrid Centro', rent: 550, photo: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80', wifi: true },
-  { name: 'Habitación exterior', city: 'Valencia',      rent: 500, photo: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&q=80', wifi: true },
-  { name: 'Habitación con terraza', city: 'Barcelona', rent: 620, photo: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80', wifi: true },
-  { name: 'Habitación luminosa', city: 'Málaga',        rent: 480, photo: 'https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=600&q=80', wifi: true }
+/* FAQ toggle símbolo */
+document.querySelectorAll('#faqList details').forEach(d => {
+  d.addEventListener('toggle', () => {
+    d.querySelector('summary span').textContent = d.open ? '−' : '+';
+  });
+});
+
+/* ═══ HABITACIONES ═══
+   DEMO estáticas: datos ficticios claramente marcados.
+   NO se escriben en localStorage.
+   Si hay habitaciones reales verificadas en el CRM, se muestran primero. */
+const DEMO = [
+  { zone:'Madrid Centro', city:'Madrid', type:'Habitación premium', rent:550, features:['1 hab.','1 baño','Wifi'], photo:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80' },
+  { zone:'Valencia', city:'Valencia', type:'Habitación con balcón', rent:500, features:['1 hab.','1 baño','Wifi'], photo:'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&q=80' },
+  { zone:'Barcelona', city:'Barcelona', type:'Habitación moderna', rent:620, features:['1 hab.','1 baño','Wifi'], photo:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80' },
+  { zone:'Málaga', city:'Málaga', type:'Habitación luminosa', rent:480, features:['1 hab.','1 baño','Wifi'], photo:'https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=600&q=80' }
 ];
 
-function roomCard({ name, city, rent, photo, wifi }) {
-  return `
-    <div class="room-card" onclick="location.href='buscar.html'">
-      <div class="photo">
-        <img src="${photo}" alt="${esc(name)} en ${esc(city)}" loading="lazy">
-        <span class="city-tag">📍 ${esc(city)}</span>
-        <button class="fav" type="button" aria-label="Guardar en favoritos" onclick="event.stopPropagation()">♡</button>
+function esc(s) { return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function euro(n) { return Number(n||0).toLocaleString('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0}); }
+
+function renderCard(r, isDemo) {
+  return `<div class="rcard" onclick="location.href='buscar.html'">
+    <div class="rph">
+      <img src="${esc(r.photo||(r.photos&&r.photos[0])||'')}" alt="${esc(r.type||r.zone)}" loading="lazy">
+      <span class="ctag">📍 ${esc(r.zone||r.city)}</span>
+      <button class="fav" onclick="event.stopPropagation()">♡</button>
+      ${!isDemo ? '<span class="vbadge">✓ Verificada</span>' : ''}
+      ${isDemo ? '<span class="demo-badge">DEMO</span>' : ''}
+    </div>
+    <div class="rb">
+      <div class="rname">${esc(r.type||'Habitación')}</div>
+      <div class="rmeta">
+        ${(r.features||[]).map(f=>`<span>${f}</span>`).join('')}
       </div>
-      <div class="body">
-        <div class="room-name">${esc(name)}</div>
-        <div class="room-meta">
-          <span>🛏 1 hab.</span>
-          <span>🚿 1 baño</span>
-          ${wifi ? '<span>📶 Wifi</span>' : ''}
-        </div>
-        <div class="price-row">
-          <div class="price">${euro(rent)}<small>/mes</small></div>
-          <div class="arrow-btn" aria-hidden="true">→</div>
-        </div>
+      <div class="rpr">
+        <div class="price">${euro(r.rent)}<small> /mes</small></div>
+        <div class="arr">→</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderRooms() {
+  const real = HABINZA.db.rooms.filter(r => r.verified && r.status === 'Disponible' && HABINZA.roomVisibleToSeekers(r));
+  const cards = [];
+  real.forEach(r => cards.push(renderCard({
+    zone: r.zone, city: r.city||r.zone, type: r.type,
+    rent: r.rent, features: (r.features||[]).slice(0,3).concat([]).map(f=>f),
+    photo: r.photos&&r.photos[0]
+  }, false)));
+  // Rellenar con DEMO hasta 4
+  const needed = Math.max(0, 4 - cards.length);
+  DEMO.slice(0, needed).forEach(d => cards.push(renderCard({...d, features:d.features.map(f=>f)}, true)));
+  $('roomsGrid').innerHTML = cards.join('') ||
+    `<div style="grid-column:1/-1;text-align:center;padding:60px 20px">
+      <div style="font-size:48px;margin-bottom:16px">🏠</div>
+      <h3 style="color:var(--g1);margin-bottom:10px">Habitaciones próximamente</h3>
+      <p class="muted">¿Tienes una? Publícala gratis.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px">
+        <a class="btn prim" href="propietarios.html">Publicar habitación</a>
+        <a class="btn out" href="buscar.html">Buscar habitación</a>
       </div>
     </div>`;
 }
-function demoCard(d) {
-  return roomCard(d).replace('class="city-tag"', 'class="city-tag" data-demo="1"')
-    .replace('📍 ', '✦ DEMO · ');
-}
-
-function renderFeatured() {
-  /* Habitaciones reales verificadas (inventario localStorage) */
-  const rooms = db.rooms.filter(r => r.verified && r.status === 'Disponible').slice(0, 4);
-  let html = rooms.map(r => roomCard({
-    name: (r.type || 'Habitación') + (r.zone ? ' en ' + r.zone : ''),
-    city: r.city || r.zone || 'España',
-    rent: r.rent,
-    photo: (r.photos && r.photos[0]) || 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80',
-    wifi: (r.features || []).includes('Wifi')
-  })).join('');
-
-  /* Slots libres → tarjetas DEMO (solo visuales, sin localStorage) */
-  const fill = DEMO_ROOMS.slice(0, Math.max(0, 4 - rooms.length));
-  html += fill.map(demoCard).join('');
-
-  $('featRooms').innerHTML = html;
-  $('demoNote').textContent = fill.length
-    ? '✦ DEMO · Tarjetas marcadas con DEMO son anuncios ficticios de demostración del diseño. No son ofertas reales.'
-    : '';
-}
-renderFeatured();
+renderRooms();
 </script>
 </body>
 </html>

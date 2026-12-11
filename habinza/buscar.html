@@ -1,306 +1,320 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Busca habitación en España con NIDORA. Habitaciones verificadas, proceso claro y 0€ de comisión para candidatos.">
-<title>Buscar habitación — NIDORA</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Busca habitaciones en alquiler en Madrid, Barcelona, Valencia y toda España. Habitaciones verificadas, gastos incluidos, con y sin fianza. 0€ de comisión.">
+<title>Buscar habitaciones en alquiler en España — NIDORA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/habinza.css">
+<style>
+.search-hero{background:var(--g1);padding:52px 24px;position:relative;overflow:hidden}
+.search-hero::after{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?w=1600&q=70') center/cover;opacity:.1;pointer-events:none}
+.search-hero .sc{position:relative;max-width:1200px;margin:auto}
+.results-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.sort-sel{padding:9px 14px;border:1.5px solid var(--li2);border-radius:9px;background:var(--ivor);font-size:13.5px;color:var(--ink)}
+.filters-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filter-tag{padding:7px 14px;border-radius:30px;font:600 12.5px/1 "Inter",sans-serif;background:var(--ivor);border:1.5px solid var(--li2);color:var(--mut);cursor:pointer;transition:all .15s}
+.filter-tag:hover,.filter-tag.on{background:var(--g1);border-color:var(--g1);color:var(--ivor)}
+.empty{text-align:center;padding:72px 20px}
+.empty .ei{font-size:52px;margin-bottom:16px}
+/* Modal solicitud */
+.req-sent{display:none;text-align:center;padding:20px 0}
+.req-sent.show{display:block}
+</style>
 </head>
 <body>
 
 <header class="nav">
-  <div class="inner">
-    <a class="brand" href="index.html" aria-label="NIDORA, inicio">
-      <svg class="logo-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#12392F"/><path d="M20 8L8 18h4v14h7v-8h2v8h7V18h4L20 8z" fill="#C7A66A"/><path d="M17 24a3 3 0 0 1 6 0" stroke="#FFFDFA" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
-      <span class="logo-text"><span class="name">NIDORA</span><span class="sub">Habitaciones &amp; Espacios</span></span>
+  <div class="ni">
+    <a class="brand" href="index.html">
+      <svg class="logo-icon" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="#12392F"/><path d="M20 8L8 18h4v14h7v-8h2v8h7V18h4L20 8z" fill="#C7A66A"/><path d="M17 24a3 3 0 0 1 6 0" stroke="#FFFDFA" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      <span><span class="nm">NIDORA</span><span class="sb">Habitaciones & Espacios</span></span>
     </a>
-    <nav aria-label="Navegación">
+    <nav>
       <a href="index.html">Inicio</a>
-      <a href="buscar.html" class="active">Buscar Habitaciones</a>
+      <a href="buscar.html" class="on">Buscar</a>
       <a href="propietarios.html">Propietarios</a>
     </nav>
-    <div class="nav-ctas">
-      <a href="entrar.html" class="btn outline sm">Acceso</a>
-      <a href="propietarios.html" class="btn gold sm">＋ Publicar</a>
+    <div class="nav-r">
+      <a href="entrar.html" class="btn lgt sm">Acceder</a>
+      <a href="propietarios.html" class="btn gold sm">Publicar</a>
     </div>
   </div>
 </header>
 
-<!-- ══ HÉROE DE BÚSQUEDA ══ -->
-<section class="page-hero">
-  <div class="bg-photo" aria-hidden="true"></div>
-  <div class="content">
-    <span class="section-label">Para candidatos</span>
-    <h1>Encuentra tu <em>habitación ideal</em></h1>
-    <p>Dinos qué buscas y te presentamos habitaciones verificadas que encajan. Sin comisión de apertura y sin registro para empezar.</p>
-    <span class="badge-hero">0€ de comisión · Sin registro</span>
+<!-- HERO BÚSQUEDA -->
+<div class="search-hero">
+  <div class="sc">
+    <span style="font:700 10px/1 'Inter',sans-serif;letter-spacing:2.2px;text-transform:uppercase;color:var(--gol);display:block;margin-bottom:12px">0€ de comisión · Sin registro</span>
+    <h1 style="font-size:clamp(26px,4vw,38px);color:var(--ivor);margin-bottom:20px">Habitaciones en alquiler en España</h1>
+    <!-- BUSCADOR -->
+    <div class="sbar" style="max-width:900px">
+      <div class="sf">
+        <div class="sl">📍 ¿Dónde buscas?</div>
+        <input id="sCity" type="text" placeholder="Madrid, Barcelona, Valencia…">
+      </div>
+      <div class="sf">
+        <div class="sl">🛏 Tipo</div>
+        <select id="sType">
+          <option value="">Todos</option>
+          <option value="Individual">Individual</option>
+          <option value="Doble">Doble</option>
+          <option value="Suite">Suite</option>
+          <option value="Estudio">Estudio</option>
+        </select>
+      </div>
+      <div class="sf">
+        <div class="sl">💰 Precio máx.</div>
+        <select id="sPrice">
+          <option value="">Sin límite</option>
+          <option value="400">Hasta 400€</option>
+          <option value="500">Hasta 500€</option>
+          <option value="600">Hasta 600€</option>
+          <option value="800">Hasta 800€</option>
+          <option value="1000">Hasta 1.000€</option>
+        </select>
+      </div>
+      <div class="sf">
+        <div class="sl">📅 Entrada</div>
+        <input id="sDate" type="date">
+      </div>
+      <button class="sbtn" onclick="applyFilters()">🔍 Buscar</button>
+    </div>
   </div>
-</section>
+</div>
 
-<!-- ══ FORMULARIO DE BÚSQUEDA ══ -->
-<section class="section-sm section-paper" style="border-bottom:1px solid var(--line)">
+<!-- FILTROS RÁPIDOS -->
+<div style="background:var(--ivor);border-bottom:1px solid var(--lin);padding:14px 24px">
+  <div style="max-width:1200px;margin:auto">
+    <div class="filters-row">
+      <span class="filter-tag on" data-filter="">Todas</span>
+      <span class="filter-tag" data-filter="gastos">💡 Gastos incluidos</span>
+      <span class="filter-tag" data-filter="bano">🚿 Baño privado</span>
+      <span class="filter-tag" data-filter="wifi">📶 Wifi</span>
+      <span class="filter-tag" data-filter="amueblada">🛋 Amueblada</span>
+      <span class="filter-tag" data-filter="parejas">💑 Parejas</span>
+      <span class="filter-tag" data-filter="estudiantes">🎓 Estudiantes</span>
+      <span class="filter-tag" data-filter="ac">❄ A/C</span>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTADOS -->
+<section class="section" style="padding-top:36px">
   <div class="wrap">
-    <div class="card" style="padding:32px">
-      <form id="searchForm">
-        <div class="form-grid">
-          <div class="f"><label>Ciudad</label><input name="city" placeholder="Madrid, Barcelona…" required></div>
-          <div class="f"><label>Zona o barrio</label><input name="zones" placeholder="Chamberí, Eixample…"></div>
-          <div class="f"><label>Presupuesto mín. (€/mes)</label><input name="budgetMin" type="number" min="0" placeholder="300"></div>
-          <div class="f"><label>Presupuesto máx. (€/mes)</label><input name="budgetMax" type="number" min="0" required placeholder="650"></div>
+    <div class="results-header">
+      <div>
+        <h2 style="font-size:20px;color:var(--g1)" id="resultsTitle">Habitaciones disponibles</h2>
+        <p class="muted" id="resultsCount" style="font-size:14px;margin-top:4px"></p>
+      </div>
+      <select class="sort-sel" id="sortBy" onchange="applyFilters()">
+        <option value="match">Mejor coincidencia</option>
+        <option value="price_asc">Precio: menor a mayor</option>
+        <option value="price_desc">Precio: mayor a menor</option>
+        <option value="avail">Disponible antes</option>
+      </select>
+    </div>
+
+    <div class="rooms-grid" id="resultsGrid"></div>
+
+    <!-- Empty state -->
+    <div class="empty hidden" id="emptyState">
+      <div class="ei">🔍</div>
+      <h3 style="color:var(--g1);margin-bottom:12px">No encontramos habitaciones que encajen ahora</h3>
+      <p class="muted" style="max-width:420px;margin:auto 0 24px">Déjanos tu búsqueda y te avisamos cuando llegue algo que encaje con lo que buscas.</p>
+      <a class="btn gold" href="#solicitar">Crear alerta de búsqueda →</a>
+    </div>
+
+    <!-- Formulario solicitud si no hay resultados -->
+    <div id="solicitar" style="max-width:700px;margin:48px auto 0">
+      <div class="card">
+        <span class="sec-lbl">¿No encuentras lo que buscas?</span>
+        <h3 style="color:var(--g1);font-size:20px;margin:8px 0 6px">Cuéntame qué necesitas</h3>
+        <p class="muted" style="margin-bottom:20px;font-size:14px">Te presentamos opciones en 24 horas. 0€ de coste.</p>
+        <form id="searchForm" class="fg">
+          <div class="f"><label>Nombre</label><input name="name" required placeholder="Tu nombre"></div>
+          <div class="f"><label>Teléfono o email</label><input name="contact" required placeholder="+34 600 000 000"></div>
+          <div class="f"><label>Ciudad</label><input name="city" required placeholder="Madrid"></div>
+          <div class="f"><label>Zona o barrio</label><input name="zones" placeholder="Chamberí, Malasaña…"></div>
+          <div class="f"><label>Presupuesto mínimo (€)</label><input name="budgetMin" type="number" min="0" placeholder="0"></div>
+          <div class="f"><label>Presupuesto máximo (€)</label><input name="budgetMax" type="number" min="0" required placeholder="650"></div>
           <div class="f"><label>Fecha de entrada</label><input name="date" type="date" required></div>
-          <div class="f"><label>Duración</label>
+          <div class="f"><label>Duración estimada</label>
             <select name="duration">
               <option>1-3 meses</option><option>3-6 meses</option><option selected>6-12 meses</option><option>Más de 12 meses</option>
             </select>
           </div>
           <div class="f"><label>Número de personas</label><input name="occupants" type="number" min="1" max="4" value="1"></div>
           <div class="f"><label>Tipo preferido</label>
-            <select name="type"><option value="">Indiferente</option><option>Individual</option><option>Doble</option><option>Suite</option><option>Estudio</option></select>
+            <select name="typePref"><option value="">Indiferente</option><option>Individual</option><option>Doble</option><option>Suite</option><option>Estudio</option></select>
           </div>
           <div class="f full"><label>Preferencias</label>
-            <div class="feat-opts">
+            <div class="fo">
               <label><input type="checkbox" value="Amueblada"> Amueblada</label>
               <label><input type="checkbox" value="Wifi"> Wifi</label>
               <label><input type="checkbox" value="Baño privado"> Baño privado</label>
-              <label><input type="checkbox" value="Ventana exterior"> Ventana exterior</label>
+              <label><input type="checkbox" value="Gastos incluidos"> Gastos incluidos</label>
               <label><input type="checkbox" value="Aire acondicionado"> A/C</label>
+              <label><input type="checkbox" value="Balcón / Terraza"> Balcón</label>
             </div>
           </div>
+          <div class="f full"><label class="chk"><input type="checkbox" required><span>Acepto la <a href="legal/privacidad.html" target="_blank">política de privacidad</a>. 0€ de coste para mí.</span></label></div>
+          <div class="f full"><button class="btn gold" type="submit" style="width:100%;font-size:16px;padding:15px">Enviar mi búsqueda →</button></div>
+        </form>
+        <div class="req-sent" id="reqSent">
+          <div style="font-size:40px;margin-bottom:12px">✅</div>
+          <h3 style="color:var(--g1)">¡Listo! Te contactamos en breve.</h3>
         </div>
-        <div style="display:flex;gap:14px;margin-top:20px;flex-wrap:wrap;align-items:center">
-          <button class="btn gold" type="submit" style="font-size:15.5px;padding:15px 28px">Ver habitaciones disponibles</button>
-          <span class="muted" style="font-size:13px">0€ de comisión · Sin registro</span>
-        </div>
-      </form>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ══ RESULTADOS ══ -->
-<section class="section">
-  <div class="wrap">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:26px">
-      <div>
-        <h2 id="resultsTitle" style="font-size:clamp(22px,3vw,30px)">Habitaciones verificadas</h2>
-        <p class="muted" id="resultsCount" style="font-size:14px;margin-top:5px"></p>
-      </div>
-      <select id="sortBy" class="f" aria-label="Ordenar resultados" style="width:auto;padding:10px 16px;border:1.5px solid var(--line-2);border-radius:50px;background:var(--ivory)">
-        <option value="match">Mejor coincidencia</option>
-        <option value="price">Precio</option>
-        <option value="avail">Disponibilidad</option>
-      </select>
-    </div>
-    <div class="rooms-grid" id="roomsGrid"></div>
-    <div class="empty-state hidden" id="emptyState">
-      <div class="icon">🏠</div>
-      <h3>Todavía no hay habitaciones verificadas que encajen</h3>
-      <p class="muted">En cuanto un propietario autorice y verifiquemos una coincidencia, aparecerá aquí. Déjanos tu búsqueda con el formulario y te avisamos.</p>
-      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-        <a class="btn gold" href="entrar.html#registro">Crear mi búsqueda gratis</a>
-        <a class="btn outline" href="propietarios.html">¿Tienes una habitación? Publícala</a>
-      </div>
-    </div>
-    <p class="muted" id="demoNote" style="font-size:12px;margin-top:18px"></p>
+<footer class="pub"><div class="fi">
+  <div class="fc">
+    <div><a class="brand dk" href="index.html" style="display:inline-flex"><svg class="logo-icon" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="#1D4B3E"/><path d="M20 8L8 18h4v14h7v-8h2v8h7V18h4L20 8z" fill="#C7A66A"/><path d="M17 24a3 3 0 0 1 6 0" stroke="#FFFDFA" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg><span><span class="nm">NIDORA</span><span class="sb">Habitaciones & Espacios</span></span></a></div>
+    <div><h4>Legal</h4><a href="legal/terminos-intermediacion.html">Cómo trabajamos</a><a href="legal/privacidad.html">Privacidad</a></div>
   </div>
-</section>
-
-<!-- ══ MODAL SOLICITAR INFORMACIÓN ══ -->
-<div class="modal" id="reqModal">
-  <div class="modal-box">
-    <div class="mhead"><h2>Solicitar información</h2><button class="btn xs light" onclick="HABINZA.$('reqModal').classList.remove('open')">✕</button></div>
-    <p class="muted" style="margin-bottom:20px;font-size:14px">Te ponemos en contacto con NIDORA para coordinar una visita. 0€ de comisión.</p>
-    <form id="reqForm" class="form-grid">
-      <div class="f"><label>Tu nombre</label><input name="name" required></div>
-      <div class="f"><label>Teléfono o email</label><input name="contact" required></div>
-      <div class="f full"><label>Mensaje (opcional)</label><textarea name="msg" rows="2" placeholder="Cuéntanos algo sobre ti…"></textarea></div>
-      <div class="f full"><label class="check-row"><input type="checkbox" required><span>Acepto la <a href="legal/privacidad.html" target="_blank">política de privacidad</a>.</span></label></div>
-      <div class="f full"><button class="btn gold" type="submit" style="width:100%">Enviar solicitud</button></div>
-    </form>
-  </div>
-</div>
-
-<footer class="pub">
-  <div class="inner">
-    <div class="cols">
-      <div>
-        <a class="brand on-dark" href="index.html" style="margin-bottom:12px;display:inline-flex">
-          <svg class="logo-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#1D4B3E"/><path d="M20 8L8 18h4v14h7v-8h2v8h7V18h4L20 8z" fill="#C7A66A"/><path d="M17 24a3 3 0 0 1 6 0" stroke="#FFFDFA" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
-          <span class="logo-text"><span class="name">NIDORA</span><span class="sub">Habitaciones &amp; Espacios</span></span>
-        </a>
-        <p style="margin-top:14px;max-width:300px">Habitaciones verificadas en España. 0€ de comisión para candidatos.</p>
-      </div>
-      <div>
-        <h4>Plataforma</h4>
-        <a href="index.html">Inicio</a>
-        <a href="buscar.html">Buscar habitaciones</a>
-        <a href="habitaciones.html">Catálogo</a>
-        <a href="entrar.html">Acceder</a>
-      </div>
-      <div>
-        <h4>Propietarios</h4>
-        <a href="propietarios.html">Publicar habitación</a>
-        <a href="legal/terminos-intermediacion.html">Cómo trabajamos</a>
-      </div>
-      <div>
-        <h4>Legal</h4>
-        <a href="legal/terminos-intermediacion.html">Intermediación</a>
-        <a href="legal/privacidad.html">Privacidad</a>
-        <a href="legal/cookies.html">Cookies</a>
-      </div>
-    </div>
-    <div class="bottom">
-      <span>© 2026 NIDORA · Habitaciones &amp; Espacios · España</span>
-      <span>0€ de comisión para candidatos</span>
-    </div>
-  </div>
-</footer>
+  <div class="fb"><span>© 2026 NIDORA · 0€ de comisión para candidatos</span></div>
+</div></footer>
 
 <script src="assets/js/habinza.js"></script>
 <script>
-const $ = id => document.getElementById(id), esc = HABINZA.esc, euro = HABINZA.euro;
-let currentSeeker = null, currentRoomId = null;
+const $ = id => document.getElementById(id);
+const esc = HABINZA.esc, euro = HABINZA.euro, db = HABINZA.db;
+const ME = 'contacto@nidora.es';
 
-/* ─────────────────────────────────────────────────────────────
-   HABITACIONES DEMO — DATOS FICTICIOS DE DEMOSTRACIÓN.
-   Solo se pintan como tarjetas visuales etiquetadas "DEMO".
-   NO se registran en localStorage: no forman parte del
-   inventario real ni del matching.
-   ───────────────────────────────────────────────────────────── */
-const DEMO_ROOMS = [
-  { name: 'Habitación premium', city: 'Madrid Centro', rent: 550, photo: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80' },
-  { name: 'Habitación exterior', city: 'Valencia', rent: 500, photo: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&q=80' },
-  { name: 'Habitación con terraza', city: 'Barcelona', rent: 620, photo: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80' },
-  { name: 'Habitación luminosa', city: 'Málaga', rent: 480, photo: 'https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=600&q=80' }
+/* Prellenar desde URL */
+const P = new URLSearchParams(location.search);
+if (P.get('ciudad')) $('sCity').value = P.get('ciudad');
+if (P.get('tipo')) { const opt = [...$('sType').options].find(o => o.value === P.get('tipo')); if(opt) opt.selected=true; }
+
+/* Filtros rápidos */
+document.querySelectorAll('.filter-tag').forEach(t => t.onclick = () => {
+  document.querySelectorAll('.filter-tag').forEach(x => x.classList.remove('on'));
+  t.classList.add('on'); applyFilters();
+});
+
+/* Demo rooms (ficticias, no en localStorage) */
+const DEMO = [
+  { zone:'Chamberí', city:'Madrid', type:'Individual', rent:580, features:['Amueblada','Wifi','Gastos incluidos'], photo:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80', availableFrom:'2027-01-15' },
+  { zone:'Eixample', city:'Barcelona', type:'Doble', rent:650, features:['Amueblada','Wifi','Baño privado'], photo:'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&q=80', availableFrom:'2027-02-01' },
+  { zone:'Ruzafa', city:'Valencia', type:'Estudio', rent:490, features:['Amueblada','Wifi'], photo:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80', availableFrom:'2027-01-20' },
+  { zone:'Triana', city:'Sevilla', type:'Individual', rent:420, features:['Amueblada','Gastos incluidos'], photo:'https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=600&q=80', availableFrom:'2027-03-01' },
+  { zone:'Lavapiés', city:'Madrid', type:'Individual', rent:520, features:['Wifi','Balcón / Terraza'], photo:'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&q=80', availableFrom:'2027-01-10' },
+  { zone:'Gràcia', city:'Barcelona', type:'Doble', rent:700, features:['Amueblada','Wifi','Aire acondicionado','Baño privado'], photo:'https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=600&q=80', availableFrom:'2027-02-15' }
 ];
 
-function realRoomCard(r, m) {
-  return `
-    <div class="room-card">
-      <div class="photo">
-        ${(r.photos && r.photos[0]) ? `<img src="${esc(r.photos[0])}" alt="habitación en ${esc(r.zone)}" loading="lazy">` : ''}
-        <span class="badge-ver">✓ Verificada</span>
-        ${m && m.pct >= 70 ? `<span class="badge-match">${m.pct}% match</span>` : ''}
-      </div>
-      <div class="body">
-        <div class="location">${esc(r.city || 'España')}</div>
-        <div class="room-name">${esc(r.type || 'Habitación')} · ${esc(r.zone)}</div>
-        <div class="room-meta">
-          <span>🛏 ${esc(r.type)}</span>
-          ${(r.features || []).slice(0, 2).map(f => `<span>✓ ${esc(f)}</span>`).join('')}
-          <span>◷ ${HABINZA.fmtDate(r.availableFrom)}</span>
-        </div>
-        ${m && m.why && m.why.length ? `<p class="muted" style="font-size:12.5px;margin:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">✓ ${esc(m.why.slice(0, 2).join(' · '))}</p>` : ''}
-        ${m && m.unmet && m.unmet.length ? `<p style="font-size:12px;color:var(--muted);margin:0">⚠ ${esc(m.unmet[0])}</p>` : ''}
-        <div class="price-row">
-          <div class="price">${euro(r.rent)}<small>/mes</small></div>
-          <button class="arrow-btn" style="border:0" aria-label="Me interesa" onclick="openReq('${r.id}')">→</button>
-        </div>
-        <div class="cta-row"><button class="btn sm gold" onclick="openReq('${r.id}')">Me interesa</button></div>
-      </div>
-    </div>`;
+function matchScore(r, filters) {
+  let s = 50;
+  const city = $('sCity').value.trim().toLowerCase();
+  const price = +$('sPrice').value || 0;
+  const date = $('sDate').value;
+  const type = $('sType').value;
+  if (city && (r.city||'').toLowerCase().includes(city)) s += 25;
+  if (price && r.rent <= price) s += 15;
+  if (date && r.availableFrom <= date) s += 10;
+  if (type && r.type === type) s += 10;
+  return Math.min(100, s);
 }
 
-function demoRoomCard(d) {
-  return `
-    <div class="room-card" onclick="location.href='entrar.html#registro'">
-      <div class="photo">
-        <img src="${d.photo}" alt="${esc(d.name)} (demostración)" loading="lazy">
-        <span class="city-tag">✦ DEMO · ${esc(d.city)}</span>
-      </div>
-      <div class="body">
-        <div class="location">Ejemplo de diseño</div>
-        <div class="room-name">${esc(d.name)}</div>
-        <div class="room-meta"><span>🛏 1 hab.</span><span>🚿 1 baño</span><span>📶 Wifi</span></div>
-        <div class="price-row">
-          <div class="price">${euro(d.rent)}<small>/mes</small></div>
-          <div class="arrow-btn" aria-hidden="true">→</div>
-        </div>
-      </div>
-    </div>`;
-}
-
-function renderRooms(seeker) {
-  const rooms = HABINZA.db.rooms.filter(r => HABINZA.roomVisibleToSeekers(r));
+function applyFilters() {
+  const city = $('sCity').value.trim().toLowerCase();
+  const price = +$('sPrice').value || 0;
+  const type = $('sType').value;
+  const activeFilter = document.querySelector('.filter-tag.on')?.dataset.filter || '';
   const sort = $('sortBy').value;
-  const scored = rooms.map(r => ({ r, m: seeker ? HABINZA.match(seeker, r) : null }));
-  if (sort === 'price') scored.sort((a, b) => a.r.rent - b.r.rent);
-  else if (sort === 'avail') scored.sort((a, b) => (a.r.availableFrom || '').localeCompare(b.r.availableFrom || ''));
-  else scored.sort((a, b) => ((b.m && b.m.pct) || 0) - ((a.m && a.m.pct) || 0));
 
-  $('resultsCount').textContent = rooms.length
-    ? rooms.length + ' habitación' + (rooms.length !== 1 ? 'es' : '') + ' verificada' + (rooms.length !== 1 ? 's' : '') + ' disponible' + (rooms.length !== 1 ? 's' : '')
-    : 'Sin habitaciones verificadas disponibles todavía';
+  /* Reales verificadas */
+  let real = db.rooms.filter(r => HABINZA.roomVisibleToSeekers(r));
+  /* + Demo */
+  let all = [...real.map(r=>({...r,_demo:false})), ...DEMO.map(d=>({...d,_demo:true}))];
 
-  const demoCount = Math.max(0, 4 - rooms.length);
-  const demoHtml = DEMO_ROOMS.slice(0, demoCount).map(demoRoomCard).join('');
-  $('demoNote').textContent = demoCount
-    ? '✦ DEMO · Las tarjetas marcadas con DEMO son anuncios ficticios de demostración del diseño. No son ofertas reales.'
-    : '';
+  /* Aplicar filtros */
+  if (city) all = all.filter(r => (r.city||r.zone||'').toLowerCase().includes(city) || (r.zone||'').toLowerCase().includes(city));
+  if (price) all = all.filter(r => r.rent <= price);
+  if (type) all = all.filter(r => r.type === type);
+  if (activeFilter === 'gastos') all = all.filter(r => (r.features||[]).some(f=>/gastos/i.test(f)) || r.utilitiesIncluded==='Incluidos');
+  if (activeFilter === 'bano') all = all.filter(r => (r.features||[]).some(f=>/baño/i.test(f)));
+  if (activeFilter === 'wifi') all = all.filter(r => (r.features||[]).some(f=>/wifi/i.test(f)));
+  if (activeFilter === 'amueblada') all = all.filter(r => (r.features||[]).some(f=>/amueb/i.test(f)));
+  if (activeFilter === 'ac') all = all.filter(r => (r.features||[]).some(f=>/aire/i.test(f)));
 
-  $('roomsGrid').innerHTML = scored.map(({ r, m }) => realRoomCard(r, m)).join('') + demoHtml;
-  $('emptyState').classList.toggle('hidden', rooms.length > 0);
+  /* Ordenar */
+  if (sort==='price_asc') all.sort((a,b)=>a.rent-b.rent);
+  else if (sort==='price_desc') all.sort((a,b)=>b.rent-a.rent);
+  else if (sort==='avail') all.sort((a,b)=>(a.availableFrom||'').localeCompare(b.availableFrom||''));
+  else all.sort((a,b)=>matchScore(b)-matchScore(a));
+
+  $('resultsCount').textContent = `${all.length} habitación${all.length!==1?'es':''} encontrada${all.length!==1?'s':''}`;
+  $('resultsTitle').textContent = city ? `Habitaciones en ${city.charAt(0).toUpperCase()+city.slice(1)}` : 'Habitaciones disponibles';
+
+  if (!all.length) { $('resultsGrid').innerHTML=''; $('emptyState').classList.remove('hidden'); return; }
+  $('emptyState').classList.add('hidden');
+
+  $('resultsGrid').innerHTML = all.map(r => {
+    const pct = matchScore(r);
+    const feats = (r.features||[]).slice(0,3);
+    return `<div class="rcard" onclick="openReq('${esc(r.zone)}', ${r.rent})">
+      <div class="rph">
+        <img src="${esc(r.photo||(r.photos&&r.photos[0])||'')}" alt="${esc(r.type)} en ${esc(r.zone)}" loading="lazy">
+        <span class="ctag">📍 ${esc(r.zone)}${r.city?', '+esc(r.city):''}</span>
+        <button class="fav" onclick="event.stopPropagation()">♡</button>
+        ${!r._demo ? '<span class="vbadge">✓ Verificada</span>' : '<span class="demo-badge">DEMO</span>'}
+      </div>
+      <div class="rb">
+        <div class="rname">${esc(r.type||'Habitación')} ${r.city?'· '+esc(r.city):''}</div>
+        <div class="rmeta">
+          ${feats.map(f=>`<span>${esc(f)}</span>`).join('')}
+          ${r.availableFrom ? `<span>📅 Desde ${HABINZA.fmtDate(r.availableFrom)}</span>` : ''}
+        </div>
+        ${(city && pct>60) ? `<div style="font-size:12px;color:var(--g4);font-weight:600;margin-bottom:8px">✓ ${pct}% de coincidencia</div>` : ''}
+        <div class="rpr">
+          <div class="price">${euro(r.rent)}<small> /mes</small></div>
+          <div class="arr">→</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
 }
 
-$('sortBy').onchange = () => renderRooms(currentSeeker);
-
-/* Prellenar desde los parámetros del buscador del home */
-(function prefill() {
-  const p = new URLSearchParams(location.search);
-  const form = $('searchForm');
-  if (p.get('ciudad')) form.city.value = p.get('ciudad');
-  if (p.get('tipo')) { const s = form.querySelector('[name=type]'); if (s) s.value = p.get('tipo'); }
-  if (p.get('fecha')) form.date.value = p.get('fecha');
-})();
+/* Modal solicitud info */
+let reqZone='', reqRent=0;
+function openReq(zone, rent) {
+  reqZone=zone; reqRent=rent;
+  document.getElementById('solicitar').scrollIntoView({behavior:'smooth', block:'start'});
+  setTimeout(()=>document.querySelector('#searchForm input[name=city]').focus(), 500);
+  HABINZA.toast('Rellena el formulario de abajo para solicitar información.');
+}
 
 $('searchForm').onsubmit = e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(e.target));
-  const feats = [...document.querySelectorAll('.feat-opts input:checked')].map(i => i.value);
-  currentSeeker = {
-    zones: d.zones || '', zone: d.zones || '', city: d.city || '',
-    budgetMin: +d.budgetMin || 0, budgetMax: +d.budgetMax || 0,
-    date: d.date, duration: d.duration, occupants: +d.occupants || 1,
-    prefs: { type: d.type || '', features: feats }, convivencia: {}
-  };
-  renderRooms(currentSeeker);
-  $('resultsTitle').scrollIntoView({ behavior: 'smooth', block: 'start' });
-};
-
-function openReq(roomId) {
-  currentRoomId = roomId;
-  HABINZA.$('reqModal').classList.add('open');
-  $('reqForm').reset();
-}
-$('reqForm').onsubmit = e => {
-  e.preventDefault();
-  const d = Object.fromEntries(new FormData(e.target));
-  HABINZA.db.seekers.push({
-    id: HABINZA.uid(), userId: null, name: d.name,
-    phone: /@/.test(d.contact) ? '' : d.contact,
-    email: /@/.test(d.contact) ? d.contact : '',
-    budgetMin: currentSeeker ? currentSeeker.budgetMin : 0,
-    budgetMax: currentSeeker ? currentSeeker.budgetMax : 0,
-    zones: currentSeeker ? currentSeeker.zones : '',
-    zone: currentSeeker ? currentSeeker.zones : '',
-    city: currentSeeker ? currentSeeker.city : '',
-    date: currentSeeker ? currentSeeker.date : '',
-    duration: currentSeeker ? currentSeeker.duration : '',
-    occupants: currentSeeker ? currentSeeker.occupants : 1,
-    prefs: currentSeeker ? currentSeeker.prefs : {},
-    convivencia: {}, status: 'Candidato interesado',
-    proposedRooms: [currentRoomId], history: [], tags: [], source: 'Landing búsqueda'
+  const feats = [...document.querySelectorAll('#searchForm .fo input:checked')].map(i=>i.value);
+  db.seekers.push({
+    id:HABINZA.uid(), userId:null, name:d.name,
+    phone:/@/.test(d.contact)?'':d.contact, email:/@/.test(d.contact)?d.contact:'',
+    budgetMin:+d.budgetMin||0, budgetMax:+d.budgetMax||0, budget:+d.budgetMax||0,
+    zones:d.zones||'', zone:d.zones||'', city:d.city||'',
+    date:d.date, duration:d.duration, occupants:+d.occupants||1,
+    prefs:{type:d.typePref, features:feats}, convivencia:{},
+    status:'Nuevo contacto', proposedRooms:[], history:[], tags:[], source:'Buscar página'
   });
-  if (currentRoomId) HABINZA.recordPresentation(currentRoomId, HABINZA.db.seekers[HABINZA.db.seekers.length - 1].id);
   HABINZA.save();
-  HABINZA.$('reqModal').classList.remove('open');
-  HABINZA.toast('¡Listo! Nos ponemos en contacto contigo en breve.');
+  const body = encodeURIComponent(`NUEVA BÚSQUEDA — NIDORA\n\nNombre: ${d.name}\nContacto: ${d.contact}\nCiudad: ${d.city} · Zona: ${d.zones||'—'}\nPresupuesto: ${d.budgetMin||0}–${d.budgetMax}€/mes\nEntrada: ${d.date} · Duración: ${d.duration}\nPersonas: ${d.occupants} · Tipo: ${d.typePref||'Indiferente'}\nPreferencias: ${feats.join(', ')||'—'}`);
+  window.location.href = `mailto:${ME}?subject=${encodeURIComponent('🔍 Nueva búsqueda — '+d.city+' — NIDORA')}&body=${body}`;
+  document.getElementById('searchForm').style.display='none';
+  document.getElementById('reqSent').classList.add('show');
+  HABINZA.toast('¡Recibido! Te contactamos en breve.');
 };
 
-renderRooms(null);
+/* Prellenar si viene de req */
+if (P.get('ciudad') && document.querySelector('#searchForm input[name=city]')) {
+  document.querySelector('#searchForm input[name=city]').value = P.get('ciudad');
+}
+
+applyFilters();
 </script>
 </body>
 </html>
