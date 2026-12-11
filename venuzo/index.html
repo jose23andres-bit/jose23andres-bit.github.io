@@ -3,223 +3,271 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="VENUZO — Encuentra el espacio perfecto para tu evento: fiestas, cumpleaños, bodas, corporativos. Espacios exclusivos, proceso sin complicaciones.">
-<title>VENUZO — Espacios exclusivos para eventos</title>
+<meta name="description" content="NIDORA Events — Accedemos a salas, discotecas, rooftops y fincas que no se anuncian. Tú eliges. Nosotros negociamos. Intermediación de espacios para eventos en España.">
+<title>NIDORA Events — Espacios exclusivos para eventos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/venuzo.css">
-<style>
-/* extra styles para la home */
-.how-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.how-step .ico{width:52px;height:52px;border-radius:14px;background:rgba(212,168,67,.12);border:1px solid rgba(212,168,67,.2);display:grid;place-items:center;font-size:24px;margin-bottom:16px}
-.why-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.why-item{display:flex;gap:16px;align-items:flex-start;min-width:0}
-.why-item > div{min-width:0;overflow-wrap:break-word}
-.why-icon{width:48px;height:48px;border-radius:12px;background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.15);display:grid;place-items:center;font-size:22px;flex-shrink:0}
-.type-pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.type-pill{padding:10px 20px;border-radius:30px;font-size:14px;font-weight:600;background:var(--dark-3);border:1px solid var(--line-l);color:rgba(255,255,255,.65);text-decoration:none;transition:all .2s}
-.type-pill:hover,.type-pill.active{background:rgba(212,168,67,.12);border-color:var(--gold);color:var(--gold-l)}
-.cta-dark{background:var(--black);border:1px solid var(--line);border-radius:22px;padding:72px 48px;text-align:center}
-.social-proof{display:flex;align-items:center;gap:14px;margin-bottom:28px}
-.sp-faces{display:flex}
-.sp-faces span{width:36px;height:36px;border-radius:50%;border:2px solid var(--dark);background:linear-gradient(135deg,#4a2e1a,#c4821a);display:grid;place-items:center;font-size:14px;margin-right:-8px}
-@media(max-width:760px){.how-steps,.why-row{grid-template-columns:1fr}.cta-dark{padding:40px 20px}}
-</style>
 </head>
 <body>
 
-<!-- NAV -->
-<header class="nav">
+<!-- NAV: transparente sobre el hero, negro al hacer scroll -->
+<header class="nav-ev" id="navEv">
   <div class="inner">
-    <a class="brand" href="index.html">
-      <span class="mark">🎭</span>
-      <span class="logotype"><span class="name">VENUZO</span><span class="tag">Espacios para eventos</span></span>
+    <a class="brand-ev" href="index.html">
+      <span class="brand-name">NIDORA</span>
+      <span class="brand-sep">·</span>
+      <span class="brand-sub">EVENTS</span>
     </a>
     <nav>
-      <a href="../nexo/index.html" style="font-size:12px;opacity:.4;color:rgba(255,255,255,.4)">← NIDORA</a>
-      <a href="venues.html">Soy un venue</a>
-      <a href="solicitar.html" class="btn gold sm" style="margin-left:8px">Buscar espacio →</a>
+      <a href="espacios.html">Explorar Espacios</a>
+      <a href="venues.html">Para Venues</a>
+      <a href="#proceso">Cómo funciona</a>
+      <a class="ev-btn ghost sm" href="solicitar.html">Buscar espacio</a>
+      <a class="ev-btn amber sm" href="venues.html">Soy un venue</a>
     </nav>
   </div>
 </header>
 
-<!-- HERO -->
-<section class="hero">
+<!-- HERO PANTALLA COMPLETA -->
+<section class="hero-ev">
   <div class="bg"></div>
-  <div class="overlay"></div>
+  <div class="ov"></div>
   <div class="content">
-    <span class="eyebrow">Espacios exclusivos · España</span>
-    <h1 class="display">Tu evento<br>en el espacio<br><em>perfecto.</em></h1>
-    <p class="sub">Accede a discotecas, salas, rooftops y villas que normalmente no anuncian disponibilidad. Nosotros los tenemos, los gestionamos y te presentamos los que encajan.</p>
-
-    <div class="social-proof">
-      <div class="sp-faces"><span>🎂</span><span>🎉</span><span>💍</span><span>🎸</span></div>
-      <p class="muted" style="margin:0;font-size:13px">Bodas · Cumpleaños · Empresas · Despedidas · Conciertos privados</p>
-    </div>
-
-    <div class="paths">
-      <a class="path" href="solicitar.html">
-        <div class="ico">🔍</div>
-        <h3>Necesito un espacio</h3>
-        <p>Cuéntame qué necesitas: ciudad, personas y fecha. Te presento las opciones que encajan.</p>
-        <span class="arr">→ Es gratis para ti</span>
-      </a>
-      <a class="path" href="venues.html">
-        <div class="ico">🏛️</div>
-        <h3>Tengo un espacio</h3>
-        <p>Sal, discoteca, rooftop, finca… Registra tu espacio y yo te traigo los grupos.</p>
-        <span class="arr">→ Solo pagas con resultado</span>
-      </a>
+    <span class="eyebrow">Madrid · Barcelona · València · España</span>
+    <h1 class="display-ev">El espacio que<br>hace que tu evento<br>sea <em>inolvidable.</em></h1>
+    <p class="sub">Accedemos a salas, discotecas, rooftops y fincas que no se anuncian. Tú eliges. Nosotros negociamos.</p>
+    <div class="hero-cta">
+      <a class="ev-btn amber" href="solicitar.html">Encontrar mi espacio →</a>
+      <a class="ev-btn ghost" href="venues.html">Publico un espacio</a>
     </div>
   </div>
-  <div class="stats-bar">
-    <div class="inner">
-      <div class="stat"><div class="n">+120</div><div class="l">Espacios disponibles</div></div>
-      <div class="stat-div"></div>
-      <div class="stat"><div class="n">+800</div><div class="l">Eventos gestionados</div></div>
-      <div class="stat-div"></div>
-      <div class="stat"><div class="n">24h</div><div class="l">Respuesta garantizada</div></div>
-      <div class="stat-div"></div>
-      <div class="stat"><div class="n">0€</div><div class="l">Para el grupo</div></div>
-      <div class="stat-div"></div>
-      <div class="stat"><div class="n">12</div><div class="l">Ciudades</div></div>
-    </div>
-  </div>
+  <a class="scroll-cue" href="#ticker">
+    <span>Descubrir</span>
+    <i class="line"></i>
+  </a>
 </section>
+
+<!-- TICKER -->
+<div class="ticker" id="ticker">
+  <div class="ticker-track">
+    <div class="ticker-seg"><span>Fiestas privadas · Bodas · Eventos corporativos · Despedidas · Cenas exclusivas · Cumpleaños · Conciertos privados · Cócteles ·</span></div>
+    <div class="ticker-seg" aria-hidden="true"><span>Fiestas privadas · Bodas · Eventos corporativos · Despedidas · Cenas exclusivas · Cumpleaños · Conciertos privados · Cócteles ·</span></div>
+  </div>
+</div>
 
 <!-- TIPOS DE EVENTO -->
-<section class="section-sm section-dark">
+<section class="section-sm section-darker">
   <div class="wrap center">
-    <span class="eyebrow">¿Qué tipo de evento?</span>
-    <h2 class="section-title" style="margin-bottom:28px">Cada evento tiene su espacio</h2>
-    <div class="type-pills">
-      <a class="type-pill" href="solicitar.html?tipo=cumple">🎂 Cumpleaños</a>
-      <a class="type-pill" href="solicitar.html?tipo=boda">💍 Bodas y celebraciones</a>
-      <a class="type-pill" href="solicitar.html?tipo=despedida">🥂 Despedidas</a>
-      <a class="type-pill" href="solicitar.html?tipo=empresa">💼 Eventos corporativos</a>
-      <a class="type-pill" href="solicitar.html?tipo=fiesta">🎉 Fiestas privadas</a>
-      <a class="type-pill" href="solicitar.html?tipo=concierto">🎸 Conciertos privados</a>
-      <a class="type-pill" href="solicitar.html?tipo=cena">🍽 Cenas privadas</a>
-      <a class="type-pill" href="solicitar.html">✦ Ver todos</a>
+    <span class="eyebrow">¿Qué celebras?</span>
+    <h2 class="section-title" style="margin-bottom:32px">Cada noche tiene <em>su escenario.</em></h2>
+    <div class="ev-pills">
+      <a class="ev-pill" href="solicitar.html?tipo=cumple">🎂 Cumpleaños</a>
+      <a class="ev-pill" href="solicitar.html?tipo=boda">💍 Boda / Celebración</a>
+      <a class="ev-pill" href="solicitar.html?tipo=despedida">🥂 Despedida</a>
+      <a class="ev-pill" href="solicitar.html?tipo=empresa">💼 Corporativo</a>
+      <a class="ev-pill" href="solicitar.html?tipo=fiesta">🎉 Fiesta privada</a>
+      <a class="ev-pill" href="solicitar.html?tipo=concierto">🎸 Concierto</a>
+      <a class="ev-pill" href="solicitar.html?tipo=cena">🍽 Cena privada</a>
+      <a class="ev-pill" href="solicitar.html">✨ Sorpréndeme</a>
     </div>
   </div>
 </section>
 
-<!-- CÓMO FUNCIONA -->
-<section class="section">
-  <div class="wrap">
-    <div class="center" style="margin-bottom:50px">
-      <span class="eyebrow">El proceso</span>
-      <h2 class="section-title">Tres pasos, cero complicaciones</h2>
-    </div>
-    <div class="how-steps">
-      <div>
-        <div class="how-step">
-          <div class="ico">📋</div>
-          <h3 style="font-size:19px;color:var(--white);margin-bottom:10px">1. Cuéntame qué necesitas</h3>
-          <p class="muted">Ciudad, fecha, número de personas y tipo de evento. El formulario tarda 2 minutos.</p>
-        </div>
-      </div>
-      <div>
-        <div class="how-step">
-          <div class="ico">🎯</div>
-          <h3 style="font-size:19px;color:var(--white);margin-bottom:10px">2. Te presento las opciones</h3>
-          <p class="muted">Cruzo tu solicitud con mi cartera de espacios. Solo te muestro los que encajan de verdad. Sin catálogos de 300 páginas.</p>
-        </div>
-      </div>
-      <div>
-        <div class="how-step">
-          <div class="ico">🤝</div>
-          <h3 style="font-size:19px;color:var(--white);margin-bottom:10px">3. Visita y acuerdo</h3>
-          <p class="muted">Coordino la visita, negocio las condiciones y te acompaño hasta que el espacio esté reservado.</p>
-        </div>
-      </div>
-    </div>
-    <div class="notice" style="margin-top:28px;text-align:center">Para el grupo que busca espacio: <strong style="color:var(--gold-l)">0€ de coste</strong>. VENUZO cobra directamente al venue una comisión por llenar su agenda. Tú pagas al venue lo que el venue cobra.</div>
-  </div>
-</section>
-
-<!-- POR QUÉ VENUZO -->
+<!-- ESPACIOS DESTACADOS -->
 <section class="section section-dark">
   <div class="wrap">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:38px">
       <div>
-        <span class="eyebrow">Por qué nosotros</span>
-        <h2 class="section-title" style="margin-bottom:16px">Acceso a espacios<br>que no están en Google</h2>
-        <p class="muted" style="font-size:16px;line-height:1.65;margin-bottom:28px">Los mejores venues tienen la agenda llena sin necesidad de anunciarse. Yo tengo acuerdos directos con ellos. Tú te beneficias de esos acuerdos sin pagar nada.</p>
-        <a class="btn gold" href="solicitar.html">Buscar mi espacio →</a>
+        <span class="eyebrow">Selección</span>
+        <h2 class="section-title">Espacios <em>destacados.</em></h2>
       </div>
-      <div class="why-row">
-        <div class="why-item">
-          <div class="why-icon">🔐</div>
-          <div><h4 style="font-size:15px;color:var(--white);margin-bottom:5px">Acceso exclusivo</h4><p class="muted" style="font-size:13px;margin:0">Espacios que solo contigo se abren porque gestionamos su agenda.</p></div>
+      <a class="ev-btn ghost sm" href="espacios.html">Ver todos los espacios →</a>
+    </div>
+
+    <!-- DATOS FICTICIOS — solo para demostración visual. No registradas en la base de datos. -->
+    <div class="venue-grid">
+      <a class="venue-card" href="solicitar.html">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=700&q=80" alt="Sala Eclipse — demo">
+          <span class="demo-badge">DEMO</span>
+          <span class="cap">200 pax</span>
+          <span class="cat">Club</span>
         </div>
-        <div class="why-item">
-          <div class="why-icon">⚡</div>
-          <div><h4 style="font-size:15px;color:var(--white);margin-bottom:5px">Respuesta en 24h</h4><p class="muted" style="font-size:13px;margin:0">Sin esperar. En un día sabes si hay disponibilidad y cuánto cuesta.</p></div>
+        <div class="info info-body">
+          <div class="city">Madrid</div>
+          <h3>Sala Eclipse</h3>
+          <div class="cta-row"><span class="pax">Desde <b>2.000&nbsp;€</b></span><span style="color:var(--amber-l);font-size:14px">Ver espacio →</span></div>
         </div>
-        <div class="why-item">
-          <div class="why-icon">🎯</div>
-          <div><h4 style="font-size:15px;color:var(--white);margin-bottom:5px">Propuestas reales</h4><p class="muted" style="font-size:13px;margin:0">Solo espacios que encajan con tu evento. Sin catálogos genéricos.</p></div>
+      </a>
+      <a class="venue-card" href="solicitar.html">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=700&q=80" alt="Rooftop Cima — demo">
+          <span class="demo-badge">DEMO</span>
+          <span class="cap">120 pax</span>
+          <span class="cat">Rooftop</span>
         </div>
-        <div class="why-item">
-          <div class="why-icon">💬</div>
-          <div><h4 style="font-size:15px;color:var(--white);margin-bottom:5px">Negociación incluida</h4><p class="muted" style="font-size:13px;margin:0">Negocio en tu nombre para conseguir las mejores condiciones.</p></div>
+        <div class="info info-body">
+          <div class="city">Barcelona</div>
+          <h3>Rooftop Cima</h3>
+          <div class="cta-row"><span class="pax">Desde <b>1.500&nbsp;€</b></span><span style="color:var(--amber-l);font-size:14px">Ver espacio →</span></div>
         </div>
+      </a>
+      <a class="venue-card" href="solicitar.html">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=700&q=80" alt="Villa Dorada — demo">
+          <span class="demo-badge">DEMO</span>
+          <span class="cap">300 pax</span>
+          <span class="cat">Finca</span>
+        </div>
+        <div class="info info-body">
+          <div class="city">Valencia</div>
+          <h3>Villa Dorada</h3>
+          <div class="cta-row"><span class="pax">Desde <b>3.500&nbsp;€</b></span><span style="color:var(--amber-l);font-size:14px">Ver espacio →</span></div>
+        </div>
+      </a>
+    </div>
+    <!-- /DATOS FICTICIOS -->
+
+    <!-- Venues reales activadas desde el CRM (lectura, nunca escritura en localStorage) -->
+    <div class="venue-grid" id="featuredVenues" style="margin-top:24px"></div>
+  </div>
+</section>
+
+<!-- MANIFIESTO -->
+<section class="manifesto">
+  <div class="bg"></div>
+  <div class="rel">
+    <blockquote>Los mejores espacios<br>nunca llegan<br>a los <em>portales.</em></blockquote>
+    <p>Llevamos años construyendo relaciones con los venues que llenan su agenda sin anunciarse. Cuando nos das el encargo, abrimos esas puertas.</p>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="section section-dark" id="proceso">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:56px">
+      <span class="eyebrow">El proceso</span>
+      <h2 class="section-title">Tres pasos hasta la <em>puerta correcta.</em></h2>
+    </div>
+    <div class="proc">
+      <div class="step">
+        <span class="num">01</span>
+        <h3>Nos cuentas tu evento</h3>
+        <p>Fecha, tipo, personas y ciudad. En 24h tienes opciones reales, no catálogos.</p>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <h3>Te presentamos los espacios</h3>
+        <p>Solo los que encajan. Con precio, disponibilidad y lo que incluye cada uno.</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h3>Tú decides, nosotros cerramos</h3>
+        <p>Coordinamos la visita, negociamos las condiciones y acompañamos hasta la firma.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ESPACIOS PREVIEW (vacío con estado elegante) -->
+<!-- POR QUÉ NIDORA EVENTS (sección clara) -->
+<section class="section section-light">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:52px">
+      <span class="eyebrow">Por qué NIDORA Events</span>
+      <h2 class="section-title">La diferencia es el <em>acceso.</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-ico">🔐</div>
+        <h3>Acceso exclusivo</h3>
+        <p>Espacios que no se anuncian en portales ni en Google. Solo se abren a través de nosotros, porque gestionamos su agenda.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-ico">0€</div>
+        <h3>0€ para el organizador</h3>
+        <p>Nuestro servicio no te cuesta nada: la comisión la cobramos al venue, pactada por escrito antes de cualquier presentación.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-ico">📋</div>
+        <h3>Proceso documentado</h3>
+        <p>Cada presentación queda registrada con fecha e identificador. Sin saltos, sin letra pequeña, sin intermediarios fantasma.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
 <section class="section section-darker">
   <div class="wrap">
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:36px">
-      <div>
-        <span class="eyebrow">Espacios disponibles</span>
-        <h2 class="section-title">Nuestra cartera</h2>
-      </div>
-      <a class="btn outline sm" href="espacios.html">Ver todos los espacios →</a>
+    <div class="center" style="margin-bottom:44px">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 class="section-title">Antes de que <em>preguntes.</em></h2>
     </div>
-    <div class="venue-grid" id="featuredVenues"></div>
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-q" type="button">¿Qué tipos de espacios gestionáis?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Discotecas y clubs, salas de eventos, rooftops, bares y coctelerías privados, restaurantes completos, villas y fincas, galerías y espacios industriales, y salones de hotel. Si existe como escenario para una noche, lo gestionamos.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">¿Cuánto cuesta reservar un espacio a través de NIDORA Events?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Nada. El organizador paga únicamente el precio del espacio, directamente al venue. Nuestra comisión la paga el venue cuando hay reserva, nunca el grupo.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">¿Cómo funciona el proceso de reserva?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Envías tu solicitud, en 24 horas recibes opciones que encajan con fecha, precio y condiciones. Si te convence alguna, coordinamos la visita y acompañamos la negociación hasta la firma entre el grupo y el espacio.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">¿Con cuánta antelación debo contactaros?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Idealmente de dos semanas a tres meses antes. Para fechas señaladas (juniors de boda, Nochevieja, ferias) cuanto antes, porque los mejores espacios cierran agenda con meses de antelación. Y si es urgente: preguntad igualmente, a veces hay cancelaciones.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">¿NIDORA Events gestiona los pagos del evento?<span class="plus">+</span></button>
+        <div class="faq-a"><p>No. El contrato y el pago se celebran directamente entre el grupo y el venue. Nosotros intermediamos el encuentro y las condiciones; el dinero del evento nunca pasa por nosotros.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- CTA FINAL -->
-<section class="section">
-  <div class="wrap">
-    <div class="cta-dark">
-      <span class="eyebrow">¿Tienes un evento?</span>
-      <h2 class="section-title" style="color:var(--white);margin:12px 0">El espacio correcto existe.<br>Yo lo encuentro.</h2>
-      <p class="muted" style="font-size:16px;max-width:480px;margin:0 auto 28px">Cuéntame qué necesitas y en 24 horas tienes opciones sobre la mesa. Sin costes para ti.</p>
-      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
-        <a class="btn gold" href="solicitar.html">Solicitar espacio gratis</a>
-        <a class="btn outline" href="venues.html">Soy venue — trabajar contigo</a>
-      </div>
+<section class="cta-photo">
+  <div class="bg"></div>
+  <div class="ov"></div>
+  <div class="rel">
+    <span class="eyebrow">¿Tienes una fecha en mente?</span>
+    <h2>Tu próximo evento,<br>en el espacio que <em>merece.</em></h2>
+    <div class="hero-cta" style="justify-content:center">
+      <a class="ev-btn amber" href="solicitar.html" style="padding:18px 38px;font-size:16px">Buscar espacio →</a>
+      <a class="ev-btn ghost" href="venues.html">Soy un venue</a>
     </div>
   </div>
 </section>
 
+<!-- FOOTER -->
 <footer class="pub">
   <div class="inner">
     <div class="cols">
       <div>
-        <a class="brand" href="index.html" style="margin-bottom:16px;display:inline-flex">
-          <span class="mark">🎭</span>
-          <span class="logotype"><span class="name">VENUZO</span><span class="tag">Espacios para eventos</span></span>
+        <a class="brand-ev" href="index.html" style="margin-bottom:18px">
+          <span class="brand-name">NIDORA</span>
+          <span class="brand-sep">·</span>
+          <span class="brand-sub">EVENTS</span>
         </a>
-        <p style="color:var(--muted);font-size:14px;max-width:300px;line-height:1.65;margin-top:12px">Intermediación de espacios para eventos en España. Sin costes para el grupo organizador.</p>
+        <p>Intermediación de espacios para eventos en España. Salas, clubs, rooftops y fincas que no se anuncian. Tú eliges. Nosotros negociamos.</p>
+        <a class="back-nidora" href="../nexo/index.html">← NIDORA</a>
       </div>
       <div>
-        <h4>Para grupos</h4>
-        <a href="solicitar.html">Solicitar espacio</a>
+        <h4>Plataforma</h4>
         <a href="espacios.html">Explorar espacios</a>
+        <a href="solicitar.html">Solicitar espacio</a>
+        <a href="index.html#proceso">Cómo funciona</a>
       </div>
       <div>
         <h4>Para venues</h4>
         <a href="venues.html">Registrar mi espacio</a>
-        <a href="venues.html#como">Cómo funciona</a>
+        <a href="venues.html#modelo">Modelo económico</a>
+        <a href="venues.html#form-venue">Formulario de alta</a>
       </div>
       <div>
         <h4>Legal</h4>
@@ -229,54 +277,51 @@
       </div>
     </div>
     <div class="bottom">
-      <span>© 2026 VENUZO · Todos los derechos reservados</span>
-      <span>Intermediación de espacios · No somos el venue</span>
+      <span>© 2026 NIDORA Events · Intermediación de espacios · España</span>
+      <span>No somos el venue · 0€ para el organizador</span>
     </div>
   </div>
 </footer>
 
 <script src="assets/js/venuzo.js"></script>
 <script>
+/* Nav transparente → negro al scroll */
+const navEv = document.getElementById('navEv');
+const onScroll = () => navEv.classList.toggle('scrolled', window.scrollY > 40);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* Acordeón FAQ */
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const open = item.classList.toggle('open');
+    const a = item.querySelector('.faq-a');
+    a.style.maxHeight = open ? a.scrollHeight + 'px' : '0px';
+  });
+});
+
+/* Venues reales activados en el CRM (solo lectura de localStorage; los DEMO de arriba son HTML estático) */
 const esc = VENUZO.esc, euro = VENUZO.euro;
-const db = VENUZO.db;
-
-// Mostrar venues activos (máx 3)
-function renderFeatured() {
-  const active = db.venues.filter(v => v.active).slice(0, 3);
+(function renderFeatured() {
   const el = document.getElementById('featuredVenues');
-  if (!active.length) {
-    el.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 20px">
-      <div style="font-size:48px;margin-bottom:16px">🏛️</div>
-      <h3 style="color:var(--white);margin-bottom:10px">Cartera de espacios en construcción</h3>
-      <p class="muted" style="max-width:400px;margin:auto">Estamos cerrando acuerdos con los mejores venues. Solicita tu espacio ahora y te presentamos opciones personalizadas en 24 horas.</p>
-      <a class="btn gold" href="solicitar.html" style="margin-top:20px;display:inline-flex">Solicitar espacio →</a>
-    </div>`;
-    return;
-  }
+  if (!el) return;
+  const active = (VENUZO.db.venues || []).filter(v => v.active).slice(0, 6);
+  if (!active.length) { el.style.display = 'none'; return; }
   el.innerHTML = active.map(v => `
-    <div class="venue-card" onclick="location.href='espacios.html'">
+    <a class="venue-card" href="solicitar.html">
       <div class="photo">
-        ${v.photos&&v.photos[0] ? `<img src="${esc(v.photos[0])}" alt="${esc(v.name)}">` : ''}
-        <span class="cat">${esc((v.types||[])[0]||'Espacio')}</span>
-        <span class="cap">Hasta ${esc(String(v.capacity))} personas</span>
+        ${v.photos && v.photos[0] ? `<img src="${esc(v.photos[0])}" alt="${esc(v.name)}">` : ''}
+        <span class="cap">${esc(String(v.capacity || '—'))} pax</span>
+        <span class="cat">${esc((v.types || [])[0] || 'Espacio')}</span>
       </div>
-      <div class="info">
-        <div class="city">${esc(v.city)}${v.zone?', '+esc(v.zone):''}</div>
+      <div class="info info-body">
+        <div class="city">${esc(v.city)}${v.zone ? ' · ' + esc(v.zone) : ''}</div>
         <h3>${esc(v.name)}</h3>
-        <div class="tags">${(v.perks||[]).slice(0,3).map(p=>`<span class="tag">${esc(p)}</span>`).join('')}</div>
-        <div class="cta-row">
-          <span class="pax">Desde <b>${euro(v.priceFrom)}</b></span>
-          <button class="btn xs gold">Ver espacio →</button>
-        </div>
+        <div class="cta-row"><span class="pax">Desde <b>${euro(v.priceFrom)}</b></span><span style="color:var(--amber-l);font-size:14px">Ver espacio →</span></div>
       </div>
-    </div>`).join('');
-}
-
-// Tipos de evento desde URL
-const tipo = new URLSearchParams(location.search).get('tipo');
-if (tipo) document.querySelectorAll('.type-pill').forEach(p => { if (p.href.includes(tipo)) p.classList.add('active'); });
-
-renderFeatured();
+    </a>`).join('');
+})();
 </script>
 </body>
 </html>

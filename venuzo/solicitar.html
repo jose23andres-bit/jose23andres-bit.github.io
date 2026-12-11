@@ -2,64 +2,52 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Solicita el espacio perfecto para tu evento. Gratuito para el grupo. VENUZO lo gestiona todo.">
-<title>Solicitar espacio — VENUZO</title>
+<meta name="description" content="Cuéntanos tu evento y en 24 horas tienes opciones reales de espacios exclusivos. 0€ para el organizador. NIDORA Events.">
+<title>Cuéntame tu evento — NIDORA Events</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/venuzo.css">
-<style>
-.sol-hero{background:var(--black);padding:72px 24px;text-align:center;position:relative;overflow:hidden}
-.sol-hero::before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600&q=70') center/cover no-repeat;opacity:.12}
-.sol-hero .rel{position:relative}
-.steps-mini{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
-.step-m{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.45)}
-.step-m .dot{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0}
-.step-m.active .dot{background:var(--gold);color:var(--black)}
-.step-m.active{color:var(--white)}
-.step-sep{color:rgba(255,255,255,.2);font-size:16px}
-</style>
 </head>
 <body>
-<header class="nav">
+
+<header class="nav-ev scrolled">
   <div class="inner">
-    <a class="brand" href="index.html"><span class="mark">🎭</span><span class="logotype"><span class="name">VENUZO</span><span class="tag">Espacios para eventos</span></span></a>
-    <nav><a href="espacios.html">Espacios</a><a href="venues.html" class="btn outline sm">Soy venue</a></nav>
+    <a class="brand-ev" href="index.html">
+      <span class="brand-name">NIDORA</span>
+      <span class="brand-sep">·</span>
+      <span class="brand-sub">EVENTS</span>
+    </a>
+    <nav>
+      <a href="espacios.html">Explorar Espacios</a>
+      <a href="venues.html">Para Venues</a>
+      <a class="ev-btn ghost sm" href="venues.html">Soy un venue</a>
+    </nav>
   </div>
 </header>
 
-<div class="sol-hero">
-  <div class="rel">
-    <span class="eyebrow">Para grupos y organizadores</span>
-    <h1 style="font-size:clamp(28px,5vw,46px);color:var(--white);margin-bottom:12px">Cuéntame tu evento</h1>
-    <p class="muted" style="font-size:16px;max-width:480px;margin:0 auto 24px">En 24 horas tienes opciones reales sobre la mesa. <strong style="color:var(--gold-l)">0€ para ti.</strong></p>
-    <div class="steps-mini">
-      <div class="step-m active"><div class="dot">1</div>Tu solicitud</div>
-      <span class="step-sep">→</span>
-      <div class="step-m"><div class="dot">2</div>Recibo opciones</div>
-      <span class="step-sep">→</span>
-      <div class="step-m"><div class="dot">3</div>Visita y reserva</div>
-    </div>
+<section class="sol-hero">
+  <div class="rel center">
+    <span class="eyebrow">Para organizadores</span>
+    <h1>Cuéntame<br>tu <em style="color:var(--amber-l)">evento.</em></h1>
+    <div class="sol-badge">0€ para el organizador · Respuesta en 24h</div>
   </div>
-</div>
+</section>
 
-<section class="section-sm">
-  <div class="wrap" style="max-width:760px">
+<section class="section-sm section-darker">
+  <div class="wrap" style="max-width:780px">
     <div class="form-dark">
-      <h2 style="font-size:22px;margin-bottom:6px;color:var(--white)">Tu evento en detalle</h2>
-      <p class="muted" style="margin-bottom:24px;font-size:14px">Cuanto más preciso seas, mejores opciones te presento.</p>
+      <span class="eyebrow">Tu evento en detalle</span>
+      <h2 style="color:var(--chalk);margin:6px 0 8px">Dos minutos que valen una noche.</h2>
+      <p class="muted" style="margin:0 0 28px;font-size:14px">Cuanto más preciso seas, mejores opciones te presentamos.</p>
 
       <form id="solForm" class="fg">
         <!-- QUIÉN -->
-        <div class="f full" style="margin-bottom:4px">
-          <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Sobre ti</div>
-        </div>
+        <div class="f-sec">Sobre ti</div>
         <div class="f"><label>Nombre y apellidos</label><input name="name" required placeholder="Tu nombre"></div>
         <div class="f"><label>Teléfono o WhatsApp</label><input name="contact" required placeholder="+34 600 000 000"></div>
 
         <!-- EL EVENTO -->
-        <div class="f full" style="margin-top:8px">
-          <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px">El evento</div>
-        </div>
+        <div class="f-sec">El evento</div>
         <div class="f"><label>Tipo de evento</label>
           <select name="eventType" id="evType" required>
             <option value="">Selecciona</option>
@@ -73,16 +61,14 @@
         <div class="f"><label>Fecha del evento</label><input name="date" type="date" required></div>
         <div class="f"><label>¿Tienes fecha alternativa?</label><input name="altDate" type="date"></div>
         <div class="f"><label>Número de personas</label><input name="pax" type="number" min="1" required placeholder="Ej.: 80"></div>
-        <div class="f"><label>Duración estimada</label>
+        <div class="f"><label>Duración</label>
           <select name="duration">
             <option>2-3 horas</option><option>4-5 horas</option><option>Noche completa</option><option>Todo el día</option><option>Varios días</option>
           </select>
         </div>
 
         <!-- EL ESPACIO -->
-        <div class="f full" style="margin-top:8px">
-          <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px">El espacio que imaginas</div>
-        </div>
+        <div class="f-sec">El espacio que imaginas</div>
         <div class="f full"><label>Tipo de espacio preferido</label>
           <div class="feat-opts">
             <label><input type="checkbox" value="Discoteca / Club">🎵 Discoteca / Club</label>
@@ -95,7 +81,7 @@
             <label><input type="checkbox" value="Sorpréndeme">✨ Sorpréndeme</label>
           </div>
         </div>
-        <div class="f full"><label>Qué servicios buscas</label>
+        <div class="f full"><label>Servicios deseados</label>
           <div class="feat-opts">
             <label><input type="checkbox" value="DJ / Música en directo">🎧 DJ / Música</label>
             <label><input type="checkbox" value="Barra libre">🥃 Barra libre</label>
@@ -108,12 +94,10 @@
         </div>
 
         <!-- PRESUPUESTO -->
-        <div class="f full" style="margin-top:8px">
-          <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Presupuesto</div>
-        </div>
-        <div class="f"><label>Presupuesto total del grupo (€)</label>
+        <div class="f-sec">Presupuesto</div>
+        <div class="f"><label>Presupuesto total (€)</label>
           <input name="budget" type="number" min="0" required placeholder="Ej.: 2000">
-          <small>Lo que podéis gastar en total. VENUZO no cobra nada al grupo.</small>
+          <small>Lo que podéis gastar en total. NIDORA Events no cobra nada al organizador.</small>
         </div>
         <div class="f"><label>Flexibilidad</label>
           <select name="budgetFlex">
@@ -130,25 +114,35 @@
         <div class="f full">
           <label class="check-row">
             <input type="checkbox" required>
-            <span>Acepto que VENUZO trate mis datos para gestionar esta solicitud. <a href="legal/privacidad.html" target="_blank" style="color:var(--gold-l)">Privacidad</a>. No me comprometo a nada hasta confirmar la reserva.</span>
+            <span>Acepto el tratamiento de mis datos para gestionar esta solicitud. <a href="legal/privacidad.html" target="_blank" style="color:var(--amber-l)">Privacidad</a>. No me comprometo a nada hasta confirmar la reserva.</span>
           </label>
         </div>
         <div class="f full">
-          <button class="btn gold" type="submit" style="width:100%;font-size:16px;padding:16px">Enviar solicitud — 0€ para mí →</button>
+          <button class="ev-btn amber" type="submit" style="width:100%;font-size:16px;padding:18px">Enviar mi solicitud →</button>
         </div>
       </form>
-      <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:12px">Respuesta garantizada en menos de 24 horas. Sin registrarte, sin contraseñas.</p>
+      <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:14px">Respuesta garantizada en menos de 24 horas. Sin registro, sin contraseñas.</p>
     </div>
   </div>
 </section>
 
-<footer class="pub"><div class="inner"><div class="cols"><div><a class="brand" href="index.html"><span class="mark">🎭</span><span class="logotype"><span class="name">VENUZO</span><span class="tag">Espacios para eventos</span></span></a></div><div><h4>Legal</h4><a href="legal/terminos.html">Cómo trabajamos</a><a href="legal/privacidad.html">Privacidad</a></div></div><div class="bottom"><span>© 2026 VENUZO · 0€ para el grupo organizador</span></div></div></footer>
+<footer class="pub"><div class="inner"><div class="cols">
+  <div>
+    <a class="brand-ev" href="index.html"><span class="brand-name">NIDORA</span><span class="brand-sep">·</span><span class="brand-sub">EVENTS</span></a>
+    <p style="margin-top:14px">Intermediación de espacios para eventos. 0€ para el organizador.</p>
+  </div>
+  <div><h4>Plataforma</h4><a href="espacios.html">Explorar espacios</a><a href="index.html">Inicio</a></div>
+  <div><h4>Para venues</h4><a href="venues.html">Registrar mi espacio</a></div>
+  <div><h4>Legal</h4><a href="legal/terminos.html">Cómo trabajamos</a><a href="legal/privacidad.html">Privacidad</a></div>
+</div><div class="bottom"><span>© 2026 NIDORA Events · Intermediación de espacios · España</span><a class="back-nidora" href="../nexo/index.html" style="display:inline">← NIDORA</a></div></div></footer>
 
 <script src="assets/js/venuzo.js"></script>
 <script>
-const $ = id => document.getElementById(id), ME = 'contacto@venuzo.es'; // ← TU EMAIL
+const $ = id => document.getElementById(id);
+/* Email de envío (placeholder del propietario): contacto@nidora.es */
+const ME = 'contacto@nidora.es'; // ← EMAIL DEL PROPIETARIO — cambiar en producción
 
-// Prellenar tipo desde URL
+// Prellenar tipo desde URL (?tipo=cumple|boda|despedida|empresa|fiesta|concierto|cena)
 const tp = new URLSearchParams(location.search).get('tipo');
 const map = { cumple:'Cumpleaños', boda:'Boda / Celebración', despedida:'Despedida de soltero/a', empresa:'Evento corporativo', fiesta:'Fiesta privada', concierto:'Concierto privado', cena:'Cena privada' };
 if (tp && map[tp]) $('evType').value = map[tp];
@@ -156,23 +150,23 @@ if (tp && map[tp]) $('evType').value = map[tp];
 $('solForm').onsubmit = e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(e.target));
-  const spaces = [...document.querySelectorAll('.feat-opts input[type=checkbox][name=""]')].filter(i=>i.checked).map(i=>i.value);
-  const svcs = [...document.querySelectorAll('.feat-opts input[type=checkbox]')].filter(i=>i.checked).map(i=>i.value);
+  const boxes = [...document.querySelectorAll('#solForm .feat-opts input[type=checkbox]')];
+  const checked = boxes.filter(i => i.checked).map(i => i.value);
 
-  // Guardar en CRM
+  // Guardar en el CRM (VENUZO.db.groups) — única escritura en localStorage de esta página
   VENUZO.db.groups.push({
     id: VENUZO.uid(), name: d.name, contact: d.contact,
-    pax: +d.pax||0, city: d.city, eventType: d.eventType,
-    date: d.date, altDate: d.altDate||'', duration: d.duration,
-    budget: +d.budget||0, budgetFlex: d.budgetFlex,
-    spaceTypes: spaces, services: svcs,
-    notes: d.notes||'', status: 'Nuevo contacto',
+    pax: +d.pax || 0, city: d.city, eventType: d.eventType,
+    date: d.date, altDate: d.altDate || '', duration: d.duration,
+    budget: +d.budget || 0, budgetFlex: d.budgetFlex,
+    spaceTypes: checked, services: checked,
+    notes: d.notes || '', status: 'Nuevo contacto',
     createdAt: VENUZO.today(), tags: []
   });
   VENUZO.save();
 
-  const body = encodeURIComponent(`NUEVA SOLICITUD VENUZO\n\nNombre: ${d.name}\nContacto: ${d.contact}\nEvento: ${d.eventType}\nCiudad: ${d.city}\nFecha: ${d.date}${d.altDate?' / Alt: '+d.altDate:''}\nPersonas: ${d.pax} · Duración: ${d.duration}\nPresupuesto: ${d.budget}€ (${d.budgetFlex})\nNotas: ${d.notes||'—'}`);
-  window.location.href = `mailto:${ME}?subject=${encodeURIComponent('⭐ Nueva solicitud — '+d.eventType+' en '+d.city)}&body=${body}`;
+  const body = encodeURIComponent(`NUEVA SOLICITUD — NIDORA EVENTS\n\nNombre: ${d.name}\nContacto: ${d.contact}\nEvento: ${d.eventType}\nCiudad: ${d.city}\nFecha: ${d.date}${d.altDate ? ' / Alt: ' + d.altDate : ''}\nPersonas: ${d.pax} · Duración: ${d.duration}\nServicios/espacios: ${checked.join(', ') || '—'}\nPresupuesto: ${d.budget}€ (${d.budgetFlex})\nNotas: ${d.notes || '—'}`);
+  window.location.href = `mailto:${ME}?subject=${encodeURIComponent('★ Nueva solicitud — ' + d.eventType + ' en ' + d.city)}&body=${body}`;
   setTimeout(() => location.href = 'gracias.html', 1000);
 };
 </script>
