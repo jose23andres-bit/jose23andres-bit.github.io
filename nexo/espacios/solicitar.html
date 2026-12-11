@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Cuéntanos tu evento y en 24 horas tienes opciones reales de espacios exclusivos. 0€ para el organizador. ROOMSEDITION Events.">
+<title>Cuéntame tu evento — ROOMSEDITION</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/venuzo.css">
+</head>
+<body>
+
+<header class="nav-ev scrolled">
+  <div class="inner">
+    <a class="brand-ev" href="index.html" aria-label="ROOMSEDITION ESPACIOS"><img src="../roomsedition-mark.svg" alt="" style="width:38px;height:38px;display:block"><div class="logotype"><span style="font-family:'Cormorant Garamond',serif;letter-spacing:.12em">ROOMSEDITION</span><span class="sep"></span><span class="sub">ESPACIOS</span></div></a>
+    <nav>
+      <a href="espacios.html">Explorar Espacios</a>
+      <a href="venues.html">Para Venues</a>
+      <a class="ev-btn ghost sm" href="venues.html">Soy un venue</a>
+    </nav>
+  </div>
+</header>
+
+<section class="sol-hero">
+  <div class="rel center">
+    <span class="eyebrow">Para organizadores</span>
+    <h1>Cuéntame<br>tu <em style="color:var(--amber-l)">evento.</em></h1>
+    <div class="sol-badge">0€ para el organizador · Respuesta en 24h</div>
+  </div>
+</section>
+
+<section class="section-sm section-darker">
+  <div class="wrap" style="max-width:780px">
+    <div class="form-dark anim-ev">
+      <span class="eyebrow">Tu evento en detalle</span>
+      <h2 style="color:var(--chalk);margin:6px 0 8px">Dos minutos que valen una noche.</h2>
+      <p class="muted" style="margin:0 0 28px;font-size:14px">Cuanto más preciso seas, mejores opciones te presentamos.</p>
+
+      <form id="solForm">
+        <!-- Barra de progreso del wizard -->
+        <div class="wizard-progress">
+          <span class="wp-label" id="wpLabel">Paso 1/2 · Lo básico</span>
+          <div class="wp-step done" id="wp1"></div>
+          <div class="wp-step" id="wp2"></div>
+        </div>
+
+        <!-- PASO 1 · LO BÁSICO -->
+        <div class="wiz-step active" id="step1">
+          <div class="fg">
+            <!-- QUIÉN -->
+            <div class="f-sec">Sobre ti</div>
+            <div class="f"><label>Nombre y apellidos</label><input name="name" required placeholder="Tu nombre"></div>
+            <div class="f"><label>Teléfono o WhatsApp</label><input name="contact" required placeholder="+34 600 000 000"></div>
+
+            <!-- EL EVENTO -->
+            <div class="f-sec">El evento</div>
+            <div class="f"><label>Tipo de evento</label>
+              <select name="eventType" id="evType" required>
+                <option value="">Selecciona</option>
+                <option>Fiesta privada</option><option>Cumpleaños</option><option>Boda / Celebración</option>
+                <option>Despedida de soltero/a</option><option>Evento corporativo</option>
+                <option>Presentación de producto</option><option>Cena privada</option>
+                <option>Cóctel</option><option>Afterwork</option><option>Concierto privado</option><option>Otro</option>
+              </select>
+            </div>
+            <div class="f"><label>Ciudad</label><input name="city" id="evCity" required placeholder="Madrid, Barcelona…"></div>
+            <div class="f"><label>Fecha del evento</label><input name="date" id="evDate" type="date" required></div>
+            <div class="f"><label>Número de personas</label><input name="pax" id="evPax" type="number" min="1" required placeholder="Ej.: 80"></div>
+            <div class="f"><label>Presupuesto total (€)</label>
+              <input name="budget" id="evBudget" type="number" min="0" required placeholder="Ej.: 2000">
+              <small>Lo que podéis gastar en total. ROOMSEDITION Events no cobra nada al organizador.</small>
+            </div>
+
+            <div class="f full wiz-nav">
+              <button class="ev-btn amber" type="button" id="toStep2" style="width:100%;font-size:16px;padding:18px">Continuar →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASO 2 · LOS DETALLES -->
+        <div class="wiz-step" id="step2">
+          <div class="fg">
+            <div class="f-sec">Fecha y duración</div>
+            <div class="f"><label>¿Tienes fecha alternativa?</label><input name="altDate" type="date"></div>
+            <div class="f"><label>Duración</label>
+              <select name="duration">
+                <option>2-3 horas</option><option>4-5 horas</option><option>Noche completa</option><option>Todo el día</option><option>Varios días</option>
+              </select>
+            </div>
+
+            <!-- EL ESPACIO -->
+            <div class="f-sec">El espacio que imaginas</div>
+            <div class="f full"><label>Tipo de espacio preferido</label>
+              <div class="feat-opts">
+                <label><input type="checkbox" value="Discoteca / Club">🎵 Discoteca / Club</label>
+                <label><input type="checkbox" value="Sala de eventos">🏛 Sala de eventos</label>
+                <label><input type="checkbox" value="Rooftop">🌆 Rooftop</label>
+                <label><input type="checkbox" value="Restaurante privado">🍽 Restaurante privado</label>
+                <label><input type="checkbox" value="Bar / Coctelería">🍸 Bar / Coctelería</label>
+                <label><input type="checkbox" value="Villa / Finca">🏡 Villa / Finca</label>
+                <label><input type="checkbox" value="Hotel / Salón">🏨 Hotel / Salón</label>
+                <label><input type="checkbox" value="Sorpréndeme">✨ Sorpréndeme</label>
+              </div>
+            </div>
+            <div class="f full"><label>Servicios deseados</label>
+              <div class="feat-opts">
+                <label><input type="checkbox" value="DJ / Música en directo">🎧 DJ / Música</label>
+                <label><input type="checkbox" value="Barra libre">🥃 Barra libre</label>
+                <label><input type="checkbox" value="Catering / Banquete">🍱 Catering</label>
+                <label><input type="checkbox" value="Zona VIP">👑 Zona VIP</label>
+                <label><input type="checkbox" value="Photocall / Decoración">📸 Photocall / Deco</label>
+                <label><input type="checkbox" value="Pantallas / AV">📺 Pantallas / AV</label>
+                <label><input type="checkbox" value="Aparcamiento">🚗 Aparcamiento</label>
+              </div>
+            </div>
+
+            <!-- PRESUPUESTO -->
+            <div class="f-sec">Presupuesto y detalles</div>
+            <div class="f full"><label>Flexibilidad</label>
+              <select name="budgetFlex">
+                <option>Ajustado — no podemos pasar de ahí</option>
+                <option>Flexible — podemos subir un 10-15%</option>
+                <option>Negociable si el espacio vale la pena</option>
+              </select>
+            </div>
+
+            <div class="f full"><label>Cuéntame algo más (opcional)</label>
+              <textarea name="notes" rows="3" placeholder="Temática, sorpresas, necesidades especiales, lo que sea importante para ti…"></textarea>
+            </div>
+
+            <div class="f full">
+              <label class="check-row">
+                <input type="checkbox" required>
+                <span>Acepto el tratamiento de mis datos para gestionar esta solicitud. <a href="legal/privacidad.html" target="_blank" style="color:var(--amber-l)">Privacidad</a>. No me comprometo a nada hasta confirmar la reserva.</span>
+              </label>
+            </div>
+
+            <div class="f full wiz-nav">
+              <button class="ev-btn ghost" type="button" id="toStep1">← Volver</button>
+              <button class="ev-btn amber" type="submit" style="flex:1;font-size:16px;padding:18px">Enviar mi solicitud →</button>
+            </div>
+          </div>
+        </div>
+      </form>
+      <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:14px">Respuesta garantizada en menos de 24 horas. Sin registro, sin contraseñas.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="pub"><div class="inner"><div class="cols">
+  <div>
+    <a class="brand-ev" href="index.html"><span class="brand-name">ROOMSEDITION</span><span class="brand-sep">·</span><span class="brand-sub">ROOMSEDITION · ESPACIOS</span></a>
+    <p style="margin-top:14px">Intermediación de espacios para eventos. 0€ para el organizador.</p>
+  </div>
+  <div><h4>Plataforma</h4><a href="espacios.html">Explorar espacios</a><a href="index.html">Inicio</a></div>
+  <div><h4>Para venues</h4><a href="venues.html">Registrar mi espacio</a></div>
+  <div><h4>Legal</h4><a href="legal/terminos.html">Cómo trabajamos</a><a href="legal/privacidad.html">Privacidad</a></div>
+</div><div class="bottom"><span>© 2026 ROOMSEDITION Events · Intermediación de espacios · España</span><a class="back-ROOMSEDITION" href="../nexo/index.html" style="display:inline">← ROOMSEDITION</a></div></div></footer>
+
+<script src="assets/js/venuzo.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+/* Email de envío (placeholder del propietario): contacto@ROOMSEDITION.es */
+const ME = 'contacto@ROOMSEDITION.es'; // ← EMAIL DEL PROPIETARIO — cambiar en producción
+
+/* ── Wizard de 2 pasos ── */
+const step1 = $('step1'), step2 = $('step2'), wp1 = $('wp1'), wp2 = $('wp2'), wpLabel = $('wpLabel');
+function goStep(n) {
+  const on = n === 2;
+  step1.classList.toggle('active', !on);
+  step2.classList.toggle('active', on);
+  wp1.classList.add('done');
+  wp2.classList.toggle('done', on);
+  wpLabel.textContent = on ? 'Paso 2/2 · Los detalles' : 'Paso 1/2 · Lo básico';
+  step1.closest('.form-dark').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+$('toStep2').addEventListener('click', () => {
+  const invalid = [...step1.querySelectorAll('[required]')].filter(i => !i.reportValidity());
+  if (!invalid.length) goStep(2);
+});
+$('toStep1').addEventListener('click', () => goStep(1));
+
+/* Prellenar desde URL (?tipo=&ciudad=&pax=&fecha=) */
+const us = new URLSearchParams(location.search);
+const tmap = { cumple:'Cumpleaños', boda:'Boda / Celebración', despedida:'Despedida de soltero/a', empresa:'Evento corporativo', fiesta:'Fiesta privada', concierto:'Concierto privado', cena:'Cena privada' };
+const tp = us.get('tipo');
+if (tp && tmap[tp]) $('evType').value = tmap[tp];
+if (us.get('ciudad')) $('evCity').value = us.get('ciudad').slice(0, 60);
+if (us.get('pax') && /^\d{1,5}$/.test(us.get('pax'))) $('evPax').value = us.get('pax');
+if (/^\d{4}-\d{2}-\d{2}$/.test(us.get('fecha') || '')) $('evDate').value = us.get('fecha');
+if (us.get('presupuesto') && /^\d{1,7}$/.test(us.get('presupuesto'))) $('evBudget').value = us.get('presupuesto');
+
+/* Animaciones de entrada al hacer scroll */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.anim-ev').forEach(el => io.observe(el));
+
+$('solForm').onsubmit = e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const boxes = [...document.querySelectorAll('#solForm .feat-opts input[type=checkbox]')];
+  const checked = boxes.filter(i => i.checked).map(i => i.value);
+
+  // Guardar en el CRM (VENUZO.db.groups) — única escritura en localStorage de esta página
+  VENUZO.db.groups.push({
+    id: VENUZO.uid(), name: d.name, contact: d.contact,
+    pax: +d.pax || 0, city: d.city, eventType: d.eventType,
+    date: d.date, altDate: d.altDate || '', duration: d.duration,
+    budget: +d.budget || 0, budgetFlex: d.budgetFlex,
+    spaceTypes: checked, services: checked,
+    notes: d.notes || '', status: 'Nuevo contacto',
+    createdAt: VENUZO.today(), tags: []
+  });
+  VENUZO.save();
+
+  const body = encodeURIComponent(`NUEVA SOLICITUD — ROOMSEDITION ROOMSEDITION · ESPACIOS\n\nNombre: ${d.name}\nContacto: ${d.contact}\nEvento: ${d.eventType}\nCiudad: ${d.city}\nFecha: ${d.date}${d.altDate ? ' / Alt: ' + d.altDate : ''}\nPersonas: ${d.pax} · Duración: ${d.duration}\nServicios/espacios: ${checked.join(', ') || '—'}\nPresupuesto: ${d.budget}€ (${d.budgetFlex})\nNotas: ${d.notes || '—'}`);
+  window.location.href = `mailto:${ME}?subject=${encodeURIComponent('★ Nueva solicitud — ' + d.eventType + ' en ' + d.city)}&body=${body}`;
+  setTimeout(() => location.href = 'gracias.html', 1000);
+};
+</script>
+</body>
+</html>
