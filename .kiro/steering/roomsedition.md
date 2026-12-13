@@ -1,7 +1,10 @@
 # ROOMSEDITION® — reglas del proyecto
 
 ## Estructura
-- Entrada (intro): `nexo/index.html`. La raíz `/index.html` redirige a `/nexo/`.
+- Entrada: `nexo/index.html` (la raíz `/index.html` redirige a `/nexo/`). Estructura tipo JamesEdition:
+  cabecera blanca, hero con buscador por pestañas (Habitaciones/Eventos), filas de fichas, destinos,
+  bloque "Publica con nosotros", footer claro y modal de acceso que se abre con `?login`.
+- Intro: solo el logo, sobrio (~2,4 s, una vez por sesión). Nada de textos, barras ni botones extra.
 - Rooms (habitaciones): `habinza/`. Paleta crema `#FAF8F3`, negro `#0C0F0A`, oro `#C9A84C`.
 - Events (eventos): `venuzo/`. Paleta obsidiana `#0A0B0D`, ámbar `#D4933A`.
 - `nexo/habitaciones/` y `nexo/espacios/` son copias antiguas no enlazadas: no editarlas.
