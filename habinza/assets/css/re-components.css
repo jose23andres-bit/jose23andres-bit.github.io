@@ -346,3 +346,9 @@
   .pl-item{animation:none}
   .fan-card,.sel-panel,.pl-track,.cnav-ring a,.dock{transition:none}
 }
+
+/* ── Iconos SVG dentro de los componentes ── */
+.sel-icon svg{width:18px;height:18px}
+.pb-go svg{width:16px;height:16px}
+.mt-badge{display:inline-flex;align-items:center;gap:4px}
+.mt-badge svg{width:9px;height:9px}
