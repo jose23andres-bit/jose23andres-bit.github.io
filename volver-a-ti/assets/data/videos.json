@@ -1,8 +1,20 @@
 {
   "channelId": "UCTq2U_TT7BjBU3QTsp5ah0Q",
   "live": false,
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "videos": [
+    {
+      "id": "1olbhsCEuNM",
+      "title": "Música 432 Hz para Calmar la Mente 🌲 Bosque al Amanecer · Deja de Pensar y Relájate",
+      "published": "2026-12-13T01:20:35+00:00",
+      "series": "paz"
+    },
+    {
+      "id": "bHVJBt7omdk",
+      "title": "¿Ansiedad? Prueba esto 💜 #Shorts",
+      "published": "2026-12-12T22:55:40+00:00",
+      "series": "guiada"
+    },
     {
       "id": "QyvkWaDC-XY",
       "title": "528 Hz Frecuencia del Amor 🌅 Océano al Atardecer · Sanación y Paz Interior",
@@ -62,18 +74,6 @@
       "title": "528 Hz Frecuencia del Amor 🌅 Océano al Atardecer · 1 Hora para Dormir y Meditar",
       "published": "2026-12-08T00:00:05+00:00",
       "series": "dormir"
-    },
-    {
-      "id": "W4FvUWtRU1Q",
-      "title": "Cómo quererte un poco más 💜 #Shorts",
-      "published": "2026-12-07T20:29:25+00:00",
-      "series": "guiada"
-    },
-    {
-      "id": "GBz06ZVkVBw",
-      "title": "528 Hz Frecuencia del Amor 🌅 Océano al Atardecer · Sanación y Paz Interior",
-      "published": "2026-12-07T02:39:41+00:00",
-      "series": "paz"
     }
   ]
 }
