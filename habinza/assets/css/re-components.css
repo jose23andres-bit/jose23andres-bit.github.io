@@ -11,6 +11,12 @@
      7. Indicator Chart
    ═══════════════════════════════════════════════════════════ */
 
+/* ── Reset de botones de los componentes (no depender del reset de cada página) ── */
+:where(.fan-ctrl,.city-chips,.ic-tabs,.pl-nav,.dock) button{
+  -webkit-appearance:none;appearance:none;border:0;background:transparent;
+  font:inherit;color:inherit;cursor:pointer;padding:0;
+}
+
 /* ── Cabecera de sección reutilizable ── */
 .rc-head{margin-bottom:44px}
 .rc-head .section-sub{max-width:560px}

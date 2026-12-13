@@ -8,7 +8,16 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GOLD = '#C9A84C', GOLD_L = '#DFC06A', CREAM = '#FAF8F3';
+  /* Colores de marca: se leen de las variables CSS de cada página
+     (--gold, --gold-l, --cream) para que Rooms (oro) y Events (ámbar) compartan código */
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const GOLD = css('--gold') || '#C9A84C', GOLD_L = css('--gold-l') || '#DFC06A', CREAM = css('--cream') || '#FAF8F3';
+  const ACC_RGB = (() => {
+    const c = document.createElement('canvas').getContext('2d'); c.fillStyle = GOLD;
+    const h = c.fillStyle; // normalizado a #rrggbb
+    return h.startsWith('#') ? [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(',') : '201,168,76';
+  })();
+  const acc = a => `rgba(${ACC_RGB},${a})`;
 
   /* Ejecuta fn cuando el elemento entra en pantalla (una vez) */
   function onVisible(el, fn, threshold = 0.25) {
@@ -128,7 +137,7 @@
       const g = ctx.createRadialGradient(W / 2 - R * .3, H / 2 - R * .35, R * .1, W / 2, H / 2, R * 1.15);
       g.addColorStop(0, '#2a3027'); g.addColorStop(.7, '#141811'); g.addColorStop(1, 'rgba(12,15,10,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W / 2, H / 2, R * 1.15, 0, 7); ctx.fill();
-      ctx.strokeStyle = 'rgba(201,168,76,.25)'; ctx.lineWidth = dpr;
+      ctx.strokeStyle = acc(.25); ctx.lineWidth = dpr;
       ctx.beginPath(); ctx.arc(W / 2, H / 2, R, 0, 7); ctx.stroke();
 
       // puntos
@@ -151,7 +160,7 @@
           i ? ctx.lineTo(s.x, s.y) : ctx.moveTo(s.x, s.y);
         }
         if (!vis) return;
-        ctx.strokeStyle = 'rgba(201,168,76,.45)'; ctx.lineWidth = 1.2 * dpr; ctx.stroke();
+        ctx.strokeStyle = acc(.45); ctx.lineWidth = 1.2 * dpr; ctx.stroke();
         // partícula viajando por el arco
         const tt = (phase + k / 11) % 1, v = [0, 1, 2].map(j => mad[j] * (1 - tt) + b[j] * tt);
         const n = Math.hypot(...v), s = project(v.map(c => c / n), 1 + Math.sin(tt * Math.PI) * 0.06);
@@ -166,7 +175,7 @@
         ctx.fillStyle = on ? GOLD : CREAM;
         ctx.beginPath(); ctx.arc(s.x, s.y, (on ? 4 : 2.6) * dpr, 0, 7); ctx.fill();
         if (on) {
-          ctx.strokeStyle = `rgba(201,168,76,${0.6 - pulse * 0.5})`; ctx.lineWidth = 1.5 * dpr;
+          ctx.strokeStyle = acc(0.6 - pulse * 0.5); ctx.lineWidth = 1.5 * dpr;
           ctx.beginPath(); ctx.arc(s.x, s.y, (6 + pulse * 10) * dpr, 0, 7); ctx.stroke();
         }
         if (on || R > 260 * dpr) {
@@ -231,10 +240,20 @@
   function initChart(root) {
     const wrap = $('.ic-svg-wrap', root), svg = $('svg', wrap), tip = $('.ic-tip', wrap);
     const val = $('.ic-val', root);
-    let city = 'Madrid';
+    // Datos propios de la página (opcional): data-series, data-labels, data-unit, data-tip-unit, data-delta
+    const series = root.dataset.series ? JSON.parse(root.dataset.series) : SERIES;
+    const labels = root.dataset.labels ? JSON.parse(root.dataset.labels) : MONTHS;
+    const unit = root.dataset.unit ?? '€';
+    const tipUnit = root.dataset.tipUnit ?? ' €/mes';
+    const delta = root.dataset.delta ?? 'en 3 años';
+    const peakMode = root.dataset.headline === 'peak'; // muestra el mes de mayor valor en vez de la variación
+    const all = Object.values(series).flat();
+    const lo = Math.min(...all), hi = Math.max(...all), span = hi - lo || 1;
+    const min = lo - span * 0.12, max = hi + span * 0.08;
+    let city = Object.keys(series)[0];
     function draw() {
-      const data = SERIES[city], W = wrap.clientWidth, H = wrap.clientHeight;
-      const min = 250, max = 720, pad = 6;
+      const data = series[city], W = wrap.clientWidth, H = wrap.clientHeight;
+      const pad = 6;
       const X = i => pad + i * (W - pad * 2) / (data.length - 1);
       const Y = v => H - pad - (v - min) / (max - min) * (H - pad * 2);
       const pts = data.map((v, i) => [X(i), Y(v)]);
@@ -244,7 +263,7 @@
         const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
         d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`;
       }
-      const grid = [300, 400, 500, 600, 700].map(v => `<line x1="0" x2="${W}" y1="${Y(v)}" y2="${Y(v)}"/>`).join('');
+      const grid = [0.2, 0.4, 0.6, 0.8, 1].map(f => { const y = Y(min + (max - min) * f); return `<line x1="0" x2="${W}" y1="${y}" y2="${y}"/>`; }).join('');
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
       svg.innerHTML = `
         <defs><linearGradient id="icGrad" x1="0" y1="0" x2="0" y2="1">
@@ -263,18 +282,25 @@
         line.style.strokeDashoffset = 0;
       }
       const last = data[data.length - 1], first = data[0];
-      val.innerHTML = `${last}€<small>+${Math.round((last - first) / first * 100)}% en 3 años</small>`;
+      const pct = Math.round((last - first) / first * 100);
+      if (peakMode) {
+        const k = data.indexOf(Math.max(...data)), lab = String(labels[k] || '');
+        val.innerHTML = `${lab.charAt(0).toUpperCase() + lab.slice(1)}<small>mes de mayor demanda</small>`;
+      } else {
+        val.innerHTML = `${last.toLocaleString('es-ES')}${unit}<small>${pct >= 0 ? '+' : ''}${pct}% ${delta}</small>`;
+      }
       wrap._pts = pts; wrap._data = data;
     }
     wrap.addEventListener('pointermove', e => {
       const r = wrap.getBoundingClientRect(), x = e.clientX - r.left, pts = wrap._pts;
+      if (!pts) return;
       let i = 0, best = 1e9;
       pts.forEach((p, k) => { const dd = Math.abs(p[0] - x); if (dd < best) { best = dd; i = k; } });
       const [px, py] = pts[i];
       $('.ic-cross', svg).setAttribute('x1', px); $('.ic-cross', svg).setAttribute('x2', px);
       $('.ic-dot', svg).setAttribute('cx', px); $('.ic-dot', svg).setAttribute('cy', py);
       tip.style.left = Math.max(60, Math.min(r.width - 60, px)) + 'px'; tip.style.top = py + 'px';
-      tip.innerHTML = `${MONTHS[i]}<br><b>${wrap._data[i]} €/mes</b>`;
+      tip.innerHTML = `${labels[i] || ''}<br><b>${wrap._data[i].toLocaleString('es-ES')}${tipUnit}</b>`;
       wrap.classList.add('hover');
     });
     wrap.addEventListener('pointerleave', () => wrap.classList.remove('hover'));
