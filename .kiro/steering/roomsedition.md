@@ -1,10 +1,10 @@
 # ROOMSEDITION® — reglas del proyecto
 
 ## Estructura
-- Entrada: `nexo/index.html` (la raíz `/index.html` redirige a `/nexo/`). Estructura tipo JamesEdition:
-  cabecera blanca, hero con buscador por pestañas (Habitaciones/Eventos), filas de fichas, destinos,
-  bloque "Publica con nosotros", footer claro y modal de acceso que se abre con `?login`.
-- Intro: solo el logo, sobrio (~2,4 s, una vez por sesión). Nada de textos, barras ni botones extra.
+- Entrada: `nexo/index.html` (la raíz redirige a `/nexo/`). Estilo sencillo de concesionario premium
+  (referencia: drivercars.es): cabecera blanca fija, foto quieta, filtro, rejilla de fichas, servicios,
+  ventajas, franja de contacto y footer. SIN animaciones de movimiento (ni zoom, ni carruseles, ni deslizados).
+- Intro: solo el logo, 1,8 s, una vez por sesión, solo fundido.
 - Rooms (habitaciones): `habinza/`. Paleta crema `#FAF8F3`, negro `#0C0F0A`, oro `#C9A84C`.
 - Events (eventos): `venuzo/`. Paleta obsidiana `#0A0B0D`, ámbar `#D4933A`.
 - `nexo/habitaciones/` y `nexo/espacios/` son copias antiguas no enlazadas: no editarlas.
@@ -24,6 +24,7 @@
   Circular Navigation, 3D Globe, Progressive Blur Card, Interactive Selector, Card Fan Carousel,
   Apoteosis, Animated Mosaic Portrait, Shari, Dashboard Sidebar, Glass Folder, Norte.
 - Estilo editorial inmobiliario de lujo: JamesEdition, Sotheby's International Realty, BARNES.
+- El usuario prefiere diseños sencillos y quietos: drivercars.es es la referencia actual de la entrada.
 
 ## Convenciones
 - HTML/CSS/JS sin frameworks ni dependencias. Respetar `prefers-reduced-motion`.

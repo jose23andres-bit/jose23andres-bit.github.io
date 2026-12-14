@@ -4,394 +4,295 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="ROOMSEDITION® — Luxury Living Spaces. Habitaciones verificadas y espacios exclusivos para eventos en España. Est. 2026.">
-<title>ROOMSEDITION® — Habitaciones y espacios para eventos en España</title>
+<title>ROOMSEDITION® — Habitaciones y espacios para eventos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ═══════════════════════════════════════════════════════════
-   ROOMSEDITION® — Portada con estructura tipo JamesEdition
-   Hero a sangre con crédito de la foto · cabecera transparente → blanca ·
-   franja de categorías · filas de fichas con datos · destinos · historias ·
-   publicar · footer completo · modal de acceso (?login)
+   ROOMSEDITION® — Portada sencilla (estilo concesionario premium)
+   Sin animaciones: cabecera fija, foto quieta, filtro, rejilla de fichas,
+   ventajas, contacto y footer. Solo cambios de color al pasar el ratón.
    ═══════════════════════════════════════════════════════════ */
 :root{
-  --ink:#0C0F0A; --ink-2:#2B2F28; --muted:#6F7369; --line:#E7E4DD; --soft:#F5F3EE;
-  --cream:#FCFAF6; --white:#fff; --gold:#B8924A; --gold-l:#D9BC78;
-  --serif:"Cinzel","Cormorant Garamond",Georgia,serif;
+  --ink:#111111; --ink-2:#333; --muted:#6E6E6E; --line:#E5E5E5; --soft:#F6F5F2;
+  --white:#fff; --gold:#A8823A;
   --display:"Cormorant Garamond",Georgia,serif;
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --ease:cubic-bezier(.22,.9,.32,1);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--white);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--white);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1360px;margin:0 auto;padding:0 40px}
-svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+[data-logo] svg{display:block;width:100%;height:auto}
 body.lock{overflow:hidden}
-[data-logo] svg{display:block;width:100%;height:auto;overflow:visible}
 
-/* ── Cabecera: transparente sobre el hero, blanca al hacer scroll ── */
-.hdr{position:fixed;top:0;left:0;right:0;z-index:50;color:var(--white);transition:background .35s,color .35s,box-shadow .35s}
-.hdr.solid{background:var(--white);color:var(--ink);box-shadow:0 1px 0 var(--line)}
-.hdr .wrap{height:76px;display:flex;align-items:center;gap:32px}
-.hdr .brand{position:relative;width:210px;flex-shrink:0}
-.hdr .brand [data-logo]{transition:opacity .35s}
-.hdr .brand .on-dark{position:absolute;inset:0}
-.hdr.solid .brand .on-dark{opacity:0}
-.hdr:not(.solid) .brand .on-light{opacity:0}
-.hdr nav{display:flex;gap:2px}
-.hdr nav a{padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500;transition:background .2s}
-.hdr nav a:hover{background:rgba(127,127,127,.14)}
-.hdr .right{margin-left:auto;display:flex;align-items:center;gap:6px}
-.hdr .link{padding:9px 14px;border-radius:999px;font-size:14px;font-weight:500;transition:background .2s}
-.hdr .link:hover,.hdr .icon:hover{background:rgba(127,127,127,.14)}
-.hdr .icon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
-.btn-login{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:600;background:var(--white);color:var(--ink);transition:background .2s,color .2s}
-.hdr.solid .btn-login{background:var(--ink);color:var(--white)}
+/* Cabecera fija y blanca */
+.hdr{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--line)}
+.hdr .wrap{height:76px;display:flex;align-items:center;gap:40px}
+.hdr .brand{width:200px;flex-shrink:0}
+.hdr nav{display:flex;gap:32px;margin-left:auto}
+.hdr nav a{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.hdr nav a:hover{color:var(--gold)}
+.hdr .acc{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);padding:10px 18px}
+.hdr .acc:hover{background:var(--ink);color:var(--white)}
+.menu{display:none;width:40px;height:40px;align-items:center;justify-content:center}
 
-/* ── Hero a sangre (como JamesEdition, con crédito de la foto) ── */
-.hero{position:relative;height:min(860px,92vh);min-height:560px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--white);overflow:hidden;background:#20231e}
-.hero .ph{position:absolute;inset:0;background:center/cover no-repeat;transform:scale(1.05);transition:transform 7s var(--ease)}
-.hero.on .ph{transform:scale(1)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(12,15,10,.45) 0%,rgba(12,15,10,.15) 35%,rgba(12,15,10,.5) 100%)}
-.hero .in{position:relative;z-index:1;width:100%;padding:0 24px}
-.hero h1{font-family:var(--display);font-weight:500;font-size:clamp(42px,6.4vw,84px);line-height:1;letter-spacing:-.01em}
-.hero .lead{font-size:17px;opacity:.9;margin:16px 0 34px}
-.credit{position:absolute;left:40px;bottom:28px;z-index:1;font-size:12.5px;opacity:.85;display:flex;align-items:center;gap:8px}
-.credit::before{content:"";width:18px;height:1px;background:currentColor}
+/* Hero quieto */
+.hero{position:relative;height:620px;background:#222 center/cover no-repeat;display:flex;align-items:flex-end}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,.05) 60%)}
+.hero .wrap{position:relative;width:100%;padding-bottom:64px;color:var(--white)}
+.hero h1{font-family:var(--display);font-weight:500;font-size:clamp(38px,5vw,64px);line-height:1.05;max-width:720px}
+.hero p{font-size:16px;opacity:.9;margin:12px 0 28px;max-width:520px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 26px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid transparent}
+.b.w{background:var(--white);color:var(--ink)}
+.b.w:hover{background:var(--soft)}
+.b.o{border-color:var(--white);color:var(--white)}
+.b.o:hover{background:rgba(255,255,255,.12)}
+.b.k{background:var(--ink);color:var(--white)}
+.b.k:hover{background:#333}
+.b.l{border-color:var(--ink)}
+.b.l:hover{background:var(--soft)}
 
-.tabs{display:inline-flex;gap:26px;margin-bottom:14px}
-.tabs button{font-size:15px;font-weight:600;color:rgba(255,255,255,.75);padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
-.tabs button[aria-selected="true"]{color:var(--white);border-color:var(--white)}
-.search{max-width:720px;margin:0 auto;background:var(--white);border-radius:999px;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 26px;box-shadow:0 24px 70px rgba(0,0,0,.3);color:var(--ink)}
-.search svg.i{color:var(--muted)}
-.search input{flex:1;min-width:0;border:0;outline:0;font-size:16px;background:transparent;padding:12px 4px}
-.search input::placeholder{color:#8F938A}
-.search .go{height:50px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--white);font-weight:600;font-size:15px;transition:background .2s}
-.search .go:hover{background:#262a23}
-.search .go .arrow{display:none;color:var(--white)}
-.sugg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
-.sugg a{font-size:13px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .2s}
-.sugg a:hover{background:rgba(255,255,255,.26)}
+/* Filtro */
+.filter{background:var(--soft);border-bottom:1px solid var(--line)}
+.filter form{display:grid;grid-template-columns:1fr 1.3fr 1fr auto;gap:12px;padding:24px 0}
+.filter label{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.filter select,.filter input{width:100%;height:46px;border:1px solid var(--line);background:var(--white);padding:0 14px;font-size:14px;outline:0;border-radius:0}
+.filter select:focus,.filter input:focus{border-color:var(--ink)}
+.filter .b{align-self:end;height:46px}
 
-/* ── Franja de categorías ── */
-.catbar{border-bottom:1px solid var(--line)}
-.catbar .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-.catbar .wrap::-webkit-scrollbar{display:none}
-.catbar a{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 18px 16px;font-size:13px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
-.catbar a svg.i{width:26px;height:26px;stroke-width:1.4}
-.catbar a:hover{color:var(--ink);border-color:var(--ink)}
+/* Secciones */
+.s{padding:72px 0 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.sh h2{font-family:var(--display);font-weight:500;font-size:34px;line-height:1.1}
+.sh a{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.sh a:hover{color:var(--gold)}
+.seg{display:flex;gap:24px}
+.seg button{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-bottom:4px;border-bottom:2px solid transparent}
+.seg button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
 
-/* ── Secciones ── */
-section.s{padding:64px 0 0}
-.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
-.sh h2{font-family:var(--display);font-weight:500;font-size:clamp(30px,3.2vw,42px);line-height:1.08}
-.sh p{color:var(--muted);font-size:15px;margin-top:6px}
-.sh .ctl{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.more{font-size:14px;font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:2px;white-space:nowrap;margin-right:6px}
-.arw{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:border-color .2s,opacity .2s}
-.arw:hover{border-color:var(--ink)}
-.arw:disabled{opacity:.35;cursor:default}
-.arw svg.i{width:16px;height:16px}
+/* Rejilla de fichas */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 24px}
+.card{display:block;border:1px solid var(--line)}
+.card:hover{border-color:var(--ink)}
+.card .ph{aspect-ratio:3/2;background:var(--soft)}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:18px 18px 20px}
+.card .kd{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.card h3{font-size:17px;font-weight:600;margin-top:4px}
+.card .loc{font-size:13.5px;color:var(--muted)}
+.card .sp{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.card .pr{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
+.card .pr b{font-size:20px;font-weight:600}
+.card .pr span{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.note{font-size:12px;color:var(--muted);margin-top:18px}
 
-/* Fichas (estilo listado JamesEdition: foto, precio, datos, ubicación) */
-.row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*24px)/4);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.row::-webkit-scrollbar{display:none}
-.card{scroll-snap-align:start;display:block}
-.card .ph{position:relative;aspect-ratio:16/11;border-radius:12px;overflow:hidden;background:var(--soft)}
-.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
-.card:hover .ph img{transform:scale(1.05)}
-.card .tag{position:absolute;left:12px;top:12px;background:var(--white);font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:6px}
-.card .fav{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;transition:transform .2s}
-.card .fav:hover{transform:scale(1.08)}
-.card .fav svg.i{width:18px;height:18px}
-.card .fav[aria-pressed="true"] svg.i{fill:#C0392B;stroke:#C0392B}
-.card .price{font-weight:600;font-size:18px;margin-top:14px}
-.card .price small{font-weight:400;color:var(--muted);font-size:13px}
-.card .spec{font-size:13.5px;color:var(--ink-2);margin-top:3px}
-.card .loc{font-size:13.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-/* Dos mundos */
+/* Dos servicios */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.duo a{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;display:flex;align-items:flex-end;padding:32px;color:var(--white)}
-.duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.duo a:hover img{transform:scale(1.04)}
-.duo a::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,15,10,.75),rgba(12,15,10,0) 60%)}
-.duo .t{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;width:100%}
-.duo small{display:block;font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--gold-l);margin-bottom:6px}
-.duo h3{font-family:var(--display);font-weight:500;font-size:clamp(28px,3vw,40px);line-height:1.05}
-.duo .go{width:48px;height:48px;border-radius:50%;background:var(--white);color:var(--ink);display:grid;place-items:center;flex-shrink:0;transition:transform .3s var(--ease)}
-.duo a:hover .go{transform:translateX(4px)}
+.duo a{display:block}
+.duo .ph{aspect-ratio:16/10;background:var(--soft) center/cover no-repeat}
+.duo h3{font-family:var(--display);font-weight:500;font-size:28px;margin-top:16px}
+.duo p{color:var(--muted);font-size:14.5px;margin-top:4px}
+.duo .lk{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--ink)}
+.duo a:hover .lk{color:var(--gold);border-color:var(--gold)}
 
-/* Destinos */
-.dest{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
-.d .ph{aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--soft)}
-.d img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
-.d:hover img{transform:scale(1.06)}
-.d b{display:block;font-weight:600;font-size:15px;margin-top:10px}
-.d span{font-size:13px;color:var(--muted)}
+/* Ventajas */
+.why{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+.why div{padding:28px 24px;border-right:1px solid var(--line)}
+.why div:last-child{border-right:0}
+.why b{display:block;font-family:var(--display);font-weight:500;font-size:34px;line-height:1}
+.why span{display:block;font-size:13.5px;color:var(--muted);margin-top:8px}
 
-/* Historias */
-.stories{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
-.st .ph{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--soft)}
-.st:first-child .ph{aspect-ratio:auto;height:calc(100% - 92px);min-height:260px}
-.st img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
-.st:hover img{transform:scale(1.04)}
-.st small{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:14px}
-.st h3{font-family:var(--display);font-weight:500;font-size:24px;line-height:1.15;margin-top:6px}
-.st:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-
-/* Publicar */
-.list{margin-top:80px;background:var(--cream);border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden}
-.list .tx{padding:56px}
-.list .mk{width:64px;margin-bottom:22px}
-.list h2{font-family:var(--display);font-weight:500;font-size:clamp(30px,3.4vw,44px);line-height:1.08}
-.list p{color:var(--muted);margin:14px 0 28px;max-width:440px}
-.list .bts{display:flex;gap:10px;flex-wrap:wrap}
-.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:14px;transition:background .2s}
-.b.dark{background:var(--ink);color:var(--white)}.b.dark:hover{background:#262a23}
-.b.line{border:1px solid var(--ink)}.b.line:hover{background:var(--white)}
-.list .im{background:center/cover no-repeat;min-height:340px}
+/* Contacto */
+.contact{margin-top:72px;background:var(--ink);color:var(--white)}
+.contact .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-top:48px;padding-bottom:48px}
+.contact h2{font-family:var(--display);font-weight:500;font-size:32px}
+.contact p{color:rgba(255,255,255,.65);font-size:14.5px;margin-top:4px}
 
 /* Footer */
-footer{margin-top:96px;background:var(--cream);border-top:1px solid var(--line);padding:64px 0 32px}
-.ftop{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:32px}
-.ftop .flogo{width:250px;max-width:100%}
-.ftop h4{font-size:13px;font-weight:600;margin-bottom:12px}
-.ftop a{display:block;font-size:14px;color:var(--muted);padding:4px 0}
-.ftop a:hover{color:var(--ink)}
-.fbot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:48px;padding-top:22px;font-size:13px;color:var(--muted)}
-.fbot .lang{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--ink)}
+footer{background:var(--white);padding:56px 0 28px}
+.ft{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px}
+.ft .fl{width:230px}
+.ft h4{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.ft a{display:block;font-size:14px;color:var(--muted);padding:3px 0}
+.ft a:hover{color:var(--ink)}
+.fb{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-/* ── Modal de acceso ── */
-.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;visibility:hidden}
-.modal.open{visibility:visible}
-.modal .bg{position:absolute;inset:0;background:rgba(12,15,10,.5);opacity:0;transition:opacity .3s}
-.modal.open .bg{opacity:1}
-.mbox{position:relative;width:100%;max-width:440px;background:var(--white);border-radius:18px;padding:36px 32px 26px;box-shadow:0 30px 80px rgba(0,0,0,.3);opacity:0;transform:translateY(16px) scale(.98);transition:opacity .3s,transform .4s var(--ease)}
-.modal.open .mbox{opacity:1;transform:none}
-.mbox .x{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
-.mbox .x:hover{background:var(--soft)}
-.mbox .mk{width:64px;margin:0 auto 16px}
-.mbox h2{font-family:var(--display);font-weight:500;font-size:30px;text-align:center;line-height:1.1}
-.mbox .sub{text-align:center;color:var(--muted);font-size:14px;margin:8px 0 24px}
-.role{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-.role label{border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:8px;transition:border-color .2s}
-.role input{accent-color:var(--ink)}
+/* Acceso */
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;background:rgba(0,0,0,.5)}
+.modal.open{display:grid}
+.mbox{position:relative;width:100%;max-width:420px;background:var(--white);padding:36px 30px 26px}
+.mbox .x{position:absolute;right:10px;top:10px;width:36px;height:36px;font-size:22px;line-height:1}
+.mbox .mk{width:58px;margin:0 auto 14px}
+.mbox h2{font-family:var(--display);font-weight:500;font-size:28px;text-align:center}
+.mbox .sub{text-align:center;color:var(--muted);font-size:14px;margin:6px 0 22px}
+.role{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.role label{border:1px solid var(--line);padding:11px;font-size:13.5px;display:flex;gap:8px;align-items:center;cursor:pointer}
 .role label:has(input:checked){border-color:var(--ink)}
-.fld{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 14px;transition:border-color .2s}
-.fld:focus-within{border-color:var(--ink)}
-.fld span{display:block;font-size:11px;font-weight:600;color:var(--muted)}
-.fld input{width:100%;border:0;outline:0;font-size:15px;padding-top:2px;background:transparent}
+.role input{accent-color:var(--ink)}
+.mbox .fld{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mbox .fld input{display:block;width:100%;height:46px;margin-top:6px;border:1px solid var(--line);padding:0 14px;font-size:15px;outline:0;letter-spacing:0;text-transform:none;color:var(--ink)}
+.mbox .fld input:focus{border-color:var(--ink)}
 .mbox .b{width:100%;margin-top:12px}
-.mbox .or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:18px 0 12px}
-.mbox .or::before,.mbox .or::after{content:"";flex:1;height:1px;background:var(--line)}
-.mbox .alt{display:block;text-align:center;font-size:14px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:12px;transition:border-color .2s}
-.mbox .alt:hover{border-color:var(--ink)}
-.mbox .legal{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
+.mbox .alt{display:block;text-align:center;font-size:13.5px;margin-top:16px;text-decoration:underline}
+.mbox .legal{font-size:12px;color:var(--muted);text-align:center;margin-top:14px}
 .mbox .legal a{text-decoration:underline}
 
-/* ── Intro: solo el logo ── */
-.intro{position:fixed;inset:0;z-index:100;background:var(--cream);display:grid;place-items:center;padding:24px;transition:opacity .8s ease,visibility .8s}
-.intro.out{opacity:0;visibility:hidden}
+/* Intro: el logo, aparece y desaparece en calma */
+.intro{position:fixed;inset:0;z-index:100;background:#FCFAF6;display:grid;place-items:center;padding:24px;transition:opacity .6s ease}
+.intro.out{opacity:0;pointer-events:none}
 .intro.gone{display:none}
-.intro [data-logo]{width:min(620px,88vw);opacity:0;transform:translateY(10px);animation:lgIn 1.3s var(--ease) .15s forwards}
-@keyframes lgIn{to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.intro [data-logo]{animation-duration:.01s;animation-delay:0s}.hero .ph{transition:none}}
+.intro [data-logo]{width:min(560px,86vw)}
 
-/* ── Responsive ── */
-@media(max-width:1180px){
-  .hdr nav{display:none}
-  .row{grid-auto-columns:calc((100% - 2*24px)/3)}
-  .dest{grid-template-columns:repeat(3,1fr)}
-  .ftop{grid-template-columns:1fr 1fr 1fr}
-  .ftop > div:first-child{grid-column:1/-1}
+@media(max-width:980px){
+  .grid{grid-template-columns:1fr 1fr}
+  .why{grid-template-columns:1fr 1fr}
+  .why div:nth-child(2){border-right:0}
+  .why div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .ft{grid-template-columns:1fr 1fr}
+  .ft > div:first-child{grid-column:1/-1}
 }
 @media(max-width:760px){
   .wrap{padding:0 18px}
-  .hdr .wrap{height:64px;gap:10px}
+  .hdr .wrap{height:64px}
   .hdr .brand{width:160px}
-  .hdr .link{display:none}
-  .btn-login{padding:0 14px;height:36px;font-size:13px}
-  .hero{height:auto;min-height:0;padding:120px 0 92px}
-  .hero .lead{font-size:15px;margin:12px 0 26px}
-  .search{padding:6px 6px 6px 18px}
-  .search .go{height:46px;padding:0 18px}
-  .search .go span{display:none}
-  .search .go .arrow{display:block}
-  .credit{left:18px;bottom:20px;font-size:11.5px}
-  .catbar a{padding:16px 12px 12px}
-  section.s{padding-top:48px}
-  .sh .arw{display:none}
-  .row{grid-auto-columns:80%;gap:16px}
-  .duo{grid-template-columns:1fr;gap:16px}
-  .duo a{aspect-ratio:4/3;padding:22px}
-  .dest{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:44%;overflow-x:auto;scrollbar-width:none}
-  .stories{grid-template-columns:1fr}
-  .st:first-child .ph{height:auto;aspect-ratio:4/3;min-height:0}
-  .list{grid-template-columns:1fr;margin-top:56px}
-  .list .tx{padding:34px 24px}
-  .list .im{min-height:220px;order:-1}
-  .ftop{grid-template-columns:1fr 1fr}
-  .mbox{padding:32px 22px 22px}
+  .hdr nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:8px 18px}
+  .hdr nav.open{display:flex}
+  .hdr nav a{padding:14px 0;border-bottom:1px solid var(--line)}
+  .hdr nav a:last-child{border-bottom:0}
+  .hdr .acc{margin-left:auto;padding:8px 12px;font-size:12px}
+  .menu{display:flex}
+  .hero{height:520px}
+  .hero .wrap{padding-bottom:40px}
+  .filter form{grid-template-columns:1fr 1fr}
+  .filter .f2{grid-column:1/-1;order:-1}
+  .filter .b{grid-column:1/-1}
+  .s{padding-top:52px}
+  .sh{flex-direction:column;align-items:flex-start}
+  .grid,.duo{grid-template-columns:1fr}
+  .why div{padding:20px 16px}
+  .contact{margin-top:52px}
 }
 </style>
 </head>
 <body>
 
-<!-- ── INTRO: el logo ROOMSEDITION® y nada más ── -->
 <div class="intro" id="intro" aria-hidden="true"><span data-logo="full"></span></div>
 
-<!-- ── CABECERA ── -->
-<header class="hdr" id="hdr">
+<header class="hdr">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="ROOMSEDITION inicio">
-      <span class="on-light" data-logo="horizontal"></span>
-      <span class="on-dark" data-logo="horizontal" data-tone="light"></span>
-    </a>
-    <nav aria-label="Principal">
+    <a class="brand" href="index.html" aria-label="ROOMSEDITION inicio"><span data-logo="horizontal"></span></a>
+    <nav id="nav" aria-label="Principal">
       <a href="../habinza/index.html">Habitaciones</a>
       <a href="../venuzo/index.html">Eventos</a>
-      <a href="#destinos">Destinos</a>
-      <a href="#historias">Historias</a>
+      <a href="#publicar">Publicar</a>
+      <a href="#contacto">Contacto</a>
     </nav>
-    <div class="right">
-      <a class="link" href="#publicar">Publica con nosotros</a>
-      <button class="icon" type="button" data-login aria-label="Favoritos"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3.2 4.5 6.8 4.5c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.6 0 5.6 3.7 4 6.9C19 15.6 12 20 12 20z"/></svg></button>
-      <button class="btn-login" type="button" data-login>Acceder</button>
-    </div>
+    <button class="acc" type="button" data-login>Acceder</button>
+    <button class="menu" type="button" id="menuBtn" aria-controls="nav" aria-expanded="false" aria-label="Menú">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </header>
 
 <main>
-<!-- ── HERO ── -->
-<section class="hero" id="hero">
-  <div class="ph" style="background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=2200&q=85')"></div>
-  <div class="in">
-    <h1>Espacios que se eligen con criterio</h1>
-    <p class="lead">Habitaciones verificadas y venues exclusivos para eventos en España.</p>
-    <div class="tabs" role="tablist" aria-label="Qué buscas">
-      <button role="tab" aria-selected="true" id="tRooms">Habitaciones</button>
-      <button role="tab" aria-selected="false" id="tEvents">Eventos</button>
+<section class="hero" style="background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=2000&q=85')">
+  <div class="wrap">
+    <h1>Habitaciones y espacios seleccionados en España</h1>
+    <p>Verificados uno a uno. Te acompañamos desde la visita hasta la firma.</p>
+    <div class="btns">
+      <a class="b w" href="../habinza/index.html">Ver habitaciones</a>
+      <a class="b o" href="../venuzo/index.html">Ver espacios para eventos</a>
     </div>
-    <form class="search" id="search" role="search">
-      <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" name="ciudad" placeholder="Ciudad, barrio o zona" autocomplete="off" maxlength="60" aria-label="Ciudad, barrio o zona">
-      <button class="go" type="submit"><span>Buscar</span><svg class="i arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    </form>
-    <div class="sugg" id="sugg"></div>
   </div>
-  <div class="credit">Ático en Chamberí, Madrid</div>
 </section>
 
-<!-- ── CATEGORÍAS ── -->
-<div class="catbar">
-  <div class="wrap" id="catbar"></div>
+<div class="filter">
+  <div class="wrap">
+    <form id="filter">
+      <div><label for="fType">Busco</label>
+        <select id="fType"><option value="rooms">Habitación</option><option value="events">Espacio para evento</option></select></div>
+      <div class="f2"><label for="fCity">Ciudad</label><input id="fCity" placeholder="Madrid, Barcelona…" maxlength="60" autocomplete="off"></div>
+      <div><label for="fSub">Tipo</label><select id="fSub"></select></div>
+      <button class="b k" type="submit">Buscar</button>
+    </form>
+  </div>
 </div>
 
-<!-- ── HABITACIONES DESTACADAS ── -->
 <section class="s">
   <div class="wrap">
     <div class="sh">
-      <div><h2>Habitaciones destacadas</h2><p>Verificadas y disponibles ahora · selección ilustrativa</p></div>
-      <div class="ctl"><a class="more" href="../habinza/buscar.html">Ver todas</a><button class="arw" data-prev="rowRooms" aria-label="Anterior"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="arw" data-next="rowRooms" aria-label="Siguiente"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
-    </div>
-    <div class="row" id="rowRooms"></div>
-  </div>
-</section>
-
-<!-- ── DOS MUNDOS ── -->
-<section class="s">
-  <div class="wrap">
-    <div class="duo">
-      <a href="../habinza/index.html">
-        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1400&q=80" alt="Habitación ROOMSEDITION" loading="lazy">
-        <div class="t"><div><small>ROOMS</small><h3>Habitaciones seleccionadas</h3></div><span class="go"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-      <a href="../venuzo/index.html">
-        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1400&q=80" alt="Evento ROOMSEDITION" loading="lazy">
-        <div class="t"><div><small>EVENTS</small><h3>Espacios para eventos</h3></div><span class="go"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ── ESPACIOS PARA EVENTOS ── -->
-<section class="s">
-  <div class="wrap">
-    <div class="sh">
-      <div><h2>Espacios para eventos</h2><p>Venues que no se anuncian · selección ilustrativa</p></div>
-      <div class="ctl"><a class="more" href="../venuzo/espacios.html">Ver todos</a><button class="arw" data-prev="rowEvents" aria-label="Anterior"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="arw" data-next="rowEvents" aria-label="Siguiente"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
-    </div>
-    <div class="row" id="rowEvents"></div>
-  </div>
-</section>
-
-<!-- ── DESTINOS ── -->
-<section class="s" id="destinos">
-  <div class="wrap">
-    <div class="sh"><div><h2>Destinos en tendencia</h2><p>Donde más se busca este mes</p></div></div>
-    <div class="dest" id="dest"></div>
-  </div>
-</section>
-
-<!-- ── HISTORIAS ── -->
-<section class="s" id="historias">
-  <div class="wrap">
-    <div class="sh"><div><h2>Historias ROOMSEDITION</h2><p>Guías y criterio para elegir bien</p></div></div>
-    <div class="stories">
-      <a class="st" href="../habinza/buscar.html"><div class="ph"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&q=80" alt="" loading="lazy"></div><small>Guía</small><h3>Lo que debes preguntar antes de visitar una habitación</h3></a>
-      <a class="st" href="../venuzo/solicitar.html"><div class="ph"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80" alt="" loading="lazy"></div><small>Eventos</small><h3>Por qué los mejores venues no aparecen en Google</h3></a>
-      <a class="st" href="../habinza/propietarios.html"><div class="ph"><img src="https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?w=800&q=80" alt="" loading="lazy"></div><small>Propietarios</small><h3>Cómo preparar tu habitación para alquilarla antes</h3></a>
-    </div>
-  </div>
-</section>
-
-<!-- ── PUBLICA CON NOSOTROS ── -->
-<section class="wrap" id="publicar">
-  <div class="list">
-    <div class="tx">
-      <div class="mk" data-logo="mark"></div>
-      <h2>¿Tienes una habitación o un espacio?</h2>
-      <p>Llega a quien busca exactamente lo que ofreces. Verificamos, presentamos y acompañamos hasta la firma. Publicar no tiene coste.</p>
-      <div class="bts">
-        <a class="b dark" href="../habinza/propietarios.html">Publicar habitación</a>
-        <a class="b line" href="../venuzo/venues.html">Registrar espacio</a>
+      <h2>Disponibles ahora</h2>
+      <div class="seg" role="group" aria-label="Mostrar">
+        <button type="button" aria-pressed="true" data-seg="rooms">Habitaciones</button>
+        <button type="button" aria-pressed="false" data-seg="events">Eventos</button>
       </div>
     </div>
-    <div class="im" style="background-image:url('https://images.unsplash.com/photo-1540518614846-7eded433c457?w=1200&q=80')"></div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Fichas de ejemplo, ilustrativas. <a id="allLink" href="../habinza/buscar.html" style="text-decoration:underline">Ver todo el catálogo</a></p>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="sh"><h2>Nuestros servicios</h2></div>
+    <div class="duo">
+      <a href="../habinza/index.html">
+        <div class="ph" style="background-image:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=80')"></div>
+        <h3>Rooms</h3><p>Habitaciones verificadas para larga estancia. 0 € de comisión para quien busca.</p><span class="lk">Entrar</span>
+      </a>
+      <a href="../venuzo/index.html">
+        <div class="ph" style="background-image:url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&q=80')"></div>
+        <h3>Events</h3><p>Salas, rooftops y fincas que no se anuncian. 0 € para el organizador.</p><span class="lk">Entrar</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="sh"><h2>Por qué ROOMSEDITION</h2></div>
+    <div class="why">
+      <div><b>100%</b><span>Anuncios verificados</span></div>
+      <div><b>0 €</b><span>Para quien busca</span></div>
+      <div><b>48 h</b><span>Tiempo de respuesta</span></div>
+      <div><b>12</b><span>Ciudades en España</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="publicar">
+  <div class="wrap" id="contacto">
+    <div><h2>¿Tienes una habitación o un espacio?</h2><p>Publicar es gratis. Te llamamos y lo verificamos.</p></div>
+    <div class="btns">
+      <a class="b w" href="../habinza/propietarios.html">Publicar habitación</a>
+      <a class="b o" href="../venuzo/venues.html">Registrar espacio</a>
+    </div>
   </div>
 </section>
 </main>
 
-<!-- ── FOOTER ── -->
 <footer>
   <div class="wrap">
-    <div class="ftop">
-      <div><a href="index.html" class="flogo" data-logo="full" aria-label="ROOMSEDITION inicio"></a></div>
-      <div><h4>Habitaciones</h4><a href="../habinza/buscar.html">Buscar habitación</a><a href="../habinza/buscar.html?ciudad=Madrid">Madrid</a><a href="../habinza/buscar.html?ciudad=Barcelona">Barcelona</a><a href="../habinza/buscar.html?ciudad=Valencia">Valencia</a></div>
-      <div><h4>Eventos</h4><a href="../venuzo/espacios.html">Explorar espacios</a><a href="../venuzo/solicitar.html?tipo=boda">Bodas</a><a href="../venuzo/solicitar.html?tipo=empresa">Corporativo</a><a href="../venuzo/solicitar.html?tipo=fiesta">Fiestas privadas</a></div>
-      <div><h4>Publica</h4><a href="../habinza/propietarios.html">Propietarios</a><a href="../venuzo/venues.html">Venues</a><a href="../habinza/entrar.html">Acceder</a></div>
-      <div><h4>Legal</h4><a href="../habinza/legal/aviso-legal.html">Aviso legal</a><a href="../habinza/legal/privacidad.html">Privacidad</a><a href="../habinza/legal/cookies.html">Cookies</a><a href="../habinza/legal/terminos-intermediacion.html">Términos</a></div>
+    <div class="ft">
+      <div><a class="fl" href="index.html" data-logo="full" aria-label="ROOMSEDITION inicio"></a></div>
+      <div><h4>Habitaciones</h4><a href="../habinza/buscar.html">Buscar</a><a href="../habinza/propietarios.html">Propietarios</a><a href="../habinza/entrar.html">Acceder</a></div>
+      <div><h4>Eventos</h4><a href="../venuzo/espacios.html">Espacios</a><a href="../venuzo/solicitar.html">Solicitar</a><a href="../venuzo/venues.html">Para venues</a></div>
+      <div><h4>Legal</h4><a href="../habinza/legal/aviso-legal.html">Aviso legal</a><a href="../habinza/legal/privacidad.html">Privacidad</a><a href="../habinza/legal/cookies.html">Cookies</a></div>
     </div>
-    <div class="fbot">
-      <span>© 2026 ROOMSEDITION® · Luxury Living Spaces · España</span>
-      <span class="lang"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Español · EUR €</span>
-    </div>
+    <div class="fb"><span>© 2026 ROOMSEDITION® · Luxury Living Spaces</span><span>España</span></div>
   </div>
 </footer>
 
-<!-- ── MODAL DE ACCESO (?login o "Acceder") ── -->
-<div class="modal" id="login" role="dialog" aria-modal="true" aria-labelledby="loginH" aria-hidden="true">
-  <div class="bg" data-close></div>
+<div class="modal" id="login" role="dialog" aria-modal="true" aria-labelledby="loginH">
   <div class="mbox">
-    <button class="x" type="button" data-close aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="x" type="button" data-close aria-label="Cerrar">×</button>
     <div class="mk" data-logo="mark"></div>
     <h2 id="loginH">Accede o regístrate</h2>
     <p class="sub">Guarda favoritos y sigue tus solicitudes.</p>
@@ -400,12 +301,11 @@ footer{margin-top:96px;background:var(--cream);border-top:1px solid var(--line);
         <label><input type="radio" name="role" value="seeker" checked> Busco habitación</label>
         <label><input type="radio" name="role" value="owner"> Soy propietario</label>
       </div>
-      <label class="fld"><span>Correo electrónico</span><input id="loginEmail" name="email" type="email" autocomplete="email" placeholder="tu@correo.es" required></label>
-      <button class="b dark" type="submit">Continuar</button>
+      <label class="fld">Correo electrónico<input id="loginEmail" type="email" autocomplete="email" placeholder="tu@correo.es" required></label>
+      <button class="b k" type="submit">Continuar</button>
     </form>
-    <div class="or">o</div>
     <a class="alt" href="../venuzo/admin/index.html">Acceso para venues de eventos</a>
-    <p class="legal">Al continuar aceptas los <a href="../habinza/legal/terminos-intermediacion.html">términos</a> y la <a href="../habinza/legal/privacidad.html">política de privacidad</a>.</p>
+    <p class="legal">Al continuar aceptas los <a href="../habinza/legal/terminos-intermediacion.html">términos</a> y la <a href="../habinza/legal/privacidad.html">privacidad</a>.</p>
   </div>
 </div>
 
@@ -413,141 +313,91 @@ footer{margin-top:96px;background:var(--cream);border-top:1px solid var(--line);
 <script>
 (function () {
   'use strict';
-  const $ = (s, r = document) => r.querySelector(s);
+  const $ = s => document.querySelector(s);
   const U = 'https://images.unsplash.com/photo-';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ico = d => `<svg class="i" viewBox="0 0 24 24">${d}</svg>`;
   const params = new URLSearchParams(location.search);
 
-  /* ── Intro: una vez por sesión, ~2,4 s; un clic la salta ── */
-  const intro = $('#intro'), hero = $('#hero');
+  /* Intro: una vez por sesión, 1,8 s, sin efectos */
+  const intro = $('#intro');
   let seen = false;
   try { seen = sessionStorage.getItem('re-intro') === '1'; } catch (e) {}
-  function endIntro() {
-    if (intro.classList.contains('out')) return;
-    try { sessionStorage.setItem('re-intro', '1'); } catch (e) {}
-    intro.classList.add('out'); hero.classList.add('on');
-    setTimeout(() => { intro.classList.add('gone'); if (params.has('login')) showLogin(); }, 800);
-  }
-  if (seen) { intro.classList.add('gone'); hero.classList.add('on'); }
-  else { setTimeout(endIntro, reduced ? 500 : 2400); intro.addEventListener('click', endIntro); }
-
-  /* ── Cabecera: blanca al salir del hero ── */
-  const hdr = $('#hdr');
-  new IntersectionObserver(([e]) => hdr.classList.toggle('solid', !e.isIntersecting), { rootMargin: '-76px 0px 0px 0px' }).observe(hero);
-
-  /* ── Buscador con pestañas ── */
-  const MODES = {
-    rooms: { action: '../habinza/buscar.html', ph: 'Ciudad, barrio o zona',
-      sugg: [['Madrid', '../habinza/buscar.html?ciudad=Madrid'], ['Barcelona', '../habinza/buscar.html?ciudad=Barcelona'], ['Valencia', '../habinza/buscar.html?ciudad=Valencia'], ['Sevilla', '../habinza/buscar.html?ciudad=Sevilla']] },
-    events: { action: '../venuzo/solicitar.html', ph: '¿Dónde es tu evento?',
-      sugg: [['Bodas', '../venuzo/solicitar.html?tipo=boda'], ['Corporativo', '../venuzo/solicitar.html?tipo=empresa'], ['Fiestas privadas', '../venuzo/solicitar.html?tipo=fiesta'], ['Cenas', '../venuzo/solicitar.html?tipo=cena']] },
-  };
-  let mode = 'rooms';
-  function setMode(m) {
-    mode = m;
-    $('#tRooms').setAttribute('aria-selected', m === 'rooms');
-    $('#tEvents').setAttribute('aria-selected', m === 'events');
-    $('#q').placeholder = MODES[m].ph;
-    $('#sugg').innerHTML = MODES[m].sugg.map(([n, h]) => `<a href="${h}">${n}</a>`).join('');
-  }
-  $('#tRooms').addEventListener('click', () => setMode('rooms'));
-  $('#tEvents').addEventListener('click', () => setMode('events'));
-  setMode(location.hash === '#eventos' ? 'events' : 'rooms');
-  $('#search').addEventListener('submit', e => {
-    e.preventDefault();
-    const v = $('#q').value.trim();
-    location.href = MODES[mode].action + (v ? '?ciudad=' + encodeURIComponent(v) : '');
-  });
-
-  /* ── Franja de categorías ── */
-  const CATS = [
-    ['Habitaciones', '../habinza/buscar.html', '<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M3 18v2M21 18v2M6 10V6h12v4"/>'],
-    ['Individuales', '../habinza/buscar.html?tipo=Individual', '<path d="M4 19v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5M4 19h16M7 12V8h4v4"/>'],
-    ['Dobles', '../habinza/buscar.html?tipo=Doble', '<path d="M3 19v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5M3 19h18M6 12V8h5v4M13 12V8h5v4"/>'],
-    ['Estudios', '../habinza/buscar.html?tipo=Estudio', '<path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M4 21h16M9 21v-5h6v5M8 7h2M14 7h2M8 11h2M14 11h2"/>'],
-    ['Bodas', '../venuzo/solicitar.html?tipo=boda', '<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 4h4l-2 3z"/>'],
-    ['Corporativo', '../venuzo/solicitar.html?tipo=empresa', '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'],
-    ['Fiestas', '../venuzo/solicitar.html?tipo=fiesta', '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'],
-    ['Cenas privadas', '../venuzo/solicitar.html?tipo=cena', '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2 6 0 8v10"/>'],
-    ['Rooftops', '../venuzo/espacios.html', '<path d="M3 21h18M5 21V10h4v11M10 21V5h4v16M15 21v-8h4v8"/>'],
-    ['Fincas', '../venuzo/espacios.html', '<path d="M12 22V12M12 12c-4 0-6-3-6-6 3 0 6 2 6 6zM12 12c4 0 6-3 6-6-3 0-6 2-6 6z"/><path d="M5 22h14"/>'],
-  ];
-  $('#catbar').innerHTML = CATS.map(([n, h, d]) => `<a href="${h}">${ico(d)}${n}</a>`).join('');
-
-  /* ── Fichas (DATOS ILUSTRATIVOS: no son anuncios reales, no se guardan) ── */
-  const HEART = ico('<path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3.2 4.5 6.8 4.5c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.6 0 5.6 3.7 4 6.9C19 15.6 12 20 12 20z"/>');
-  const eur = n => n.toLocaleString('es-ES', { useGrouping: 'always' }) + ' €';
-  const ROOMS = [
-    ['1522708323590-d24dbb6b0267', 580, 'Individual · Baño privado · 14 m²', 'Habitación en Chamberí, Madrid', 'Verificada', 'Madrid'],
-    ['1540518614846-7eded433c457', 650, 'Doble · Balcón · 18 m²', 'Habitación en Eixample, Barcelona', 'Gastos incluidos', 'Barcelona'],
-    ['1555041469-a586c61ea9bc', 490, 'Estudio · Cocina propia · 24 m²', 'Estudio en Ruzafa, Valencia', 'Verificada', 'Valencia'],
-    ['1560448204-603b3fc33ddc', 420, 'Individual · Patio · 12 m²', 'Habitación en Triana, Sevilla', 'Verificada', 'Sevilla'],
-    ['1502672260266-1c1ef2d93688', 720, 'Doble · Terraza · 20 m²', 'Ático en Malasaña, Madrid', 'Nueva', 'Madrid'],
-    ['1505691938895-1758d7feb511', 510, 'Doble · Exterior · 16 m²', 'Habitación en Abando, Bilbao', 'Verificada', 'Bilbao'],
-  ];
-  const EVENTS = [
-    ['1566737236500-c8ac43014a67', 2000, 'Club · Hasta 200 pax', 'Sala Eclipse, Madrid', 'Club', 'Madrid&pax=200'],
-    ['1492684223066-81342ee5ff30', 1500, 'Rooftop · Hasta 120 pax', 'Rooftop Cima, Barcelona', 'Rooftop', 'Barcelona&pax=120'],
-    ['1519671482749-fd09be7ccebf', 3500, 'Finca · Hasta 300 pax', 'Villa Dorada, Valencia', 'Finca', 'Valencia&pax=300'],
-    ['1470337458703-46ad1756a187', 800, 'Coctelería · Hasta 60 pax', 'Bar Velvet, Madrid', 'Coctelería', 'Madrid&pax=60'],
-    ['1571896349842-33c89424de2d', 1800, 'Terraza · Hasta 150 pax', 'Terraza Sol, Sevilla', 'Rooftop', 'Sevilla&pax=150'],
-    ['1414235077428-338989a2e8c0', 1200, 'Restaurante · Hasta 40 pax', 'Comedor privado, Madrid', 'Restaurante', 'Madrid&pax=40'],
-  ];
-  const card = (img, price, unit, spec, loc, tag, href) => `
-    <a class="card" href="${href}">
-      <div class="ph"><img src="${U}${img}?w=800&q=80" alt="${esc(loc)}" loading="lazy"><span class="tag">${esc(tag)}</span>
-        <button class="fav" type="button" aria-pressed="false" aria-label="Guardar en favoritos">${HEART}</button></div>
-      <div class="price">${unit === 'desde' ? '<small>desde </small>' : ''}${eur(price)}${unit === 'mes' ? '<small> /mes</small>' : ''}</div>
-      <div class="spec">${esc(spec)}</div><div class="loc">${esc(loc)}</div>
-    </a>`;
-  $('#rowRooms').innerHTML = ROOMS.map(r => card(r[0], r[1], 'mes', r[2], r[3], r[4], '../habinza/buscar.html?ciudad=' + encodeURIComponent(r[5]))).join('');
-  $('#rowEvents').innerHTML = EVENTS.map(r => card(r[0], r[1], 'desde', r[2], r[3], r[4], '../venuzo/solicitar.html?ciudad=' + r[5])).join('');
-  document.addEventListener('click', e => {
-    const f = e.target.closest('.fav'); if (!f) return;
-    e.preventDefault(); e.stopPropagation();
-    const on = f.getAttribute('aria-pressed') !== 'true';
-    f.setAttribute('aria-pressed', on);
-    if (on) showLogin();
-  });
-
-  /* ── Flechas de las filas ── */
-  document.querySelectorAll('[data-prev],[data-next]').forEach(b => {
-    const row = document.getElementById(b.dataset.prev || b.dataset.next), dir = b.dataset.prev ? -1 : 1;
-    b.addEventListener('click', () => row.scrollBy({ left: dir * row.clientWidth * 0.9, behavior: reduced ? 'auto' : 'smooth' }));
-  });
-  ['rowRooms', 'rowEvents'].forEach(id => {
-    const r = document.getElementById(id);
-    const sync = () => {
-      document.querySelector(`[data-prev="${id}"]`).disabled = r.scrollLeft < 4;
-      document.querySelector(`[data-next="${id}"]`).disabled = r.scrollLeft + r.clientWidth >= r.scrollWidth - 4;
+  if (seen) intro.classList.add('gone');
+  else {
+    const end = () => {
+      try { sessionStorage.setItem('re-intro', '1'); } catch (e) {}
+      intro.classList.add('out'); setTimeout(() => intro.classList.add('gone'), 600);
     };
-    r.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+    setTimeout(end, 1800); intro.addEventListener('click', end);
+  }
+
+  /* Menú móvil */
+  $('#menuBtn').addEventListener('click', e => {
+    const open = $('#nav').classList.toggle('open');
+    e.currentTarget.setAttribute('aria-expanded', open);
   });
 
-  /* ── Destinos (recuentos ilustrativos) ── */
-  const DEST = [['Madrid', '1512917774080-9991f1c4c750', 42], ['Barcelona', '1540518614846-7eded433c457', 31], ['Valencia', '1555041469-a586c61ea9bc', 18], ['Sevilla', '1560448204-603b3fc33ddc', 14], ['Málaga', '1571896349842-33c89424de2d', 11], ['Bilbao', '1505691938895-1758d7feb511', 9]];
-  $('#dest').innerHTML = DEST.map(([c, i, n]) => `
-    <a class="d" href="../habinza/buscar.html?ciudad=${encodeURIComponent(c)}"><div class="ph"><img src="${U}${i}?w=500&q=75" alt="${c}" loading="lazy"></div><b>${c}</b><span>${n} espacios</span></a>`).join('');
+  /* Filtro */
+  const SUB = {
+    rooms: [['', 'Cualquiera'], ['Individual', 'Individual'], ['Doble', 'Doble'], ['Estudio', 'Estudio']],
+    events: [['', 'Cualquiera'], ['boda', 'Boda'], ['empresa', 'Corporativo'], ['fiesta', 'Fiesta privada'], ['cena', 'Cena privada']],
+  };
+  const fillSub = () => { $('#fSub').innerHTML = SUB[$('#fType').value].map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); };
+  $('#fType').addEventListener('change', fillSub); fillSub();
+  $('#filter').addEventListener('submit', e => {
+    e.preventDefault();
+    const ev = $('#fType').value === 'events', q = new URLSearchParams();
+    const c = $('#fCity').value.trim(), t = $('#fSub').value;
+    if (c) q.set('ciudad', c); if (t) q.set('tipo', t);
+    location.href = (ev ? '../venuzo/solicitar.html' : '../habinza/buscar.html') + (q.toString() ? '?' + q : '');
+  });
 
-  /* ── Modal de acceso ── */
-  const modal = $('#login'); let lastFocus = null;
-  function showLogin() {
-    if (modal.classList.contains('open')) return;
-    lastFocus = document.activeElement;
-    modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock');
-    setTimeout(() => $('#loginEmail').focus(), 250);
+  /* Fichas de ejemplo (ilustrativas, no se guardan) */
+  const DATA = {
+    rooms: [
+      ['1522708323590-d24dbb6b0267', 'Individual', 'Habitación exterior', 'Chamberí, Madrid', ['14 m²', 'Baño privado', 'Gastos incl.'], '580 € /mes', '../habinza/buscar.html?ciudad=Madrid'],
+      ['1540518614846-7eded433c457', 'Doble', 'Suite con balcón', 'Eixample, Barcelona', ['18 m²', 'Balcón', 'Amueblada'], '650 € /mes', '../habinza/buscar.html?ciudad=Barcelona'],
+      ['1555041469-a586c61ea9bc', 'Estudio', 'Estudio luminoso', 'Ruzafa, Valencia', ['24 m²', 'Cocina propia', 'Wifi'], '490 € /mes', '../habinza/buscar.html?ciudad=Valencia'],
+      ['1560448204-603b3fc33ddc', 'Individual', 'Habitación con patio', 'Triana, Sevilla', ['12 m²', 'Patio', 'Gastos incl.'], '420 € /mes', '../habinza/buscar.html?ciudad=Sevilla'],
+      ['1502672260266-1c1ef2d93688', 'Doble', 'Ático con terraza', 'Malasaña, Madrid', ['20 m²', 'Terraza', 'Amueblada'], '720 € /mes', '../habinza/buscar.html?ciudad=Madrid'],
+      ['1505691938895-1758d7feb511', 'Doble', 'Habitación clásica', 'Abando, Bilbao', ['16 m²', 'Exterior', 'Wifi'], '510 € /mes', '../habinza/buscar.html?ciudad=Bilbao'],
+    ],
+    events: [
+      ['1566737236500-c8ac43014a67', 'Club', 'Sala Eclipse', 'Madrid', ['200 pax', 'Sonido propio', 'Noche'], 'desde 2.000 €', '../venuzo/solicitar.html?ciudad=Madrid&pax=200'],
+      ['1492684223066-81342ee5ff30', 'Rooftop', 'Rooftop Cima', 'Barcelona', ['120 pax', 'Vistas', 'Cóctel'], 'desde 1.500 €', '../venuzo/solicitar.html?ciudad=Barcelona&pax=120'],
+      ['1519671482749-fd09be7ccebf', 'Finca', 'Villa Dorada', 'Valencia', ['300 pax', 'Jardín', 'Bodas'], 'desde 3.500 €', '../venuzo/solicitar.html?ciudad=Valencia&pax=300'],
+      ['1470337458703-46ad1756a187', 'Coctelería', 'Bar Velvet', 'Madrid', ['60 pax', 'Privatización', 'Barra'], 'desde 800 €', '../venuzo/solicitar.html?ciudad=Madrid&pax=60'],
+      ['1571896349842-33c89424de2d', 'Terraza', 'Terraza Sol', 'Sevilla', ['150 pax', 'Exterior', 'Catering'], 'desde 1.800 €', '../venuzo/solicitar.html?ciudad=Sevilla&pax=150'],
+      ['1414235077428-338989a2e8c0', 'Restaurante', 'Comedor privado', 'Madrid', ['40 pax', 'Menú a medida', 'Cena'], 'desde 1.200 €', '../venuzo/solicitar.html?ciudad=Madrid&pax=40'],
+    ],
+  };
+  function render(k) {
+    $('#grid').innerHTML = DATA[k].map(([img, kind, name, loc, sp, price, href]) => `
+      <a class="card" href="${href}">
+        <div class="ph"><img src="${U}${img}?w=800&q=80" alt="${esc(name)}" loading="lazy"></div>
+        <div class="bd">
+          <div class="kd">${esc(kind)}</div><h3>${esc(name)}</h3><div class="loc">${esc(loc)}</div>
+          <div class="sp">${sp.map(x => `<span>${esc(x)}</span>`).join('')}</div>
+          <div class="pr"><b>${esc(price)}</b><span>Ver ficha</span></div>
+        </div>
+      </a>`).join('');
+    $('#allLink').href = k === 'events' ? '../venuzo/espacios.html' : '../habinza/buscar.html';
+    document.querySelectorAll('[data-seg]').forEach(b => b.setAttribute('aria-pressed', b.dataset.seg === k));
   }
-  function hideLogin() {
-    modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock');
-    if (params.has('login')) history.replaceState(null, '', location.pathname + location.hash);
-    if (lastFocus) lastFocus.focus();
-  }
-  document.querySelectorAll('[data-login]').forEach(b => b.addEventListener('click', showLogin));
-  modal.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', hideLogin));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) hideLogin(); });
-  if (params.has('login') && seen) showLogin();
+  document.querySelectorAll('[data-seg]').forEach(b => b.addEventListener('click', () => render(b.dataset.seg)));
+  render('rooms');
+
+  /* Acceso */
+  const modal = $('#login');
+  const show = () => { modal.classList.add('open'); document.body.classList.add('lock'); $('#loginEmail').focus(); };
+  const hide = () => {
+    modal.classList.remove('open'); document.body.classList.remove('lock');
+    if (params.has('login')) history.replaceState(null, '', location.pathname);
+  };
+  document.querySelectorAll('[data-login]').forEach(b => b.addEventListener('click', show));
+  modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-close]')) hide(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  if (params.has('login')) seen ? show() : setTimeout(show, 2400);
   $('#loginForm').addEventListener('submit', e => {
     e.preventDefault();
     const em = $('#loginEmail');
