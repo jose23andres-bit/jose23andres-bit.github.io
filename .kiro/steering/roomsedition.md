@@ -12,6 +12,8 @@
   (los colores se leen de las variables CSS `--gold`, `--gold-l`, `--cream` de cada página).
 
 ## Logo — NO CAMBIAR
+- Fuente única: `nexo/re-logo.js` (SVG). Usar `<span data-logo="full|horizontal|mark" data-tone="dark|light">`.
+  Tipografía Cinzel (nombre y tagline), Cormorant Garamond (monograma), oro metálico en degradado.
 - Monograma "RE" dentro de doble recuadro dorado, "ROOMS" negro + "EDITION" dorado con ®,
   "LUXURY LIVING SPACES" entre líneas doradas y "EST. 2026".
 - No modificar su diseño, colores, tipografía (Cormorant Garamond) ni proporciones. Solo se puede animar su aparición.
