@@ -1,9 +1,13 @@
 # ROOMSEDITION® — reglas del proyecto
 
 ## Estructura
-- Entrada: `nexo/index.html` (la raíz redirige a `/nexo/`). Estilo sencillo de concesionario premium
-  (referencia: drivercars.es): cabecera blanca fija, foto quieta, filtro, rejilla de fichas, servicios,
-  ventajas, franja de contacto y footer. SIN animaciones de movimiento (ni zoom, ni carruseles, ni deslizados).
+- Entrada: `nexo/index.html` (la raíz redirige a `/nexo/`). Réplica de la MAQUETA del cliente: cabecera blanca con
+  el logo completo en una pestaña curva, hero con foto y texto a la izquierda ("Encuentra tu espacio perfecto"),
+  buscador de 4 campos con botón dorado, 4 ventajas con iconos dorados, 2 tarjetas oscuras (Habitaciones /
+  Espacios para Eventos), "Destinos Destacados en España" y footer negro. Sin animaciones.
+- Habitaciones: `nexo/habitaciones.html`, formato de plantilla de hotel (Almaris): hero crema con cifras e imagen,
+  barra negra de reserva con contadores, bienvenida con fotos superpuestas, rejilla 3x2 con botón RESERVAR marrón
+  (#A9845A), bloques Vivir/Celebrar y footer negro.
 - Ficha: `nexo/ficha.html?id=…` con estilo de página de proyecto de ARK Architects (ark-architects.com):
   foto a pantalla completa con nombre en mayúsculas Cinzel, texto en dos columnas, fotos grandes,
   características y "Solicitar información". Datos de ejemplo en `nexo/fichas.js`.
