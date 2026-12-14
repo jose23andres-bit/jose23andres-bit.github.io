@@ -4,6 +4,9 @@
 - Entrada: `nexo/index.html` (la raíz redirige a `/nexo/`). Estilo sencillo de concesionario premium
   (referencia: drivercars.es): cabecera blanca fija, foto quieta, filtro, rejilla de fichas, servicios,
   ventajas, franja de contacto y footer. SIN animaciones de movimiento (ni zoom, ni carruseles, ni deslizados).
+- Ficha: `nexo/ficha.html?id=…` con estilo de página de proyecto de ARK Architects (ark-architects.com):
+  foto a pantalla completa con nombre en mayúsculas Cinzel, texto en dos columnas, fotos grandes,
+  características y "Solicitar información". Datos de ejemplo en `nexo/fichas.js`.
 - Intro: solo el logo, 1,8 s, una vez por sesión, solo fundido.
 - Rooms (habitaciones): `habinza/`. Paleta crema `#FAF8F3`, negro `#0C0F0A`, oro `#C9A84C`.
 - Events (eventos): `venuzo/`. Paleta obsidiana `#0A0B0D`, ámbar `#D4933A`.

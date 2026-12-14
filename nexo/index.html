@@ -46,7 +46,7 @@ body.lock{overflow:hidden}
 .hero{position:relative;height:620px;background:#222 center/cover no-repeat;display:flex;align-items:flex-end}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,.05) 60%)}
 .hero .wrap{position:relative;width:100%;padding-bottom:64px;color:var(--white)}
-.hero h1{font-family:var(--display);font-weight:500;font-size:clamp(38px,5vw,64px);line-height:1.05;max-width:720px}
+.hero h1{font-family:"Cinzel",Georgia,serif;font-weight:500;font-size:clamp(30px,4.4vw,58px);line-height:1.1;letter-spacing:.05em;text-transform:uppercase;max-width:820px}
 .hero p{font-size:16px;opacity:.9;margin:12px 0 28px;max-width:520px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .b{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 26px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid transparent}
@@ -70,7 +70,7 @@ body.lock{overflow:hidden}
 /* Secciones */
 .s{padding:72px 0 0}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px;border-bottom:1px solid var(--line);padding-bottom:16px}
-.sh h2{font-family:var(--display);font-weight:500;font-size:34px;line-height:1.1}
+.sh h2{font-family:"Cinzel",Georgia,serif;font-weight:500;font-size:22px;letter-spacing:.12em;text-transform:uppercase;line-height:1.3}
 .sh a{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .sh a:hover{color:var(--gold)}
 .seg{display:flex;gap:24px}
@@ -85,7 +85,7 @@ body.lock{overflow:hidden}
 .card .ph img{width:100%;height:100%;object-fit:cover}
 .card .bd{padding:18px 18px 20px}
 .card .kd{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
-.card h3{font-size:17px;font-weight:600;margin-top:4px}
+.card h3{font-family:"Cinzel",Georgia,serif;font-size:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
 .card .loc{font-size:13.5px;color:var(--muted)}
 .card .sp{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
 .card .pr{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
@@ -97,7 +97,7 @@ body.lock{overflow:hidden}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .duo a{display:block}
 .duo .ph{aspect-ratio:16/10;background:var(--soft) center/cover no-repeat}
-.duo h3{font-family:var(--display);font-weight:500;font-size:28px;margin-top:16px}
+.duo h3{font-family:"Cinzel",Georgia,serif;font-weight:500;font-size:22px;letter-spacing:.12em;text-transform:uppercase;margin-top:16px}
 .duo p{color:var(--muted);font-size:14.5px;margin-top:4px}
 .duo .lk{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--ink)}
 .duo a:hover .lk{color:var(--gold);border-color:var(--gold)}
@@ -112,7 +112,7 @@ body.lock{overflow:hidden}
 /* Contacto */
 .contact{margin-top:72px;background:var(--ink);color:var(--white)}
 .contact .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-top:48px;padding-bottom:48px}
-.contact h2{font-family:var(--display);font-weight:500;font-size:32px}
+.contact h2{font-family:"Cinzel",Georgia,serif;font-weight:500;font-size:24px;letter-spacing:.08em;text-transform:uppercase}
 .contact p{color:rgba(255,255,255,.65);font-size:14.5px;margin-top:4px}
 
 /* Footer */
@@ -310,6 +310,7 @@ footer{background:var(--white);padding:56px 0 28px}
 </div>
 
 <script src="re-logo.js"></script>
+<script src="fichas.js"></script>
 <script>
 (function () {
   'use strict';
@@ -352,33 +353,16 @@ footer{background:var(--white);padding:56px 0 28px}
     location.href = (ev ? '../venuzo/solicitar.html' : '../habinza/buscar.html') + (q.toString() ? '?' + q : '');
   });
 
-  /* Fichas de ejemplo (ilustrativas, no se guardan) */
-  const DATA = {
-    rooms: [
-      ['1522708323590-d24dbb6b0267', 'Individual', 'Habitación exterior', 'Chamberí, Madrid', ['14 m²', 'Baño privado', 'Gastos incl.'], '580 € /mes', '../habinza/buscar.html?ciudad=Madrid'],
-      ['1540518614846-7eded433c457', 'Doble', 'Suite con balcón', 'Eixample, Barcelona', ['18 m²', 'Balcón', 'Amueblada'], '650 € /mes', '../habinza/buscar.html?ciudad=Barcelona'],
-      ['1555041469-a586c61ea9bc', 'Estudio', 'Estudio luminoso', 'Ruzafa, Valencia', ['24 m²', 'Cocina propia', 'Wifi'], '490 € /mes', '../habinza/buscar.html?ciudad=Valencia'],
-      ['1560448204-603b3fc33ddc', 'Individual', 'Habitación con patio', 'Triana, Sevilla', ['12 m²', 'Patio', 'Gastos incl.'], '420 € /mes', '../habinza/buscar.html?ciudad=Sevilla'],
-      ['1502672260266-1c1ef2d93688', 'Doble', 'Ático con terraza', 'Malasaña, Madrid', ['20 m²', 'Terraza', 'Amueblada'], '720 € /mes', '../habinza/buscar.html?ciudad=Madrid'],
-      ['1505691938895-1758d7feb511', 'Doble', 'Habitación clásica', 'Abando, Bilbao', ['16 m²', 'Exterior', 'Wifi'], '510 € /mes', '../habinza/buscar.html?ciudad=Bilbao'],
-    ],
-    events: [
-      ['1566737236500-c8ac43014a67', 'Club', 'Sala Eclipse', 'Madrid', ['200 pax', 'Sonido propio', 'Noche'], 'desde 2.000 €', '../venuzo/solicitar.html?ciudad=Madrid&pax=200'],
-      ['1492684223066-81342ee5ff30', 'Rooftop', 'Rooftop Cima', 'Barcelona', ['120 pax', 'Vistas', 'Cóctel'], 'desde 1.500 €', '../venuzo/solicitar.html?ciudad=Barcelona&pax=120'],
-      ['1519671482749-fd09be7ccebf', 'Finca', 'Villa Dorada', 'Valencia', ['300 pax', 'Jardín', 'Bodas'], 'desde 3.500 €', '../venuzo/solicitar.html?ciudad=Valencia&pax=300'],
-      ['1470337458703-46ad1756a187', 'Coctelería', 'Bar Velvet', 'Madrid', ['60 pax', 'Privatización', 'Barra'], 'desde 800 €', '../venuzo/solicitar.html?ciudad=Madrid&pax=60'],
-      ['1571896349842-33c89424de2d', 'Terraza', 'Terraza Sol', 'Sevilla', ['150 pax', 'Exterior', 'Catering'], 'desde 1.800 €', '../venuzo/solicitar.html?ciudad=Sevilla&pax=150'],
-      ['1414235077428-338989a2e8c0', 'Restaurante', 'Comedor privado', 'Madrid', ['40 pax', 'Menú a medida', 'Cena'], 'desde 1.200 €', '../venuzo/solicitar.html?ciudad=Madrid&pax=40'],
-    ],
-  };
+  /* Fichas de ejemplo (ilustrativas, no se guardan): nexo/fichas.js */
+  const FICHAS = window.RE_FICHAS || [];
   function render(k) {
-    $('#grid').innerHTML = DATA[k].map(([img, kind, name, loc, sp, price, href]) => `
-      <a class="card" href="${href}">
-        <div class="ph"><img src="${U}${img}?w=800&q=80" alt="${esc(name)}" loading="lazy"></div>
+    $('#grid').innerHTML = FICHAS.filter(f => f.kind === k).slice(0, 6).map(f => `
+      <a class="card" href="ficha.html?id=${encodeURIComponent(f.id)}">
+        <div class="ph"><img src="${U}${f.imgs[0]}?w=800&q=80" alt="${esc(f.name)}" loading="lazy"></div>
         <div class="bd">
-          <div class="kd">${esc(kind)}</div><h3>${esc(name)}</h3><div class="loc">${esc(loc)}</div>
-          <div class="sp">${sp.map(x => `<span>${esc(x)}</span>`).join('')}</div>
-          <div class="pr"><b>${esc(price)}</b><span>Ver ficha</span></div>
+          <div class="kd">${esc(f.type)}</div><h3>${esc(f.name)}</h3><div class="loc">${esc(f.zone)}, ${esc(f.city)}</div>
+          <div class="sp">${f.specs.map(x => `<span>${esc(x)}</span>`).join('')}</div>
+          <div class="pr"><b>${esc(f.price)}</b><span>Ver ficha</span></div>
         </div>
       </a>`).join('');
     $('#allLink').href = k === 'events' ? '../venuzo/espacios.html' : '../habinza/buscar.html';
