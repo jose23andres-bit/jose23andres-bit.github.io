@@ -56,5 +56,15 @@ window.RE_FICHAS = (function () {
       imgs: ['1470337458703-46ad1756a187', '1414235077428-338989a2e8c0', '1566737236500-c8ac43014a67'],
       text: 'Coctelería de terciopelo y madera, privatizable para grupos pequeños. Carta de cócteles a medida para tu evento.',
       features: ['Capacidad: 60 personas', 'Privatización total', 'Cócteles a medida', 'Música ambiente', 'Barrio de Salamanca', 'Ideal para cumpleaños'] },
+    { id: 'terraza-sol', kind: E, type: 'Terraza', name: 'Terraza Sol', city: 'Sevilla', zone: 'Centro',
+      price: 'desde 1.800 €', specs: ['Hasta 150 pax', 'Exterior', 'Catering'], pax: 150,
+      imgs: ['1571896349842-33c89424de2d', '1492684223066-81342ee5ff30', '1519225421980-715cb0215aed'],
+      text: 'Terraza con vistas a la Giralda para cócteles, presentaciones y celebraciones al aire libre. Catering y barra de la casa.',
+      features: ['Capacidad: 150 personas', 'Vistas a la Giralda', 'Toldo retráctil', 'Catering propio', 'Barra completa', 'Accesible'] },
+    { id: 'comedor', kind: E, type: 'Restaurante', name: 'Comedor Privado', city: 'Madrid', zone: 'Chamberí',
+      price: 'desde 1.200 €', specs: ['Hasta 40 pax', 'Menú a medida', 'Cena'], pax: 40,
+      imgs: ['1414235077428-338989a2e8c0', '1470337458703-46ad1756a187', '1519671482749-fd09be7ccebf'],
+      text: 'Comedor reservado para cenas privadas y comidas de empresa, con menú diseñado por el chef para tu grupo.',
+      features: ['Capacidad: 40 personas', 'Menú a medida', 'Maridaje de vinos', 'Proyector y pantalla', 'Entrada independiente', 'Ideal para empresa'] },
   ];
 })();

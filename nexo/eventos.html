@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ROOMSEDITION® — Espacios exclusivos para eventos en España: salas, terrazas, fincas y restaurantes privados.">
+<title>Eventos — ROOMSEDITION®</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:wght@500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   ROOMSEDITION® — Eventos (mismo formato que Habitaciones; de la plantilla de hotel de referencia)
+   Hero crema con cifras e imagen · barra negra de reserva · bienvenida con
+   fotos superpuestas · rejilla de habitaciones con botón RESERVAR ·
+   Vivir / Celebrar · footer negro. Sin animaciones.
+   ═══════════════════════════════════════════════════════════ */
+:root{--ink:#141210;--muted:#7B746B;--cream:#FCF4EC;--card:#FBEFE3;--white:#fff;--brown:#A9845A;--brown-d:#8E6C45;--line:#EADFD2;
+  --sans:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--white);color:var(--ink);font:14px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+[data-logo] svg{display:block;width:100%;height:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 22px;background:var(--brown);color:var(--white);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.btn:hover{background:var(--brown-d)}
+.over{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--brown)}
+
+/* Cabecera */
+.hdr{background:var(--cream)}
+.hdr .wrap{height:76px;display:flex;align-items:center;gap:32px}
+.hdr .brand{width:190px;flex-shrink:0}
+.hdr nav{display:flex;gap:30px;margin:0 auto}
+.hdr nav a{font-size:13px;font-weight:500}
+.hdr nav a:hover,.hdr nav a[aria-current]{color:var(--brown)}
+.burger{display:none;width:40px;height:40px;align-items:center;justify-content:center}
+
+/* Hero */
+.hero{background:var(--cream)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;padding-top:40px}
+.hero .tx{padding-bottom:120px}
+.hero h1{font-size:clamp(36px,4.4vw,54px);font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.hero p{color:var(--muted);margin:18px 0 26px;max-width:440px}
+.stats{display:flex;gap:44px;margin-top:40px}
+.stats b{display:block;font-size:26px;font-weight:600;line-height:1.1}
+.stats span{font-size:12px;color:var(--muted)}
+.hero .ph{height:520px;background:#d9cbbb}
+.hero .ph img{width:100%;height:100%;object-fit:cover}
+
+/* Barra de reserva */
+.res{position:relative;z-index:2;margin-top:-62px}
+.res form{background:var(--ink);color:var(--white);display:grid;grid-template-columns:1.1fr 1.4fr 1fr 1fr auto;align-items:center;gap:20px;padding:26px 34px}
+.res h2{font-size:18px;font-weight:600}
+.res .f{text-align:center}
+.res label,.res .lb{display:block;font-size:12px;color:rgba(255,255,255,.65);margin-bottom:6px}
+.res input[type=date]{background:transparent;border:0;color:var(--white);font-size:13.5px;font-weight:500;color-scheme:dark;width:118px}
+.res .dates{display:flex;justify-content:center;align-items:center;gap:6px}
+.step{display:flex;justify-content:center;align-items:center;gap:12px}
+.step button{width:26px;height:26px;border-radius:50%;background:var(--brown);color:var(--white);font-size:16px;line-height:1}
+.step button:hover{background:var(--brown-d)}
+.step output{min-width:28px;font-weight:600}
+.res .sel{background:transparent;border:0;color:var(--white);font-size:13.5px;font-weight:500;color-scheme:dark;text-align:center}
+.res .sel option{color:var(--ink)}
+.res .check{height:40px;padding:0 20px;border:1px solid rgba(255,255,255,.6);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.res .check:hover{background:var(--white);color:var(--ink)}
+
+/* Bienvenida */
+.welcome{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;padding:100px 0}
+.collage{position:relative;height:380px}
+.collage img{position:absolute;object-fit:cover;background:#ddd}
+.collage .a{left:0;top:0;width:62%;height:78%}
+.collage .b{right:0;bottom:0;width:52%;height:66%;border:10px solid var(--white)}
+.welcome h2{font-size:clamp(28px,3.2vw,40px);font-weight:600;line-height:1.15;margin-top:10px}
+.welcome p{color:var(--muted);margin-top:18px}
+
+/* Habitaciones */
+.rooms{background:var(--white);padding:90px 0}
+.rooms .head{text-align:center;margin-bottom:40px}
+.rooms .head h2{font-size:clamp(28px,3vw,38px);font-weight:600;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.room{background:var(--card);display:flex;flex-direction:column}
+.room .ph{position:relative;aspect-ratio:4/3;background:#e8dccd}
+.room .ph img{width:100%;height:100%;object-fit:cover}
+.room .badge{position:absolute;left:12px;top:12px;background:var(--white);font-size:10.5px;font-weight:600;padding:4px 9px}
+.room h3{font-size:17px;font-weight:600;text-align:center;margin-top:18px}
+.room .meta{text-align:center;font-size:12px;color:var(--muted);margin:4px 0 18px}
+.room .meta i{font-style:normal;margin:0 6px;color:var(--line)}
+.room .btn{margin-top:auto;height:38px}
+.note{text-align:center;font-size:12px;color:var(--muted);margin-top:22px}
+.note a{text-decoration:underline}
+
+/* Vivir / Celebrar */
+.split{display:grid;grid-template-columns:1fr 1fr}
+.split a{position:relative;height:380px;overflow:hidden;background:#3a2e22;display:flex;align-items:flex-end;justify-content:center;padding-bottom:34px}
+.split img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split a::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0) 50%)}
+.split span{position:relative;z-index:1;color:var(--white);font-size:20px;font-weight:600}
+.split a:hover span{text-decoration:underline;text-underline-offset:6px}
+
+/* Footer */
+footer{background:var(--ink);color:rgba(255,255,255,.7)}
+.ft{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:40px;align-items:center;padding:60px 0}
+.ft h4{color:var(--white);font-size:14px;font-weight:600;margin-bottom:8px}
+.ft a{display:block;font-size:13px}
+.ft a:hover{color:var(--white)}
+.ft1{padding:48px 0 32px}.ft1 .flogo{display:block;width:230px;margin:0 auto}
+.ft .r{text-align:right}
+.fb{border-top:1px solid rgba(255,255,255,.1);padding:18px 0;font-size:12px;text-align:center}
+
+@media(max-width:980px){
+  .hdr nav{gap:18px}
+  .res form{grid-template-columns:1fr 1fr;padding:22px}
+  .res h2{grid-column:1/-1;text-align:center}
+  .res .f:nth-child(2){grid-column:1/-1}
+  .res .check{grid-column:1/-1}
+  .grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .wrap{padding:0 18px}
+  .hdr .wrap{height:64px}
+  .hdr .brand{width:150px}
+  .hdr nav{display:none;position:absolute;top:64px;left:0;right:0;z-index:10;background:var(--cream);flex-direction:column;gap:0;padding:4px 18px 10px;border-bottom:1px solid var(--line)}
+  .hdr nav.open{display:flex}
+  .hdr nav a{padding:12px 0;border-bottom:1px solid var(--line)}
+  .hdr .wrap > .btn{display:none}
+  .burger{display:flex;margin-left:auto}
+  .hdr{position:relative}
+  .hero .wrap{grid-template-columns:1fr;padding-top:28px}
+  .hero .tx{padding-bottom:0}
+  .stats{gap:26px;margin-top:28px}
+  .hero .ph{height:300px;margin:0 -18px}
+  .res{margin-top:0}
+  .res .wrap{padding:0}
+  .welcome{grid-template-columns:1fr;gap:40px;padding:64px 0}
+  .collage{height:280px}
+  .grid{grid-template-columns:1fr}
+  .rooms{padding-bottom:64px}
+  .split{grid-template-columns:1fr}
+  .split a{height:260px}
+  .ft{grid-template-columns:1fr;text-align:center}
+  .ft .r{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="ROOMSEDITION inicio"><span data-logo="horizontal"></span></a>
+    <nav id="nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="habitaciones.html">Habitaciones</a>
+      <a href="eventos.html" aria-current="page">Eventos</a>
+    </nav>
+    <a class="btn" href="#reserva">Solicitar</a>
+    <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="tx">
+      <h1>Espacios para eventos</h1>
+      <p>Salas, terrazas y fincas que no se anuncian.</p>
+      <a class="btn" href="#reserva">Solicitar espacio</a>
+    </div>
+    <div class="ph"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1200&q=85" alt="Espacio para eventos ROOMSEDITION" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=1200&q=85'"></div>
+  </div>
+</section>
+
+<div class="res" id="reserva">
+  <div class="wrap">
+    <form id="resForm">
+      <h2>Solicitud</h2>
+      <div class="f"><span class="lb">Fecha del evento</span>
+        <div class="dates"><input id="dIn" type="date" aria-label="Fecha del evento"></div></div>
+      <div class="f"><span class="lb" id="lP">Personas</span>
+        <div class="step" role="group" aria-labelledby="lP"><button type="button" data-step="p" data-d="-10" aria-label="Menos personas">−</button><output id="p">50</output><button type="button" data-step="p" data-d="10" aria-label="Más personas">+</button></div></div>
+      <div class="f"><label class="lb" for="tipo">Tipo de evento</label>
+        <select id="tipo" class="sel"><option value="">Cualquiera</option><option value="boda">Boda</option><option value="empresa">Corporativo</option><option value="fiesta">Fiesta privada</option><option value="cena">Cena privada</option><option value="cumple">Cumpleaños</option></select></div>
+      <button class="check" type="submit">Solicitar disponibilidad</button>
+    </form>
+  </div>
+</div>
+
+
+<section class="rooms">
+  <div class="wrap">
+    <div class="head"><h2>Elige tu espacio</h2></div>
+    <div class="grid" id="grid"></div>
+    <p class="note"><a href="../venuzo/espacios.html">Ver todos</a> · Fichas de ejemplo</p>
+  </div>
+</section>
+
+</main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div class="ft1"><a class="flogo" href="index.html" data-logo="full" data-tone="light" aria-label="ROOMSEDITION inicio"></a></div>
+    <div class="fb">© 2026 ROOMSEDITION® · <a href="../venuzo/legal/aviso.html">Aviso legal</a> · <a href="../venuzo/legal/privacidad.html">Privacidad</a></div>
+  </div>
+</footer>
+
+<script src="re-logo.js"></script>
+<script src="fichas.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  $('#burger').addEventListener('click', e => {
+    const o = $('#nav').classList.toggle('open');
+    e.currentTarget.setAttribute('aria-expanded', o);
+  });
+
+  /* Personas (de 10 en 10) y envío a la solicitud de eventos */
+  document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
+    const o = $('#p');
+    o.value = o.textContent = Math.max(10, Math.min(500, +o.textContent + +b.dataset.d));
+  }));
+  $('#resForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const q = new URLSearchParams({ pax: $('#p').textContent });
+    if ($('#dIn').value) q.set('fecha', $('#dIn').value);
+    if ($('#tipo').value) q.set('tipo', $('#tipo').value);
+    location.href = '../venuzo/solicitar.html?' + q;
+  });
+
+  /* Rejilla de espacios (fichas de ejemplo) */
+  const rooms = (window.RE_FICHAS || []).filter(f => f.kind === 'events');
+  $('#grid').innerHTML = rooms.map(f => `
+    <article class="room">
+      <a class="ph" href="ficha.html?id=${encodeURIComponent(f.id)}"><img src="https://images.unsplash.com/photo-${f.imgs[0]}?w=800&q=80" alt="${esc(f.name)}" loading="lazy"></a>
+      <h3>${esc(f.name)}</h3>
+      <div class="meta">${esc(f.zone)}, ${esc(f.city)}<i>|</i>${esc(f.price)}</div>
+      <a class="btn" href="ficha.html?id=${encodeURIComponent(f.id)}">Solicitar</a>
+    </article>`).join('');
+})();
+</script>
+</body>
+</html>
