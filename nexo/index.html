@@ -3,348 +3,394 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ROOMSEDITION® — Luxury Living Spaces. Habitaciones seleccionadas y espacios exclusivos para eventos en España. Est. 2026.">
-<title>ROOMSEDITION® — Luxury Living Spaces</title>
+<meta name="description" content="ROOMSEDITION® — Luxury Living Spaces. Habitaciones verificadas y espacios exclusivos para eventos en España. Est. 2026.">
+<title>ROOMSEDITION® — Habitaciones y espacios para eventos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* ═══════════════════════════════════════════
-   ROOMSEDITION® — Luxury Living Spaces
-   Entrada · Pantalla completa
-   ═══════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════
+   ROOMSEDITION® — Portada sencilla (estilo concesionario premium)
+   Sin animaciones: cabecera fija, foto quieta, filtro, rejilla de fichas,
+   ventajas, contacto y footer. Solo cambios de color al pasar el ratón.
+   ═══════════════════════════════════════════════════════════ */
+:root{
+  --ink:#111111; --ink-2:#333; --muted:#6E6E6E; --line:#E5E5E5; --soft:#F6F5F2;
+  --white:#fff; --gold:#A8823A;
+  --display:"Cormorant Garamond",Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden}
-body{
-  background:#FAF8F3;
-  font-family:"Inter",system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased;
-}
+body{background:var(--white);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+[data-logo] svg{display:block;width:100%;height:auto}
+body.lock{overflow:hidden}
 
-/* ── Dos mitades ── */
-.split{
-  display:flex;
-  height:100vh;
-  position:relative;
-}
-.half{
-  flex:1;
-  position:relative;
-  overflow:hidden;
-  cursor:pointer;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
-  padding:52px 56px;
-  text-decoration:none;
-  transition:flex .65s cubic-bezier(.22,.9,.32,1),
-             opacity .4s ease;
-}
-.split:has(.half-rooms:hover) .half-rooms{flex:1.42}
-.split:has(.half-rooms:hover) .half-events{flex:.58;opacity:.62}
-.split:has(.half-events:hover) .half-events{flex:1.42}
-.split:has(.half-events:hover) .half-rooms{flex:.58;opacity:.62}
+/* Cabecera fija y blanca */
+.hdr{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--line)}
+.hdr .wrap{height:76px;display:flex;align-items:center;gap:40px}
+.hdr .brand{width:200px;flex-shrink:0}
+.hdr nav{display:flex;gap:32px;margin-left:auto}
+.hdr nav a{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.hdr nav a:hover{color:var(--gold)}
+.hdr .acc{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);padding:10px 18px}
+.hdr .acc:hover{background:var(--ink);color:var(--white)}
+.menu{display:none;width:40px;height:40px;align-items:center;justify-content:center}
 
-/* Fotos de fondo */
-.half-rooms .bg{
-  position:absolute;inset:0;
-  background:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1400&q=85')
-    center/cover no-repeat;
-  transition:transform 8s ease-out;
-  transform:scale(1.04);
-}
-.half-events .bg{
-  position:absolute;inset:0;
-  background:url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1400&q=85')
-    center/cover no-repeat;
-  transition:transform 8s ease-out;
-  transform:scale(1.04);
-}
-.loaded .bg{transform:scale(1)!important}
-.half:hover .bg{transform:scale(1.02)!important}
+/* Hero quieto */
+.hero{position:relative;height:620px;background:#222 center/cover no-repeat;display:flex;align-items:flex-end}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,.05) 60%)}
+.hero .wrap{position:relative;width:100%;padding-bottom:64px;color:var(--white)}
+.hero h1{font-family:"Cinzel",Georgia,serif;font-weight:500;font-size:clamp(30px,4.4vw,58px);line-height:1.1;letter-spacing:.05em;text-transform:uppercase;max-width:820px}
+.hero p{font-size:16px;opacity:.9;margin:12px 0 28px;max-width:520px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 26px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid transparent}
+.b.w{background:var(--white);color:var(--ink)}
+.b.w:hover{background:var(--soft)}
+.b.o{border-color:var(--white);color:var(--white)}
+.b.o:hover{background:rgba(255,255,255,.12)}
+.b.k{background:var(--ink);color:var(--white)}
+.b.k:hover{background:#333}
+.b.l{border-color:var(--ink)}
+.b.l:hover{background:var(--soft)}
 
-/* Overlays */
-.half-rooms .ov{
-  position:absolute;inset:0;
-  background:linear-gradient(to top,rgba(12,15,10,.88) 0%,rgba(12,15,10,.35) 55%,rgba(12,15,10,.2) 100%);
-}
-.half-events .ov{
-  position:absolute;inset:0;
-  background:linear-gradient(to top,rgba(10,11,13,.90) 0%,rgba(10,11,13,.4) 55%,rgba(10,11,13,.22) 100%);
-}
+/* Filtro */
+.filter{background:var(--soft);border-bottom:1px solid var(--line)}
+.filter form{display:grid;grid-template-columns:1fr 1.3fr 1fr auto;gap:12px;padding:24px 0}
+.filter label{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.filter select,.filter input{width:100%;height:46px;border:1px solid var(--line);background:var(--white);padding:0 14px;font-size:14px;outline:0;border-radius:0}
+.filter select:focus,.filter input:focus{border-color:var(--ink)}
+.filter .b{align-self:end;height:46px}
 
-/* Contenido inferior */
-.half .content{
-  position:relative;z-index:2;
-  display:flex;flex-direction:column;gap:14px;
-}
-.half .label{
-  font:700 10px/1 "Inter",sans-serif;letter-spacing:.24em;
-  text-transform:uppercase;display:block;margin-bottom:6px;
-}
-.half-rooms .label{color:rgba(201,168,76,.8)}
-.half-events .label{color:rgba(212,147,58,.8)}
+/* Secciones */
+.s{padding:72px 0 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.sh h2{font-family:"Cinzel",Georgia,serif;font-weight:500;font-size:22px;letter-spacing:.12em;text-transform:uppercase;line-height:1.3}
+.sh a{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.sh a:hover{color:var(--gold)}
+.seg{display:flex;gap:24px}
+.seg button{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-bottom:4px;border-bottom:2px solid transparent}
+.seg button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
 
-.half .title{
-  font-family:"Cormorant Garamond",Georgia,serif;
-  font-size:clamp(32px,3.5vw,52px);
-  font-weight:600;line-height:1.08;letter-spacing:-.02em;
-  color:#fff;
-  transition:transform .4s cubic-bezier(.22,.9,.32,1);
-}
-.half:hover .title{transform:translateY(-4px)}
+/* Rejilla de fichas */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 24px}
+.card{display:block;border:1px solid var(--line)}
+.card:hover{border-color:var(--ink)}
+.card .ph{aspect-ratio:3/2;background:var(--soft)}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:18px 18px 20px}
+.card .kd{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.card h3{font-family:"Cinzel",Georgia,serif;font-size:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.card .loc{font-size:13.5px;color:var(--muted)}
+.card .sp{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.card .pr{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
+.card .pr b{font-size:20px;font-weight:600}
+.card .pr span{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.note{font-size:12px;color:var(--muted);margin-top:18px}
 
-.half .sub{
-  font-size:14px;color:rgba(255,255,255,.45);
-  line-height:1.55;max-width:340px;
-  opacity:0;transform:translateY(10px);
-  transition:opacity .35s .05s,transform .35s .05s;
-}
-.half:hover .sub{opacity:1;transform:none}
+/* Dos servicios */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.duo a{display:block}
+.duo .ph{aspect-ratio:16/10;background:var(--soft) center/cover no-repeat}
+.duo h3{font-family:"Cinzel",Georgia,serif;font-weight:500;font-size:22px;letter-spacing:.12em;text-transform:uppercase;margin-top:16px}
+.duo p{color:var(--muted);font-size:14.5px;margin-top:4px}
+.duo .lk{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--ink)}
+.duo a:hover .lk{color:var(--gold);border-color:var(--gold)}
 
-.half .cta{
-  font:600 13px/1 "Inter",sans-serif;
-  display:inline-flex;align-items:center;gap:9px;
-  opacity:0;transform:translateY(10px);
-  transition:opacity .35s .1s,transform .35s .1s;
-  margin-top:6px;
-}
-.half-rooms .cta{color:#C9A84C}
-.half-events .cta{color:#D4933A}
-.half:hover .cta{opacity:1;transform:none}
-.cta .arr{
-  width:34px;height:34px;border-radius:50%;
-  display:grid;place-items:center;font-size:17px;
-  transition:transform .25s;
-}
-.half-rooms .cta .arr{background:rgba(201,168,76,.18)}
-.half-events .cta .arr{background:rgba(212,147,58,.18)}
-.half:hover .cta .arr{transform:translateX(4px)}
+/* Ventajas */
+.why{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+.why div{padding:28px 24px;border-right:1px solid var(--line)}
+.why div:last-child{border-right:0}
+.why b{display:block;font-family:var(--display);font-weight:500;font-size:34px;line-height:1}
+.why span{display:block;font-size:13.5px;color:var(--muted);margin-top:8px}
 
-/* Mini-stats */
-.half .mini-stats{
-  display:flex;gap:16px;flex-wrap:wrap;
-  font-size:11px;color:rgba(255,255,255,.35);
-  letter-spacing:.06em;
-  opacity:0;transform:translateY(8px);
-  transition:opacity .3s .15s,transform .3s .15s;
-  margin-top:4px;
-}
-.half:hover .mini-stats{opacity:1;transform:none}
+/* Contacto */
+.contact{margin-top:72px;background:var(--ink);color:var(--white)}
+.contact .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-top:48px;padding-bottom:48px}
+.contact h2{font-family:"Cinzel",Georgia,serif;font-weight:500;font-size:24px;letter-spacing:.08em;text-transform:uppercase}
+.contact p{color:rgba(255,255,255,.65);font-size:14.5px;margin-top:4px}
 
-/* Badge de servicio en esquina superior */
-.corner-badge{
-  position:absolute;top:40px;z-index:3;
-  font:700 9.5px/1 "Inter",sans-serif;
-  letter-spacing:.22em;text-transform:uppercase;
-  color:rgba(255,255,255,.32);
-  transition:color .3s;
-}
-.half-rooms .corner-badge{left:52px}
-.half-events .corner-badge{right:52px;text-align:right}
-.half:hover .corner-badge{color:rgba(255,255,255,.65)}
+/* Footer */
+footer{background:var(--white);padding:56px 0 28px}
+.ft{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px}
+.ft .fl{width:230px}
+.ft h4{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.ft a{display:block;font-size:14px;color:var(--muted);padding:3px 0}
+.ft a:hover{color:var(--ink)}
+.fb{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-/* ── Divisor central ── */
-.divider{
-  position:absolute;top:0;bottom:0;left:50%;
-  width:1px;background:rgba(255,255,255,.1);
-  z-index:10;transform:translateX(-50%);
-  pointer-events:none;
-}
-/* Partícula de luz subiendo */
-.divider::before{
-  content:"";position:absolute;left:-1px;
-  width:3px;height:80px;
-  background:linear-gradient(to bottom,transparent,rgba(201,168,76,.7),transparent);
-  animation:lightUp 3.2s ease-in-out infinite;
-  border-radius:2px;
-}
-/* Partícula de luz bajando */
-.divider::after{
-  content:"";position:absolute;left:-1px;
-  width:3px;height:60px;
-  background:linear-gradient(to bottom,transparent,rgba(201,168,76,.4),transparent);
-  animation:lightDown 4s ease-in-out 1.6s infinite;
-  border-radius:2px;
-}
-@keyframes lightUp{0%{top:80%;opacity:0}30%{opacity:1}100%{top:5%;opacity:0}}
-@keyframes lightDown{0%{top:5%;opacity:0}30%{opacity:.7}100%{top:80%;opacity:0}}
+/* Acceso */
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;background:rgba(0,0,0,.5)}
+.modal.open{display:grid}
+.mbox{position:relative;width:100%;max-width:420px;background:var(--white);padding:36px 30px 26px}
+.mbox .x{position:absolute;right:10px;top:10px;width:36px;height:36px;font-size:22px;line-height:1}
+.mbox .mk{width:58px;margin:0 auto 14px}
+.mbox h2{font-family:var(--display);font-weight:500;font-size:28px;text-align:center}
+.mbox .sub{text-align:center;color:var(--muted);font-size:14px;margin:6px 0 22px}
+.role{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.role label{border:1px solid var(--line);padding:11px;font-size:13.5px;display:flex;gap:8px;align-items:center;cursor:pointer}
+.role label:has(input:checked){border-color:var(--ink)}
+.role input{accent-color:var(--ink)}
+.mbox .fld{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mbox .fld input{display:block;width:100%;height:46px;margin-top:6px;border:1px solid var(--line);padding:0 14px;font-size:15px;outline:0;letter-spacing:0;text-transform:none;color:var(--ink)}
+.mbox .fld input:focus{border-color:var(--ink)}
+.mbox .b{width:100%;margin-top:12px}
+.mbox .alt{display:block;text-align:center;font-size:13.5px;margin-top:16px;text-decoration:underline}
+.mbox .legal{font-size:12px;color:var(--muted);text-align:center;margin-top:14px}
+.mbox .legal a{text-decoration:underline}
 
-/* ── Logo central ROOMSEDITION ── */
-.center-logo{
-  position:absolute;
-  top:50%;left:50%;
-  transform:translate(-50%,-50%);
-  z-index:20;text-align:center;
-  pointer-events:none;
-  display:flex;flex-direction:column;align-items:center;gap:0;
-  transition:opacity .4s;
-}
-.split:has(.half:hover) .center-logo{opacity:.5}
+/* Intro: el logo, aparece y desaparece en calma */
+.intro{position:fixed;inset:0;z-index:100;background:#FCFAF6;display:grid;place-items:center;padding:24px;transition:opacity .6s ease}
+.intro.out{opacity:0;pointer-events:none}
+.intro.gone{display:none}
+.intro [data-logo]{width:min(560px,86vw)}
 
-/* Monograma RE */
-.re-box{
-  width:68px;height:68px;
-  border:2px solid rgba(201,168,76,.7);
-  position:relative;display:grid;place-items:center;
-  background:rgba(250,248,243,.06);
-  backdrop-filter:blur(4px);
-  margin-bottom:14px;
+@media(max-width:980px){
+  .grid{grid-template-columns:1fr 1fr}
+  .why{grid-template-columns:1fr 1fr}
+  .why div:nth-child(2){border-right:0}
+  .why div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .ft{grid-template-columns:1fr 1fr}
+  .ft > div:first-child{grid-column:1/-1}
 }
-.re-box::before{
-  content:"";position:absolute;inset:5px;
-  border:1px solid rgba(201,168,76,.4);
-}
-.re-letters{
-  font-family:"Cormorant Garamond",Georgia,serif;
-  font-size:32px;font-weight:700;line-height:1;
-  display:flex;align-items:center;gap:0;
-  text-shadow:0 2px 16px rgba(0,0,0,.8);
-}
-.re-r{color:#fff}
-.re-e{color:#C9A84C}
-
-.brand-name{
-  font-family:"Cormorant Garamond",Georgia,serif;
-  font-size:clamp(18px,2.2vw,26px);font-weight:600;
-  letter-spacing:.06em;color:#fff;line-height:1;
-  text-shadow:0 2px 20px rgba(0,0,0,.9);
-}
-.brand-name .gold{color:#C9A84C}
-.brand-sub{
-  font:700 8px/1 "Inter",sans-serif;
-  letter-spacing:.28em;text-transform:uppercase;
-  color:rgba(255,255,255,.35);margin-top:6px;
-}
-.brand-est{
-  font:600 8px/1 "Inter",sans-serif;
-  letter-spacing:.22em;text-transform:uppercase;
-  color:rgba(201,168,76,.5);margin-top:4px;
-}
-/* Separadores horizontales dorados */
-.gold-line{
-  display:flex;align-items:center;gap:8px;
-  margin:6px 0;
-}
-.gold-line span{
-  flex:1;height:1px;width:30px;
-  background:rgba(201,168,76,.5);
-}
-.gold-line em{
-  font:600 8px/1 "Inter",sans-serif;
-  letter-spacing:.22em;text-transform:uppercase;
-  color:rgba(201,168,76,.55);font-style:normal;
-}
-
-/* Badge "o" central */
-.or-badge{
-  position:absolute;top:50%;left:50%;
-  transform:translate(-50%, 48px);
-  z-index:20;
-  width:36px;height:36px;border-radius:50%;
-  background:rgba(14,15,12,.8);
-  border:1px solid rgba(255,255,255,.12);
-  backdrop-filter:blur(6px);
-  display:grid;place-items:center;
-  font-family:"Cormorant Garamond",serif;
-  font-style:italic;font-size:16px;
-  color:rgba(201,168,76,.7);
-  pointer-events:none;
-  transition:opacity .3s;
-}
-.split:has(.half:hover) .or-badge{opacity:0}
-
-/* ── MOBILE ── */
-@media(max-width:700px){
-  html,body{overflow:auto}
-  .split{flex-direction:column;height:100svh}
-  .half{flex:1;padding:36px 24px}
-  .half-rooms{flex:1.1}
-  .half-events{flex:.9}
-  .split:has(.half-rooms:hover) .half-rooms,
-  .split:has(.half-events:hover) .half-events,
-  .split:has(.half-rooms:hover) .half-events,
-  .split:has(.half-events:hover) .half-rooms{flex:1;opacity:1}
-  .half .sub,.half .cta,.half .mini-stats{opacity:1;transform:none}
-  .divider{top:50%;left:0;right:0;bottom:auto;width:100%;height:1px;transform:translateY(-50%)}
-  .divider::before,.divider::after{display:none}
-  .center-logo{top:50%;left:50%;transform:translate(-50%,-50%)}
-  .corner-badge{font-size:9px}
-  .or-badge{transform:translate(-50%,32px)}
-  .split:has(.half:hover) .center-logo{opacity:1}
-}
-@media(max-width:420px){
-  .half{padding:28px 20px}
-  .half .title{font-size:26px}
-  .re-box{width:52px;height:52px}
-  .re-letters{font-size:24px}
-  .brand-name{font-size:16px}
+@media(max-width:760px){
+  .wrap{padding:0 18px}
+  .hdr .wrap{height:64px}
+  .hdr .brand{width:160px}
+  .hdr nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:8px 18px}
+  .hdr nav.open{display:flex}
+  .hdr nav a{padding:14px 0;border-bottom:1px solid var(--line)}
+  .hdr nav a:last-child{border-bottom:0}
+  .hdr .acc{margin-left:auto;padding:8px 12px;font-size:12px}
+  .menu{display:flex}
+  .hero{height:520px}
+  .hero .wrap{padding-bottom:40px}
+  .filter form{grid-template-columns:1fr 1fr}
+  .filter .f2{grid-column:1/-1;order:-1}
+  .filter .b{grid-column:1/-1}
+  .s{padding-top:52px}
+  .sh{flex-direction:column;align-items:flex-start}
+  .grid,.duo{grid-template-columns:1fr}
+  .why div{padding:20px 16px}
+  .contact{margin-top:52px}
 }
 </style>
 </head>
 <body>
 
-<div class="split" id="split">
+<div class="intro" id="intro" aria-hidden="true"><span data-logo="full"></span></div>
 
-  <!-- ── IZQUIERDA: ROOMS ── -->
-  <a class="half half-rooms" href="../habinza/index.html">
-    <div class="bg"></div>
-    <div class="ov"></div>
-    <span class="corner-badge">ROOMSEDITION · Rooms</span>
-    <div class="content">
-      <span class="label">Habitaciones · Larga estancia · España</span>
-      <h2 class="title">Habitaciones<br>seleccionadas,<br>proceso <em style="font-style:italic;color:#C9A84C">impecable.</em></h2>
-      <p class="sub">Propietarios reales. Anuncios verificados. 0€ de comisión para quien busca.</p>
-      <div class="cta">Entrar a Rooms <span class="arr">→</span></div>
-      <div class="mini-stats">
-        <span>0€ comisión</span>
-        <span>·</span>
-        <span>Anuncios verificados</span>
-        <span>·</span>
-        <span>48h respuesta</span>
-      </div>
-    </div>
-  </a>
-
-  <!-- ── Divisor + Logo central ── -->
-  <div class="divider"></div>
-
-  <div class="center-logo" id="cLogo">
-    <div class="re-box">
-      <div class="re-letters"><span class="re-r">R</span><span class="re-e">E</span></div>
-    </div>
-    <div class="brand-name">ROOMS<span class="gold">EDITION</span><sup style="font-size:10px;color:rgba(201,168,76,.6);vertical-align:super">®</sup></div>
-    <div class="gold-line"><span></span><em>Luxury Living Spaces</em><span></span></div>
-    <div class="brand-est">Est. · 2026</div>
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="ROOMSEDITION inicio"><span data-logo="horizontal"></span></a>
+    <nav id="nav" aria-label="Principal">
+      <a href="../habinza/index.html">Habitaciones</a>
+      <a href="../venuzo/index.html">Eventos</a>
+      <a href="#publicar">Publicar</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="acc" type="button" data-login>Acceder</button>
+    <button class="menu" type="button" id="menuBtn" aria-controls="nav" aria-expanded="false" aria-label="Menú">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
+</header>
 
-  <div class="or-badge">o</div>
-
-  <!-- ── DERECHA: EVENTS ── -->
-  <a class="half half-events" href="../venuzo/index.html">
-    <div class="bg"></div>
-    <div class="ov"></div>
-    <span class="corner-badge">ROOMSEDITION · Events</span>
-    <div class="content">
-      <span class="label">Espacios · Eventos · Celebraciones</span>
-      <h2 class="title">Espacios<br>exclusivos,<br>eventos <em style="font-style:italic;color:#D4933A">memorables.</em></h2>
-      <p class="sub">Salas. Discotecas. Rooftops. Fincas. Los mejores spaces no se anuncian. Los encontramos nosotros.</p>
-      <div class="cta">Entrar a Events <span class="arr">→</span></div>
-      <div class="mini-stats">
-        <span>0€ para el organizador</span>
-        <span>·</span>
-        <span>Acceso exclusivo</span>
-        <span>·</span>
-        <span>24h</span>
-      </div>
+<main>
+<section class="hero" style="background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=2000&q=85')">
+  <div class="wrap">
+    <h1>Habitaciones y espacios seleccionados en España</h1>
+    <p>Verificados uno a uno. Te acompañamos desde la visita hasta la firma.</p>
+    <div class="btns">
+      <a class="b w" href="../habinza/index.html">Ver habitaciones</a>
+      <a class="b o" href="../venuzo/index.html">Ver espacios para eventos</a>
     </div>
-  </a>
+  </div>
+</section>
 
+<div class="filter">
+  <div class="wrap">
+    <form id="filter">
+      <div><label for="fType">Busco</label>
+        <select id="fType"><option value="rooms">Habitación</option><option value="events">Espacio para evento</option></select></div>
+      <div class="f2"><label for="fCity">Ciudad</label><input id="fCity" placeholder="Madrid, Barcelona…" maxlength="60" autocomplete="off"></div>
+      <div><label for="fSub">Tipo</label><select id="fSub"></select></div>
+      <button class="b k" type="submit">Buscar</button>
+    </form>
+  </div>
 </div>
 
+<section class="s">
+  <div class="wrap">
+    <div class="sh">
+      <h2>Disponibles ahora</h2>
+      <div class="seg" role="group" aria-label="Mostrar">
+        <button type="button" aria-pressed="true" data-seg="rooms">Habitaciones</button>
+        <button type="button" aria-pressed="false" data-seg="events">Eventos</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Fichas de ejemplo, ilustrativas. <a id="allLink" href="../habinza/buscar.html" style="text-decoration:underline">Ver todo el catálogo</a></p>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="sh"><h2>Nuestros servicios</h2></div>
+    <div class="duo">
+      <a href="../habinza/index.html">
+        <div class="ph" style="background-image:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=80')"></div>
+        <h3>Rooms</h3><p>Habitaciones verificadas para larga estancia. 0 € de comisión para quien busca.</p><span class="lk">Entrar</span>
+      </a>
+      <a href="../venuzo/index.html">
+        <div class="ph" style="background-image:url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&q=80')"></div>
+        <h3>Events</h3><p>Salas, rooftops y fincas que no se anuncian. 0 € para el organizador.</p><span class="lk">Entrar</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="sh"><h2>Por qué ROOMSEDITION</h2></div>
+    <div class="why">
+      <div><b>100%</b><span>Anuncios verificados</span></div>
+      <div><b>0 €</b><span>Para quien busca</span></div>
+      <div><b>48 h</b><span>Tiempo de respuesta</span></div>
+      <div><b>12</b><span>Ciudades en España</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="publicar">
+  <div class="wrap" id="contacto">
+    <div><h2>¿Tienes una habitación o un espacio?</h2><p>Publicar es gratis. Te llamamos y lo verificamos.</p></div>
+    <div class="btns">
+      <a class="b w" href="../habinza/propietarios.html">Publicar habitación</a>
+      <a class="b o" href="../venuzo/venues.html">Registrar espacio</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><a class="fl" href="index.html" data-logo="full" aria-label="ROOMSEDITION inicio"></a></div>
+      <div><h4>Habitaciones</h4><a href="../habinza/buscar.html">Buscar</a><a href="../habinza/propietarios.html">Propietarios</a><a href="../habinza/entrar.html">Acceder</a></div>
+      <div><h4>Eventos</h4><a href="../venuzo/espacios.html">Espacios</a><a href="../venuzo/solicitar.html">Solicitar</a><a href="../venuzo/venues.html">Para venues</a></div>
+      <div><h4>Legal</h4><a href="../habinza/legal/aviso-legal.html">Aviso legal</a><a href="../habinza/legal/privacidad.html">Privacidad</a><a href="../habinza/legal/cookies.html">Cookies</a></div>
+    </div>
+    <div class="fb"><span>© 2026 ROOMSEDITION® · Luxury Living Spaces</span><span>España</span></div>
+  </div>
+</footer>
+
+<div class="modal" id="login" role="dialog" aria-modal="true" aria-labelledby="loginH">
+  <div class="mbox">
+    <button class="x" type="button" data-close aria-label="Cerrar">×</button>
+    <div class="mk" data-logo="mark"></div>
+    <h2 id="loginH">Accede o regístrate</h2>
+    <p class="sub">Guarda favoritos y sigue tus solicitudes.</p>
+    <form id="loginForm" novalidate>
+      <div class="role" role="radiogroup" aria-label="Tipo de cuenta">
+        <label><input type="radio" name="role" value="seeker" checked> Busco habitación</label>
+        <label><input type="radio" name="role" value="owner"> Soy propietario</label>
+      </div>
+      <label class="fld">Correo electrónico<input id="loginEmail" type="email" autocomplete="email" placeholder="tu@correo.es" required></label>
+      <button class="b k" type="submit">Continuar</button>
+    </form>
+    <a class="alt" href="../venuzo/admin/index.html">Acceso para venues de eventos</a>
+    <p class="legal">Al continuar aceptas los <a href="../habinza/legal/terminos-intermediacion.html">términos</a> y la <a href="../habinza/legal/privacidad.html">privacidad</a>.</p>
+  </div>
+</div>
+
+<script src="re-logo.js"></script>
+<script src="fichas.js"></script>
 <script>
-// Animación de entrada: zoom suave de las fotos
-setTimeout(() => document.getElementById('split').classList.add('loaded'), 80);
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const U = 'https://images.unsplash.com/photo-';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const params = new URLSearchParams(location.search);
+
+  /* Intro: una vez por sesión, 1,8 s, sin efectos */
+  const intro = $('#intro');
+  let seen = false;
+  try { seen = sessionStorage.getItem('re-intro') === '1'; } catch (e) {}
+  if (seen) intro.classList.add('gone');
+  else {
+    const end = () => {
+      try { sessionStorage.setItem('re-intro', '1'); } catch (e) {}
+      intro.classList.add('out'); setTimeout(() => intro.classList.add('gone'), 600);
+    };
+    setTimeout(end, 1800); intro.addEventListener('click', end);
+  }
+
+  /* Menú móvil */
+  $('#menuBtn').addEventListener('click', e => {
+    const open = $('#nav').classList.toggle('open');
+    e.currentTarget.setAttribute('aria-expanded', open);
+  });
+
+  /* Filtro */
+  const SUB = {
+    rooms: [['', 'Cualquiera'], ['Individual', 'Individual'], ['Doble', 'Doble'], ['Estudio', 'Estudio']],
+    events: [['', 'Cualquiera'], ['boda', 'Boda'], ['empresa', 'Corporativo'], ['fiesta', 'Fiesta privada'], ['cena', 'Cena privada']],
+  };
+  const fillSub = () => { $('#fSub').innerHTML = SUB[$('#fType').value].map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); };
+  $('#fType').addEventListener('change', fillSub); fillSub();
+  $('#filter').addEventListener('submit', e => {
+    e.preventDefault();
+    const ev = $('#fType').value === 'events', q = new URLSearchParams();
+    const c = $('#fCity').value.trim(), t = $('#fSub').value;
+    if (c) q.set('ciudad', c); if (t) q.set('tipo', t);
+    location.href = (ev ? '../venuzo/solicitar.html' : '../habinza/buscar.html') + (q.toString() ? '?' + q : '');
+  });
+
+  /* Fichas de ejemplo (ilustrativas, no se guardan): nexo/fichas.js */
+  const FICHAS = window.RE_FICHAS || [];
+  function render(k) {
+    $('#grid').innerHTML = FICHAS.filter(f => f.kind === k).slice(0, 6).map(f => `
+      <a class="card" href="ficha.html?id=${encodeURIComponent(f.id)}">
+        <div class="ph"><img src="${U}${f.imgs[0]}?w=800&q=80" alt="${esc(f.name)}" loading="lazy"></div>
+        <div class="bd">
+          <div class="kd">${esc(f.type)}</div><h3>${esc(f.name)}</h3><div class="loc">${esc(f.zone)}, ${esc(f.city)}</div>
+          <div class="sp">${f.specs.map(x => `<span>${esc(x)}</span>`).join('')}</div>
+          <div class="pr"><b>${esc(f.price)}</b><span>Ver ficha</span></div>
+        </div>
+      </a>`).join('');
+    $('#allLink').href = k === 'events' ? '../venuzo/espacios.html' : '../habinza/buscar.html';
+    document.querySelectorAll('[data-seg]').forEach(b => b.setAttribute('aria-pressed', b.dataset.seg === k));
+  }
+  document.querySelectorAll('[data-seg]').forEach(b => b.addEventListener('click', () => render(b.dataset.seg)));
+  render('rooms');
+
+  /* Acceso */
+  const modal = $('#login');
+  const show = () => { modal.classList.add('open'); document.body.classList.add('lock'); $('#loginEmail').focus(); };
+  const hide = () => {
+    modal.classList.remove('open'); document.body.classList.remove('lock');
+    if (params.has('login')) history.replaceState(null, '', location.pathname);
+  };
+  document.querySelectorAll('[data-login]').forEach(b => b.addEventListener('click', show));
+  modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-close]')) hide(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  if (params.has('login')) seen ? show() : setTimeout(show, 2400);
+  $('#loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const em = $('#loginEmail');
+    if (!em.checkValidity()) { em.reportValidity(); return; }
+    const q = new URLSearchParams({ email: em.value.trim() });
+    if (new FormData(e.target).get('role') === 'owner') q.set('role', 'owner');
+    location.href = '../habinza/entrar.html?' + q;
+  });
+})();
 </script>
 </body>
 </html>

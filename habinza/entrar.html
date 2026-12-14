@@ -177,6 +177,13 @@ function redirect(u) {
 
 if (location.hash.includes('registro')) showTab('reg');
 if (new URLSearchParams(location.search).get('role') === 'owner') pickRole('owner');
+/* Correo recibido desde el modal de acceso de la portada (solo rellena el campo) */
+(function () {
+  const em = new URLSearchParams(location.search).get('email');
+  if (em && em.length <= 254 && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(em)) {
+    document.querySelectorAll('input[name="email"]').forEach(i => { i.value = em; });
+  }
+})();
 if (HABINZA.currentUser()) redirect(HABINZA.currentUser());
 
 $('adminSetup').textContent = HABINZA.adminPinSet()
