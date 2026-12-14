@@ -6,8 +6,8 @@
   buscador de 4 campos con botón dorado, 4 ventajas con iconos dorados, 2 tarjetas oscuras (Habitaciones /
   Espacios para Eventos), "Destinos Destacados en España" y footer negro. Sin animaciones.
 - Habitaciones: `nexo/habitaciones.html`, formato de plantilla de hotel (Almaris): hero crema con cifras e imagen,
-  barra negra de reserva con contadores, bienvenida con fotos superpuestas, rejilla 3x2 con botón RESERVAR marrón
-  (#A9845A) y footer negro. POCA información: el usuario pidió quitar cifras, bienvenida y bloques extra.
+  barra negra de reserva con contadores, bienvenida con fotos superpuestas, rejilla 3x2 con botón RESERVAR en oro degradado
+  (mismos colores que la portada, NO marrón) y footer negro. POCA información: el usuario pidió quitar cifras, bienvenida y bloques extra.
 - Eventos: `nexo/eventos.html`, MISMO diseño que habitaciones.html (barra negra: fecha, personas, tipo →
   venuzo/solicitar.html; rejilla 3x2 con botón SOLICITAR). La portada y los menús enlazan aquí.
 - Ficha: `nexo/ficha.html?id=…` con estilo de página de proyecto de ARK Architects (ark-architects.com):

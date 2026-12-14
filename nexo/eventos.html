@@ -15,10 +15,10 @@
    fotos superpuestas · rejilla de habitaciones con botón RESERVAR ·
    Vivir / Celebrar · footer negro. Sin animaciones.
    ═══════════════════════════════════════════════════════════ */
-:root{--ink:#141210;--muted:#7B746B;--cream:#FCF4EC;--card:#FBEFE3;--white:#fff;--brown:#A9845A;--brown-d:#8E6C45;--line:#EADFD2;
+:root{--ink:#16130F;--muted:#7A7268;--cream:#FBF7F0;--card:#FFFFFF;--white:#fff;--brown:#C9A35A;--brown-d:#B48C45;--line:#E9E1D4;--grad:linear-gradient(180deg,#E3C381 0%,#C9A35A 55%,#B48C45 100%);
   --sans:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--white);color:var(--ink);font:14px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+body{background:var(--cream);color:var(--ink);font:14px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
@@ -26,8 +26,8 @@ button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:2px solid var(--brown);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
 [data-logo] svg{display:block;width:100%;height:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 22px;background:var(--brown);color:var(--white);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-.btn:hover{background:var(--brown-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 22px;background:var(--grad);color:var(--ink);border-radius:8px;box-shadow:0 4px 14px rgba(169,132,63,.3);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.btn:hover{filter:brightness(1.05)}
 .over{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--brown)}
 
 /* Cabecera */
@@ -48,25 +48,25 @@ button{cursor:pointer;border:0;background:none}
 .stats{display:flex;gap:44px;margin-top:40px}
 .stats b{display:block;font-size:26px;font-weight:600;line-height:1.1}
 .stats span{font-size:12px;color:var(--muted)}
-.hero .ph{height:520px;background:#d9cbbb}
+.hero .ph{height:520px;background:#d9cbbb;border-radius:12px 12px 0 0;overflow:hidden}
 .hero .ph img{width:100%;height:100%;object-fit:cover}
 
 /* Barra de reserva */
 .res{position:relative;z-index:2;margin-top:-62px}
-.res form{background:var(--ink);color:var(--white);display:grid;grid-template-columns:1.1fr 1.4fr 1fr 1fr auto;align-items:center;gap:20px;padding:26px 34px}
+.res form{border-radius:12px;background:var(--ink);color:var(--white);display:grid;grid-template-columns:1.1fr 1.4fr 1fr 1fr auto;align-items:center;gap:20px;padding:26px 34px}
 .res h2{font-size:18px;font-weight:600}
 .res .f{text-align:center}
 .res label,.res .lb{display:block;font-size:12px;color:rgba(255,255,255,.65);margin-bottom:6px}
 .res input[type=date]{background:transparent;border:0;color:var(--white);font-size:13.5px;font-weight:500;color-scheme:dark;width:118px}
 .res .dates{display:flex;justify-content:center;align-items:center;gap:6px}
 .step{display:flex;justify-content:center;align-items:center;gap:12px}
-.step button{width:26px;height:26px;border-radius:50%;background:var(--brown);color:var(--white);font-size:16px;line-height:1}
-.step button:hover{background:var(--brown-d)}
+.step button{width:26px;height:26px;border-radius:50%;background:var(--grad);color:var(--ink);font-size:16px;line-height:1}
+.step button:hover{filter:brightness(1.08)}
 .step output{min-width:28px;font-weight:600}
 .res .sel{background:transparent;border:0;color:var(--white);font-size:13.5px;font-weight:500;color-scheme:dark;text-align:center}
 .res .sel option{color:var(--ink)}
-.res .check{height:40px;padding:0 20px;border:1px solid rgba(255,255,255,.6);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-.res .check:hover{background:var(--white);color:var(--ink)}
+.res .check{height:40px;padding:0 20px;border-radius:8px;border:0;background:var(--grad);color:var(--ink);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.res .check:hover{filter:brightness(1.05)}
 
 /* Bienvenida */
 .welcome{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;padding:100px 0}
@@ -78,18 +78,18 @@ button{cursor:pointer;border:0;background:none}
 .welcome p{color:var(--muted);margin-top:18px}
 
 /* Habitaciones */
-.rooms{background:var(--white);padding:90px 0}
+.rooms{background:var(--cream);padding:90px 0}
 .rooms .head{text-align:center;margin-bottom:40px}
 .rooms .head h2{font-size:clamp(28px,3vw,38px);font-weight:600;margin-top:8px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.room{background:var(--card);display:flex;flex-direction:column}
+.room{background:var(--card);display:flex;flex-direction:column;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(22,19,15,.08)}
 .room .ph{position:relative;aspect-ratio:4/3;background:#e8dccd}
 .room .ph img{width:100%;height:100%;object-fit:cover}
 .room .badge{position:absolute;left:12px;top:12px;background:var(--white);font-size:10.5px;font-weight:600;padding:4px 9px}
 .room h3{font-size:17px;font-weight:600;text-align:center;margin-top:18px}
 .room .meta{text-align:center;font-size:12px;color:var(--muted);margin:4px 0 18px}
 .room .meta i{font-style:normal;margin:0 6px;color:var(--line)}
-.room .btn{margin-top:auto;height:38px}
+.room .btn{margin:auto 16px 16px;height:40px}
 .note{text-align:center;font-size:12px;color:var(--muted);margin-top:22px}
 .note a{text-decoration:underline}
 
