@@ -76,7 +76,7 @@ button{cursor:pointer;border:0;background:none}
 .welcome p{color:var(--muted);margin-top:18px}
 
 /* Habitaciones */
-.rooms{background:var(--white);padding-bottom:100px}
+.rooms{background:var(--white);padding:90px 0}
 .rooms .head{text-align:center;margin-bottom:40px}
 .rooms .head h2{font-size:clamp(28px,3vw,38px);font-weight:600;margin-top:8px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
@@ -105,7 +105,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
 .ft h4{color:var(--white);font-size:14px;font-weight:600;margin-bottom:8px}
 .ft a{display:block;font-size:13px}
 .ft a:hover{color:var(--white)}
-.ft .flogo{width:250px;margin:0 auto}
+.ft1{padding:48px 0 32px}.ft1 .flogo{display:block;width:230px;margin:0 auto}
 .ft .r{text-align:right}
 .fb{border-top:1px solid rgba(255,255,255,.1);padding:18px 0;font-size:12px;text-align:center}
 
@@ -152,9 +152,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
     <nav id="nav" aria-label="Principal">
       <a href="index.html">Inicio</a>
       <a href="habitaciones.html" aria-current="page">Habitaciones</a>
-      <a href="#reserva">Reservar</a>
       <a href="../venuzo/index.html">Eventos</a>
-      <a href="#contacto">Contacto</a>
     </nav>
     <a class="btn" href="#reserva">Reservar</a>
     <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú">
@@ -168,13 +166,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
   <div class="wrap">
     <div class="tx">
       <h1>Habitaciones de lujo</h1>
-      <p>Vive en el lugar correcto. Habitaciones seleccionadas y verificadas en las mejores zonas de España, con un proceso cuidado de principio a fin.</p>
+      <p>Verificadas una a una en las mejores zonas de España.</p>
       <a class="btn" href="#reserva">Reserva tu estancia</a>
-      <div class="stats">
-        <div><b>+200</b><span>Propietarios</span></div>
-        <div><b>100%</b><span>Verificadas</span></div>
-        <div><b>12</b><span>Ciudades</span></div>
-      </div>
     </div>
     <div class="ph"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1200&q=85" alt="Habitación ROOMSEDITION" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=1200&q=85'"></div>
   </div>
@@ -195,43 +188,21 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
   </div>
 </div>
 
-<div class="wrap">
-  <section class="welcome">
-    <div class="collage">
-      <img class="a" src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=900&q=80" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1540518614846-7eded433c457?w=900&q=80'">
-      <img class="b" src="https://images.unsplash.com/photo-1582719478250-c89cad4b4b0f?w=700&q=80" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=700&q=80'">
-    </div>
-    <div>
-      <span class="over">Bienvenido a ROOMSEDITION</span>
-      <h2>Tu comodidad, nuestro compromiso</h2>
-      <p>Visitamos y verificamos cada habitación antes de publicarla. Revisamos el contrato, coordinamos las visitas y te acompañamos hasta la firma. Para ti, sin comisión.</p>
-      <p>Trabajamos ciudad por ciudad y barrio por barrio, con propietarios que cuidan sus espacios.</p>
-    </div>
-  </section>
-</div>
 
 <section class="rooms">
   <div class="wrap">
-    <div class="head"><span class="over">Nuestras habitaciones</span><h2>Elige tu habitación</h2></div>
+    <div class="head"><h2>Elige tu habitación</h2></div>
     <div class="grid" id="grid"></div>
-    <p class="note">Habitaciones de ejemplo, ilustrativas. <a href="../habinza/buscar.html">Ver todo el catálogo</a></p>
+    <p class="note"><a href="../habinza/buscar.html">Ver todas</a> · Fichas de ejemplo</p>
   </div>
 </section>
 
-<section class="split">
-  <a href="#reserva"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&q=80" alt="" loading="lazy"><span>Vivir</span></a>
-  <a href="../venuzo/index.html"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80" alt="" loading="lazy"><span>Celebrar</span></a>
-</section>
 </main>
 
 <footer id="contacto">
   <div class="wrap">
-    <div class="ft">
-      <div><h4>Contacto</h4><a href="../habinza/entrar.html">Acceder a tu cuenta</a><a href="../habinza/propietarios.html">Publicar mi habitación</a></div>
-      <a class="flogo" href="index.html" data-logo="full" data-tone="light" aria-label="ROOMSEDITION inicio"></a>
-      <div class="r"><h4>Legal</h4><a href="../habinza/legal/aviso-legal.html">Aviso legal</a><a href="../habinza/legal/privacidad.html">Privacidad</a></div>
-    </div>
-    <div class="fb">© 2026 ROOMSEDITION® · Luxury Living Spaces · España</div>
+    <div class="ft1"><a class="flogo" href="index.html" data-logo="full" data-tone="light" aria-label="ROOMSEDITION inicio"></a></div>
+    <div class="fb">© 2026 ROOMSEDITION® · <a href="../habinza/legal/aviso-legal.html">Aviso legal</a> · <a href="../habinza/legal/privacidad.html">Privacidad</a></div>
   </div>
 </footer>
 
@@ -267,9 +238,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
   const rooms = (window.RE_FICHAS || []).filter(f => f.kind === 'rooms');
   $('#grid').innerHTML = rooms.map(f => `
     <article class="room">
-      <a class="ph" href="ficha.html?id=${encodeURIComponent(f.id)}"><img src="https://images.unsplash.com/photo-${f.imgs[0]}?w=800&q=80" alt="${esc(f.name)}" loading="lazy">${f.best ? '<span class="badge">Más solicitada</span>' : ''}</a>
+      <a class="ph" href="ficha.html?id=${encodeURIComponent(f.id)}"><img src="https://images.unsplash.com/photo-${f.imgs[0]}?w=800&q=80" alt="${esc(f.name)}" loading="lazy"></a>
       <h3>${esc(f.name)}</h3>
-      <div class="meta">${f.guests} ${f.guests > 1 ? 'huéspedes' : 'huésped'}<i>|</i>${esc(f.specs[0])}<i>|</i>${esc(f.price)}</div>
+      <div class="meta">${esc(f.zone)}, ${esc(f.city)}<i>|</i>${esc(f.price)}</div>
       <a class="btn" href="ficha.html?id=${encodeURIComponent(f.id)}">Reservar</a>
     </article>`).join('');
 })();

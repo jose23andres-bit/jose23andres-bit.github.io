@@ -7,13 +7,14 @@
   Espacios para Eventos), "Destinos Destacados en España" y footer negro. Sin animaciones.
 - Habitaciones: `nexo/habitaciones.html`, formato de plantilla de hotel (Almaris): hero crema con cifras e imagen,
   barra negra de reserva con contadores, bienvenida con fotos superpuestas, rejilla 3x2 con botón RESERVAR marrón
-  (#A9845A), bloques Vivir/Celebrar y footer negro.
+  (#A9845A) y footer negro. POCA información: el usuario pidió quitar cifras, bienvenida y bloques extra.
 - Ficha: `nexo/ficha.html?id=…` con estilo de página de proyecto de ARK Architects (ark-architects.com):
   foto a pantalla completa con nombre en mayúsculas Cinzel, texto en dos columnas, fotos grandes,
   características y "Solicitar información". Datos de ejemplo en `nexo/fichas.js`.
 - Intro: solo el logo, 1,8 s, una vez por sesión, solo fundido.
 - Rooms (habitaciones): `habinza/`. Paleta crema `#FAF8F3`, negro `#0C0F0A`, oro `#C9A84C`.
-- Events (eventos): `venuzo/`. Paleta obsidiana `#0A0B0D`, ámbar `#D4933A`.
+- Events (eventos): `venuzo/`. Misma paleta que la portada: negro cálido `#16130F`, crema `#FBF7F0`, oro `#C9A35A`
+  (botones en degradado dorado). El usuario rechazó la paleta azulada/naranja anterior.
 - `nexo/habitaciones/` y `nexo/espacios/` son copias antiguas no enlazadas: no editarlas.
 - Componentes compartidos: `habinza/assets/css/re-components.css` y `habinza/assets/js/re-components.js`
   (los colores se leen de las variables CSS `--gold`, `--gold-l`, `--cream` de cada página).
