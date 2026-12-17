@@ -1,8 +1,14 @@
 {
   "channelId": "UCTq2U_TT7BjBU3QTsp5ah0Q",
   "live": false,
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "videos": [
+    {
+      "id": "94TDKTJ3AKM",
+      "title": "Música 432 Hz para Calmar la Mente 🌲 Bosque al Amanecer · 1 Hora para Dormir y Meditar",
+      "published": "2026-12-16T20:41:09+00:00",
+      "series": "dormir"
+    },
     {
       "id": "793q_RWhwLY",
       "title": "Todo cambio es un vuelo 🦋 417 Hz #Shorts",
@@ -68,12 +74,6 @@
       "title": "Cuando todo te supera 💜 #Shorts",
       "published": "2026-12-12T00:07:38+00:00",
       "series": "guiada"
-    },
-    {
-      "id": "YOePNziBhEw",
-      "title": "Lluvia Suave para Dormir Profundamente 🌧️ Ondas Delta · Sueño Reparador y Calma",
-      "published": "2026-12-11T02:39:04+00:00",
-      "series": "dormir"
     }
   ]
 }
