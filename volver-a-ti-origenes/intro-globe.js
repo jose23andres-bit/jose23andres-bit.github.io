@@ -1,8 +1,8 @@
 
 (function(){
-var D=Math.PI/180,LR={lat:11.85,lon:-66.75},CA={lat:10.49,lon:-66.91},LE={lat:10.1856,lon:-64.6897},MA={lat:40.42,lon:-3.70};
-var KEY=[[0,9000],[1.2,8400],[3.2,5200],[3.7,5000],[4.7,4300],[5.2,4200],[6.8,470],[7.4,560],[9.0,2400],[12,3800]];
-var SEG=[{a:LR,b:CA,t0:1.2,t1:3.2,lift:.0016},{a:CA,b:LE,t0:3.7,t1:4.7,lift:.0016},{a:LE,b:MA,t0:5.2,t1:9.0,lift:.055}],T_SHOW=10.9,T_END=14.2;
+var D=Math.PI/180,CA={lat:10.49,lon:-66.91},LE={lat:10.1856,lon:-64.6897},MA={lat:40.42,lon:-3.70};
+var KEY=[[0,8000],[1.2,7600],[3.2,5200],[3.8,5000],[5.8,470],[6.4,560],[8.4,2400],[11.5,3800]];
+var SEG=[{a:LE,b:CA,t0:1.2,t1:3.2,lift:.0016},{a:CA,b:MA,t0:4.4,t1:8.4,lift:.055}],T_SHOW=10.3,T_END=13.6;
 function ease(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}function ease2(t){t=Math.max(0,Math.min(1,t));return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
 function V(p){var a=p.lat*D,o=p.lon*D;return[Math.cos(a)*Math.cos(o),Math.cos(a)*Math.sin(o),Math.sin(a)]}
 function slerp(a,b,t){var d=Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])),w=Math.acos(d);if(w<1e-6)return a;var s=Math.sin(w),k=Math.sin((1-t)*w)/s,m=Math.sin(t*w)/s;return[a[0]*k+b[0]*m,a[1]*k+b[1]*m,a[2]*k+b[2]*m]}
@@ -17,13 +17,10 @@ window.VT_startGlobe=function(I,done){
  /* datos */
  var rings=L.map(function(r){var n=(r.length-1)/2,cl=new Float64Array(n),sl=new Float64Array(n),lo=new Float64Array(n),x=0,y=0,i;for(i=0;i<n;i++){x+=r[1+2*i];y+=r[2+2*i];var la=y/20*D;cl[i]=Math.cos(la);sl[i]=Math.sin(la);lo[i]=x/20*D}return{tag:r[0],n:n,cl:cl,sl:sl,lo:lo}});
  var nl=LT.length/3,lcl=new Float64Array(nl),lsl=new Float64Array(nl),llo=new Float64Array(nl),lw=new Uint8Array(nl),i;for(i=0;i<nl;i++){var la=LT[3*i+1]/10*D;lcl[i]=Math.cos(la);lsl[i]=Math.sin(la);llo[i]=LT[3*i]/10*D;lw[i]=LT[3*i+2]}
- /* Los Roques: arrecife turquesa + islotes */
- var roq=[],rs=7;for(i=0;i<46;i++){var a=Math.random()*6.283,rr=Math.sqrt(Math.random());roq.push({lat:LR.lat+Math.sin(a+.3)*rr*.15+(Math.random()-.5)*.03,lon:LR.lon+Math.cos(a)*rr*.4,w:Math.random()});}
- var isl=[[11.95,-66.68],[11.86,-66.75],[11.79,-66.88],[11.74,-66.62],[11.93,-66.9],[11.81,-66.55],[11.99,-66.8]];
  /* sprites */
  function spr(c0,c1,sz){var c=document.createElement('canvas');c.width=c.height=sz;var g=c.getContext('2d'),gr=g.createRadialGradient(sz/2,sz/2,0,sz/2,sz/2,sz/2);gr.addColorStop(0,c0);gr.addColorStop(.35,c1);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,sz,sz);return c}
  var sGold=spr('rgba(255,236,170,1)','rgba(255,190,80,.45)',64),sWarm=spr('rgba(255,244,214,1)','rgba(255,205,120,.5)',32),sTur=spr('rgba(150,255,235,.9)','rgba(40,200,190,.35)',64),sWhite=spr('rgba(255,255,255,1)','rgba(255,225,150,.6)',128);
- var lb=[document.getElementById('lb1'),document.getElementById('lb2'),document.getElementById('lb3'),document.getElementById('lb4')],sk=document.getElementById('skip');
+ var lb=[document.getElementById('lb1'),document.getElementById('lb2'),document.getElementById('lb3')],sk=document.getElementById('skip');
  var st=performance.now(),paused=0,raf=0,finished=false,shown=false,cam={lat:0,lon:0,R:5000},cs=0,cc=0;
  function finish(){if(finished)return;finished=true;cancelAnimationFrame(raf);window.removeEventListener('resize',size);done()}
  I.addEventListener('click',finish);
@@ -33,7 +30,7 @@ window.VT_startGlobe=function(I,done){
  function plane(t){var i,s;for(i=0;i<SEG.length;i++){s=SEG[i];if(t<s.t0)return{v:V(s.a),p:0,i:Math.max(0,i-1),hold:1};if(t<s.t1){var u=ease2((t-s.t0)/(s.t1-s.t0));return{v:slerp(V(s.a),V(s.b),u),p:u,i:i,hold:0}}}return{v:V(MA),p:1,i:SEG.length-1,hold:1,end:1}}
 
  /* tarjetas de foto real (Wikimedia Commons) */
- var PK=['roques','caracas','lecheria','madrid'],pcs=PK.map(function(k,ix){return document.getElementById('pc'+(ix+1))});
+ var PK=['lecheria','caracas','madrid'],pcs=PK.map(function(k,ix){return document.getElementById('pc'+(ix+1))});
  function attach(ix){var el=pcs[ix],x=window.VTPhotos&&window.VTPhotos.sel&&window.VTPhotos.sel[PK[ix]];if(!el||!x||el.dataset.set)return;el.dataset.set='1';var im=el.querySelector('img');im.onload=function(){el.dataset.ok='1'};im.alt=x.place;im.src=x.u;el.querySelector('b').textContent=x.place;el.querySelector('span').textContent=window.VTPhotos.credit(x)}
  function card(ix,a,b){attach(ix);var el=pcs[ix];if(!el||!el.dataset.ok)return;var u=(window.__t-a)/(b-a),op=(u<0||u>1)?0:Math.min(1,u/.14,(1-u)/.14);el.style.opacity=op;if(op>0){el.style.transform='translateY('+((1-op)*16).toFixed(1)+'px)';el.firstElementChild.style.transform='scale('+(1.03+.09*u).toFixed(3)+') translateX('+(-1.8*u).toFixed(2)+'%)'}}
  var FT=(location.hash.match(/vt=([\d.]+)/)||[])[1];
@@ -41,7 +38,7 @@ window.VT_startGlobe=function(I,done){
   var t=FT?+FT:(now-st)/1000;window.__t=t;if(t>T_END+.2){finish();return}
   var P=plane(t),c=ll(P.v),R=Rat(t)*S;
   // cámara: sigue al avión con ligera ventaja de suavizado
-  var look=P.v,tgt=(t<SEG[0].t0)?V({lat:LR.lat-.06,lon:LR.lon+.12}):look;var tl=ll(tgt),fo=Math.max(0,Math.min(1,(2600-R/S)/2100))*(t>SEG[2].t0-.6?1:0);cam.lat=tl.lat-15*fo;cam.lon=tl.lon;cam.R=R;
+  var look=P.v,tgt=(t<SEG[0].t0)?V({lat:LE.lat-.05,lon:LE.lon+.1}):look;var tl=ll(tgt),fo=Math.max(0,Math.min(1,(2600-R/S)/2100))*(t>SEG[1].t0-.6?1:0);cam.lat=tl.lat-15*fo;cam.lon=tl.lon;cam.R=R;
   var sh=Math.sin(t*1.7)*.9+Math.sin(t*3.1)*.5;cs=Math.sin(cam.lat*D);cc=Math.cos(cam.lat*D);
   var cx=W/2+sh,cy=H/2+Math.cos(t*1.3)*.8-(t>6?0:0);
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalCompositeOperation='source-over';ctx.drawImage(stars,0,0,W,H);
@@ -75,12 +72,10 @@ window.VT_startGlobe=function(I,done){
   for(i=0;i<nl;i++){var dl2=llo[i]-cam.lon*D,zz=cs*lsl[i]+cc*lcl[i]*Math.cos(dl2);if(zz<.04)continue;var xx=lcl[i]*Math.sin(dl2),yy=cc*lsl[i]-cs*lcl[i]*Math.cos(dl2),sx=cx+xx*R,sy=cy-yy*R;if(sx<-20||sx>W+20||sy<-20||sy>H+20)continue;
    var sz=(3+lw[i]*2.4)*ls,fa=Math.min(1,zz*3)*(.55+.2*lw[i])*bright;ctx.globalAlpha=Math.min(1,fa);ctx.drawImage(sWarm,sx-sz/2,sy-sz/2,sz,sz)}
   ctx.globalAlpha=1;
-  // Los Roques
-  var rv=vp(V(LR),1);if(rv.z>0){var rk=R/8400;var ra=Math.max(0,Math.min(1,(R/S-1200)/2500));if(ra>0){ctx.globalAlpha=ra;for(i=0;i<roq.length;i++){var q2=proj(roq[i].lat*D,roq[i].lon*D,1),w2=(14+roq[i].w*24)*rk;ctx.globalAlpha=ra*.55;ctx.drawImage(sTur,cx+q2.x*R-w2/2,cy-q2.y*R-w2/2,w2,w2)}for(i=0;i<isl.length;i++){var q3=proj(isl[i][0]*D,isl[i][1]*D,1),w3=7*rk+2;ctx.globalAlpha=ra*.85;ctx.drawImage(sWhite,cx+q3.x*R-w3/2,cy-q3.y*R-w3/2,w3,w3)}ctx.globalAlpha=1}}
   // ruta
   function arc(a,b,p,lift,w,col,al){var N=70,m=Math.max(2,Math.round(N*p)),pl=false;ctx.beginPath();for(var s=0;s<=m;s++){var u=s/N*(p>0?1:0);if(s==m)u=p;var v=slerp(a,b,u),kk=1+lift*Math.sin(Math.PI*u),q=vp(v,kk);if(q.z<=0){pl=false;continue}var X=cx+q.x*R,Y=cy-q.y*R;if(!pl){ctx.moveTo(X,Y);pl=true}else ctx.lineTo(X,Y)}ctx.strokeStyle=col;ctx.lineWidth=w;ctx.globalAlpha=al;ctx.lineCap='round';ctx.stroke();ctx.globalAlpha=1}
   ctx.shadowColor='rgba(255,200,90,1)';
-  for(var si=0;si<SEG.length;si++){var sg=SEG[si];if(t>sg.t0-.2){var pr=t>=sg.t1?1:t<sg.t0?0:P.i==si?P.p:1;ctx.shadowBlur=si==2?18:14;arc(V(sg.a),V(sg.b),1,sg.lift,1,'rgba(255,214,120,.24)',1);if(pr>0){arc(V(sg.a),V(sg.b),pr,sg.lift,si==2?2.6:2.2,'rgba(255,226,150,.95)',1);if(si==2)arc(V(sg.a),V(sg.b),pr,sg.lift,5,'rgba(255,190,80,.25)',1)}}}
+  for(var si=0;si<SEG.length;si++){var sg=SEG[si];if(t>sg.t0-.2){var pr=t>=sg.t1?1:t<sg.t0?0:P.i==si?P.p:1;ctx.shadowBlur=si==1?18:14;arc(V(sg.a),V(sg.b),1,sg.lift,1,'rgba(255,214,120,.24)',1);if(pr>0){arc(V(sg.a),V(sg.b),pr,sg.lift,si==1?2.6:2.2,'rgba(255,226,150,.95)',1);if(si==1)arc(V(sg.a),V(sg.b),pr,sg.lift,5,'rgba(255,190,80,.25)',1)}}}
   ctx.shadowBlur=0;
   // avión (luz) + destello
   var cs0=SEG[P.i],lf=cs0.lift*Math.sin(Math.PI*P.p),pq=vp(P.v,1+lf);
@@ -89,14 +84,14 @@ window.VT_startGlobe=function(I,done){
    if(sc&&!P.hold&&(nq.x!==pq.x||nq.y!==pq.y)){ctx.save();ctx.translate(px,py);ctx.rotate(ang);ctx.globalAlpha=.95;ctx.fillStyle='#fff';var u=Math.max(5,Math.min(12,R/160+5));ctx.beginPath();ctx.moveTo(u,0);ctx.lineTo(-u*.7,-u*.15);ctx.lineTo(-u*.95,-u*.7);ctx.lineTo(-u*.55,-u*.1);ctx.lineTo(-u*.55,u*.1);ctx.lineTo(-u*.95,u*.7);ctx.lineTo(-u*.7,u*.15);ctx.closePath();ctx.fill();ctx.restore()}}
   // pulsos en ciudades
   function pulse(pt,t0,col){var u=(t-t0);if(u<0||u>2.4)return;var q=vp(V(pt),1);if(q.z<=0)return;var X=cx+q.x*R,Y=cy-q.y*R;for(var r2=0;r2<2;r2++){var uu=(u-r2*.5)/1.9;if(uu<0||uu>1)continue;ctx.globalAlpha=(1-uu)*.8;ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(X,Y,(8+uu*70)*Math.max(.6,Math.min(1.6,S)),0,6.283);ctx.stroke()}ctx.globalAlpha=1}
-  pulse(CA,SEG[0].t1-.1,'rgba(255,214,110,1)');pulse(LE,SEG[1].t1-.1,'rgba(255,214,110,1)');pulse(MA,SEG[2].t1-.1,'rgba(255,214,110,1)');
+  pulse(LE,.3,'rgba(255,214,110,1)');pulse(CA,SEG[0].t1-.1,'rgba(255,214,110,1)');pulse(MA,SEG[1].t1-.1,'rgba(255,214,110,1)');
   // amanecer sobre Madrid
-  var dawn=ease((t-7.4)/2.4);if(dawn>0){var mq=vp(V(MA),1);if(mq.z>0){var mx=cx+mq.x*R,my=cy-mq.y*R,rg=ctx.createRadialGradient(mx,my,0,mx,my,Math.max(W,H)*.75);rg.addColorStop(0,'rgba(255,196,110,'+(.34*dawn)+')');rg.addColorStop(.4,'rgba(255,130,70,'+(.12*dawn)+')');rg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=rg;ctx.fillRect(0,0,W,H)}}
+  var dawn=ease((t-6.6)/2.4);if(dawn>0){var mq=vp(V(MA),1);if(mq.z>0){var mx=cx+mq.x*R,my=cy-mq.y*R,rg=ctx.createRadialGradient(mx,my,0,mx,my,Math.max(W,H)*.75);rg.addColorStop(0,'rgba(255,196,110,'+(.34*dawn)+')');rg.addColorStop(.4,'rgba(255,130,70,'+(.12*dawn)+')');rg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=rg;ctx.fillRect(0,0,W,H)}}
   ctx.globalCompositeOperation='source-over';
   // etiquetas HTML
   function lab(el,pt,a,b,dx,dy){if(!el)return;var q=vp(V(pt),1),op=0;if(q.z>0){var u=t<a?0:t<a+.6?(t-a)/.6:t<b?1:t<b+.6?1-(t-b)/.6:0;op=Math.max(0,Math.min(1,u))}el.style.opacity=op;if(op>0)el.style.transform='translate('+(cx+q.x*R+dx)+'px,'+(cy-q.y*R+dy)+'px)'}
-  lab(lb[0],LR,.4,2.8,24,-70);lab(lb[1],CA,3.0,4.6,26,22);lab(lb[3],LE,4.7,6.1,26,24);lab(lb[2],MA,8.8,T_SHOW-.1,30,-92);
-  card(0,.5,2.9);card(1,3.3,4.6);card(2,4.8,6.4);card(3,9.2,10.8);
+  lab(lb[0],LE,.4,2.9,26,24);lab(lb[1],CA,3.1,4.9,26,22);lab(lb[2],MA,8.0,T_SHOW-.1,30,-92);
+  card(0,.5,2.9);card(1,3.3,5.0);card(2,8.8,10.2);
   if(!shown&&t>T_SHOW){shown=true;I.classList.add('show')}
   var fin=t<.7?1-t/.7:0;I.style.setProperty('--fade',fin);
   raf=requestAnimationFrame(frame)}
