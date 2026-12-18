@@ -13,14 +13,14 @@ $$('[data-close]').forEach(function(b){b.onclick=closeAll});$$('.ov').forEach(fu
 function save(){try{localStorage.setItem('vt-cart',JSON.stringify(cart))}catch(e){}$('#cart-n').textContent=Object.keys(cart).reduce(function(a,k){return a+cart[k]},0)}
 function totals(){var t=0,n=0,g=0,k;for(k in cart){if(!cat[k])continue;t+=cat[k].price*cart[k];n+=cat[k].kg*cart[k];g+=cat[k].gross*cart[k]}return{t:t,n:n,g:g}}
 function renderCart(){var k,h='',keys=Object.keys(cart).filter(function(x){return cat[x]});
-if(!keys.length){$('#cart-body').innerHTML='<p>Tu pedido está vacío. Elige un pack del catálogo.</p>';$('#cart-foot').style.display='none';return}
+if(!keys.length){$('#cart-body').innerHTML='<p>Tu selección está vacía. Elige una cesta del catálogo.</p>';$('#cart-foot').style.display='none';return}
 $('#cart-foot').style.display='block';
-keys.forEach(function(k){h+='<div class="ci"><div><b>'+esc(cat[k].name)+'</b><small>'+cat[k].kg+' kg · '+(PEND?'precio pendiente':eur(cat[k].price))+'</small></div><div class="q"><button data-m="'+esc(k)+'">−</button><b>'+cart[k]+'</b><button data-p="'+esc(k)+'">+</button></div><button data-d="'+esc(k)+'" aria-label="Quitar">🗑</button></div>'});
+keys.forEach(function(k){h+='<div class="ci"><div><b>'+esc(cat[k].name)+'</b><small>'+cat[k].kg+' kg · '+(PEND?'precio pendiente':eur(cat[k].price))+'</small></div><div class="q"><button data-m="'+esc(k)+'">−</button><b>'+cart[k]+'</b><button data-p="'+esc(k)+'">+</button></div><button data-d="'+esc(k)+'" aria-label="Quitar">×</button></div>'});
 $('#cart-body').innerHTML=h;var T=totals();$('#c-w').textContent=T.n.toFixed(1)+' kg / '+T.g.toFixed(1)+' kg';$('#c-t').textContent=PEND?'Pendiente':eur(T.t);
 $$('#cart-body [data-m]').forEach(function(b){b.onclick=function(){var k=b.dataset.m;cart[k]--;if(cart[k]<1)delete cart[k];save();renderCart()}});
 $$('#cart-body [data-p]').forEach(function(b){b.onclick=function(){var k=b.dataset.p;if(cart[k]<20)cart[k]++;save();renderCart()}});
 $$('#cart-body [data-d]').forEach(function(b){b.onclick=function(){delete cart[b.dataset.d];save();renderCart()}})}
-$$('.add').forEach(function(b){b.onclick=function(){var k=b.dataset.code;cart[k]=Math.min(20,(cart[k]||0)+1);save();toast('Añadido: '+b.dataset.name)}});
+$$('.add').forEach(function(b){b.onclick=function(){var k=b.dataset.code;cart[k]=Math.min(20,(cart[k]||0)+1);save();toast('Añadido a tu selección: '+b.dataset.name)}});
 $('#b-cart').onclick=function(){renderCart();open('#ov-cart')};
 // ---- Supabase ----
 var ON=!!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY&&window.supabase);
@@ -33,7 +33,7 @@ $('#f-auth').onsubmit=function(e){e.preventDefault();if(!ON)return;var f=new For
  var p=mode=='up'?sb.auth.signUp({email:em,password:pw,options:{data:{full_name:f.get('name')||'',phone:f.get('phone')||''}}}):sb.auth.signInWithPassword({email:em,password:pw});
  p.then(function(r){if(r.error){er.textContent=r.error.message;return}
   if(mode=='up'&&!r.data.session){er.style.color='#2a6b2a';er.textContent='Cuenta creada. Revisa tu correo para confirmarla y luego entra.';return}
-  closeAll();toast('Sesión iniciada ♥');if(pending){pending=false;startCheckout()}})};
+  closeAll();toast('Sesión iniciada');if(pending){pending=false;startCheckout()}})};
 $('#forgot').onclick=function(){if(!ON)return;var em=$('#f-auth [name=email]').value;if(!em){$('#auth-err').textContent='Escribe tu correo arriba.';return}
  sb.auth.resetPasswordForEmail(em,{redirectTo:location.href.split('#')[0]}).then(function(r){$('#auth-err').style.color=r.error?'#b00020':'#2a6b2a';$('#auth-err').textContent=r.error?r.error.message:'Te hemos enviado un correo para restablecer la contraseña.'})};
 $('#b-acc').onclick=function(){if(!ON||!user){open('#ov-auth');return}showAccount()};
@@ -59,8 +59,8 @@ function waLinks(num,T,rec){var L=['*Nuevo pedido '+num+'*'];Object.keys(cart).f
 $('#f-co').onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),rec={name:f.get('name'),phone:f.get('phone'),cedula:f.get('cedula'),address:f.get('address'),state:f.get('state'),city:f.get('city'),reference:f.get('reference'),message:f.get('message')},er=$('#co-err'),btn=$('#co-go');er.textContent='';
  var items=Object.keys(cart).filter(function(k){return cat[k]}).map(function(k){return{code:k,qty:cart[k]}});if(!items.length){er.textContent='El pedido está vacío.';return}
  btn.disabled=true;btn.textContent='Enviando…';var T=totals();
- function done(num,tot){var T2={t:tot,n:T.n,g:T.g};$('#done-body').innerHTML='<p>Tu número de pedido es <b>'+esc(num)+'</b>. '+(PEND?'El precio final te lo confirmamos por WhatsApp antes de pagar.':'Total: <b>'+eur(tot)+'</b> (IVA no incl.).')+'</p><p class="sm">Para que lo recibamos al instante, envíanos el resumen por WhatsApp. Te confirmaremos el pago y el envío.</p>'+waLinks(num,T2,rec);cart={};save();open('#ov-done');btn.disabled=false;btn.textContent='Confirmar pedido';e.target.reset()}
+ function done(num,tot){var T2={t:tot,n:T.n,g:T.g};$('#done-body').innerHTML='<p>Tu número de pedido es <b>'+esc(num)+'</b>. '+(PEND?'El precio final te lo confirmamos por WhatsApp antes de pagar.':'Total: <b>'+eur(tot)+'</b> (IVA no incl.).')+'</p><p class="sm">Para que lo recibamos al instante, envíanos el resumen por WhatsApp. Te confirmaremos el pago y el envío.</p>'+waLinks(num,T2,rec);cart={};save();open('#ov-done');btn.disabled=false;btn.textContent='Enviar solicitud';e.target.reset()}
  if(!ON){done('VT-'+Date.now().toString(36).toUpperCase(),T.t);return}
- sb.rpc('create_order',{p_items:items,p_recipient:rec}).then(function(r){if(r.error){er.textContent=r.error.message;btn.disabled=false;btn.textContent='Confirmar pedido';return}done(r.data.number,r.data.total)})};
+ sb.rpc('create_order',{p_items:items,p_recipient:rec}).then(function(r){if(r.error){er.textContent=r.error.message;btn.disabled=false;btn.textContent='Enviar solicitud';return}done(r.data.number,r.data.total)})};
 save();
 })();
