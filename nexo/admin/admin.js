@@ -92,7 +92,7 @@
       A.select('re_blocked', 'select=id,request_id,body,rule,created_at&order=created_at.desc&limit=50')]);
     ui.cache.reqs = reqs;
     return head('Chats', 'Todas las conversaciones. Los usuarios saben que se pueden revisar.', '') +
-      `<div class="tablewrap" style="margin-bottom:16px"><table><thead><tr><th>Anuncio</th><th>Huésped</th><th>Fechas</th><th>Importe</th><th>Estado</th><th>Creada</th></tr></thead><tbody>${reqs.map(r => `<tr data-req="${esc(r.id)}"><td><b>${esc((r.re_listings || {}).title || '—')}</b></td><td>${esc(r.guest_alias)}</td><td>${fmtD(r.check_in)} → ${fmtD(r.check_out)}</td><td>${eur(r.total_cents)}</td><td>${stPill(r.status)}</td><td>${fmtD(r.created_at)}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">Aún no hay solicitudes.</td></tr>'}</tbody></table></div>
+      `<div class="tablewrap" style="margin-bottom:16px"><table><thead><tr><th>Anuncio</th><th>Huésped</th><th>Fechas</th><th>Importe</th><th>Estado</th><th>Creada</th></tr></thead><tbody>${reqs.map(r => `<tr data-req="${esc(r.id)}"><td><b>${esc((r.re_listings || {}).title || '—')}</b></td><td>${esc(r.guest_alias)}</td><td>${fmtD(r.check_in)} – ${fmtD(r.check_out)}</td><td>${eur(r.total_cents)}</td><td>${stPill(r.status)}</td><td>${fmtD(r.created_at)}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">Aún no hay solicitudes.</td></tr>'}</tbody></table></div>
       <div class="panel"><h2>Intentos bloqueados de compartir contacto <span class="pill">${blocked.length}</span></h2><div class="list">${blocked.map(b => `<div class="row"><div class="l"><b>${esc(b.body)}</b><small>${esc(b.rule)} · ${fmt(b.created_at)}</small></div></div>`).join('') || '<p class="empty">Ninguno.</p>'}</div></div>`;
   }
   async function reqModal(id) {
