@@ -36,7 +36,7 @@ var PL={
  p_especiales:{n:'Cestas especiales',c:'PR',cats:['Hampers','Wicker baskets'],q:['wicker basket food','cesta mimbre'],k:['basket','cesta','hamper','wicker']},
  cies:{n:'Islas Cíes · Galicia',c:'ES',cats:['Islas Cíes'],q:['Islas Cíes'],k:['cies']}
 };
-var BAD=/(map|mapa|flag|bandera|logo|coat of arms|escudo|diagram|stamp|sello|seal|plan |poster|banknote|billete|moneda|scan|portrait|retrato|locator|location|svg)/i;
+var BAD=/(map|mapa|flag|bandera|logo|coat of arms|escudo|diagram|stamp|sello|seal|plan |poster|banknote|billete|moneda|scan|portrait|retrato|locator|location|svg|person|people|persona|gente|man |woman|girl|boy|child|niñ|crowd|selfie|wedding|boda|market|mercado|team|group|family at|party|fiesta)/i;
 var OKL=/^(CC[ -]?BY|CC0|PD|Public domain)/i;
 function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function strip(h){var d=document.createElement('div');d.innerHTML=String(h||'');return(d.textContent||'').replace(/\s+/g,' ').trim().slice(0,60)}
@@ -58,7 +58,7 @@ function load(key){if(mem[key])return mem[key];var pl=PL[key];if(!pl)return(mem[
  qs.forEach(function(q){chain=chain.then(function(){if(items.length>=6)return;return getJSON(API+'?'+BASE+'&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch='+encodeURIComponent(q+' filetype:bitmap')).then(function(j){items=items.concat(parse(j,pl.k,pl.c==='PR'&&!pl.hero))})})});
  mem[key]=chain.then(function(){var seen={};items=items.filter(function(x){if(seen[x.u])return false;seen[x.u]=1;return true});if(items.length)save();return items});return mem[key]}
 var used={};
-function pick(key){return load(key).then(function(it){if(!it.length)return null;var f=shuffle(it).filter(function(x){return!used[x.u]});var x=(f.length?f:it)[0];used[x.u]=1;var o={};for(var k in x)o[k]=x[k];o.key=key;o.place=PL[key].n;o.country=PL[key].c;return o})}
+function pick(key){return load(key).then(function(it){if(!it.length)return null;var st=PL[key].c==='PR';if(st)it=it.slice().sort(function(a,b){return a.t<b.t?-1:1});var f=(st?it:shuffle(it)).filter(function(x){return!used[x.u]});var x=(f.length?f:it)[0];used[x.u]=1;var o={};for(var k in x)o[k]=x[k];o.key=key;o.place=PL[key].n;o.country=PL[key].c;return o})}
 function credit(x){return 'Foto: '+x.a+' · '+x.l+' · Wikimedia Commons'}
 function preload(x){return new Promise(function(res){if(!x)return res();var i=new Image();i.onload=i.onerror=function(){res()};i.src=x.u;setTimeout(res,4000)})}
 var INTRO=['lecheria','caracas','madrid'],sel={};
