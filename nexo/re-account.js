@@ -121,6 +121,7 @@
           <a href="favoritos.html">${ico(HEART)}Favoritos</a>
           <div class="sep"></div>
           <a href="publicar.html">${ico('<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>')}Publicar una habitación</a>
+          <a href="colaboraciones.html">${ico('<path d="M3 21V8l9-5 9 5v13"/><path d="M8 21v-4h8v4M8 11h.01M12 11h.01M16 11h.01M8 14h.01M12 14h.01M16 14h.01"/>')}Hoteles: colabora</a>
           <a href="publicar-espacio.html">${ico('<path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/>')}Publicar un espacio</a>
           ${u.avatar ? '' : `<a href="cuenta.html#perfil">${ico('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>')}Añadir foto de perfil</a>`}
           ${u.name ? '' : `<a href="cuenta.html#nombre">${ico('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>')}Pon tu nombre</a>`}
