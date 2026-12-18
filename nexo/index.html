@@ -270,7 +270,7 @@ footer{margin-top:80px;background:var(--ink);color:rgba(255,255,255,.7)}
         <h4>Contacto</h4>
         <a href="cuenta.html">Acceder a tu cuenta</a>
         <a href="publicar.html">Soy propietario</a>
-        <a href="../venuzo/venues.html">Tengo un espacio para eventos</a>
+        <a href="publicar-espacio.html">Tengo un espacio para eventos</a>
       </div>
       <a class="flogo" href="index.html" data-logo="full" data-tone="light" aria-label="ROOMSEDITION inicio"></a>
       <div class="r">
@@ -318,7 +318,7 @@ footer{margin-top:80px;background:var(--ink);color:rgba(255,255,255,.7)}
     if (d) q.set('fecha', d);
     const ev = $('#sType').value === 'events';
     if (ev && /^\d{1,5}$/.test(p)) q.set('pax', p);
-    location.href = (ev ? '../venuzo/solicitar.html' : 'habitaciones.html') + (q.toString() ? '?' + q : '');
+    location.href = (ev ? 'eventos.html' : 'habitaciones.html') + (q.toString() ? '?' + q : '');
   });
 
   /* Destinos (foto propia de cada ciudad; si no carga, foto de respaldo) */

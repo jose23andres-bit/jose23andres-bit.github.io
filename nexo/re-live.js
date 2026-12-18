@@ -1,7 +1,8 @@
 /* ═══════════════════════════════════════════════════════════
    ROOMSEDITION® — Anuncios reales (aprobados) desde Supabase
    RELive.rooms()  → lista de fichas de habitaciones aprobadas ([] si no hay conexión)
-   RELive.byId(id) → una ficha aprobada (o null)
+   RELive.events() → lista de espacios para eventos aprobados
+   RELive.byId(id) → una ficha aprobada, habitación o espacio (o null)
    Devuelve el mismo formato que nexo/fichas.js (+ _real:true y _details).
    Solo se usan imágenes que estén en nuestro almacenamiento (REApi.safeImg).
    ═══════════════════════════════════════════════════════════ */
@@ -14,6 +15,20 @@
   const rules = r => { r = r || {}; return [r.smoke ? 'Se permite fumar' : 'No se permite fumar', r.pets ? 'Mascotas permitidas' : 'Sin mascotas', r.couples ? 'Parejas bienvenidas' : 'No se admiten parejas', r.parties ? 'Se permiten reuniones' : 'No se permiten fiestas']; };
   const A = () => root.REApi;
 
+  const EV_FIELDS = 'id,kind,status,title,description,city,zone,price_cents,price_unit,capacity,photos,venue_type,event_types,event_features,advertiser_type,trader_name,created_at';
+  const VENUE = { finca: 'Finca', salon: 'Salón', terraza: 'Terraza', loft: 'Loft', restaurante: 'Restaurante', hotel: 'Hotel', otro: 'Espacio' };
+  const EVT = { boda: 'Bodas', empresa: 'Eventos de empresa', fiesta: 'Fiestas privadas', cena: 'Cenas privadas', cumple: 'Cumpleaños', rodaje: 'Rodajes y sesiones' };
+  const FEAT = { catering: 'Catering propio o libre', cocina: 'Cocina', exterior: 'Zona exterior', parking: 'Aparcamiento', sonido: 'Equipo de sonido', accesible: 'Accesible', wifi: 'Wifi', clima: 'Climatización', mobiliario: 'Mesas y sillas', alojamiento: 'Alojamiento', piscina: 'Piscina', sin_horario: 'Sin límite de horario' };
+  function toEvent(r) {
+    const imgs = (r.photos || []).map(A().safeImg).filter(Boolean);
+    return {
+      id: r.id, kind: 'events', type: VENUE[r.venue_type] || 'Espacio', name: r.title, city: r.city, zone: r.zone || r.city,
+      price: 'Desde ' + euro(r.price_cents) + ' €', pax: r.capacity, specs: ['Hasta ' + r.capacity + ' personas'], imgs, text: r.description,
+      features: (r.event_types || []).map(k => EVT[k]).filter(Boolean).concat((r.event_features || []).map(k => FEAT[k]).filter(Boolean)),
+      eventTypes: r.event_types || [], _real: true, _priceCents: r.price_cents,
+      _details: { advertiser: r.advertiser_type === 'profesional' ? (r.trader_name || 'Profesional') : 'Particular' },
+    };
+  }
   function toFicha(r) {
     const safe = A().safeImg;
     const imgs = (r.photos || []).map(safe).filter(Boolean), panos = (r.panoramas || []).map(safe).filter(Boolean);
@@ -37,10 +52,19 @@
     try { const rows = await A().select('re_listings', 'select=' + FIELDS + '&status=eq.approved&kind=eq.room&order=created_at.desc&limit=60'); return rows.map(toFicha).filter(f => f.imgs.length); }
     catch (e) { return []; }
   }
+  async function events() {
+    if (!A() || !(await A().whenReady)) return [];
+    try { const rows = await A().select('re_listings', 'select=' + EV_FIELDS + '&status=eq.approved&kind=eq.event&order=created_at.desc&limit=60'); return rows.map(toEvent).filter(f => f.imgs.length); }
+    catch (e) { return []; }
+  }
   async function byId(id) {
     if (!A() || !A().isUuid(id) || !(await A().whenReady)) return null;
-    try { const rows = await A().select('re_listings', 'select=' + FIELDS + '&id=eq.' + id + '&status=eq.approved&kind=eq.room'); return rows[0] ? toFicha(rows[0]) : null; }
-    catch (e) { return null; }
+    try {
+      const k = await A().select('re_listings', 'select=kind&id=eq.' + id + '&status=eq.approved');
+      if (!k[0]) return null;
+      if (k[0].kind === 'event') { const rows = await A().select('re_listings', 'select=' + EV_FIELDS + '&id=eq.' + id + '&status=eq.approved'); return rows[0] ? toEvent(rows[0]) : null; }
+      const rows = await A().select('re_listings', 'select=' + FIELDS + '&id=eq.' + id + '&status=eq.approved&kind=eq.room'); return rows[0] ? toFicha(rows[0]) : null;
+    } catch (e) { return null; }
   }
-  root.RELive = { rooms, byId, toFicha };
+  root.RELive = { rooms, events, byId, toFicha, toEvent, VENUE, EVT, FEAT };
 })(window);

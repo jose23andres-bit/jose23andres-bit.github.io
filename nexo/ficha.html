@@ -262,12 +262,12 @@ footer .fl{width:200px}
   document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-x]')) closeModal(m); }));
   addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach(closeModal); });
 
-  /* ═════════ EVENTO (sin cambios de diseño) ═════════ */
+  /* ═════════ ESPACIO PARA EVENTOS (diseño tipo ARK) ═════════ */
   function renderEvent() {
-    const reqHref = '../venuzo/solicitar.html?' + new URLSearchParams({ ciudad: f.city, pax: String(f.pax || '') });
-    const others = [].filter(x => x.kind === f.kind && x.id !== f.id).slice(0, 3);
+    const im = i => f.imgs[i] || f.imgs[0];
+    const q = new URLSearchParams(location.search);
     main.innerHTML = `
-      <section class="cover" style="background-image:url('${U(f.imgs[0], 2000)}')">
+      <section class="cover" style="background-image:url('${esc(U(im(0), 2000))}')">
         <div class="wrap"><small>${esc(f.type)} · ${esc(f.zone)}, ${esc(f.city)}</small><h1>${esc(f.name)}</h1></div>
       </section>
       <div class="wrap">
@@ -279,19 +279,74 @@ footer .fl{width:200px}
               <div><span>Ubicación</span><b>${esc(f.zone)}, ${esc(f.city)}</b></div>
               <div><span>Capacidad</span><b>${esc(f.specs[0])}</b></div>
             </div></div>
-          <div><p>${esc(f.text)}</p><a class="req" href="${reqHref}">Solicitar información</a></div>
+          <div><p style="white-space:pre-line">${esc(f.text)}</p><button class="req" type="button" data-ereq>Solicitar disponibilidad</button></div>
         </section>
-        <section class="egal" aria-label="Fotografías">
-          <div class="full" style="background-image:url('${U(f.imgs[1], 2000)}')" role="img" aria-label="${esc(f.name)}"></div>
-          <div class="half" style="background-image:url('${U(f.imgs[2], 1200)}')" role="img" aria-label="${esc(f.name)}"></div>
-          <div class="half" style="background-image:url('${U(f.imgs[0], 1200)}')" role="img" aria-label="${esc(f.name)}"></div>
-        </section>
-        <section class="feat"><h2>Características</h2><ul>${f.features.map(x => '<li>' + esc(x) + '</li>').join('')}</ul></section>
+        ${f.imgs.length > 1 ? `<section class="egal" aria-label="Fotografías">
+          <div class="full" style="background-image:url('${esc(U(im(1), 2000))}')" role="img" aria-label="${esc(f.name)}"></div>
+          ${f.imgs.length > 2 ? `<div class="half" style="background-image:url('${esc(U(im(2), 1200))}')" role="img" aria-label="${esc(f.name)}"></div>
+          <div class="half" style="background-image:url('${esc(U(im(3), 1200))}')" role="img" aria-label="${esc(f.name)}"></div>` : ''}
+        </section>` : ''}
+        ${f.features.length ? `<section class="feat"><h2>Características</h2><ul>${f.features.map(x => '<li>' + esc(x) + '</li>').join('')}</ul></section>` : ''}
+        <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Anunciante: ${esc(f._details.advertiser)} · ¿Algo no es correcto? <button type="button" id="rep" style="text-decoration:underline">Denunciar este anuncio</button></p>
       </div>
-      <section class="cta"><h2>¿Lo quieres para tu evento?</h2><p>Te respondemos en 24 h con disponibilidad y condiciones.</p><a class="req" href="${reqHref}">Solicitar información</a></section>
-      <div class="wrap"><section class="more"><h2>Otros espacios</h2><div class="row">${others.map(o => `
-        <a href="ficha.html?id=${encodeURIComponent(o.id)}"><div class="ph" style="background-image:url('${U(o.imgs[0], 800)}')"></div>
-        <b>${esc(o.name)}</b><span>${esc(o.zone)}, ${esc(o.city)} · ${esc(o.price)}</span></a>`).join('')}</div></section></div>`;
+      <section class="cta"><h2>¿Lo quieres para tu evento?</h2><p>Envía tu solicitud. Si el anunciante la acepta, podréis hablar por el chat de ROOMSEDITION.</p><button class="req" type="button" data-ereq>Solicitar disponibilidad</button></section>
+      <div class="wrap"><section class="more" id="more" hidden><h2>Otros espacios</h2><div class="row" id="moreRow"></div></section></div>`;
+    if (window.RELive) window.RELive.events().then(l => {
+      const o = l.filter(x => x.id !== f.id).slice(0, 3); if (!o.length) return;
+      $('#moreRow').innerHTML = o.map(x => `<a href="ficha.html?id=${encodeURIComponent(x.id)}"><div class="ph" style="background-image:url('${esc(U(x.imgs[0], 800))}')"></div><b>${esc(x.name)}</b><span>${esc(x.zone)}, ${esc(x.city)} · ${esc(x.price)}</span></a>`).join('');
+      $('#more').hidden = false;
+    }).catch(() => {});
+
+    const today = new Date().toISOString().slice(0, 10), mReq = $('#mReq');
+    const qDate = /^\d{4}-\d{2}-\d{2}$/.test(q.get('fecha') || '') && q.get('fecha') >= today ? q.get('fecha') : '';
+    const qPax = Math.min(f.pax || 500, Math.max(1, parseInt(q.get('pax'), 10) || 0)) || '';
+    function openReq() {
+      mReq.innerHTML = `<div class="box"><button class="x" type="button" data-x aria-label="Cerrar">×</button>
+        <h2 id="mReqH">Solicitar este espacio</h2><p class="hint">${esc(f.name)}</p>
+        <form id="fReq" novalidate>
+          <div class="two"><label class="fld">Fecha del evento<input id="rIn" type="date" min="${today}" value="${qDate}" required></label>
+          <label class="fld">Personas<input id="rGuests" type="number" min="1" max="${Math.min(f.pax || 500, 500)}" value="${qPax}" required></label></div>
+          <label class="fld">Tipo de evento y lo que necesitas (opcional)<textarea id="rNote" maxlength="500" placeholder="Por ejemplo: cena de empresa, de 20:00 a 01:00, con catering"></textarea></label>
+          <div class="est"><span>Precio orientativo</span><b>${esc(f.price)}</b></div>
+          <p class="err" id="rErr" role="alert"></p>
+          <button class="btn" type="submit">Enviar solicitud</button>
+        </form></div>`;
+      openModal(mReq);
+      $('#fReq').addEventListener('submit', e => {
+        e.preventDefault(); const err = $('#rErr'); err.textContent = '';
+        const d = $('#rIn').value, g = +$('#rGuests').value;
+        if (!d || d < today) { err.textContent = 'Elige la fecha del evento.'; return; }
+        if (!(g >= 1)) { err.textContent = 'Indica cuántas personas seréis.'; return; }
+        if (f.pax && g > f.pax) { err.textContent = 'El aforo máximo de este espacio es de ' + f.pax + ' personas.'; return; }
+        if (window.REGuard.check($('#rNote').value)) { err.textContent = 'No se pueden compartir datos de contacto. Cuando el anunciante te acepte, podréis hablar en el chat de ROOMSEDITION.'; return; }
+        const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true;
+        window.REApi.createRequest(f.id, d, d, g, $('#rNote').value).then(() => {
+          e.target.outerHTML = '<p class="ok-note">Solicitud enviada. Te avisaremos cuando el anunciante responda. Puedes seguirla en <a href="cuenta.html" style="text-decoration:underline">Mi cuenta</a>.</p>';
+        }).catch(x => { btn.disabled = false; err.textContent = x && x.message === 'CANCELADO' ? '' : window.REApi.friendly(x); });
+      });
+    }
+    document.querySelectorAll('[data-ereq]').forEach(b => b.addEventListener('click', openReq));
+    wireReport();
+  }
+
+  /* Denunciar un anuncio (mecanismo de notificación), común a habitaciones y espacios */
+  function wireReport() {
+    const mRep = $('#mRep'), btn = $('#rep'); if (!btn) return;
+    btn.addEventListener('click', () => {
+      mRep.innerHTML = `<div class="box"><button class="x" type="button" data-x aria-label="Cerrar">×</button>
+        <h2 id="mRepH">Denunciar este anuncio</h2><p class="hint">Revisamos cada aviso y retiramos lo que no cumpla las normas.</p>
+        <form id="fRep" novalidate>
+          <label class="fld">Motivo<select id="pReason"><option>Información falsa o engañosa</option><option>Posible estafa</option><option>Contenido ilegal o discriminatorio</option><option>Datos de contacto en el anuncio</option><option>Otro motivo</option></select></label>
+          <label class="fld">Cuéntanos más<textarea id="pDet" maxlength="1000"></textarea></label>
+          <p class="err" id="pErr" role="alert"></p>
+          <button class="btn" type="submit">Enviar aviso</button>
+        </form></div>`;
+      openModal(mRep);
+      $('#fRep').addEventListener('submit', e => {
+        e.preventDefault();
+        window.REApi.report(f.id, $('#pReason').value, $('#pDet').value).then(() => { mRep.querySelector('form').outerHTML = '<p class="ok-note">Gracias. Hemos recibido tu aviso.</p>'; }).catch(() => { $('#pErr').textContent = 'No se pudo enviar. Inténtalo de nuevo.'; });
+      });
+    });
   }
 
   /* ═════════ HABITACIÓN ═════════ */
@@ -453,24 +508,7 @@ footer .fl{width:200px}
     }
     document.querySelectorAll('[data-req]').forEach(b => b.addEventListener('click', openReq));
 
-    // Denunciar (obligación de mecanismo de notificación)
-    const mRep = $('#mRep');
-    $('#rep').addEventListener('click', () => {
-      mRep.innerHTML = `<div class="box"><button class="x" type="button" data-x aria-label="Cerrar">×</button>
-        <h2 id="mRepH">Denunciar este anuncio</h2><p class="hint">Revisamos cada aviso y retiramos lo que no cumpla las normas.</p>
-        <form id="fRep" novalidate>
-          <label class="fld">Motivo<select id="pReason"><option>Información falsa o engañosa</option><option>Posible estafa</option><option>Contenido ilegal o discriminatorio</option><option>Datos de contacto en el anuncio</option><option>Otro motivo</option></select></label>
-          <label class="fld">Cuéntanos más<textarea id="pDet" maxlength="1000"></textarea></label>
-          <p class="err" id="pErr" role="alert"></p>
-          <button class="btn" type="submit">Enviar aviso</button>
-        </form></div>`;
-      openModal(mRep);
-      $('#fRep').addEventListener('submit', e => {
-        e.preventDefault();
-        if (window.REApi && window.REApi.ready && window.REApi.isUuid(f.id)) { window.REApi.report(f.id, $('#pReason').value, $('#pDet').value).then(() => { mRep.querySelector('form').outerHTML = '<p class="ok-note">Gracias. Hemos recibido tu aviso.</p>'; }).catch(() => { $('#pErr').textContent = 'No se pudo enviar. Inténtalo de nuevo.'; }); return; }
-        mRep.querySelector('form').outerHTML = '<p class="ok-note">Ficha de ejemplo: el aviso no se envía. En los anuncios reales llegará al equipo de ROOMSEDITION.</p>';
-      });
-    });
+    wireReport();
   }
 })();
 </script>

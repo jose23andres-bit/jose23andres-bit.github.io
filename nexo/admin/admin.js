@@ -115,8 +115,8 @@
     if (!r) return;
     const imgs = (r.photos || []).concat(r.panoramas || []).map(A.safeImg).filter(Boolean);
     openModal(`<h2 id="mTitle">${esc(r.title)}</h2><div>${stPill(r.status)}</div>
-      <dl class="kv"><dt>Ubicación</dt><dd>${esc([r.zone, r.city].filter(Boolean).join(', '))}</dd><dt>Precio</dt><dd>${eur(r.price_cents)} ${r.price_unit === 'night' ? 'por noche' : r.price_unit === 'month' ? 'al mes' : ''}</dd>
-      <dt>Estancia mínima</dt><dd>${esc(r.min_stay_nights || '—')} noches</dd><dt>Registro</dt><dd>${esc(r.registration_number || '—')}</dd>
+      <dl class="kv"><dt>Ubicación</dt><dd>${esc([r.zone, r.city].filter(Boolean).join(', '))}</dd><dt>Precio</dt><dd>${eur(r.price_cents)} ${r.price_unit === 'night' ? 'por noche' : r.price_unit === 'month' ? 'al mes' : 'por evento'}</dd>
+      ${r.kind === 'event' ? `<dt>Aforo</dt><dd>${esc(r.capacity || '—')} personas</dd><dt>Tipo</dt><dd>${esc(r.venue_type || '—')}</dd><dt>Eventos</dt><dd>${esc((r.event_types || []).join(', ') || '—')}</dd><dt>Ofrece</dt><dd>${esc((r.event_features || []).join(', ') || '—')}</dd>` : `<dt>Estancia mínima</dt><dd>${esc(r.min_stay_nights || '—')} noches</dd>`}<dt>Registro</dt><dd>${esc(r.registration_number || '—')}</dd>
       <dt>Anunciante</dt><dd>${esc(r.advertiser_type || '—')}${r.trader_name ? ' · ' + esc(r.trader_name) + ' · ' + esc(r.trader_id) : ''}</dd><dt>Servicios</dt><dd>${esc((r.amenities || []).join(', ') || '—')}</dd></dl>
       <p style="white-space:pre-line;font-size:13.5px">${esc(r.description)}</p>
       ${imgs.length ? '<div class="imgs">' + imgs.map(u => `<img src="${esc(u)}" alt="" loading="lazy">`).join('') + '</div>' : '<p class="empty" style="padding:6px 0;text-align:left">Sin fotos válidas.</p>'}
