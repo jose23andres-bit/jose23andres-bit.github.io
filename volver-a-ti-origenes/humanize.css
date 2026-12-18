@@ -55,3 +55,49 @@
  #colecciones .col{min-height:410px}
  #colecciones .col .phc{font-size:8px;max-width:calc(100% - 24px)}
 }
+
+/* Pack cards: editorial still-life built from the actual pack composition */
+#grid .card .im{aspect-ratio:4/3;min-height:250px;overflow:hidden;background:#e8dfce}
+#grid .card .im.has-stilllife>svg{display:none!important}
+#grid .card .im .pack-stilllife{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;justify-content:space-between;padding:27px 22px 15px;background:radial-gradient(ellipse at 50% 32%,#fffdf7 0%,#f2eadb 57%,#d9c9ad 100%);overflow:hidden}
+#grid .card .im .pack-stilllife:before{content:"";position:absolute;inset:12px;border:1px solid rgba(146,111,55,.24);pointer-events:none}
+#grid .card .im .pack-stilllife:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-35%;height:65%;background:radial-gradient(ellipse,rgba(71,49,22,.2),transparent 68%);pointer-events:none}
+#grid .stilllife-heading{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#24314a}
+#grid .stilllife-heading span{font-size:8px;letter-spacing:.18em;font-weight:800;color:#9a7829}
+#grid .stilllife-heading b{font:600 13px var(--pf);color:#18233a}
+#grid .stilllife-products{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;gap:clamp(5px,1vw,12px);height:74%;padding:10px 4px 4px;perspective:700px}
+#grid .still-pack{position:relative;display:flex;align-items:stretch;justify-content:center;width:17%;height:72%;min-width:42px;max-width:76px;border-radius:4px 4px 7px 7px;box-shadow:5px 9px 13px rgba(48,34,16,.22),inset -5px 0 7px rgba(0,0,0,.1);transform:rotate(var(--tilt,0deg));transform-origin:bottom center}
+#grid .still-pack:nth-child(1){height:72%;--tilt:-7deg}
+#grid .still-pack:nth-child(2){height:91%;--tilt:-3deg}
+#grid .still-pack:nth-child(3){height:78%;--tilt:2deg}
+#grid .still-pack:nth-child(4){height:96%;--tilt:5deg}
+#grid .still-pack:nth-child(5){height:68%;--tilt:8deg}
+#grid .still-pack:before{content:"";position:absolute;top:-5px;left:2px;right:2px;height:7px;border-radius:3px 3px 0 0;background:rgba(255,255,255,.55);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+#grid .still-pack.cream{background:linear-gradient(100deg,#eee1c4,#fff7e6 48%,#c9b58e)}
+#grid .still-pack.olive{background:linear-gradient(100deg,#55683d,#82945c 48%,#34452c)}
+#grid .still-pack.berry{background:linear-gradient(100deg,#8f1c32,#c64a54 48%,#681427)}
+#grid .still-pack.honey{background:linear-gradient(100deg,#b77b22,#e4b85e 48%,#8c5614)}
+#grid .still-pack.navy{background:linear-gradient(100deg,#172b4c,#344e70 48%,#0b1e3d)}
+#grid .still-pack.rose{background:linear-gradient(100deg,#b77a78,#e9b5a8 48%,#8f4e53)}
+#grid .still-pack.shape-1{border-radius:8px 8px 13px 13px;width:19%}
+#grid .still-pack.shape-2{height:58%;border-radius:3px;width:18%}
+#grid .still-pack.shape-3{border-radius:12px 12px 5px 5px;width:16%}
+#grid .still-pack.shape-4{height:82%;border-radius:5px;width:18%}
+#grid .pack-face{display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;width:100%;padding:8px 3px 7px;border:1px solid rgba(255,255,255,.38);margin:5px 4px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35);overflow:hidden}
+#grid .still-pack.cream .pack-face{color:#44351f;text-shadow:none;border-color:rgba(110,81,39,.25)}
+#grid .pack-brand{font-size:6px;letter-spacing:.15em;font-weight:800}
+#grid .pack-label{font:600 clamp(7px,.72vw,10px)/1.12 var(--pf);max-width:100%;overflow-wrap:anywhere}
+#grid .pack-face small{font-size:7px;letter-spacing:.04em}
+#grid .stilllife-foot{position:relative;z-index:2;text-align:center;font-size:8px;letter-spacing:.04em;color:#6d624e}
+#grid .card .im .badge{top:14px;left:14px}
+#grid .card .im .kgb{top:12px;right:12px;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+@media(max-width:900px){
+ #grid .card .im{min-height:220px}
+ #grid .card .im .pack-stilllife{padding:24px 16px 13px}
+}
+@media(max-width:520px){
+ #grid .card .im{min-height:205px}
+ #grid .stilllife-products{gap:5px}
+ #grid .stilllife-heading span{font-size:7px}
+ #grid .stilllife-heading b{font-size:11px}
+}
