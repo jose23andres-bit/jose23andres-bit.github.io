@@ -1,0 +1,148 @@
+/* ROOMSEDITION® — Panel de administración (solo role = 'admin' en re_profiles).
+   La seguridad real la dan las políticas RLS y las funciones re_admin_* del SQL:
+   aunque alguien abra esta página, sin ser administrador no ve ni cambia nada. */
+(function () {
+  'use strict';
+  const A = window.REApi;
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const eur = c => ((Number(c) || 0) / 100).toLocaleString('es-ES', { maximumFractionDigits: 2, useGrouping: 'always' }) + ' €';
+  const fmt = d => d ? new Date(d).toLocaleString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
+  const fmtD = d => d ? new Date(String(d).length > 10 ? d : d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+  const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2400); };
+  const ROUTES = [['anuncios', 'Anuncios'], ['cobros', 'Cobros y Pro'], ['chats', 'Chats'], ['avisos', 'Avisos'], ['ajustes', 'Ajustes']];
+  const LST = [['pending', 'Pendientes'], ['approved', 'Aprobados'], ['rejected', 'Rechazados'], ['paused', 'Pausados']];
+  const ui = { status: 'pending', cache: {} };
+  const route = () => { const h = (location.hash || '').replace(/^#\/?/, ''); return ROUTES.some(r => r[0] === h) ? h : 'anuncios'; };
+  const view = $('#view');
+  const err = e => { view.innerHTML = '<div class="panel empty">' + esc(A.friendly(e)) + '</div>'; };
+
+  /* ── Puerta de entrada ── */
+  function gate(html) { $('#app').hidden = true; const g = $('#gate'); g.hidden = false; g.innerHTML = '<div class="box">' + html + '</div>'; }
+  function loginForm() {
+    gate(`<h1>Administración</h1><p>Entra con tu cuenta de administrador.</p>
+      <form id="fL" novalidate><label class="fld">Correo<input name="email" type="email" autocomplete="email"></label>
+      <label class="fld" style="margin-top:12px">Contraseña<input name="password" type="password" autocomplete="current-password"></label>
+      <p class="err" id="eL" role="alert"></p><div class="acts"><button class="btn" type="submit">Entrar</button></div></form>`);
+    $('#fL').addEventListener('submit', async e => {
+      e.preventDefault(); const f = e.target, er = $('#eL'); er.textContent = '';
+      try { await A.signIn(f.elements.email.value.trim(), f.elements.password.value); await start(); } catch (x) { er.textContent = A.friendly(x); }
+    });
+  }
+  async function start() {
+    if (!A || !A.configured) return gate('<h1>Sin conexión</h1><p>Falta la URL y la clave pública de Supabase en <code>nexo/re-config.js</code>.</p>');
+    if (!(await A.whenReady)) return gate('<h1>Base de datos no preparada</h1><p>No se puede conectar o el SQL aún no está instalado. Ejecuta los 3 archivos SQL en tu Supabase y recarga.</p>');
+    if (!A.user()) return loginForm();
+    let me; try { me = await A.select('re_profiles', 'id=eq.' + encodeURIComponent(A.user().id) + '&select=role,alias'); } catch (e) { await A.signOut(); return loginForm(); }
+    if (!me || !me[0] || me[0].role !== 'admin') {
+      gate('<h1>Sin permiso</h1><p>Esta cuenta no es de administrador.</p><div class="acts"><button class="btn line" id="so" type="button">Salir</button></div>');
+      $('#so').onclick = async () => { await A.signOut(); loginForm(); }; return;
+    }
+    $('#gate').hidden = true; $('#app').hidden = false; $('#who').textContent = A.user().email || ''; render();
+  }
+
+  /* ── Ventana ── */
+  const modal = $('#modal'), box = $('#box');
+  const openModal = html => { box.innerHTML = '<button class="x" type="button" data-close aria-label="Cerrar">×</button>' + html; modal.classList.add('open'); document.body.style.overflow = 'hidden'; };
+  const closeModal = () => { modal.classList.remove('open'); document.body.style.overflow = ''; };
+
+  /* ── Vistas ── */
+  const head = (t, sub, tools) => `<div class="head"><div><h1>${t}</h1>${sub ? '<p>' + sub + '</p>' : ''}</div><div class="tools">${tools || ''}</div></div>`;
+  const pill = (s, cls) => `<span class="pill ${cls || ''}">${esc(s)}</span>`;
+  const stPill = s => pill({ pending: 'Pendiente', approved: 'Aprobado', rejected: 'Rechazado', paused: 'Pausado', due: 'Por cobrar', paid: 'Cobrada', waived: 'Sin comisión', active: 'Activo', accepted: 'Aceptada', confirmed: 'Confirmada', declined: 'Rechazada', cancelled: 'Cancelada', open: 'Abierto', reviewed: 'Revisado', removed: 'Retirado', dismissed: 'Descartado' }[s] || s, ['approved', 'paid', 'active', 'confirmed'].includes(s) ? 'ok' : ['rejected', 'declined', 'removed'].includes(s) ? 'bad' : ['pending', 'due', 'open'].includes(s) ? 'gold' : '');
+
+  async function vListings() {
+    const rows = await A.select('re_listings', 'select=id,title,city,zone,kind,status,price_cents,price_unit,owner_id,created_at&order=created_at.desc&limit=300');
+    ui.cache.listings = rows;
+    const list = rows.filter(r => r.status === ui.status);
+    const counts = Object.fromEntries(LST.map(([k]) => [k, rows.filter(r => r.status === k).length]));
+    const tools = '<div class="seg">' + LST.map(([k, n]) => `<button type="button" data-st="${k}" class="${ui.status === k ? 'on' : ''}">${n} (${counts[k]})</button>`).join('') + '</div>';
+    return head('Anuncios', 'Revisa cada anuncio antes de que se publique', tools) +
+      `<div class="tablewrap"><table><thead><tr><th>Anuncio</th><th>Tipo</th><th>Ciudad</th><th>Precio</th><th>Estado</th><th>Creado</th></tr></thead><tbody>${list.map(r => `<tr data-listing="${esc(r.id)}"><td><b>${esc(r.title)}</b></td><td>${r.kind === 'room' ? 'Habitación' : 'Espacio'}</td><td>${esc([r.city, r.zone].filter(Boolean).join(' · '))}</td><td>${eur(r.price_cents)}${r.price_unit === 'night' ? ' /noche' : r.price_unit === 'month' ? ' /mes' : ''}</td><td>${stPill(r.status)}</td><td>${fmtD(r.created_at)}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">No hay anuncios en este estado.</td></tr>'}</tbody></table></div>`;
+  }
+  async function listingModal(id) {
+    if (!A.isUuid(id)) return;
+    const [r] = await A.select('re_listings', 'id=eq.' + id + '&select=*');
+    if (!r) return;
+    const imgs = (r.photos || []).concat(r.panoramas || []).map(A.safeImg).filter(Boolean);
+    openModal(`<h2 id="mTitle">${esc(r.title)}</h2><div>${stPill(r.status)}</div>
+      <dl class="kv"><dt>Ubicación</dt><dd>${esc([r.zone, r.city].filter(Boolean).join(', '))}</dd><dt>Precio</dt><dd>${eur(r.price_cents)} ${r.price_unit === 'night' ? 'por noche' : r.price_unit === 'month' ? 'al mes' : ''}</dd>
+      <dt>Estancia mínima</dt><dd>${esc(r.min_stay_nights || '—')} noches</dd><dt>Registro</dt><dd>${esc(r.registration_number || '—')}</dd>
+      <dt>Anunciante</dt><dd>${esc(r.advertiser_type || '—')}${r.trader_name ? ' · ' + esc(r.trader_name) + ' · ' + esc(r.trader_id) : ''}</dd><dt>Servicios</dt><dd>${esc((r.amenities || []).join(', ') || '—')}</dd></dl>
+      <p style="white-space:pre-line;font-size:13.5px">${esc(r.description)}</p>
+      ${imgs.length ? '<div class="imgs">' + imgs.map(u => `<img src="${esc(u)}" alt="" loading="lazy">`).join('') + '</div>' : '<p class="empty" style="padding:6px 0;text-align:left">Sin fotos válidas.</p>'}
+      <div class="acts"><button class="btn" type="button" data-set="${esc(r.id)}:approved">Aprobar</button><button class="btn line" type="button" data-set="${esc(r.id)}:rejected">Rechazar</button><button class="btn line" type="button" data-set="${esc(r.id)}:paused">Pausar</button></div>`);
+  }
+
+  async function vMoney() {
+    const [com, pro] = await Promise.all([
+      A.select('re_commissions', 'select=id,owner_id,pct,amount_cents,status,reference,reported_at,paid_at,created_at,re_requests(re_listings(title))&order=created_at.desc&limit=200'),
+      A.select('re_pro', 'select=id,status,price_cents,reference,reported_at,created_at,re_listings(title)&order=created_at.desc&limit=200')]);
+    const title = x => esc(((x.re_requests || {}).re_listings || {}).title || (x.re_listings || {}).title || '—');
+    const due = com.filter(c => c.status === 'due').reduce((a, c) => a + c.amount_cents, 0), got = com.filter(c => c.status === 'paid').reduce((a, c) => a + c.amount_cents, 0);
+    return head('Cobros y Pro', 'Marca como cobrado lo que veas en Revolut', '') + `
+      <div class="kpis" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px"><div class="kpi gold"><small>Pendiente de cobrar</small><b>${eur(due)}</b></div><div class="kpi gold"><small>Cobrado</small><b>${eur(got)}</b></div><div class="kpi"><small>Pro pendientes de activar</small><b>${pro.filter(p => p.status === 'pending').length}</b></div></div>
+      <div class="panel" style="margin-bottom:14px"><h2>Comisiones</h2><div class="list">${com.map(c => `<div class="row"><div class="l"><b>${title(c)}</b><small>${c.pct}% · ${eur(c.amount_cents)} · ${c.reference ? 'ref. ' + esc(c.reference) : 'sin referencia'}${c.reported_at ? ' · avisó ' + fmt(c.reported_at) : ''}</small></div><div class="tools">${stPill(c.status)}${c.status === 'due' ? `<button class="btn sm" type="button" data-paid="${esc(c.id)}">Marcar cobrada</button>` : ''}</div></div>`).join('') || '<p class="empty">Aún no hay comisiones.</p>'}</div></div>
+      <div class="panel"><h2>Membresías ROOMSDELUXE Pro</h2><div class="list">${pro.map(p => `<div class="row"><div class="l"><b>${title(p)}</b><small>${eur(p.price_cents)} · ${p.reference ? 'ref. ' + esc(p.reference) : 'sin referencia'}${p.reported_at ? ' · avisó ' + fmt(p.reported_at) : ''}</small></div><div class="tools">${stPill(p.status)}${p.status === 'pending' ? `<button class="btn sm" type="button" data-pro="${esc(p.id)}">Activar</button>` : ''}</div></div>`).join('') || '<p class="empty">Aún no hay peticiones de Pro.</p>'}</div></div>`;
+  }
+
+  async function vChats() {
+    const [reqs, blocked] = await Promise.all([
+      A.select('re_requests', 'select=id,status,check_in,check_out,total_cents,guest_alias,owner_id,created_at,re_listings(title)&order=created_at.desc&limit=300'),
+      A.select('re_blocked', 'select=id,request_id,body,rule,created_at&order=created_at.desc&limit=50')]);
+    ui.cache.reqs = reqs;
+    return head('Chats', 'Todas las conversaciones. Los usuarios saben que se pueden revisar.', '') +
+      `<div class="tablewrap" style="margin-bottom:16px"><table><thead><tr><th>Anuncio</th><th>Huésped</th><th>Fechas</th><th>Importe</th><th>Estado</th><th>Creada</th></tr></thead><tbody>${reqs.map(r => `<tr data-req="${esc(r.id)}"><td><b>${esc((r.re_listings || {}).title || '—')}</b></td><td>${esc(r.guest_alias)}</td><td>${fmtD(r.check_in)} → ${fmtD(r.check_out)}</td><td>${eur(r.total_cents)}</td><td>${stPill(r.status)}</td><td>${fmtD(r.created_at)}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">Aún no hay solicitudes.</td></tr>'}</tbody></table></div>
+      <div class="panel"><h2>Intentos bloqueados de compartir contacto <span class="pill">${blocked.length}</span></h2><div class="list">${blocked.map(b => `<div class="row"><div class="l"><b>${esc(b.body)}</b><small>${esc(b.rule)} · ${fmt(b.created_at)}</small></div></div>`).join('') || '<p class="empty">Ninguno.</p>'}</div></div>`;
+  }
+  async function reqModal(id) {
+    if (!A.isUuid(id)) return;
+    const r = (ui.cache.reqs || []).find(x => x.id === id); if (!r) return;
+    const msgs = await A.select('re_messages', 'request_id=eq.' + id + '&select=id,sender_id,body,created_at&order=created_at.asc&limit=500');
+    openModal(`<h2 id="mTitle">${esc((r.re_listings || {}).title || 'Conversación')}</h2><p style="color:var(--muted);margin-bottom:10px">${esc(r.guest_alias)} · ${stPill(r.status)}</p>
+      <div class="msgs">${msgs.map(m => { const own = m.sender_id === r.owner_id; return `<div class="bub ${own ? 'own' : ''}"><small>${own ? 'Propietario' : esc(r.guest_alias)} · ${fmt(m.created_at)}</small>${esc(m.body)}</div>`; }).join('') || '<p class="empty">Sin mensajes todavía.</p>'}</div>`);
+  }
+
+  async function vReports() {
+    const rows = await A.select('re_reports', 'select=id,listing_id,reason,details,status,created_at,re_listings(title,status)&order=created_at.desc&limit=200');
+    return head('Avisos', 'Anuncios denunciados por usuarios', '') + `<div class="panel"><div class="list">${rows.map(r => `<div class="row"><div class="l"><b>${esc((r.re_listings || {}).title || '—')}</b><small>${esc(r.reason)}${r.details ? ' · ' + esc(r.details) : ''} · ${fmt(r.created_at)}</small></div><div class="tools">${stPill(r.status)}${r.status === 'open' ? `<button class="btn sm line" type="button" data-rep="${r.id}:dismissed:0">Descartar</button><button class="btn sm" type="button" data-rep="${r.id}:removed:1">Retirar anuncio</button>` : ''}</div></div>`).join('') || '<p class="empty">No hay avisos.</p>'}</div></div>`;
+  }
+
+  async function vSettings() {
+    const rows = await A.select('re_settings', 'select=key,value&order=key');
+    const NAMES = { commission_first_pct: 'Comisión del primer alquiler (%)', commission_next_pct: 'Comisión a partir del segundo (%)', payment_link: 'Enlace de pago de la comisión', pro_payment_link: 'Enlace de pago de Pro', pro_price_cents: 'Precio de Pro (céntimos)', pro_contacts: 'Contactos con Pro', free_contacts: 'Contactos sin Pro', free_visible_requests: 'Solicitudes visibles sin Pro', require_registration_short_stay: 'Exigir registro en estancias cortas (true/false)' };
+    return head('Ajustes', 'Cambios que afectan a toda la web', '') + `<div class="panel">${rows.filter(r => NAMES[r.key]).map(r => `<form class="fg" data-set-key="${esc(r.key)}" style="margin-bottom:12px;align-items:end"><label class="fld">${esc(NAMES[r.key])}<input name="v" maxlength="300" value="${esc(r.value)}"></label><div><button class="btn sm" type="submit">Guardar</button></div></form>`).join('')}</div>`;
+  }
+
+  const VIEWS = { anuncios: vListings, cobros: vMoney, chats: vChats, avisos: vReports, ajustes: vSettings };
+  async function render() {
+    const r = route();
+    $('#nav').innerHTML = ROUTES.map(([k, n]) => `<a href="#/${k}" class="${r === k ? 'on' : ''}">${n}</a>`).join('');
+    view.innerHTML = '<div class="panel empty">Cargando…</div>';
+    try { view.innerHTML = await VIEWS[r](); } catch (e) { err(e); }
+  }
+  async function act(fn, ok) { try { await fn(); toast(ok); closeModal(); render(); } catch (e) { toast(A.friendly(e)); } }
+
+  /* ── Eventos ── */
+  document.addEventListener('click', e => {
+    const t = e.target; let el;
+    if (t.closest('[data-close]') || t === modal) return closeModal();
+    if (t.closest('#burger')) return $('#side').classList.toggle('open');
+    if (t.closest('#out')) return A.signOut().then(() => { location.hash = ''; start(); });
+    if ((el = t.closest('[data-st]'))) { ui.status = el.dataset.st; return render(); }
+    if ((el = t.closest('[data-listing]'))) return listingModal(el.dataset.listing).catch(x => toast(A.friendly(x)));
+    if ((el = t.closest('[data-req]'))) return reqModal(el.dataset.req).catch(x => toast(A.friendly(x)));
+    if ((el = t.closest('[data-set]'))) { const [id, st] = el.dataset.set.split(':'); return act(() => A.rpc('re_admin_set_listing_status', { p_listing: id, p_status: st }), 'Anuncio actualizado'); }
+    if ((el = t.closest('[data-paid]'))) { const ref = window.prompt('Referencia del pago en Revolut (opcional):', '') || null; return act(() => A.rpc('re_admin_mark_commission_paid', { p_commission: el.dataset.paid, p_ref: ref }), 'Comisión cobrada'); }
+    if ((el = t.closest('[data-pro]'))) return act(() => A.rpc('re_admin_activate_pro', { p_pro: el.dataset.pro }), 'Pro activado');
+    if ((el = t.closest('[data-rep]'))) { const [id, st, pause] = el.dataset.rep.split(':'); return act(() => A.rpc('re_admin_resolve_report', { p_report: Number(id), p_status: st, p_pause: pause === '1' }), 'Aviso resuelto'); }
+  });
+  document.addEventListener('submit', e => {
+    const f = e.target.closest('[data-set-key]'); if (!f) return; e.preventDefault();
+    act(() => A.rpc('re_admin_set_setting', { p_key: f.dataset.setKey, p_value: f.elements.v.value.trim() }), 'Ajuste guardado');
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  addEventListener('hashchange', () => { $('#side').classList.remove('open'); if (!$('#app').hidden) render(); });
+  if (window.RELogo) window.RELogo.render();
+  start();
+})();

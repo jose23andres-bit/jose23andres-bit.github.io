@@ -222,6 +222,8 @@ footer .fl{width:200px}
 <div class="modal" id="mRep" role="dialog" aria-modal="true" aria-labelledby="mRepH"></div>
 <div class="modal lb" id="mLb" role="dialog" aria-modal="true" aria-label="Fotografías"></div>
 
+<script src="re-config.js"></script>
+<script src="re-api.js"></script>
 <script src="re-logo.js"></script>
 <script src="contact-guard.js"></script>
 <script src="tour360.js"></script>
@@ -429,7 +431,7 @@ footer .fl{width:200px}
         e.preventDefault(); const err = $('#rErr'); err.textContent = '';
         if (!$('#rIn').value || !$('#rOut').value || $('#rOut').value < $('#rIn').value) { err.textContent = 'Elige las fechas de entrada y salida.'; return; }
         if (window.REGuard.check($('#rNote').value)) { err.textContent = 'No se pueden compartir datos de contacto. Cuando el anunciante te acepte, podréis hablar en el chat de ROOMSEDITION.'; return; }
-        if (window.REApi && window.REApi.ready) { window.REApi.createRequest(f.id, $('#rIn').value, $('#rOut').value, +$('#rGuests').value, $('#rNote').value).then(() => { mReq.querySelector('.box').insertAdjacentHTML('beforeend', '<p class="ok-note">Solicitud enviada. Te avisaremos cuando el anunciante responda.</p>'); }).catch(x => { err.textContent = x.message || 'No se pudo enviar la solicitud.'; }); return; }
+        if (window.REApi && window.REApi.ready && window.REApi.isUuid(f.id)) { window.REApi.createRequest(f.id, $('#rIn').value, $('#rOut').value, +$('#rGuests').value, $('#rNote').value).then(() => { mReq.querySelector('.box').insertAdjacentHTML('beforeend', '<p class="ok-note">Solicitud enviada. Te avisaremos cuando el anunciante responda.</p>'); }).catch(x => { err.textContent = x && x.message === 'CANCELADO' ? '' : window.REApi.friendly(x); }); return; }
         mReq.querySelector('form').insertAdjacentHTML('afterend', '<p class="ok-note">Esta es una ficha de ejemplo, por eso la solicitud no se envía. En las fichas reales, el anunciante recibirá tu solicitud y, si te acepta, se abrirá un chat.</p>');
       });
     }
@@ -449,7 +451,7 @@ footer .fl{width:200px}
       openModal(mRep);
       $('#fRep').addEventListener('submit', e => {
         e.preventDefault();
-        if (window.REApi && window.REApi.ready) { window.REApi.report(f.id, $('#pReason').value, $('#pDet').value).then(() => { mRep.querySelector('form').outerHTML = '<p class="ok-note">Gracias. Hemos recibido tu aviso.</p>'; }).catch(() => { $('#pErr').textContent = 'No se pudo enviar. Inténtalo de nuevo.'; }); return; }
+        if (window.REApi && window.REApi.ready && window.REApi.isUuid(f.id)) { window.REApi.report(f.id, $('#pReason').value, $('#pDet').value).then(() => { mRep.querySelector('form').outerHTML = '<p class="ok-note">Gracias. Hemos recibido tu aviso.</p>'; }).catch(() => { $('#pErr').textContent = 'No se pudo enviar. Inténtalo de nuevo.'; }); return; }
         mRep.querySelector('form').outerHTML = '<p class="ok-note">Ficha de ejemplo: el aviso no se envía. En los anuncios reales llegará al equipo de ROOMSEDITION.</p>';
       });
     });
