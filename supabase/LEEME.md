@@ -6,6 +6,7 @@ Estos archivos **no cambian la web**. Preparan la base de datos para altas autom
 1. En Supabase abre **SQL Editor → New query**.
 2. Pega el contenido de `01_contact_guard.sql` y pulsa **Run**.
 3. Nueva consulta: pega `02_schema.sql` y pulsa **Run**. Si da un error, copia el mensaje y me lo pasas.
+3b. Nueva consulta: pega `03_listing_details.sql` y pulsa **Run** (datos de la habitación, dirección privada y avisos).
 4. Inicia sesión una vez en la web con tu correo y ejecuta (cambia el correo):
    ```sql
    update re_profiles set role = 'admin'
@@ -45,3 +46,9 @@ Estos archivos **no cambian la web**. Preparan la base de datos para altas autom
 - La clave **anon/publishable** va en la web. La **service_role nunca** va en el código.
 - Todas las tablas tienen RLS. Los huéspedes no ven los porcentajes; el propietario sí ve su comisión.
 - Los usuarios deben ser informados de que los chats se pueden revisar (aviso en el chat y en las condiciones).
+
+## Páginas (en `nexo/`)
+- `ficha.html?id=…` — ficha de habitación con galería, tour 3D, servicios, piso, condiciones y solicitud. Los espacios para eventos mantienen su estilo.
+- `publicar.html` — formulario de publicación en 8 pasos (sin enlazar desde la web hasta conectar Supabase).
+- `tour360.js` / `tour360.css` — visor de recorrido 3D (WebGL, sin librerías). Acepta fotos 360° de proporción 2:1.
+- `contact-guard.js` — bloqueo de datos de contacto, compartido con la base de datos.

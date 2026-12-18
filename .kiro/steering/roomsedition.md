@@ -52,3 +52,12 @@
 - Claves: solo la pública (anon) en el código. NUNCA la service_role. Enlaces de pago solo en re_settings.
 - Antes de cobrar comisiones el usuario debe estar dado de alta en Hacienda (autónomo/sociedad).
 - Esquema en supabase/02_schema.sql. No se pudo probar contra Postgres desde el sandbox (sin red).
+
+## Ficha y alta de habitaciones (referencia: Badi)
+- Concepto de portal de habitaciones tipo Badi (no se pudo abrir badi.com, 403): galería, tour 3D, servicios, el piso,
+  condiciones, anunciante, tarjeta de solicitud fija; alta gratuita en pasos. Mantener los colores y el logo de ROOMSEDITION.
+  No copiar textos, fotos ni marca de Badi.
+- Tour 3D: nexo/tour360.js (propio). Sin movimiento automático.
+- Reducir responsabilidad: ROOMSEDITION es intermediario; el anunciante declara titularidad/veracidad/normativa (paso 8),
+  botón "Denunciar anuncio" (re_reports), profesional identificado (NIF), dirección exacta privada hasta confirmar,
+  sin filtros por sexo/edad/origen. No elimina la responsabilidad legal: revisar con un gestor.
