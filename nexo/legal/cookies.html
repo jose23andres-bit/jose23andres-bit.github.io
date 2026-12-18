@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FBF7F0">
 <title>Cookies y almacenamiento — ROOMSEDITION®</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -24,6 +26,8 @@ p,li{color:var(--ink2);max-width:75ch}
 p+p{margin-top:8px}
 ul,ol{margin:6px 0 0 20px} li{margin-bottom:6px}
 table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:600px){table{font-size:12.5px}th,td{padding:7px 6px}td{overflow-wrap:anywhere}}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600;background:#fff}
 code{font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:0 4px}
@@ -43,16 +47,17 @@ code{font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius
 <p>ROOMSEDITION no usa cookies de analítica, publicidad ni seguimiento.</p>
 <h2>2. Almacenamiento en tu navegador</h2>
 <p>Para funcionar, la web guarda en tu navegador estos datos técnicos. Son imprescindibles para el servicio que pides (art. 22.2 de la LSSI-CE), así que no necesitan consentimiento:</p>
-<table>
+<div class="tw"><table>
 <tr><th>Nombre</th><th>Para qué</th><th>Duración</th></tr>
 <tr><td><code>re-session</code></td><td>Mantener tu sesión iniciada</td><td>Hasta que salgas</td></tr>
 <tr><td><code>re-name</code></td><td>Saludarte por tu nombre en la bienvenida</td><td>Hasta que salgas</td></tr>
 <tr><td><code>re-login-at</code></td><td>Mostrar el día y la hora en que iniciaste sesión</td><td>Hasta que salgas</td></tr>
 <tr><td><code>re-favs</code></td><td>Tus anuncios favoritos (solo sus identificadores)</td><td>Hasta que lo borres</td></tr>
+<tr><td><code>re-avatar</code></td><td>Mostrar tu foto de perfil en la cabecera y en la bienvenida</td><td>Hasta que salgas</td></tr>
 <tr><td><code>re-radio</code></td><td>Recordar si silenciaste la música</td><td>Hasta que lo borres</td></tr>
 <tr><td><code>re-intro-v4</code></td><td>No repetir la bienvenida en la misma visita</td><td>Hasta cerrar la pestaña</td></tr>
 <tr><td><code>re-draft</code></td><td>Borrador del anuncio que estás publicando (sin la dirección)</td><td>Hasta cerrar la pestaña</td></tr>
-</table>
+</table></div>
 <p>Puedes borrarlos desde la configuración de tu navegador. Si lo haces, se cerrará tu sesión.</p>
 <h2>3. Recursos de terceros</h2>
 <p>Al cargar la web, tu navegador se conecta a estos servicios, que reciben tu dirección IP:</p>
@@ -60,7 +65,7 @@ code{font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius
 <li><b>Google Fonts</b> (tipografías)</li>
 <li><b>Unsplash</b> (fotografías de la portada)</li>
 <li><b>Supabase</b> (anuncios y cuentas)</li>
-<li>La <b>emisora de radio</b> (Technolovers, United Music o Pressure Radio), solo cuando suena la música. Puedes silenciarla con el botón de abajo a la izquierda.</li>
+<li>La <b>emisora de radio</b> (SomaFM o Radio Swiss Jazz), solo cuando suena la música. Puedes silenciarla con el botón de abajo a la izquierda.</li>
 </ul>
 
 <p class="ft"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><a href="terminos.html">Términos de uso</a><a href="../empresas-condiciones.html">Condiciones para empresas</a></p>
