@@ -3,7 +3,7 @@
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var eur=function(n){return Number(n).toFixed(2).replace('.',',')+' €'},kgf=function(n){return Number(n).toFixed(2).replace('.',',')+' kg'};
-var D=window.VT_DATA,C=window.VT_CONFIG||{};
+var D=window.VT_DATA,C=window.VT_CONFIG||{},PEND=!!D.pending&&!C.PRICES_CONFIRMED,PT='Pendiente';
 function toast(t){var e=$('#toast');if(!e)return;e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},2400)}
 /* ---- intro ---- */
 (function(){var I=$('#intro');if(!I)return;var seen=0;try{seen=sessionStorage.getItem('vt-intro')==='1'}catch(e){}
@@ -31,25 +31,30 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){$$('[data-c
 /* ---- fotos opcionales (VT_PHOTOS en config.js) ---- */
 var PH=C.PHOTOS||{};$$('.card').forEach(function(c){var u=PH[c.dataset.code];if(u){var im=$('.im',c),i=new Image();i.alt=c.dataset.name;i.loading='lazy';i.onload=function(){im.insertBefore(i,im.firstChild);var s=$('svg',im);if(s)s.style.display='none'};i.src=u}});
 /* ---- filtros ---- */
-var f={line:null,kg:null,gift:null,max:null},cards=$$('#grid .card'),maxP=Math.max.apply(null,cards.map(function(c){return +c.dataset.price}));
+var f={line:null,kg:null,gift:null,max:null,q:'',sort:''},cards=$$('#grid .card'),maxP=Math.max.apply(null,cards.map(function(c){return +c.dataset.price}));
 var rg=$('#f-price');rg.max=Math.ceil(maxP);rg.value=Math.ceil(maxP);f.max=+rg.value;
-function applyF(){var n=0;cards.forEach(function(c){var ok=(!f.line||c.dataset.line==f.line)&&(!f.kg||c.dataset.kg==f.kg)&&(!f.gift||c.dataset.gift==f.gift)&&(+c.dataset.price<=f.max);c.classList.toggle('hide',!ok);if(ok)n++});
+if(PEND){$('#f-price-w').style.display='none';$$('#f-sort .po').forEach(function(o){o.remove()})}
+function nz(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+cards.forEach(function(c,i){c.dataset.i=i;c.dataset.hay=nz(c.dataset.name+' '+c.dataset.cat+' '+c.dataset.code+' '+c.dataset.line)});
+function applyF(){var n=0;cards.forEach(function(c){var ok=(!f.line||c.dataset.line==f.line)&&(!f.kg||c.dataset.kg==f.kg)&&(!f.gift||c.dataset.gift==f.gift)&&(PEND||+c.dataset.price<=f.max)&&(!f.q||c.dataset.hay.indexOf(nz(f.q))>=0);c.classList.toggle('hide',!ok);if(ok)n++;var o=+c.dataset.i,S=f.sort;if(S=='kg-a')o=+c.dataset.kg*1000+o;else if(S=='kg-d')o=-+c.dataset.kg*1000+o;else if(S=='p-a')o=+c.dataset.price*1000+o;else if(S=='p-d')o=-+c.dataset.price*1000+o;c.style.order=o});
  $('#fcount').textContent=n+(n==1?' pack':' packs');$('#empty').classList.toggle('on',n==0);$$('#chips button').forEach(function(b){b.classList.toggle('on',(b.dataset.line||'')==(f.line||''))});$('#f-price-o').textContent=eur(f.max)}
-function clearF(){f={line:null,kg:null,gift:null,max:Math.ceil(maxP)};rg.value=f.max;$('#f-kg').value='';$('#f-gift').value='';applyF()}
+function clearF(){f={line:null,kg:null,gift:null,max:Math.ceil(maxP),q:'',sort:''};rg.value=f.max;$('#f-kg').value='';$('#f-gift').value='';$('#f-q').value='';$('#f-sort').value='';applyF()}
+$('#f-q').oninput=function(){f.q=this.value.trim();applyF()};$('#f-sort').onchange=function(){f.sort=this.value;applyF()};
 $$('#chips button').forEach(function(b){b.onclick=function(){f.line=b.dataset.line||null;applyF()}});
 $('#f-kg').onchange=function(){f.kg=this.value||null;applyF()};$('#f-gift').onchange=function(){f.gift=this.value||null;applyF()};rg.oninput=function(){f.max=+this.value;applyF()};
 $('#fclear').onclick=clearF;$('#fclear2').onclick=clearF;$('#ftog').onclick=function(){var o=$('#fbar').classList.toggle('open');this.setAttribute('aria-expanded',o)};
 $$('[data-line-go]').forEach(function(a){a.addEventListener('click',function(){f.line=a.dataset.lineGo;applyF()})});applyF();
 /* ---- ficha de producto ---- */
 var ov=$('#ov-det'),pd=$('#pd-body');
+function rel(card){var r=cards.filter(function(c){return c!==card&&c.dataset.line==card.dataset.line}).slice(0,3);if(!r.length)return '';return '<h4 style="font-family:var(--pf);font-size:18px;margin-top:14px">Relacionados</h4><div class="rel">'+r.map(function(c){return '<button data-rel="'+esc(c.dataset.code)+'">'+esc(c.dataset.name)+'<small>'+c.dataset.kg+' kg</small></button>'}).join('')+'</div>'}
 function openDet(card){var code=card.dataset.code,comp=D.comp[code]||{items:[],total:0};
  var items=comp.items.map(function(i){return '<li><span>'+esc(i.n)+'</span><em>'+i.q+' × '+i.g+' g</em></li>'}).join('');
  var msg=encodeURIComponent('Hola, quiero información sobre el pack '+code+' - '+card.dataset.name);var wa=(C.ORDER_PHONES&&C.ORDER_PHONES[0]?C.ORDER_PHONES[0].wa:'34722705922');
- pd.innerHTML='<div class="pim">'+$('.im',card).innerHTML+'</div><div><span class="eyebrow">'+esc(card.dataset.cat)+' · Volver a Ti '+esc(card.dataset.line)+'</span><h3>'+esc(card.dataset.name)+'</h3><div class="pr">'+eur(card.dataset.price)+'</div><small style="color:var(--muted)">IVA no incluido · envío a Venezuela incluido en el precio</small>'+
- '<div class="kvs"><div><b>Peso neto</b><br>'+card.dataset.kg+' kg</div><div><b>Peso embalado</b><br>'+card.dataset.gross+' kg</div><div><b>Referencia</b><br>'+esc(code)+'</div></div>'+
- '<h4 style="font-family:var(--pf);font-size:20px;margin-top:8px">Qué incluye</h4><ul>'+items+'</ul><p class="hint">Composición orientativa (≈ '+(comp.total/1000).toFixed(2).replace('.',',')+' kg de producto). Las marcas concretas se confirman con el proveedor. Solo productos envasados no perecederos.</p>'+
+ pd.innerHTML='<div class="pim">'+$('.im',card).innerHTML+'</div><div><span class="eyebrow">'+esc(card.dataset.cat)+' · Volver a Ti '+esc(card.dataset.line)+'</span><h3>'+esc(card.dataset.name)+'</h3><div class="pr">'+(PEND?'Precio pendiente':eur(card.dataset.price))+'</div><small style="color:var(--muted)">'+(PEND?'Precio, disponibilidad y marcas se confirman por WhatsApp antes de pagar.':'IVA no incluido · envío a Venezuela incluido en el precio')+'</small>'+
+ '<div class="kvs"><div><b>Peso neto</b><br>'+card.dataset.kg+' kg</div><div><b>Peso embalado</b><br>'+card.dataset.gross+' kg</div><div><b>Referencia</b><br>'+esc(code)+'</div><div><b>Disponibilidad</b><br>Pendiente</div></div>'+
+ '<h4 style="font-family:var(--pf);font-size:20px;margin-top:8px">Qué incluye</h4><ul>'+items+'</ul><p class="hint">Composición orientativa (≈ '+(comp.total/1000).toFixed(2).replace('.',',')+' kg de producto). Las marcas concretas se confirman con el proveedor. Solo productos envasados no perecederos.</p>'+rel(card)+
  '<button class="btn btn-gold" id="pd-add" style="width:100%;margin-top:14px">Añadir al pedido</button><a class="btn btn-dark sm" style="width:100%;margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+msg+'">Consultar por WhatsApp</a></div>';
- $('#pd-add').onclick=function(){$('.add',card).click();ov.classList.remove('on')};$$('.ov').forEach(function(o){o.classList.remove('on')});ov.classList.add('on')}
+ $$('#pd-body [data-rel]').forEach(function(b){b.onclick=function(){openDet(cards.filter(function(c){return c.dataset.code==b.dataset.rel})[0])}});$('#pd-add').onclick=function(){$('.add',card).click();ov.classList.remove('on')};$$('.ov').forEach(function(o){o.classList.remove('on')});ov.classList.add('on')}
 $$('#grid .card').forEach(function(c){$('.det',c).onclick=function(){openDet(c)};var im=$('.im',c);im.onclick=function(){openDet(c)};im.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openDet(c)}}});
 /* ---- CREA TU PACK ---- */
 var TARE={3:.5,5:.6,7:.7,10:.8,15:1,20:1.2},target=5,sel={},grp='Todos',RATE=D.rate,MK=D.markup,BOXF=.65,VDIV=6000;
@@ -60,13 +65,13 @@ function calc(){var P=0,net=0,vol=0,k;for(k in sel){var p=D.products[k],q=sel[k]
 function renderB(){var c=calc(),pct=Math.min(100,c.net/target*100),left=Math.max(0,target-c.net);
  $('#b-bar').style.width=pct+'%';$('#b-barw').classList.toggle('full',left<.08&&c.net>0);$('#b-net').textContent=kgf(c.net);$('#b-left').textContent=kgf(left);$('#b-tg').textContent=target+' kg';
  $('#b-gross').textContent=c.net>0?kgf(c.gross):'—';$('#b-vol').textContent=c.net>0?kgf(c.volw):'—';$('#b-bill').textContent=c.net>0?c.bill+' kg':'—';
- $('#b-prod').textContent=eur(c.prodShown);$('#b-ship').textContent=eur(Math.max(0,c.price-c.prodShown));$('#b-total').textContent=c.net>0?eur(c.price):'0,00 €';
+ $('#b-prod').textContent=PEND?PT:eur(c.prodShown);$('#b-ship').textContent=PEND?PT:eur(Math.max(0,c.price-c.prodShown));$('#b-total').textContent=PEND?'Pendiente de confirmar':(c.net>0?eur(c.price):'0,00 €');
  $('#b-warn').classList.toggle('on',c.volw>c.gross&&c.net>0);
  var L=Object.keys(sel).map(function(k){var p=D.products[k];return '<div class="li"><span>'+esc(p.n)+' <small>× '+sel[k]+' · '+(p.g*sel[k])+' g</small></span><span class="step"><button data-m="'+k+'" aria-label="Quitar uno">−</button><button data-p="'+k+'" aria-label="Añadir uno">+</button></span></div>'}).join('');
  $('#b-list').innerHTML=L||'<p class="hint">Aún no has añadido productos.</p>';
  $$('#b-list [data-m]').forEach(function(b){b.onclick=function(){dec(b.dataset.m)}});$$('#b-list [data-p]').forEach(function(b){b.onclick=function(){inc(b.dataset.p)}});
  $$('#bp .pi').forEach(function(el){var k=el.dataset.k,q=sel[k]||0,p=D.products[k];$('.q',el).textContent=q;$('[data-m]',el).disabled=q==0;$('[data-p]',el).disabled=(c.net+p.g/1000)>target+.0001});
- var mb=$('#minibar');mb.classList.toggle('on',c.net>0);$('#mb-t').textContent=kgf(c.net)+' / '+target+' kg · '+eur(c.price);$('#b-send').disabled=c.net<=0}
+ var mb=$('#minibar');mb.classList.toggle('on',c.net>0);$('#mb-t').textContent=kgf(c.net)+' / '+target+' kg'+(PEND?'':' · '+eur(c.price));$('#b-send').disabled=c.net<=0}
 function inc(k){var p=D.products[k],c=calc();if(c.net+p.g/1000>target+.0001){toast('Superarías los '+target+' kg del pack');return}sel[k]=(sel[k]||0)+1;renderB()}
 function dec(k){if(sel[k]){sel[k]--;if(!sel[k])delete sel[k]}renderB()}
 $$('#bp .pi').forEach(function(el){$('[data-p]',el).onclick=function(){inc(el.dataset.k)};$('[data-m]',el).onclick=function(){dec(el.dataset.k)}});
@@ -75,8 +80,9 @@ $$('#gchips button').forEach(function(b){b.onclick=function(){grp=b.dataset.g;$$
 $('#b-clear').onclick=function(){sel={};renderB()};$('#mb-go').onclick=function(){$('#bsum').scrollIntoView({behavior:reduce?'auto':'smooth'})};
 $('#b-send').onclick=function(){var btn=this,c=calc();if(c.net<=0)return;btn.disabled=true;btn.dataset.busy='1';setTimeout(function(){
  var L=['*Pack personalizado ('+target+' kg)*'];Object.keys(sel).forEach(function(k){L.push(sel[k]+' x '+D.products[k].n+' ('+D.products[k].g*sel[k]+' g)')});
- L.push('Peso neto: '+kgf(c.net),'Peso embalado: '+kgf(c.gross),'Peso a cobrar (volumétrico incl.): '+c.bill+' kg','Precio orientativo: '+eur(c.price)+' (IVA no incl.)','Quiero confirmar disponibilidad y precio final.');
+ L.push('Peso neto: '+kgf(c.net),'Peso embalado: '+kgf(c.gross),'Peso a cobrar (volumétrico incl.): '+c.bill+' kg',(PEND?'Precio: pendiente de confirmar':'Precio orientativo: '+eur(c.price)+' (IVA no incl.)'),'Quiero confirmar disponibilidad y precio final.');
  var m=encodeURIComponent(L.join('\n'));$('#b-wa').innerHTML=(C.ORDER_PHONES||[]).map(function(p,i){return '<a class="btn '+(i?'btn-dark':'btn-gold')+' sm" target="_blank" rel="noopener" style="width:100%;margin-top:8px" href="https://wa.me/'+p.wa+'?text='+m+'">Enviar a '+esc(p.label)+'</a>'}).join('');btn.disabled=false;delete btn.dataset.busy;toast('Tu pack está listo para enviar ♥')},450)};
+if(PEND){$$('#bp .pp-p').forEach(function(e){e.textContent=PT})}
 renderB();
 /* ---- barra inferior móvil ---- */
 var bn=$('#bnav');if(bn){var sc=$$('section[id],#inicio');window.addEventListener('scroll',function(){var y=window.scrollY+200,cur='inicio';sc.forEach(function(s){if(s.offsetTop<=y)cur=s.id});$$('#bnav [data-s]').forEach(function(a){a.classList.toggle('cur',a.dataset.s==cur)})},{passive:true});$('#bn-cart').onclick=function(){$('#b-cart').click()}}
