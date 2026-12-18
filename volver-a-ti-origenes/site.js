@@ -55,7 +55,7 @@ function openDet(card){var code=card.dataset.code,comp=D.comp[code]||{items:[],t
  pd.innerHTML='<div><div class="pim">'+$('.im',card).innerHTML+'</div><p class="rcap">Recreación 3D ilustrativa del contenido. Marcas, envases y presentación final se confirman antes del envío.</p></div><div><span class="eyebrow">'+esc(card.dataset.cat)+' · Volver a Ti '+esc(card.dataset.line)+'</span><h3>'+esc(card.dataset.name)+'</h3><div class="pr">'+(PEND?'Precio pendiente':eur(card.dataset.price))+'</div><small style="color:var(--muted)">'+(PEND?'Precio, disponibilidad y marcas se confirman por WhatsApp antes de pagar.':'IVA no incluido · envío a Venezuela incluido en el precio')+'</small>'+
  '<div class="kvs"><div><b>Peso neto</b><br>'+card.dataset.kg+' kg</div><div><b>Peso embalado</b><br>'+card.dataset.gross+' kg</div><div><b>Referencia</b><br>'+esc(code)+'</div><div><b>Disponibilidad</b><br>Pendiente</div></div>'+
  '<h4 style="font-family:var(--pf);font-size:20px;margin-top:8px">Qué incluye</h4><ul>'+items+'</ul><p class="hint">Composición orientativa (≈ '+(comp.total/1000).toFixed(2).replace('.',',')+' kg de producto). Las marcas concretas se confirman con el proveedor. Solo productos envasados no perecederos.</p>'+rel(card)+
- '<button class="btn btn-gold" id="pd-add" style="width:100%;margin-top:14px">Añadir a mi selección</button><div class="pd-wa"><span class="wn">Consultar por WhatsApp con</span>'+(window.VT_waList?window.VT_waList(msg,{compact:true}):'')+'</div></div>';
+ '<button class="btn btn-gold" id="pd-add" style="width:100%;margin-top:14px">Añadir a mi selección</button><div class="pd-wa">'+(window.VT_waBtn?window.VT_waBtn(msg,'es-ve',(window.VT_client?VT_client().sex:''),{label:'Consultar por WhatsApp'}):'')+'</div></div>';
  $$('#pd-body [data-rel]').forEach(function(b){b.onclick=function(){openDet(cards.filter(function(c){return c.dataset.code==b.dataset.rel})[0])}});$('#pd-add').onclick=function(){$('.add',card).click();ov.classList.remove('on')};$$('.ov').forEach(function(o){o.classList.remove('on')});ov.classList.add('on')}
 $$('#grid .card').forEach(function(c){$('.det',c).onclick=function(){openDet(c)};var im=$('.im',c);im.onclick=function(){openDet(c)};im.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openDet(c)}}});
 /* ---- CREA TU PACK ---- */
@@ -80,25 +80,31 @@ $$('#bp .pi').forEach(function(el){$('[data-p]',el).onclick=function(){inc(el.da
 $$('#tgt button').forEach(function(b){b.onclick=function(){var t=+b.dataset.t,c=calc();if(c.net>t+.0001){toast('Tu cesta ya pesa más de '+t+' kg. Quita productos primero.');return}target=t;$$('#tgt button').forEach(function(x){x.classList.toggle('on',x===b)});renderB()}});
 $$('#gchips button').forEach(function(b){b.onclick=function(){grp=b.dataset.g;$$('#gchips button').forEach(function(x){x.classList.toggle('on',x===b)});$$('#bp .pi').forEach(function(el){el.style.display=(grp=='Todos'||D.products[el.dataset.k].grp==grp)?'':'none'})}});
 $('#b-clear').onclick=function(){sel={};renderB()};$('#mb-go').onclick=function(){$('#bsum').scrollIntoView({behavior:reduce?'auto':'smooth'})};
-$('#b-send').onclick=function(){var btn=this,c=calc();if(c.net<=0)return;btn.disabled=true;btn.dataset.busy='1';setTimeout(function(){
- var L=['*Pack personalizado ('+target+' kg)*'];Object.keys(sel).forEach(function(k){L.push(sel[k]+' x '+D.products[k].n+' ('+D.products[k].g*sel[k]+' g)')});
+if(window.VT_sexAuto)VT_sexAuto($('#b-name'),$('#b-sex'));
+$('#b-send').onclick=function(){var btn=this,c=calc();if(c.net<=0)return;var bn=$('#b-name').value.trim(),bx=$('#b-sex').value;
+ $('#b-name').classList.toggle('bad',!bn);$('#b-sex').classList.toggle('bad',!bx);if(!bn||!bx){toast('Indica tu nombre y el tratamiento');(bn?$('#b-sex'):$('#b-name')).focus();return}
+ if(window.VT_client)VT_client({name:bn,sex:bx,dir:'es-ve'});btn.disabled=true;btn.dataset.busy='1';setTimeout(function(){
+ var TR=window.VT_TRAT||{},L=['*Pack personalizado ('+target+' kg)*','Envío: De España a Venezuela','Cliente: '+bn+(bx!=='x'?' ('+TR[bx]+')':'')];Object.keys(sel).forEach(function(k){L.push(sel[k]+' x '+D.products[k].n+' ('+D.products[k].g*sel[k]+' g)')});
  L.push('Peso neto: '+kgf(c.net),'Peso embalado: '+kgf(c.gross),'Peso a cobrar (volumétrico incl.): '+c.bill+' kg',(PEND?'Precio: pendiente de confirmar':'Precio orientativo: '+eur(c.price)+' (IVA no incl.)'),'Quiero confirmar disponibilidad y precio final.');
- $('#b-wa').innerHTML='<p class="wn">Elige a quién enviarlo. Puedes enviarlo a los tres: cada botón abre su chat con el mensaje preparado.</p>'+(window.VT_waList?window.VT_waList(L.join('\n')):'');btn.disabled=false;delete btn.dataset.busy;toast('Tu selección está lista para enviar')},450)};
+ $('#b-wa').innerHTML=window.VT_waBtn?window.VT_waBtn(L.join('\n'),'es-ve',bx,{label:'Enviar mi cesta por WhatsApp'}):'';btn.disabled=false;delete btn.dataset.busy;toast('Tu selección está lista para enviar')},450)};
 if(PEND){$$('#bp .pp-p').forEach(function(e){e.textContent=PT})}
 renderB();
 /* ---- barra inferior móvil ---- */
 var bn=$('#bnav');if(bn){var sc=$$('section[id],#inicio');window.addEventListener('scroll',function(){var y=window.scrollY+200,cur='inicio';sc.forEach(function(s){if(s.offsetTop<=y)cur=s.id});$$('#bnav [data-s]').forEach(function(a){a.classList.toggle('cur',a.dataset.s==cur)})},{passive:true});$('#bn-cart').onclick=function(){$('#b-cart').click()}}
 document.getElementById('tf').onsubmit=function(e){e.preventDefault();var n=document.getElementById('tn').value.trim();if(!n){toast('Escribe tu número de pedido');document.getElementById('tn').focus();return}
- var o=document.getElementById('tf-wa');if(o&&window.VT_waList)o.innerHTML='<p class="wn">Pregunta a cualquiera del equipo:</p>'+window.VT_waList('Hola, quiero consultar el seguimiento de mi pedido: '+n,{compact:true})};
+ var o=document.getElementById('tf-wa'),dir=document.getElementById('tdir').value;if(o&&window.VT_waBtn)o.innerHTML=window.VT_waBtn('Hola, quiero consultar el seguimiento de mi pedido: '+n,dir,(window.VT_client?VT_client().sex:''),{label:'Consultar por WhatsApp'})};
 /* ---- colaboraciones y presupuestos de eventos: preparan el mensaje para el equipo ---- */
 function vform(id,build){var f=document.getElementById(id);if(!f)return;var out=f.querySelector('.fwa');
  f.addEventListener('submit',function(e){e.preventDefault();var bad=null;$$('[required]',f).forEach(function(i){var v=String(i.value||'').trim();i.classList.toggle('bad',!v);if(!v&&!bad)bad=i});
   if(bad){bad.focus();toast('Completa los campos marcados');return}
   var g=function(n){var el=f.elements[n];return el?String(el.value||'').trim():''};
-  out.innerHTML='<p class="wn">Elige a quién enviarlo. Puedes enviarlo a los tres: cada botón abre su chat con el mensaje preparado.</p>'+(window.VT_waList?window.VT_waList(build(g)):'');
+  var dir=g('pais')==='Venezuela'?'ve-es':'es-ve',sx=g('sex');if(window.VT_client)VT_client({sex:sx});
+  out.innerHTML=window.VT_waBtn?window.VT_waBtn(build(g),dir,sx,{label:'Enviar por WhatsApp'}):'';
   out.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})})}
-vform('cf',function(g){var L=['Hola, quiero colaborar con Volver a Ti · Orígenes.','Empresa o marca: '+g('emp'),'Contacto: '+g('per'),'Teléfono: '+g('tel')];if(g('mail'))L.push('Email: '+g('mail'));
+if(window.VT_sexAuto){VT_sexAuto(document.getElementById('cf-per'),document.getElementById('cf-sex'));VT_sexAuto(document.getElementById('ef-nom'),document.getElementById('ef-sex'))}
+var trat=function(x){return x&&x!=='x'?' ('+(window.VT_TRAT||{})[x]+')':''};
+vform('cf',function(g){var L=['Hola, quiero colaborar con Volver a Ti · Orígenes.','Empresa o marca: '+g('emp'),'Contacto: '+g('per')+trat(g('sex')),'Teléfono: '+g('tel')];if(g('mail'))L.push('Email: '+g('mail'));
  L.push('País: '+g('pais'),'Producto: '+g('prod'),'Cesta en la que encaja: '+g('cesta'),'Tipo de colaboración: '+g('tipo'));if(g('cond'))L.push('Condiciones: '+g('cond'));return L.join('\n')});
-vform('ef',function(g){var L=['Hola, quiero un presupuesto de cestas para: '+g('tipo'),'Nombre: '+g('nom'),'Teléfono: '+g('tel')];if(g('fecha'))L.push('Fecha aproximada: '+g('fecha'));if(g('num'))L.push('Número de cestas: '+g('num'));
+vform('ef',function(g){var L=['Hola, quiero un presupuesto de cestas para: '+g('tipo'),'País del evento: '+g('pais'),'Nombre: '+g('nom')+trat(g('sex')),'Teléfono: '+g('tel')];if(g('fecha'))L.push('Fecha aproximada: '+g('fecha'));if(g('num'))L.push('Número de cestas: '+g('num'));
  if(g('lugar'))L.push('Lugar de entrega: '+g('lugar'));if(g('ppto'))L.push('Presupuesto orientativo por cesta: '+g('ppto'));if(g('det'))L.push('Detalles: '+g('det'));return L.join('\n')});
 })();
