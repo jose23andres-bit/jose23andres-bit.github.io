@@ -94,6 +94,21 @@
       });
     });
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){fillPackCards();fillBuilderPhotos()});
-  else{fillPackCards();fillBuilderPhotos()}
+  function initGiftCardPreview(){
+    var field=$('#f-co textarea[name="message"]');
+    if(!field||$('.gift-preview'))return;
+    var preview=document.createElement('div');
+    preview.className='gift-preview';
+    preview.setAttribute('aria-live','polite');
+    var kicker=document.createElement('span');kicker.className='gift-kicker';kicker.textContent='VOLVER A TI · ORÍGENES';
+    var title=document.createElement('strong');title.textContent='Un pedacito de aquí para los tuyos';
+    var message=document.createElement('p');
+    var sign=document.createElement('small');sign.textContent='Con cariño, desde España ♥';
+    preview.appendChild(kicker);preview.appendChild(title);preview.appendChild(message);preview.appendChild(sign);
+    field.insertAdjacentElement('afterend',preview);
+    function render(){var value=field.value.trim();message.textContent=value||'Aquí aparecerá tu dedicatoria.';preview.classList.toggle('has-message',!!value)}
+    field.addEventListener('input',render);render();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){fillPackCards();fillBuilderPhotos();initGiftCardPreview()});
+  else{fillPackCards();fillBuilderPhotos();initGiftCardPreview()}
 })();
