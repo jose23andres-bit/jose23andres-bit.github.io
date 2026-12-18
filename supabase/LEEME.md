@@ -11,6 +11,7 @@ Estos archivos **no cambian la web**. Preparan la base de datos para altas autom
 3d. Nueva consulta: pega `05_eventos.sql` y pulsa **Run** (espacios para eventos: tipo de espacio, tipos de evento, características y aforo).
 3e. Nueva consulta: pega `06_avisos.sql` y pulsa **Run** (avisos en Mi cuenta y, si lo configuras, por correo).
 3f. Nueva consulta: pega `07_colaboraciones_novedades.sql` y pulsa **Run** (formulario de colaboraciones para hoteles y hostales, y novedades en Mi cuenta). Después pon tu WhatsApp en Panel → Ajustes.
+3g. Nueva consulta: pega `08_crm.sql` y pulsa **Run** (el CRM se guarda en tu cuenta de administrador y solo tú puedes abrirlo).
 4. Inicia sesión una vez en la web con tu correo y ejecuta (cambia el correo):
    ```sql
    update re_profiles set role = 'admin'
