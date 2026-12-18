@@ -131,7 +131,9 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
   }
   function shell() {
     stopPoll();
-    page.innerHTML = `<h1>Mi cuenta</h1><p class="sub">${esc(A.user().email || '')}</p>
+    const nm = A.displayName();
+    page.innerHTML = `<h1>${nm ? 'Hola, ' + esc(nm) : 'Mi cuenta'}</h1><p class="sub">${esc(A.user().email || '')} · <button type="button" id="nameBtn" style="text-decoration:underline">${nm ? 'Cambiar mi nombre' : 'Pon tu nombre'}</button></p>
+      <form id="fName" class="card" hidden style="max-width:460px"><label class="fld">Cómo quieres que te llamemos<small style="display:block;font-weight:400;color:var(--muted)">Lo verás en la bienvenida de la web. No lo ven los anunciantes.</small><input name="n" maxlength="40" autocomplete="given-name" value="${esc(nm)}" placeholder="Por ejemplo: José Andrés"></label><p class="err" id="eName"></p><div class="acts"><button class="btn sm" type="submit">Guardar</button><button class="btn sm line" type="button" id="nameX">Cancelar</button></div></form>
       <div class="tabs" role="tablist">${[['solicitudes', 'Mis solicitudes'], ['anuncios', 'Mis anuncios'], ['chats', 'Chats'], ['avisos', 'Avisos']].map(([k, n]) => `<button type="button" role="tab" data-tab="${k}" class="${ui.tab === k ? 'on' : ''}" aria-selected="${ui.tab === k}">${n}${k === 'avisos' ? '<span class="n" id="nAv"' + (ui.unread ? '' : ' hidden') + '>' + ui.unread + '</span>' : ''}</button>`).join('')}</div>
       <div id="tab"><div class="card empty">Cargando…</div></div>`;
     ({ solicitudes: tSolicitudes, anuncios: tAnuncios, chats: tChats, avisos: tAvisos })[ui.tab]().catch(e => { document.getElementById('tab').innerHTML = `<div class="card empty">${esc(A.friendly(e))}</div>`; });
@@ -240,6 +242,8 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
   document.addEventListener('click', e => {
     const t = e.target; let el;
     if (t.closest('#out')) { if (ui.npoll) { clearInterval(ui.npoll); ui.npoll = null; } ui.unread = 0; A.signOut().then(() => { location.hash = ''; ui.tab = 'solicitudes'; document.getElementById('out').hidden = true; boot(); }); return; }
+    if (t.closest('#nameBtn')) { const f = document.getElementById('fName'); f.hidden = !f.hidden; if (!f.hidden) f.elements.n.focus(); return; }
+    if (t.closest('#nameX')) { document.getElementById('fName').hidden = true; return; }
     if ((el = t.closest('[data-tab]'))) { ui.tab = el.dataset.tab; shell(); return; }
     if ((el = t.closest('[data-chat]'))) { ui.chat = el.dataset.chat; ui.tab = 'chats'; shell(); return; }
     if ((el = t.closest('[data-addr]'))) { const id = el.dataset.addr; run(async () => { const a = await A.rpc('re_confirmed_address', { p_request: id }); const m = document.querySelector('[data-e="' + id + '"]'); m.style.color = 'var(--ink)'; m.textContent = a ? 'Dirección: ' + a : 'La dirección todavía no está disponible.'; }, '[data-e="' + id + '"]'); return; }
@@ -255,6 +259,12 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
   });
   document.addEventListener('submit', e => {
     const f = e.target; e.preventDefault();
+    if (f.id === 'fName') {
+      const er = document.getElementById('eName'), b = f.querySelector('button[type=submit]'); er.textContent = ''; b.disabled = true;
+      A.setDisplayName(f.elements.n.value).then(n => { shell(); const h = page.querySelector('.sub'); if (h) h.insertAdjacentHTML('beforeend', ' · <a href="index.html?intro=1" style="text-decoration:underline">Ver mi bienvenida</a>'); })
+        .catch(x => { er.textContent = A.friendly(x); b.disabled = false; });
+      return;
+    }
     if (f.id === 'fm') {
       const t = f.elements.t.value.trim(), em = document.getElementById('em'); em.textContent = ''; if (!t) return;
       if (window.REGuard.check(t)) { em.textContent = 'No se pueden compartir datos de contacto. Hablad por este chat.'; return; }
