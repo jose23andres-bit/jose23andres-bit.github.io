@@ -89,7 +89,7 @@ create table if not exists public.products (
   currency char(3) not null default 'EUR',
   barcode text,
   brand text,
-  supplier_id uuid,
+  supplier_id bigint,
   stock_quantity numeric(12,3) not null default 0,
   min_stock numeric(12,3) not null default 0,
   requires_carrier_approval boolean not null default false,
@@ -458,10 +458,12 @@ begin
  if coalesce(trim(p_recipient->>'name'),'')='' or coalesce(trim(p_recipient->>'phone'),'')='' then
    raise exception 'Faltan los datos del destinatario.';
  end if;
- insert into public.customers(full_name,phone,auth_user_id,source)
- values(coalesce(nullif(p_recipient->>'buyer',''),nullif(p_recipient->>'name','')),p_recipient->>'phone',v_user,'web')
- on conflict(auth_user_id) do nothing;
- select id into v_order.customer_id from public.customers where auth_user_id=v_user limit 1;
+ if v_user is not null then
+   insert into public.customers(full_name,phone,auth_user_id,source)
+   values(coalesce(nullif(p_recipient->>'buyer',''),nullif(p_recipient->>'name','')),p_recipient->>'phone',v_user,'web')
+   on conflict(auth_user_id) do nothing;
+   select id into v_order.customer_id from public.customers where auth_user_id=v_user limit 1;
+ end if;
  v_num := 'VT-'||to_char(now(),'YYMMDD')||'-'||upper(substr(replace(gen_random_uuid()::text,'-',''),1,6));
  insert into public.orders(number,user_id,customer_id,source,direction,client_name,recipient_name,recipient_phone,country,state,city,address,reference,customer_message,privacy_accepted_at,status,payment_status)
  values(v_num,v_user,v_order.customer_id,'web',coalesce(p_recipient->>'dir','es-ve'),p_recipient->>'buyer',p_recipient->>'name',p_recipient->>'phone',
@@ -515,7 +517,7 @@ create policy "profiles_admin_all" on public.profiles for all to authenticated u
 create policy "catalog_categories_read" on public.categories for select to anon,authenticated using (active or public.is_vt_admin());
 create policy "catalog_products_read" on public.products for select to anon,authenticated using (active or public.is_vt_admin());
 create policy "catalog_collections_read" on public.collections for select to anon,authenticated using (active or public.is_vt_admin());
-create policy "catalog_lots_read" on public.lots for select to anon,authenticated using ((status='published' and active is not false) or public.is_vt_admin());
+create policy "catalog_lots_read" on public.lots for select to anon,authenticated using (status='published' or public.is_vt_admin());
 create policy "catalog_lot_items_read" on public.lot_items for select to anon,authenticated using (exists(select 1 from public.lots l where l.id=lot_id and l.status='published') or public.is_vt_admin());
 
 create policy "customers_self_or_admin_read" on public.customers for select to authenticated using (auth_user_id=auth.uid() or public.is_vt_admin());
