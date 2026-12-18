@@ -1,6 +1,8 @@
 /* ═══════════════════════════════════════════════════════════
    ROOMSEDITION® — CRM interno (captación manual de propietarios y buscadores)
-   Datos solo en este navegador (localStorage). Copias: Ajustes → Exportar.
+   Solo para la cuenta de administrador. Los datos se guardan en tu cuenta (Supabase,
+   08_crm.sql) y se ven igual en cualquier dispositivo. Si 08_crm.sql aún no está
+   instalado, funciona como antes: solo en este navegador. Copias: Ajustes → Exportar.
    Todo lo que se pinta se escapa; las importaciones se validan.
    ═══════════════════════════════════════════════════════════ */
 (function () {
@@ -43,8 +45,51 @@
     [...o.owners, ...o.seekers].forEach(c => { if (!Array.isArray(c.notes)) c.notes = []; if (!c.consent || typeof c.consent !== 'object') c.consent = { ok: false, date: null, how: 'verbal' }; });
     return o;
   }
-  let db; try { db = sane(JSON.parse(localStorage.getItem(KEY))) || fresh(); } catch (e) { db = fresh(); }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { toast('No se pudo guardar: el navegador no tiene espacio.'); } paintNav(); paintBanner(); };
+  const A = window.REApi;
+  let db = fresh();
+  // mode: 'cloud' (en tu cuenta) | 'local' (solo este navegador, si falta 08_crm.sql)
+  const store = { mode: 'local', version: 0, timer: null, saving: false, dirty: false, savedAt: null, err: '', oldLocal: false };
+  const localLoad = () => { try { return sane(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return null; } };
+  const localSave = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch (e) { toast('No se pudo guardar: el navegador no tiene espacio.'); return false; } };
+  const save = () => {
+    if (store.mode === 'cloud') { store.dirty = true; clearTimeout(store.timer); store.timer = setTimeout(push, 700); }
+    else localSave();
+    paintNav(); paintBanner(); paintSync();
+  };
+  const missing = e => e && (e.status === 404 || /PGRST202|Could not find the function|re_crm_store/.test(String(e.message || '') + (e.code || '')));
+  async function pull() {
+    const r = await A.rpc('re_admin_crm_get');
+    const row = (Array.isArray(r) ? r[0] : r) || { data: null, version: 0 };
+    return { data: row.data ? sane(row.data) : null, version: Number(row.version) || 0, at: row.updated_at || null };
+  }
+  async function push() {
+    if (store.mode !== 'cloud' || !store.dirty) return;
+    if (store.saving) { clearTimeout(store.timer); store.timer = setTimeout(push, 400); return; }
+    store.saving = true; store.dirty = false; paintSync();
+    try {
+      store.version = Number(await A.rpc('re_admin_crm_save', { p_data: JSON.parse(JSON.stringify(db)), p_version: store.version })) || store.version + 1;
+      store.savedAt = new Date(); store.err = '';
+    } catch (e) {
+      const raw = String((e && e.message) || '');
+      if (/CRM_CONFLICTO/.test(raw)) {
+        try { const r = await pull(); db = r.data || fresh(); store.version = r.version; store.err = ''; render(); toast(A.friendly(e) + ' Repite tu último cambio.'); } catch (x) { store.dirty = true; store.err = 'offline'; }
+      } else if (/NO_AUTORIZADO|JWT|401/.test(raw) || (e && e.status === 401)) { store.dirty = true; store.err = 'auth'; }
+      else if (/CRM_DEMASIADO_GRANDE|CRM_NO_VALIDO/.test(raw)) { store.err = 'big'; toast(A.friendly(e)); }
+      else { store.dirty = true; store.err = 'offline'; clearTimeout(store.timer); store.timer = setTimeout(push, 6000); }
+    }
+    store.saving = false; paintSync(); paintBanner();
+  }
+  function paintSync() {
+    const el = $('#sync'); if (!el) return;
+    const hm = d => d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+    let t, cls = '';
+    if (store.mode === 'local') { t = 'Guardado solo en este navegador'; cls = 'warn'; }
+    else if (store.err === 'offline') { t = 'Sin conexión: se guardará al volver'; cls = 'warn'; }
+    else if (store.err === 'auth') { t = 'La sesión ha caducado: vuelve a entrar'; cls = 'bad'; }
+    else if (store.saving || store.dirty) t = 'Guardando…';
+    else t = 'Guardado en tu cuenta' + (store.savedAt ? ' · ' + hm(store.savedAt) : '');
+    el.className = 'sync ' + cls; el.textContent = t;
+  }
 
   const ui = { q: '', mode: { owner: 'board', seeker: 'board' }, matchBy: 'seeker', roomFilter: '' };
   let toastT;
@@ -104,7 +149,11 @@
   function paintBanner() {
     const total = db.owners.length + db.seekers.length + db.rooms.length, last = db.settings.lastExport;
     const old = !last || (Date.now() - new Date(last)) > 7 * 864e5;
-    $('#banner').innerHTML = total && old ? `<span>Tus datos solo están en este navegador. ${last ? 'Última copia: ' + fmtD(last) + '.' : 'Aún no has hecho ninguna copia.'}</span><button class="btn sm" type="button" data-act="export">Descargar copia</button>` : '';
+    let h = '';
+    if (store.mode === 'cloud' && store.err === 'auth') h = '<span>Tu sesión ha caducado. Los últimos cambios aún no se han guardado.</span><button class="btn sm" type="button" data-act="relogin">Volver a entrar</button>';
+    else if (store.mode === 'cloud' && store.oldLocal) h = '<span>Este navegador tiene un CRM antiguo que no está en tu cuenta.</span><button class="btn sm line" type="button" data-act="oldexport">Descargar esa copia</button><button class="btn sm line" type="button" data-act="olddrop">Borrarla del navegador</button>';
+    else if (store.mode === 'local') h = `<span>Para guardar el CRM en tu cuenta y verlo en cualquier dispositivo, instala <b>08_crm.sql</b> en Supabase. Mientras tanto se guarda solo en este navegador${total && old ? (last ? ' (última copia: ' + fmtD(last) + ')' : ' y aún no tienes copia') : ''}.</span>${total ? '<button class="btn sm" type="button" data-act="export">Descargar copia</button>' : ''}`;
+    $('#banner').innerHTML = h;
   }
 
   /* ── Vistas ── */
@@ -192,10 +241,10 @@
   function vSettings() {
     return head('Ajustes', 'Comisión, copias de seguridad y datos', '') + `
       <div class="panel" style="margin-bottom:14px"><h2>Comisión</h2><label class="fld" style="max-width:240px">% sobre el primer alquiler<input id="pct" type="number" min="0" max="100" step="1" value="${db.settings.commissionPct}"></label><div class="acts"><button class="btn sm" type="button" data-act="savepct">Guardar</button></div><p class="empty" style="text-align:left;padding:10px 0 0">Se usa para estimar la comisión de cada habitación en el panel.</p></div>
-      <div class="panel" style="margin-bottom:14px"><h2>Copias de seguridad</h2><p style="color:var(--muted);margin-bottom:12px">Tus datos viven solo en este navegador. Si lo borras o cambias de equipo, se pierden. Descarga una copia con frecuencia.</p>
+      <div class="panel" style="margin-bottom:14px"><h2>Copias de seguridad</h2><p style="color:var(--muted);margin-bottom:12px">${store.mode === 'cloud' ? 'Tus datos se guardan en tu cuenta de administrador y los ves en cualquier dispositivo. Aun así, descarga una copia de vez en cuando.' : 'Ahora mismo tus datos viven solo en este navegador. Si lo borras o cambias de equipo, se pierden. Descarga una copia con frecuencia.'}</p>
         <div class="acts" style="margin-top:0"><button class="btn" type="button" data-act="export">Descargar copia (JSON)</button><button class="btn line" type="button" data-act="import">Restaurar copia</button><button class="btn line" type="button" data-act="csv-owner">Propietarios (CSV)</button><button class="btn line" type="button" data-act="csv-seeker">Buscadores (CSV)</button></div><input type="file" id="imp" accept="application/json,.json" hidden></div>
       <div class="panel" style="margin-bottom:14px"><h2>Protección de datos</h2><p style="color:var(--muted)">Guardas datos personales de terceros: usa solo contactos que te hayan dado permiso o con una base legal clara, informa de para qué los usas y bórralos si lo piden (botón «Eliminar» en cada ficha). Cada contacto registra si dio su consentimiento y cuándo. Consulta con tu gestor el aviso de privacidad que debes entregar.</p></div>
-      <div class="panel"><h2>Zona de peligro</h2><p style="color:var(--muted);margin-bottom:12px">Borra todos los datos de este navegador. No se puede deshacer.</p><button class="btn bad" type="button" data-act="reset">Borrar todo</button></div>`;
+      <div class="panel"><h2>Zona de peligro</h2><p style="color:var(--muted);margin-bottom:12px">${store.mode === 'cloud' ? 'Borra todos los datos del CRM de tu cuenta, en todos tus dispositivos.' : 'Borra todos los datos del CRM de este navegador.'} No se puede deshacer.</p><button class="btn bad" type="button" data-act="reset">Borrar todo</button></div>`;
   }
 
   function vSearch() {
@@ -316,7 +365,7 @@
     const rows = list.map(c => (isO ? [c.name, c.phone, c.email, c.city, c.zone, c.source, stageName(stages, c.stage), c.consent.ok ? 'Sí ' + (c.consent.date || '') : 'No', c.created] : [c.name, c.phone, c.email, c.city, c.zones, c.budgetMax, c.from, c.source, stageName(stages, c.stage), c.consent.ok ? 'Sí ' + (c.consent.date || '') : 'No', c.created]));
     download((isO ? 'propietarios' : 'buscadores') + '-' + todayISO() + '.csv', 'text/csv;charset=utf-8', '\ufeff' + [cols, ...rows].map(r => r.map(csvCell).join(';')).join('\r\n'));
   }
-  function exportJson() { db.settings.lastExport = nowISO(); try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} download('crm-roomsedition-' + todayISO() + '.json', 'application/json', JSON.stringify(db, null, 2)); paintBanner(); toast('Copia descargada'); }
+  function exportJson() { db.settings.lastExport = nowISO(); save(); download('crm-roomsedition-' + todayISO() + '.json', 'application/json', JSON.stringify(db, null, 2)); paintBanner(); toast('Copia descargada'); }
   function importJson(file) {
     if (!file || file.size > 5 * 1024 * 1024) { toast('El archivo no es válido o es demasiado grande.'); return; }
     const rd = new FileReader();
@@ -349,10 +398,14 @@
     if ((el = t.closest('[data-delroom]'))) { if (confirm('¿Eliminar esta habitación?')) { db.rooms = db.rooms.filter(x => x.id !== el.dataset.delroom); save(); closeModal(); render(); } return; }
     if ((el = t.closest('[data-act]'))) {
       const a = el.dataset.act;
+      if (a === 'relogin') { A.signOut().then(boot); return; }
+      if (a === 'oldexport') { const d = localLoad(); if (d) download('crm-antiguo-navegador-' + todayISO() + '.json', 'application/json', JSON.stringify(d, null, 2)); return; }
+      if (a === 'olddrop') { if (confirm('¿Borrar del navegador el CRM antiguo? Lo que hay en tu cuenta no se toca.')) { try { localStorage.removeItem(KEY); } catch (e) {} store.oldLocal = false; paintBanner(); toast('Copia antigua borrada'); } return; }
+      if (a === 'logout') { if (store.dirty || store.saving) { toast('Espera un momento: estamos guardando tus cambios.'); return; } A.signOut().then(boot); return; }
       if (a === 'export') exportJson(); else if (a === 'import') $('#imp').click(); else if (a === 'csv-owner') exportCsv('owner'); else if (a === 'csv-seeker') exportCsv('seeker');
       else if (a === 'savepct') { const v = Number($('#pct').value); if (v >= 0 && v <= 100) { db.settings.commissionPct = v; save(); toast('Guardado'); } else toast('Escribe un porcentaje entre 0 y 100.'); }
       else if (a === 'addtpl') { db.templates.push({ id: uid(), name: 'Nueva plantilla', text: 'Hola {nombre}, ' }); save(); render(); }
-      else if (a === 'reset') { if (confirm('¿Borrar TODOS los datos del CRM de este navegador?') && confirm('Última confirmación: no se puede deshacer.')) { db = fresh(); save(); render(); toast('Datos borrados'); } }
+      else if (a === 'reset') { if (confirm(store.mode === 'cloud' ? '¿Borrar TODOS los datos del CRM de tu cuenta?' : '¿Borrar TODOS los datos del CRM de este navegador?') && confirm('Última confirmación: no se puede deshacer.')) { db = fresh(); save(); render(); toast('Datos borrados'); } }
       return;
     }
     if ((el = t.closest('[data-open]'))) { if (t.closest('select,a[href],button')) return; const [k, id] = el.dataset.open.split(':'); k === 'room' ? roomModal(id) : contactModal(k, id); }
@@ -392,7 +445,53 @@
     else render();
   });
 
-  paintBanner(); render();
+  /* ── Acceso: solo la cuenta de administrador ── */
+  function gate(html) { $('#app').hidden = true; const g = $('#gate'); g.hidden = false; g.innerHTML = '<div class="box">' + html + '</div>'; if (window.RELogo) window.RELogo.render(g); }
+  async function boot() {
+    clearTimeout(store.timer); store.mode = 'local'; store.dirty = false; store.err = ''; store.oldLocal = false; db = fresh();
+    if (!A || !A.configured) return gate('<h1>CRM</h1><p>Falta configurar la conexión con la plataforma.</p>');
+    if (!(await A.whenReady)) return gate('<h1>CRM</h1><p>No podemos conectar con la plataforma ahora mismo.</p><div class="acts"><button class="btn" type="button" onclick="location.reload()">Reintentar</button></div>');
+    if (!A.user()) {
+      gate('<span class="glogo" data-logo="horizontal"></span><h1>CRM</h1><p>Solo para la cuenta de administrador. Entra con tu correo y tu contraseña.</p><div class="acts"><button class="btn" type="button" id="gIn">Entrar</button></div>');
+      $('#gIn').onclick = () => A.ensureLogin({ reason: 'Entra con tu cuenta de administrador.' }).then(boot).catch(() => {});
+      return;
+    }
+    if (!(await A.checkAdmin())) {
+      gate('<h1>Sin permiso</h1><p>El CRM solo está disponible para la cuenta de administrador.</p><div class="acts"><a class="btn line" href="../cuenta.html">Ir a Mi cuenta</a><button class="btn line" type="button" id="gOut">Entrar con otra cuenta</button></div>');
+      $('#gOut').onclick = () => A.signOut().then(boot);
+      return;
+    }
+    gate('<h1>CRM</h1><p>Cargando tus datos…</p>');
+    const local = localLoad(), hasLocal = !!(local && (local.owners.length || local.seekers.length || local.rooms.length || local.tasks.length));
+    try {
+      const r = await pull();
+      store.mode = 'cloud'; store.version = r.version; store.savedAt = r.at ? new Date(r.at) : null;
+      if (!r.version && hasLocal) {
+        // Primera vez: pasa a tu cuenta lo que había en este navegador
+        db = local; store.dirty = true; await push();
+        if (!store.dirty && !store.err) { try { localStorage.removeItem(KEY); } catch (e) {} setTimeout(() => toast('Hemos pasado a tu cuenta el CRM que tenías en este navegador.'), 300); }
+      } else {
+        db = r.data || fresh();
+        store.oldLocal = hasLocal && r.version > 0;
+      }
+    } catch (e) {
+      if (!missing(e)) return gate('<h1>CRM</h1><p>' + esc(A.friendly(e)) + '</p><div class="acts"><button class="btn" type="button" onclick="location.reload()">Reintentar</button></div>');
+      store.mode = 'local'; db = local || fresh();
+    }
+    const u = A.user();
+    $('#who').innerHTML = `<span class="sync" id="sync"></span><b>${esc(A.displayName() || u.email || '')}</b><span>${esc(u.email || '')}</span><span class="links"><a href="../admin/index.html">Panel de administración</a><a href="../cuenta.html">Mi cuenta</a><button type="button" data-act="logout">Salir</button></span>`;
+    $('#gate').hidden = true; $('#app').hidden = false;
+    paintBanner(); paintSync(); render();
+  }
+  // Al volver a la pestaña, trae los cambios hechos desde otro dispositivo
+  document.addEventListener('visibilitychange', async () => {
+    if (document.hidden || store.mode !== 'cloud' || store.dirty || store.saving) return;
+    try { const r = await pull(); if (r.version > store.version) { db = r.data || fresh(); store.version = r.version; store.savedAt = r.at ? new Date(r.at) : store.savedAt; render(); paintBanner(); paintSync(); toast('Actualizado con los cambios de otro dispositivo'); } } catch (e) {}
+  });
+  addEventListener('beforeunload', e => { if (store.mode === 'cloud' && (store.dirty || store.saving)) { push(); e.preventDefault(); e.returnValue = ''; } });
+  addEventListener('online', () => { if (store.err === 'offline') { store.err = ''; push(); } });
+
   if (window.RELogo) window.RELogo.render();
-  window.__crm = { get db() { return db; }, score, moveStage };   // para pruebas
+  boot();
+  window.__crm = { get db() { return db; }, get store() { return store; }, score, moveStage };   // para pruebas
 })();

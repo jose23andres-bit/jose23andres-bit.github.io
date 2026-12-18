@@ -35,7 +35,7 @@
       n ? localStorage.setItem('re-name', n) : localStorage.removeItem('re-name');   // lo lee la intro de la portada
       const av = s ? avatarOf(s.user) : '';
       av ? localStorage.setItem('re-avatar', av) : localStorage.removeItem('re-avatar');   // cabecera e intro
-      if (!s) localStorage.removeItem('re-login-at');
+      if (!s) { localStorage.removeItem('re-login-at'); localStorage.removeItem('re-admin'); }
     } catch (e) {}
     if (root.REAccount) root.REAccount.refresh();   // cabecera: nombre y hora de inicio de sesión
   };
@@ -55,6 +55,8 @@
     ENLACE_DE_PAGO_NO_CONFIGURADO: 'Falta configurar el enlace de pago.', NO_AUTORIZADO: 'No tienes permiso para hacer esto.',
     AFORO_SUPERADO: 'Sois más personas que el aforo de este espacio.', AFORO_OBLIGATORIO: 'Indica el aforo máximo del espacio.',
     TIPO_DE_EVENTO_OBLIGATORIO: 'Marca al menos un tipo de evento.', PRECIO_POR_EVENTO: 'El precio de un espacio es por evento.',
+    CRM_CONFLICTO: 'El CRM se ha cambiado desde otra pestaña o dispositivo. Hemos cargado la versión más reciente.', CRM_NO_VALIDO: 'Los datos del CRM no son válidos.',
+    CRM_DEMASIADO_GRANDE: 'El CRM ocupa demasiado. Exporta una copia y borra contactos antiguos.',
     FOTO_NO_VALIDA: 'Esa imagen no se puede usar. Elige una foto JPG, PNG o WebP.', FOTO_DEMASIADO_GRANDE: 'La foto es demasiado grande (máximo 15 MB).',
     FOTO_DEMASIADO_PEQUENA: 'La foto es demasiado pequeña. Usa una de al menos 64 × 64 píxeles.',
     NOMBRE_NO_VALIDO: 'El nombre solo puede tener letras y espacios (máximo 40).',
@@ -123,6 +125,16 @@
   };
   API.updatePassword = password => req('/auth/v1/user', { method: 'PUT', body: { password } });
   API.displayName = () => nameOf(API.user());
+  // ¿Esta cuenta es de administrador? Solo sirve para mostrar accesos (Panel, CRM);
+  // lo que protege los datos son las políticas de la base de datos.
+  API.checkAdmin = async () => {
+    if (!session) return false;
+    let ok = false;
+    try { ok = (await req('/rest/v1/rpc/re_is_admin', { method: 'POST', body: {} })) === true; } catch (e) { ok = false; }
+    try { ok ? localStorage.setItem('re-admin', '1') : localStorage.removeItem('re-admin'); } catch (e) {}
+    if (root.REAccount) root.REAccount.refresh();
+    return ok;
+  };
   API.avatar = () => avatarOf(API.user());
   // Recorta en cuadrado y reduce a 400 px en el propio dispositivo. Al redibujar se pierden los
   // metadatos de la foto (ubicación GPS, modelo de cámara…).

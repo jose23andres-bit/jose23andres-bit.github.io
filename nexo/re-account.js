@@ -26,7 +26,8 @@
     const at = get('re-login-at') || s.user.last_sign_in_at || null;
     const av = String(get('re-avatar') || '');
     const avatar = /^https:\/\/[^/?#"'<>\s]+\/storage\/v1\/object\/public\/re-listings\/[0-9a-f-]{36}\/perfil\/[0-9]{10,16}\.jpg$/i.test(av) ? av : '';
-    return { email, name, avatar, display: name || email.split('@')[0] || 'Mi cuenta', at: at && !isNaN(new Date(at)) ? new Date(at) : null };
+    const admin = get('re-admin') === '1';
+    return { email, name, avatar, admin, display: name || email.split('@')[0] || 'Mi cuenta', at: at && !isNaN(new Date(at)) ? new Date(at) : null };
   }
   const initials = t => (String(t).match(/\p{L}/gu) ? String(t).split(/[\s._-]+/).filter(Boolean).slice(0, 2).map(w => w.match(/\p{L}/u)[0]).join('') : '·').toLocaleUpperCase('es');
   function when(d) {
@@ -77,6 +78,8 @@
 .re-menu a:hover,.re-menu a:focus-visible{background:#FBF3E1;outline:none}
 .re-menu svg{width:18px;height:18px;stroke:#A9843F}
 .re-menu .sep{height:1px;background:#E9E1D4;margin:6px 4px}
+.re-menu .adm{font-weight:600}
+.re-menu .adm svg{stroke:#16130F}
 .re-menu .out{color:#B03030}
 .re-menu .out svg{stroke:#B03030}
 .re-favs{position:relative;display:inline-flex;align-items:center;color:inherit;padding:6px}
@@ -101,6 +104,9 @@
 @media(prefers-reduced-motion:reduce){.re-chev,.re-fav,.re-toast{transition:none}}`;
   document.head.appendChild(css);
 
+  // Las páginas de admin/, crm/ y legal/ están un nivel por debajo
+  const UP = /\/(admin|crm|legal)\/[^/]*$/.test(location.pathname) ? '../' : '';
+
   /* ── Pintado ── */
   function paintAccount() {
     const u = me();
@@ -115,7 +121,10 @@
         <div class="re-menu" id="${id}">
           <div class="hd">${av()}<div><b>${esc(u.display)}</b><small>${esc(u.email)}</small></div></div>
           <div class="ses">${ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<span>${esc(ses)}</span></div>
-          <a href="cuenta.html">${ico(USER)}Mi cuenta</a>
+          ${u.admin ? `<a class="adm" href="${UP}admin/index.html">${ico('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>')}Panel de administración</a>
+          <a class="adm" href="${UP}crm/index.html">${ico('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>')}CRM</a>
+          <div class="sep"></div>` : ''}
+          <a href="${UP}cuenta.html">${ico(USER)}Mi cuenta</a>
           <a href="cuenta.html#avisos">${ico('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>')}Avisos</a>
           <a href="cuenta.html#chats">${ico('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>')}Chats</a>
           <a href="favoritos.html">${ico(HEART)}Favoritos</a>
@@ -162,7 +171,7 @@
     if (!e.target.closest('.re-menu')) close();
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.querySelector('.re-acc.open')) { const b = document.querySelector('.re-acc.open .re-acc-btn'); close(); if (b) b.focus(); } });
-  addEventListener('storage', e => { if (!e.key || /^re-(session|name|login-at|avatar)$/.test(e.key)) paintAccount(); if (!e.key || e.key === FK) paintFavs(); });
+  addEventListener('storage', e => { if (!e.key || /^re-(session|name|login-at|avatar|admin)$/.test(e.key)) paintAccount(); if (!e.key || e.key === FK) paintFavs(); });
   // Las rejillas se pintan después de consultar la base de datos: sincroniza los corazones nuevos
   new MutationObserver(muts => { if (muts.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && (n.matches('[data-fav]') || n.querySelector('[data-fav]'))))) paintFavs(); })
     .observe(document.documentElement, { childList: true, subtree: true });
