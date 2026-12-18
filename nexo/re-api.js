@@ -30,6 +30,8 @@
     ESTANCIA_MINIMA: 'La estancia es menor que la mínima del anuncio.', FECHAS_OCUPADAS: 'Esas fechas ya están ocupadas.',
     SOLICITUD_BLOQUEADA_PRO: 'Esta solicitud solo se ve con ROOMSDELUXE Pro.', LIMITE_DE_CONTACTOS: 'Has llegado al límite de contactos de este anuncio.',
     ENLACE_DE_PAGO_NO_CONFIGURADO: 'Falta configurar el enlace de pago.', NO_AUTORIZADO: 'No tienes permiso para hacer esto.',
+    AFORO_SUPERADO: 'Sois más personas que el aforo de este espacio.', AFORO_OBLIGATORIO: 'Indica el aforo máximo del espacio.',
+    TIPO_DE_EVENTO_OBLIGATORIO: 'Marca al menos un tipo de evento.', PRECIO_POR_EVENTO: 'El precio de un espacio es por evento.',
     PAGOS_VENCIDOS: 'Tienes pagos vencidos con ROOMSEDITION. Págalos para poder confirmar más alquileres.',
     EMPRESA_NO_ACTIVA: 'La cuenta de empresa no está activa.', EMPRESA_YA_REGISTRADA: 'Esta cuenta ya está registrada como empresa.',
     HONORARIOS_NO_VALIDOS: 'Indica un importe de honorarios válido.', CONFIRMACION_DE_EMPRESA: 'Este anuncio es de empresa: confirma indicando tus honorarios.',

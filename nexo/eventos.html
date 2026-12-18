@@ -208,6 +208,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
 </footer>
 
 <script src="re-logo.js"></script>
+<script src="re-config.js"></script>
+<script src="re-api.js"></script>
+<script src="re-live.js"></script>
 <script>
 (function () {
   'use strict';
@@ -219,21 +222,41 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
     e.currentTarget.setAttribute('aria-expanded', o);
   });
 
-  /* Personas (de 10 en 10) y envío a la solicitud de eventos */
+  /* Personas (de 10 en 10) y filtro de espacios */
   document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
     const o = $('#p');
     o.value = o.textContent = Math.max(10, Math.min(500, +o.textContent + +b.dataset.d));
   }));
+  const q0 = new URLSearchParams(location.search);
+  const F = { city: (q0.get('ciudad') || '').slice(0, 60), date: /^\d{4}-\d{2}-\d{2}$/.test(q0.get('fecha') || '') ? q0.get('fecha') : '', pax: Math.max(0, Math.min(5000, parseInt(q0.get('pax'), 10) || 0)), type: q0.get('tipo') || '' };
+  if (F.date) $('#dIn').value = F.date;
+  if (F.pax) $('#p').value = $('#p').textContent = F.pax;
+  if ([...$('#tipo').options].some(o => o.value === F.type)) $('#tipo').value = F.type; else F.type = '';
+  const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  let ALL = [], LOADED = false, filtered = false;
+  const msg = h => '<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 10px">' + h + '</p>';
+  function paint() {
+    if (!LOADED) { $('#grid').innerHTML = msg('Cargando espacios…'); return; }
+    if (!ALL.length) { $('#grid').innerHTML = msg('Todavía no hay espacios publicados. Muy pronto verás aquí los primeros.<br><a href="publicar-espacio.html" style="text-decoration:underline">¿Tienes un espacio para eventos? Publícalo</a>'); return; }
+    const list = ALL.filter(f => (!F.city || norm(f.city).includes(norm(F.city)) || norm(f.zone).includes(norm(F.city)))
+      && (!filtered || !F.pax || (f.pax || 0) >= F.pax) && (!F.type || f.eventTypes.includes(F.type)));
+    const qs = new URLSearchParams(); if (F.date) qs.set('fecha', F.date); if (F.pax && filtered) qs.set('pax', F.pax);
+    const href = f => 'ficha.html?id=' + encodeURIComponent(f.id) + (qs.toString() ? '&' + qs : '');
+    $('#grid').innerHTML = list.length ? list.map(f => `
+    <article class="room">
+      <a class="ph" href="${href(f)}"><img src="${esc(f.imgs[0])}" alt="${esc(f.name)}" loading="lazy"></a>
+      <h3>${esc(f.name)}</h3>
+      <div class="meta">${esc(f.zone)}, ${esc(f.city)}<i>|</i>Hasta ${esc(f.pax)} pers.<i>|</i>${esc(f.price)}</div>
+      <a class="btn" href="${href(f)}">Solicitar</a>
+    </article>`).join('') : msg('No hay espacios con esos filtros. Prueba con menos personas u otro tipo de evento.');
+  }
+  filtered = !!(F.pax || F.type);
   $('#resForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const q = new URLSearchParams({ pax: $('#p').textContent });
-    if ($('#dIn').value) q.set('fecha', $('#dIn').value);
-    if ($('#tipo').value) q.set('tipo', $('#tipo').value);
-    location.href = '../venuzo/solicitar.html?' + q;
+    e.preventDefault(); F.date = $('#dIn').value; F.pax = +$('#p').textContent; F.type = $('#tipo').value; filtered = true;
+    paint(); $('#grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-
-  /* Sin espacios inventados: se mostrarán aquí cuando haya espacios reales aprobados */
-  $('#grid').innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 10px">Todavía no hay espacios publicados. Pide disponibilidad con el formulario de arriba y te proponemos opciones.<br><a href="../venuzo/venues.html" style="text-decoration:underline">¿Tienes un espacio para eventos?</a></p>';
+  paint();
+  (window.RELive ? window.RELive.events() : Promise.resolve([])).catch(() => []).then(l => { ALL = l; LOADED = true; paint(); });
 })();
 </script>
 </body>
