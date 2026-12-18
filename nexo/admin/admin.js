@@ -10,10 +10,10 @@
   const fmt = d => d ? new Date(d).toLocaleString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
   const fmtD = d => d ? new Date(String(d).length > 10 ? d : d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
   const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2400); };
-  const ROUTES = [['anuncios', 'Anuncios'], ['cobros', 'Cobros y Pro'], ['empresas', 'Empresas'], ['chats', 'Chats'], ['avisos', 'Avisos'], ['ajustes', 'Ajustes']];
+  const ROUTES = [['resumen', 'Resumen'], ['anuncios', 'Anuncios'], ['cobros', 'Cobros y Pro'], ['empresas', 'Empresas'], ['chats', 'Chats'], ['avisos', 'Avisos'], ['ajustes', 'Ajustes']];
   const LST = [['pending', 'Pendientes'], ['approved', 'Aprobados'], ['rejected', 'Rechazados'], ['paused', 'Pausados']];
   const ui = { status: 'pending', cache: {} };
-  const route = () => { const h = (location.hash || '').replace(/^#\/?/, ''); return ROUTES.some(r => r[0] === h) ? h : 'anuncios'; };
+  const route = () => { const h = (location.hash || '').replace(/^#\/?/, ''); return ROUTES.some(r => r[0] === h) ? h : 'resumen'; };
   const view = $('#view');
   const err = e => { view.innerHTML = '<div class="panel empty">' + esc(A.friendly(e)) + '</div>'; };
 
@@ -50,6 +50,55 @@
   const head = (t, sub, tools) => `<div class="head"><div><h1>${t}</h1>${sub ? '<p>' + sub + '</p>' : ''}</div><div class="tools">${tools || ''}</div></div>`;
   const pill = (s, cls) => `<span class="pill ${cls || ''}">${esc(s)}</span>`;
   const stPill = s => pill({ pending: 'Pendiente', approved: 'Aprobado', rejected: 'Rechazado', paused: 'Pausado', suspended: 'Suspendida', due: 'Por cobrar', paid: 'Cobrada', waived: 'Sin comisión', active: 'Activo', accepted: 'Aceptada', confirmed: 'Confirmada', declined: 'Rechazada', cancelled: 'Cancelada', open: 'Abierto', reviewed: 'Revisado', removed: 'Retirado', dismissed: 'Descartado' }[s] || s, ['approved', 'paid', 'active', 'confirmed'].includes(s) ? 'ok' : ['rejected', 'declined', 'removed', 'suspended'].includes(s) ? 'bad' : ['pending', 'due', 'open'].includes(s) ? 'gold' : '');
+
+  /* ── Resumen: lo pendiente de un vistazo ── */
+  async function stats() {
+    const since = d => new Date(Date.now() - d * 864e5).toISOString();
+    const get = (t, q, q2) => A.select(t, q).catch(() => q2 ? A.select(t, q2).catch(() => []) : []);
+    const [ls, com, pro, rep, ags, reqs, blk] = await Promise.all([
+      get('re_listings', 'select=status&limit=5000'),
+      get('re_commissions', 'select=status,amount_cents,vat_cents,due_at,paid_at,reported_at&limit=5000', 'select=status,amount_cents,paid_at,reported_at&limit=5000'),
+      get('re_pro', 'select=status,price_cents,activated_at&limit=5000'),
+      get('re_reports', 'select=status&limit=5000'),
+      get('re_agencies', 'select=status&limit=5000'),
+      get('re_requests', 'select=status,created_at&created_at=gte.' + since(30) + '&limit=5000'),
+      get('re_blocked', 'select=id&created_at=gte.' + since(7) + '&limit=5000')]);
+    const now = new Date(), m0 = new Date(now.getFullYear(), now.getMonth(), 1);
+    const tot = c => (c.amount_cents || 0) + (c.vat_cents || 0);
+    const due = com.filter(c => c.status === 'due'), paid = com.filter(c => c.status === 'paid');
+    const proPaid = pro.filter(p => p.status === 'active');
+    return {
+      listings: ls.filter(x => x.status === 'pending').length, live: ls.filter(x => x.status === 'approved').length,
+      agencies: ags.filter(x => x.status === 'pending').length, agenciesOn: ags.filter(x => x.status === 'approved').length,
+      pro: pro.filter(x => x.status === 'pending').length, reports: rep.filter(x => x.status === 'open').length,
+      reported: due.filter(c => c.reported_at).length, late: due.filter(c => c.due_at && new Date(c.due_at) < now).length,
+      dueSum: due.reduce((a, c) => a + tot(c), 0),
+      monthSum: paid.filter(c => c.paid_at && new Date(c.paid_at) >= m0).reduce((a, c) => a + tot(c), 0) + proPaid.filter(p => p.activated_at && new Date(p.activated_at) >= m0).reduce((a, p) => a + p.price_cents, 0),
+      allSum: paid.reduce((a, c) => a + tot(c), 0) + proPaid.reduce((a, p) => a + p.price_cents, 0),
+      reqs: reqs.length, confirmed: reqs.filter(r => r.status === 'confirmed').length, blocked: blk.length,
+    };
+  }
+  async function vSummary() {
+    const s = ui.stats = await stats(); paintNav();
+    const card = (href, label, n, hot) => `<a class="kpi${hot && n ? ' gold' : ''}" href="#/${href}" style="display:block"><small>${label}</small><b>${n}</b></a>`;
+    const todo = [
+      [s.listings, 'anuncios', s.listings === 1 ? 'anuncio por revisar' : 'anuncios por revisar'],
+      [s.agencies, 'empresas', s.agencies === 1 ? 'empresa por aprobar' : 'empresas por aprobar'],
+      [s.reported, 'cobros', s.reported === 1 ? 'pago avisado por comprobar' : 'pagos avisados por comprobar'],
+      [s.late, 'cobros', s.late === 1 ? 'pago vencido de empresa' : 'pagos vencidos de empresas'],
+      [s.pro, 'cobros', s.pro === 1 ? 'Pro por activar' : 'Pro por activar'],
+      [s.reports, 'avisos', s.reports === 1 ? 'aviso abierto' : 'avisos abiertos']].filter(t => t[0]);
+    return head('Resumen', 'Lo que tienes pendiente hoy', '') + `
+      <div class="panel" style="margin-bottom:16px"><h2>Por hacer</h2><div class="list">${todo.map(([n, h, t]) => `<div class="row"><div class="l"><b>${n} ${esc(t)}</b></div><div class="tools"><a class="btn sm" href="#/${h}">Ir</a></div></div>`).join('') || '<p class="empty">Nada pendiente.</p>'}</div></div>
+      <div class="kpis" style="margin-bottom:14px">${card('cobros', 'Pendiente de cobrar', eur(s.dueSum))}${card('cobros', 'Cobrado este mes', eur(s.monthSum))}${card('cobros', 'Cobrado en total', eur(s.allSum))}${card('cobros', 'Pagos vencidos', s.late, true)}</div>
+      <div class="kpis">${card('anuncios', 'Anuncios publicados', s.live)}${card('empresas', 'Empresas activas', s.agenciesOn)}${card('chats', 'Solicitudes (30 días)', s.reqs)}${card('chats', 'Alquileres confirmados (30 días)', s.confirmed)}</div>
+      <p style="color:var(--muted);font-size:13px;margin-top:14px">Intentos bloqueados de compartir contacto en los últimos 7 días: <b>${s.blocked}</b>. <a href="#/chats" style="text-decoration:underline">Ver</a></p>`;
+  }
+  function paintNav() {
+    const s = ui.stats || {}, r = route();
+    const n = { anuncios: s.listings, cobros: (s.reported || 0) + (s.late || 0) + (s.pro || 0), empresas: s.agencies, avisos: s.reports };
+    $('#nav').innerHTML = ROUTES.map(([k, t]) => `<a href="#/${k}" class="${r === k ? 'on' : ''}">${t}${n[k] ? `<span class="n hot">${n[k]}</span>` : ''}</a>`).join('');
+  }
 
   async function vListings() {
     const rows = await A.select('re_listings', 'select=id,title,city,zone,kind,status,price_cents,price_unit,owner_id,created_at&order=created_at.desc&limit=300');
@@ -135,10 +184,11 @@
     return head('Ajustes', 'Cambios que afectan a toda la web', '') + `<div class="panel">${rows.filter(r => NAMES[r.key]).map(r => `<form class="fg" data-set-key="${esc(r.key)}" style="margin-bottom:12px;align-items:end"><label class="fld">${esc(NAMES[r.key])}<input name="v" maxlength="300" value="${esc(r.value)}"></label><div><button class="btn sm" type="submit">Guardar</button></div></form>`).join('')}</div>`;
   }
 
-  const VIEWS = { anuncios: vListings, cobros: vMoney, empresas: vAgencies, chats: vChats, avisos: vReports, ajustes: vSettings };
+  const VIEWS = { resumen: vSummary, anuncios: vListings, cobros: vMoney, empresas: vAgencies, chats: vChats, avisos: vReports, ajustes: vSettings };
   async function render() {
     const r = route();
-    $('#nav').innerHTML = ROUTES.map(([k, n]) => `<a href="#/${k}" class="${r === k ? 'on' : ''}">${n}</a>`).join('');
+    paintNav();
+    if (r !== 'resumen') stats().then(x => { ui.stats = x; paintNav(); }).catch(() => {});
     view.innerHTML = '<div class="panel empty">Cargando…</div>';
     try { view.innerHTML = await VIEWS[r](); } catch (e) { err(e); }
   }
