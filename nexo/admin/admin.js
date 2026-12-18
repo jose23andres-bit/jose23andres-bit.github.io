@@ -10,7 +10,7 @@
   const fmt = d => d ? new Date(d).toLocaleString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
   const fmtD = d => d ? new Date(String(d).length > 10 ? d : d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
   const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2400); };
-  const ROUTES = [['anuncios', 'Anuncios'], ['cobros', 'Cobros y Pro'], ['chats', 'Chats'], ['avisos', 'Avisos'], ['ajustes', 'Ajustes']];
+  const ROUTES = [['anuncios', 'Anuncios'], ['cobros', 'Cobros y Pro'], ['empresas', 'Empresas'], ['chats', 'Chats'], ['avisos', 'Avisos'], ['ajustes', 'Ajustes']];
   const LST = [['pending', 'Pendientes'], ['approved', 'Aprobados'], ['rejected', 'Rechazados'], ['paused', 'Pausados']];
   const ui = { status: 'pending', cache: {} };
   const route = () => { const h = (location.hash || '').replace(/^#\/?/, ''); return ROUTES.some(r => r[0] === h) ? h : 'anuncios'; };
@@ -49,7 +49,7 @@
   /* ── Vistas ── */
   const head = (t, sub, tools) => `<div class="head"><div><h1>${t}</h1>${sub ? '<p>' + sub + '</p>' : ''}</div><div class="tools">${tools || ''}</div></div>`;
   const pill = (s, cls) => `<span class="pill ${cls || ''}">${esc(s)}</span>`;
-  const stPill = s => pill({ pending: 'Pendiente', approved: 'Aprobado', rejected: 'Rechazado', paused: 'Pausado', due: 'Por cobrar', paid: 'Cobrada', waived: 'Sin comisión', active: 'Activo', accepted: 'Aceptada', confirmed: 'Confirmada', declined: 'Rechazada', cancelled: 'Cancelada', open: 'Abierto', reviewed: 'Revisado', removed: 'Retirado', dismissed: 'Descartado' }[s] || s, ['approved', 'paid', 'active', 'confirmed'].includes(s) ? 'ok' : ['rejected', 'declined', 'removed'].includes(s) ? 'bad' : ['pending', 'due', 'open'].includes(s) ? 'gold' : '');
+  const stPill = s => pill({ pending: 'Pendiente', approved: 'Aprobado', rejected: 'Rechazado', paused: 'Pausado', suspended: 'Suspendida', due: 'Por cobrar', paid: 'Cobrada', waived: 'Sin comisión', active: 'Activo', accepted: 'Aceptada', confirmed: 'Confirmada', declined: 'Rechazada', cancelled: 'Cancelada', open: 'Abierto', reviewed: 'Revisado', removed: 'Retirado', dismissed: 'Descartado' }[s] || s, ['approved', 'paid', 'active', 'confirmed'].includes(s) ? 'ok' : ['rejected', 'declined', 'removed', 'suspended'].includes(s) ? 'bad' : ['pending', 'due', 'open'].includes(s) ? 'gold' : '');
 
   async function vListings() {
     const rows = await A.select('re_listings', 'select=id,title,city,zone,kind,status,price_cents,price_unit,owner_id,created_at&order=created_at.desc&limit=300');
@@ -75,15 +75,36 @@
   }
 
   async function vMoney() {
-    const [com, pro] = await Promise.all([
-      A.select('re_commissions', 'select=id,owner_id,pct,amount_cents,status,reference,reported_at,paid_at,created_at,re_requests(re_listings(title))&order=created_at.desc&limit=200'),
-      A.select('re_pro', 'select=id,status,price_cents,reference,reported_at,created_at,re_listings(title)&order=created_at.desc&limit=200')]);
+    const CQ = 'order=created_at.desc&limit=500&select=id,owner_id,pct,amount_cents,status,reference,reported_at,paid_at,created_at,re_requests(total_cents,check_in,check_out,re_listings(title))';
+    const [com, pro, ags] = await Promise.all([
+      A.select('re_commissions', CQ + ',kind,fee_declared_cents,base_cents,vat_pct,vat_cents,due_at,invoice_number,adjusted_note').catch(() => A.select('re_commissions', CQ)),
+      A.select('re_pro', 'select=id,status,price_cents,reference,reported_at,created_at,re_listings(title)&order=created_at.desc&limit=200'),
+      A.select('re_agencies', 'select=id,legal_name,tax_id').catch(() => [])]);
+    const agName = Object.fromEntries(ags.map(a => [a.id, a.legal_name + ' · ' + a.tax_id]));
+    ui.cache.com = com; ui.cache.agName = agName;
+    const tot = c => c.amount_cents + (c.vat_cents || 0), late = c => c.status === 'due' && c.due_at && new Date(c.due_at) < new Date();
     const title = x => esc(((x.re_requests || {}).re_listings || {}).title || (x.re_listings || {}).title || '—');
-    const due = com.filter(c => c.status === 'due').reduce((a, c) => a + c.amount_cents, 0), got = com.filter(c => c.status === 'paid').reduce((a, c) => a + c.amount_cents, 0);
-    return head('Cobros y Pro', 'Marca como cobrado lo que veas en Revolut', '') + `
-      <div class="kpis" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px"><div class="kpi gold"><small>Pendiente de cobrar</small><b>${eur(due)}</b></div><div class="kpi gold"><small>Cobrado</small><b>${eur(got)}</b></div><div class="kpi"><small>Pro pendientes de activar</small><b>${pro.filter(p => p.status === 'pending').length}</b></div></div>
-      <div class="panel" style="margin-bottom:14px"><h2>Comisiones</h2><div class="list">${com.map(c => `<div class="row"><div class="l"><b>${title(c)}</b><small>${c.pct}% · ${eur(c.amount_cents)} · ${c.reference ? 'ref. ' + esc(c.reference) : 'sin referencia'}${c.reported_at ? ' · avisó ' + fmt(c.reported_at) : ''}</small></div><div class="tools">${stPill(c.status)}${c.status === 'due' ? `<button class="btn sm" type="button" data-paid="${esc(c.id)}">Marcar cobrada</button>` : ''}</div></div>`).join('') || '<p class="empty">Aún no hay comisiones.</p>'}</div></div>
+    const due = com.filter(c => c.status === 'due').reduce((a, c) => a + tot(c), 0), got = com.filter(c => c.status === 'paid').reduce((a, c) => a + tot(c), 0);
+    const lateN = com.filter(late).length;
+    const info = c => c.kind === 'agency'
+      ? `Empresa: ${esc(agName[c.owner_id] || '—')} · ${c.pct}% de honorarios ${eur(c.base_cents)}${c.fee_declared_cents !== c.base_cents ? ' (declaró ' + eur(c.fee_declared_cents) + ')' : ''} = ${eur(c.amount_cents)} + IVA ${eur(c.vat_cents)} · vence ${fmtD(c.due_at)}${c.invoice_number ? ' · factura ' + esc(c.invoice_number) : ''}${c.adjusted_note ? ' · ' + esc(c.adjusted_note) : ''}`
+      : `Propietario · ${c.pct}% · ${eur(c.amount_cents)}`;
+    return head('Cobros y Pro', 'Marca como cobrado lo que veas en Revolut o en el banco', '<button class="btn sm line" type="button" data-csv>Descargar CSV</button>') + `
+      <div class="kpis" style="grid-template-columns:repeat(4,1fr);margin-bottom:16px"><div class="kpi gold"><small>Pendiente de cobrar</small><b>${eur(due)}</b></div><div class="kpi gold"><small>Cobrado</small><b>${eur(got)}</b></div><div class="kpi"><small>Pagos vencidos</small><b>${lateN}</b></div><div class="kpi"><small>Pro pendientes de activar</small><b>${pro.filter(p => p.status === 'pending').length}</b></div></div>
+      <div class="panel" style="margin-bottom:14px"><h2>Comisiones</h2><div class="list">${com.map(c => `<div class="row"><div class="l"><b>${title(c)} · ${eur(tot(c))}</b><small>${info(c)} · ${c.reference ? 'ref. ' + esc(c.reference) : 'sin referencia'}${c.reported_at ? ' · avisó ' + fmt(c.reported_at) : ''}</small></div><div class="tools">${late(c) ? pill('Vencida', 'bad') : stPill(c.status)}${c.kind === 'agency' && c.status !== 'waived' ? `<button class="btn sm line" type="button" data-adj="${esc(c.id)}">Corregir honorarios</button><button class="btn sm line" type="button" data-inv="${esc(c.id)}">Nº factura</button>` : ''}${c.status === 'due' ? `<button class="btn sm" type="button" data-paid="${esc(c.id)}">Marcar cobrada</button>` : ''}</div></div>`).join('') || '<p class="empty">Aún no hay comisiones.</p>'}</div></div>
       <div class="panel"><h2>Membresías ROOMSDELUXE Pro</h2><div class="list">${pro.map(p => `<div class="row"><div class="l"><b>${title(p)}</b><small>${eur(p.price_cents)} · ${p.reference ? 'ref. ' + esc(p.reference) : 'sin referencia'}${p.reported_at ? ' · avisó ' + fmt(p.reported_at) : ''}</small></div><div class="tools">${stPill(p.status)}${p.status === 'pending' ? `<button class="btn sm" type="button" data-pro="${esc(p.id)}">Activar</button>` : ''}</div></div>`).join('') || '<p class="empty">Aún no hay peticiones de Pro.</p>'}</div></div>`;
+  }
+
+  async function vAgencies() {
+    let rows;
+    try { rows = await A.select('re_agencies', 'select=*&order=created_at.desc&limit=300'); }
+    catch (e) { return head('Empresas', '', '') + '<div class="panel empty">Falta instalar <b>04_empresas.sql</b> en Supabase.</div>'; }
+    const com = await A.select('re_commissions', 'kind=eq.agency&select=owner_id,status,amount_cents,vat_cents,due_at&limit=1000').catch(() => []);
+    const owed = id => com.filter(c => c.owner_id === id && c.status === 'due');
+    const lateOf = id => owed(id).filter(c => c.due_at && new Date(c.due_at) < new Date()).length;
+    return head('Empresas', 'Agencias que intermedian a través de ROOMSEDITION. Pagan su % de honorarios por operación + IVA.', '') +
+      `<div class="panel"><div class="list">${rows.map(a => `<div class="row"><div class="l"><b>${esc(a.legal_name)}${a.trade_name ? ' (' + esc(a.trade_name) + ')' : ''}</b><small>${esc(a.tax_id)} · ${esc(a.address)} · ${esc(a.billing_email)} · ${esc(a.contact_name)}${a.phone ? ' · ' + esc(a.phone) : ''}${a.license ? ' · registro ' + esc(a.license) : ''}${a.website ? ' · ' + esc(a.website) : ''}<br>Su parte: ${esc(a.fee_share_pct)} % · condiciones ${esc(a.terms_version)} aceptadas ${fmt(a.terms_accepted_at)} · debe ${eur(owed(a.id).reduce((s, c) => s + c.amount_cents + (c.vat_cents || 0), 0))}${lateOf(a.id) ? ' · <b style="color:var(--bad)">' + lateOf(a.id) + ' vencido(s)</b>' : ''}</small></div>
+        <div class="tools">${stPill(a.status)}${a.status !== 'approved' ? `<button class="btn sm" type="button" data-ag="${esc(a.id)}:approved">Aprobar</button>` : ''}${a.status === 'approved' ? `<button class="btn sm line" type="button" data-ag="${esc(a.id)}:suspended">Suspender</button>` : ''}${a.status === 'pending' ? `<button class="btn sm line" type="button" data-ag="${esc(a.id)}:rejected">Rechazar</button>` : ''}<button class="btn sm line" type="button" data-agpct="${esc(a.id)}:${esc(a.status)}">Cambiar %</button></div></div>`).join('') || '<p class="empty">Aún no hay empresas. Comparte el enlace nexo/empresas.html con las agencias.</p>'}</div></div>`;
   }
 
   async function vChats() {
@@ -110,16 +131,24 @@
 
   async function vSettings() {
     const rows = await A.select('re_settings', 'select=key,value&order=key');
-    const NAMES = { commission_first_pct: 'Comisión del primer alquiler (%)', commission_next_pct: 'Comisión a partir del segundo (%)', payment_link: 'Enlace de pago de la comisión', pro_payment_link: 'Enlace de pago de Pro', pro_price_cents: 'Precio de Pro (céntimos)', pro_contacts: 'Contactos con Pro', free_contacts: 'Contactos sin Pro', free_visible_requests: 'Solicitudes visibles sin Pro', require_registration_short_stay: 'Exigir registro en estancias cortas (true/false)' };
+    const NAMES = { commission_first_pct: 'Comisión del primer alquiler (%)', commission_next_pct: 'Comisión a partir del segundo (%)', payment_link: 'Enlace de pago de la comisión', pro_payment_link: 'Enlace de pago de Pro', pro_price_cents: 'Precio de Pro (céntimos)', pro_contacts: 'Contactos con Pro', free_contacts: 'Contactos sin Pro', free_visible_requests: 'Solicitudes visibles sin Pro', require_registration_short_stay: 'Exigir registro en estancias cortas (true/false)', agency_fee_share_pct: 'Empresas: % de sus honorarios para nuevas altas', agency_min_fee_pct: 'Empresas: honorarios mínimos (% del alquiler, 0 = sin mínimo)', agency_vat_pct: 'Empresas: IVA (%)', agency_pay_days: 'Empresas: días para pagar', agency_payment_link: 'Empresas: enlace de pago (vacío = el de la comisión)', agency_bank_details: 'Empresas: datos para transferencia (IBAN y titular)' };
     return head('Ajustes', 'Cambios que afectan a toda la web', '') + `<div class="panel">${rows.filter(r => NAMES[r.key]).map(r => `<form class="fg" data-set-key="${esc(r.key)}" style="margin-bottom:12px;align-items:end"><label class="fld">${esc(NAMES[r.key])}<input name="v" maxlength="300" value="${esc(r.value)}"></label><div><button class="btn sm" type="submit">Guardar</button></div></form>`).join('')}</div>`;
   }
 
-  const VIEWS = { anuncios: vListings, cobros: vMoney, chats: vChats, avisos: vReports, ajustes: vSettings };
+  const VIEWS = { anuncios: vListings, cobros: vMoney, empresas: vAgencies, chats: vChats, avisos: vReports, ajustes: vSettings };
   async function render() {
     const r = route();
     $('#nav').innerHTML = ROUTES.map(([k, n]) => `<a href="#/${k}" class="${r === k ? 'on' : ''}">${n}</a>`).join('');
     view.innerHTML = '<div class="panel empty">Cargando…</div>';
     try { view.innerHTML = await VIEWS[r](); } catch (e) { err(e); }
+  }
+  function csv() {
+    const com = ui.cache.com || [], ag = ui.cache.agName || {};
+    const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"', e2 = c => ((Number(c) || 0) / 100).toFixed(2).replace('.', ',');
+    const rows = [['Fecha', 'Tipo', 'Cliente', 'Anuncio', 'Alquiler', 'Honorarios declarados', 'Honorarios computados', '%', 'Base comisión', 'IVA', 'Total', 'Estado', 'Vence', 'Cobrada', 'Referencia', 'Factura']]
+      .concat(com.map(c => [fmtD(c.created_at), c.kind === 'agency' ? 'Empresa' : 'Propietario', c.kind === 'agency' ? ag[c.owner_id] || c.owner_id : c.owner_id, ((c.re_requests || {}).re_listings || {}).title || '', e2((c.re_requests || {}).total_cents), c.kind === 'agency' ? e2(c.fee_declared_cents) : '', c.kind === 'agency' ? e2(c.base_cents) : '', c.pct, e2(c.amount_cents), e2(c.vat_cents), e2(c.amount_cents + (c.vat_cents || 0)), c.status, c.due_at ? fmtD(c.due_at) : '', c.paid_at ? fmtD(c.paid_at) : '', c.reference || '', c.invoice_number || '']));
+    const blob = new Blob(['\ufeff' + rows.map(r => r.map(q).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'roomsedition-cobros-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
   async function act(fn, ok) { try { await fn(); toast(ok); closeModal(); render(); } catch (e) { toast(A.friendly(e)); } }
 
@@ -134,6 +163,11 @@
     if ((el = t.closest('[data-req]'))) return reqModal(el.dataset.req).catch(x => toast(A.friendly(x)));
     if ((el = t.closest('[data-set]'))) { const [id, st] = el.dataset.set.split(':'); return act(() => A.rpc('re_admin_set_listing_status', { p_listing: id, p_status: st }), 'Anuncio actualizado'); }
     if ((el = t.closest('[data-paid]'))) { const ref = window.prompt('Referencia del pago en Revolut (opcional):', '') || null; return act(() => A.rpc('re_admin_mark_commission_paid', { p_commission: el.dataset.paid, p_ref: ref }), 'Comisión cobrada'); }
+    if ((el = t.closest('[data-ag]'))) { const [id, st] = el.dataset.ag.split(':'); if (st !== 'approved' && !window.confirm(st === 'suspended' ? '¿Suspender esta empresa? Se pausarán todos sus anuncios.' : '¿Rechazar esta empresa?')) return; return act(() => A.rpc('re_admin_set_agency_status', { p_agency: id, p_status: st, p_fee_pct: null, p_note: null }), 'Empresa actualizada'); }
+    if ((el = t.closest('[data-agpct]'))) { const v = window.prompt('Nuevo % de sus honorarios para ROOMSEDITION (se aplica a las próximas operaciones):', '25'); if (v == null) return; const n = Number(String(v).replace(',', '.')); if (!(n >= 0 && n <= 100)) return toast('Porcentaje no válido'); const [aid, st] = el.dataset.agpct.split(':'); return act(() => A.rpc('re_admin_set_agency_status', { p_agency: aid, p_status: st, p_fee_pct: n, p_note: null }), 'Porcentaje actualizado'); }
+    if ((el = t.closest('[data-adj]'))) { const v = window.prompt('Honorarios reales comprobados de esta operación (€, sin IVA):', ''); if (v == null) return; const c = Math.round(Number(String(v).replace(',', '.')) * 100); if (!(c >= 0)) return toast('Importe no válido'); const note = window.prompt('Nota (opcional):', 'Ajustado tras revisión') || null; return act(() => A.rpc('re_admin_adjust_commission', { p_commission: el.dataset.adj, p_fee_cents: c, p_note: note }), 'Comisión recalculada'); }
+    if ((el = t.closest('[data-inv]'))) { const v = window.prompt('Número de factura emitida:', ''); if (v == null) return; return act(() => A.rpc('re_admin_set_invoice', { p_commission: el.dataset.inv, p_number: v }), 'Factura anotada'); }
+    if (t.closest('[data-csv]')) return csv();
     if ((el = t.closest('[data-pro]'))) return act(() => A.rpc('re_admin_activate_pro', { p_pro: el.dataset.pro }), 'Pro activado');
     if ((el = t.closest('[data-rep]'))) { const [id, st, pause] = el.dataset.rep.split(':'); return act(() => A.rpc('re_admin_resolve_report', { p_report: Number(id), p_status: st, p_pause: pause === '1' }), 'Aviso resuelto'); }
   });

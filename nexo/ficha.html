@@ -221,7 +221,7 @@ footer .fl{width:200px}
 <footer>
   <div class="wrap">
     <a class="fl" href="index.html" data-logo="horizontal" aria-label="ROOMSEDITION inicio"></a>
-    <span>© 2026 ROOMSEDITION® · Luxury Living Spaces · Ficha ilustrativa</span>
+    <span>© 2026 ROOMSEDITION® · Luxury Living Spaces</span>
   </div>
 </footer>
 
@@ -246,15 +246,14 @@ footer .fl{width:200px}
   const eur = c => (c / 100).toLocaleString('es-ES', { useGrouping: 'always', maximumFractionDigits: 0 }) + ' €';
   const main = $('#main');
   const id = new URLSearchParams(location.search).get('id');
-  let f = (window.RE_FICHAS || []).find(x => x.id === id);
+  let f = null;   // solo anuncios reales aprobados
   const start = () => {
-    if (!f) { main.innerHTML = '<div class="missing"><h1>Ficha no encontrada</h1><a href="index.html">Volver a la portada</a></div>'; return; }
+    if (!f) { main.innerHTML = '<div class="missing"><h1>Anuncio no disponible</h1><p>Puede que ya no esté publicado.</p><a href="habitaciones.html">Ver habitaciones</a></div>'; return; }
     document.title = f.name + ' — ROOMSEDITION®';
     f.kind === 'events' ? renderEvent() : renderRoom();
     if (f._real) { const ft = document.querySelector('footer .wrap span'); if (ft) ft.textContent = '© 2026 ROOMSEDITION® · Luxury Living Spaces'; }
   };
-  if (f) start();
-  else if (window.RELive && window.REApi && window.REApi.isUuid(id)) window.RELive.byId(id).then(x => { f = x; start(); });
+  if (window.RELive && window.REApi && window.REApi.isUuid(id)) window.RELive.byId(id).then(x => { f = x; start(); });
   else start();
 
   /* ═════════ Ventanas ═════════ */
@@ -266,7 +265,7 @@ footer .fl{width:200px}
   /* ═════════ EVENTO (sin cambios de diseño) ═════════ */
   function renderEvent() {
     const reqHref = '../venuzo/solicitar.html?' + new URLSearchParams({ ciudad: f.city, pax: String(f.pax || '') });
-    const others = window.RE_FICHAS.filter(x => x.kind === f.kind && x.id !== f.id).slice(0, 3);
+    const others = [].filter(x => x.kind === f.kind && x.id !== f.id).slice(0, 3);
     main.innerHTML = `
       <section class="cover" style="background-image:url('${U(f.imgs[0], 2000)}')">
         <div class="wrap"><small>${esc(f.type)} · ${esc(f.zone)}, ${esc(f.city)}</small><h1>${esc(f.name)}</h1></div>
@@ -297,11 +296,11 @@ footer .fl{width:200px}
 
   /* ═════════ HABITACIÓN ═════════ */
   function renderRoom() {
-    const D = f._details || (window.RE_DETAILS || {})[f.id] || {};
+    const D = f._details || {};
     const AM = window.RE_AMENITIES || {};
     const priceNum = parseInt(String(f.price).replace(/\D/g, ''), 10) || 0;
-    // Fotos: las de la ficha y, para completar la galería de ejemplo, las de otras habitaciones
-    const photos = (f._real ? f.imgs : f.imgs.concat(window.RE_FICHAS.filter(x => x.kind === 'rooms' && x.id !== f.id).map(x => x.imgs[0]))).slice(0, 5);
+    // Fotos del anuncio
+    const photos = f.imgs.slice(0, 5);
     const place = f.zone + ', ' + f.city;
     const rType = (D.roomType || f.type).toLowerCase();
     const title = f._real ? f.name : (rType === 'estudio' ? 'Estudio' : 'Habitación ' + rType) + ' en ' + place;

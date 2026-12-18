@@ -195,7 +195,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
   <div class="wrap">
     <div class="head"><h2>Elige tu espacio</h2></div>
     <div class="grid" id="grid"></div>
-    <p class="note"><a href="../venuzo/espacios.html">Ver todos</a> · Fichas de ejemplo</p>
   </div>
 </section>
 
@@ -209,7 +208,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
 </footer>
 
 <script src="re-logo.js"></script>
-<script src="fichas.js"></script>
 <script>
 (function () {
   'use strict';
@@ -234,15 +232,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
     location.href = '../venuzo/solicitar.html?' + q;
   });
 
-  /* Rejilla de espacios (fichas de ejemplo) */
-  const rooms = (window.RE_FICHAS || []).filter(f => f.kind === 'events');
-  $('#grid').innerHTML = rooms.map(f => `
-    <article class="room">
-      <a class="ph" href="ficha.html?id=${encodeURIComponent(f.id)}"><img src="https://images.unsplash.com/photo-${f.imgs[0]}?w=800&q=80" alt="${esc(f.name)}" loading="lazy"></a>
-      <h3>${esc(f.name)}</h3>
-      <div class="meta">${esc(f.zone)}, ${esc(f.city)}<i>|</i>${esc(f.price)}</div>
-      <a class="btn" href="ficha.html?id=${encodeURIComponent(f.id)}">Solicitar</a>
-    </article>`).join('');
+  /* Sin espacios inventados: se mostrarán aquí cuando haya espacios reales aprobados */
+  $('#grid').innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 10px">Todavía no hay espacios publicados. Pide disponibilidad con el formulario de arriba y te proponemos opciones.<br><a href="../venuzo/venues.html" style="text-decoration:underline">¿Tienes un espacio para eventos?</a></p>';
 })();
 </script>
 </body>
