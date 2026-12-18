@@ -10,7 +10,7 @@
   const fmt = d => d ? new Date(d).toLocaleString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
   const fmtD = d => d ? new Date(String(d).length > 10 ? d : d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
   const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2400); };
-  const ROUTES = [['resumen', 'Resumen'], ['anuncios', 'Anuncios'], ['cobros', 'Cobros y Pro'], ['empresas', 'Empresas'], ['chats', 'Chats'], ['avisos', 'Avisos'], ['ajustes', 'Ajustes']];
+  const ROUTES = [['resumen', 'Resumen'], ['anuncios', 'Anuncios'], ['cobros', 'Cobros y Pro'], ['empresas', 'Empresas'], ['colabora', 'Colaboraciones'], ['novedades', 'Novedades'], ['chats', 'Chats'], ['avisos', 'Avisos'], ['ajustes', 'Ajustes']];
   const LST = [['pending', 'Pendientes'], ['approved', 'Aprobados'], ['rejected', 'Rechazados'], ['paused', 'Pausados']];
   const ui = { status: 'pending', cache: {} };
   const route = () => { const h = (location.hash || '').replace(/^#\/?/, ''); return ROUTES.some(r => r[0] === h) ? h : 'resumen'; };
@@ -63,6 +63,7 @@
       get('re_agencies', 'select=status&limit=5000'),
       get('re_requests', 'select=status,created_at&created_at=gte.' + since(30) + '&limit=5000'),
       get('re_blocked', 'select=id&created_at=gte.' + since(7) + '&limit=5000')]);
+    const leads = await get('re_partner_leads', 'select=status&limit=5000');
     const now = new Date(), m0 = new Date(now.getFullYear(), now.getMonth(), 1);
     const tot = c => (c.amount_cents || 0) + (c.vat_cents || 0);
     const due = com.filter(c => c.status === 'due'), paid = com.filter(c => c.status === 'paid');
@@ -76,6 +77,7 @@
       monthSum: paid.filter(c => c.paid_at && new Date(c.paid_at) >= m0).reduce((a, c) => a + tot(c), 0) + proPaid.filter(p => p.activated_at && new Date(p.activated_at) >= m0).reduce((a, p) => a + p.price_cents, 0),
       allSum: paid.reduce((a, c) => a + tot(c), 0) + proPaid.reduce((a, p) => a + p.price_cents, 0),
       reqs: reqs.length, confirmed: reqs.filter(r => r.status === 'confirmed').length, blocked: blk.length,
+      leads: leads.filter(l => l.status === 'new').length, leadsOpen: leads.filter(l => ['new', 'contacted', 'in_progress'].includes(l.status)).length,
     };
   }
   async function vSummary() {
@@ -87,16 +89,18 @@
       [s.reported, 'cobros', s.reported === 1 ? 'pago avisado por comprobar' : 'pagos avisados por comprobar'],
       [s.late, 'cobros', s.late === 1 ? 'pago vencido de empresa' : 'pagos vencidos de empresas'],
       [s.pro, 'cobros', s.pro === 1 ? 'Pro por activar' : 'Pro por activar'],
+      [s.leads, 'colabora', s.leads === 1 ? 'colaboración nueva (hotel, hostal…)' : 'colaboraciones nuevas (hoteles, hostales…)'],
       [s.reports, 'avisos', s.reports === 1 ? 'aviso abierto' : 'avisos abiertos']].filter(t => t[0]);
     return head('Resumen', 'Lo que tienes pendiente hoy', '') + `
       <div class="panel" style="margin-bottom:16px"><h2>Por hacer</h2><div class="list">${todo.map(([n, h, t]) => `<div class="row"><div class="l"><b>${n} ${esc(t)}</b></div><div class="tools"><a class="btn sm" href="#/${h}">Ir</a></div></div>`).join('') || '<p class="empty">Nada pendiente.</p>'}</div></div>
       <div class="kpis" style="margin-bottom:14px">${card('cobros', 'Pendiente de cobrar', eur(s.dueSum))}${card('cobros', 'Cobrado este mes', eur(s.monthSum))}${card('cobros', 'Cobrado en total', eur(s.allSum))}${card('cobros', 'Pagos vencidos', s.late, true)}</div>
       <div class="kpis">${card('anuncios', 'Anuncios publicados', s.live)}${card('empresas', 'Empresas activas', s.agenciesOn)}${card('chats', 'Solicitudes (30 días)', s.reqs)}${card('chats', 'Alquileres confirmados (30 días)', s.confirmed)}</div>
+      <div class="kpis" style="margin-top:14px">${card('colabora', 'Colaboraciones en curso', s.leadsOpen)}</div>
       <p style="color:var(--muted);font-size:13px;margin-top:14px">Intentos bloqueados de compartir contacto en los últimos 7 días: <b>${s.blocked}</b>. <a href="#/chats" style="text-decoration:underline">Ver</a></p>`;
   }
   function paintNav() {
     const s = ui.stats || {}, r = route();
-    const n = { anuncios: s.listings, cobros: (s.reported || 0) + (s.late || 0) + (s.pro || 0), empresas: s.agencies, avisos: s.reports };
+    const n = { anuncios: s.listings, cobros: (s.reported || 0) + (s.late || 0) + (s.pro || 0), empresas: s.agencies, colabora: s.leads, avisos: s.reports };
     $('#nav').innerHTML = ROUTES.map(([k, t]) => `<a href="#/${k}" class="${r === k ? 'on' : ''}">${t}${n[k] ? `<span class="n hot">${n[k]}</span>` : ''}</a>`).join('');
   }
 
@@ -156,6 +160,64 @@
         <div class="tools">${stPill(a.status)}${a.status !== 'approved' ? `<button class="btn sm" type="button" data-ag="${esc(a.id)}:approved">Aprobar</button>` : ''}${a.status === 'approved' ? `<button class="btn sm line" type="button" data-ag="${esc(a.id)}:suspended">Suspender</button>` : ''}${a.status === 'pending' ? `<button class="btn sm line" type="button" data-ag="${esc(a.id)}:rejected">Rechazar</button>` : ''}<button class="btn sm line" type="button" data-agpct="${esc(a.id)}:${esc(a.status)}">Cambiar %</button></div></div>`).join('') || '<p class="empty">Aún no hay empresas. Comparte el enlace nexo/empresas.html con las agencias.</p>'}</div></div>`;
   }
 
+  /* ── Colaboraciones: hoteles, hostales… que escriben desde colaboraciones.html ── */
+  const LEAD = { new: 'Nueva', contacted: 'Contactada', in_progress: 'En curso', won: 'Cerrada', lost: 'Descartada' };
+  const BTYPE = { hotel: 'Hotel', hostal: 'Hostal', apartamentos: 'Apartamentos', casa_rural: 'Casa rural', coliving: 'Coliving / residencia', eventos: 'Espacio para eventos', otro: 'Otro' };
+  const leadPill = st => pill(LEAD[st] || st, st === 'new' ? 'gold' : st === 'won' ? 'ok' : st === 'lost' ? 'bad' : '');
+  const waTo = (phone, text) => { let d = String(phone || '').replace(/\D/g, ''); if (d.length === 9) d = '34' + d; return d.length >= 8 ? 'https://wa.me/' + d + (text ? '?text=' + encodeURIComponent(text) : '') : ''; };
+  async function vLeads() {
+    let rows;
+    try { rows = await A.select('re_partner_leads', 'select=*&order=created_at.desc&limit=500'); }
+    catch (e) { return head('Colaboraciones', '', '') + '<div class="panel empty">Falta instalar <b>07_colaboraciones_novedades.sql</b> en Supabase.</div>'; }
+    ui.cache.leads = rows; ui.leadSt = ui.leadSt || 'open';
+    const F = [['open', 'Por gestionar', r => ['new', 'contacted', 'in_progress'].includes(r.status)], ['won', 'Cerradas', r => r.status === 'won'], ['lost', 'Descartadas', r => r.status === 'lost'], ['all', 'Todas', () => true]];
+    const cur = F.find(x => x[0] === ui.leadSt) || F[0], list = rows.filter(cur[2]);
+    const tools = '<div class="seg">' + F.map(([k, n, fn]) => `<button type="button" data-leadst="${k}" class="${ui.leadSt === k ? 'on' : ''}">${n} (${rows.filter(fn).length})</button>`).join('') + '</div>';
+    return head('Colaboraciones', 'Hoteles, hostales y alojamientos que quieren publicar contigo. Pulsa una fila para ver la ficha.', tools) +
+      `<div class="tablewrap"><table><thead><tr><th>Establecimiento</th><th>Tipo</th><th>Ciudad</th><th>Hab.</th><th>Contacto</th><th>Estado</th><th>Recibida</th></tr></thead><tbody>${list.map(r => `<tr data-lead="${r.id}"><td><b>${esc(r.business_name)}</b></td><td>${esc(BTYPE[r.business_type] || r.business_type)}</td><td>${esc(r.city)}</td><td>${r.rooms || '—'}</td><td>${esc(r.contact_name)}</td><td>${leadPill(r.status)}</td><td>${fmtD(r.created_at)}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">No hay colaboraciones en este estado. Comparte la página <b>colaboraciones.html</b> con hoteles y hostales.</td></tr>'}</tbody></table></div>`;
+  }
+  function leadModal(id) {
+    const r = (ui.cache.leads || []).find(x => String(x.id) === String(id)); if (!r) return;
+    const wa = waTo(r.phone, 'Hola ' + r.contact_name.split(' ')[0] + ', soy de ROOMSEDITION. Gracias por tu interés en colaborar con ' + r.business_name + '.');
+    openModal(`<h2 id="mTitle">${esc(r.business_name)}</h2><div>${leadPill(r.status)}</div>
+      <dl class="kv"><dt>Tipo</dt><dd>${esc(BTYPE[r.business_type] || r.business_type)}</dd><dt>Ciudad</dt><dd>${esc(r.city)}</dd><dt>Habitaciones</dt><dd>${r.rooms || '—'}</dd>
+      <dt>Contacto</dt><dd>${esc(r.contact_name)}</dd><dt>Teléfono</dt><dd>${esc(r.phone)}</dd><dt>Correo</dt><dd>${esc(r.email)}</dd>
+      <dt>Web</dt><dd>${r.website && /^https?:\/\//.test(r.website) ? `<a href="${esc(r.website)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">${esc(r.website)}</a>` : '—'}</dd><dt>Recibida</dt><dd>${fmt(r.created_at)}</dd></dl>
+      ${r.message ? `<p style="white-space:pre-line;font-size:13.5px;background:var(--soft,#F6F1E8);padding:10px 12px;border-radius:10px">${esc(r.message)}</p>` : ''}
+      <div class="acts" style="margin-top:12px">${wa ? `<a class="btn" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>` : ''}<a class="btn line" href="mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent('ROOMSEDITION · Colaboración con ' + r.business_name)}">Enviar correo</a></div>
+      <form data-leadform="${r.id}" style="margin-top:16px"><label class="fld">Estado<select name="st" style="display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:8px">${Object.entries(LEAD).map(([k, n]) => `<option value="${k}"${k === r.status ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+      <label class="fld" style="margin-top:10px">Notas internas<textarea name="note" maxlength="1000" style="display:block;width:100%;min-height:80px;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:8px">${esc(r.admin_note || '')}</textarea></label>
+      <div class="acts" style="margin-top:10px"><button class="btn sm" type="submit">Guardar</button></div></form>`);
+  }
+
+  /* ── Novedades que ven los usuarios en Mi cuenta → Inicio ── */
+  const AUD = { all: 'Todos', guests: 'Quien busca', owners: 'Anunciantes' };
+  async function vNews() {
+    let rows;
+    try { rows = await A.select('re_news', 'select=*&order=pinned.desc,created_at.desc&limit=200'); }
+    catch (e) { return head('Novedades', '', '') + '<div class="panel empty">Falta instalar <b>07_colaboraciones_novedades.sql</b> en Supabase.</div>'; }
+    ui.cache.news = rows;
+    return head('Novedades', 'Noticias, mejoras o promociones que tus usuarios ven al entrar en Mi cuenta', '<button class="btn sm" type="button" data-news="new">Nueva novedad</button>') +
+      `<div class="panel"><div class="list">${rows.map(n => `<div class="row"><div class="l"><b>${n.pinned ? '★ ' : ''}${esc(n.title)}</b><small>${esc(AUD[n.audience] || n.audience)} · ${n.published ? 'Publicada' : 'Borrador'} · ${fmtD(n.created_at)}${n.body ? ' · ' + esc(n.body.slice(0, 90)) + (n.body.length > 90 ? '…' : '') : ''}</small></div><div class="tools"><button class="btn sm line" type="button" data-news="${n.id}">Editar</button><button class="btn sm line" type="button" data-newsdel="${n.id}">Borrar</button></div></div>`).join('') || '<p class="empty">Aún no has publicado novedades. Por ejemplo: «Ya puedes guardar favoritos» o «Nuevas habitaciones en Madrid».</p>'}</div></div>`;
+  }
+  function newsModal(id) {
+    const n = id === 'new' ? { audience: 'all', published: true, pinned: false } : (ui.cache.news || []).find(x => String(x.id) === String(id));
+    if (!n) return;
+    const inp = 'display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:8px';
+    openModal(`<h2 id="mTitle">${id === 'new' ? 'Nueva novedad' : 'Editar novedad'}</h2>
+      <form data-newsform="${id === 'new' ? '' : n.id}">
+        <label class="fld">Título<input name="title" maxlength="90" required value="${esc(n.title || '')}" style="${inp}"></label>
+        <label class="fld" style="margin-top:10px">Texto<textarea name="body" maxlength="600" style="${inp};min-height:90px">${esc(n.body || '')}</textarea></label>
+        <div class="fg" style="margin-top:10px"><label class="fld">Enlace (página de la web, opcional)<input name="link" maxlength="120" placeholder="habitaciones.html" value="${esc(n.link || '')}" style="${inp}"></label>
+        <label class="fld">Texto del botón<input name="label" maxlength="30" placeholder="Ver habitaciones" value="${esc(n.link_label || '')}" style="${inp}"></label></div>
+        <label class="fld" style="margin-top:10px">Para<select name="aud" style="${inp}">${Object.entries(AUD).map(([k, v]) => `<option value="${k}"${k === n.audience ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13.5px"><input type="checkbox" name="pub"${n.published ? ' checked' : ''}> Publicada</label>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13.5px"><input type="checkbox" name="pin"${n.pinned ? ' checked' : ''}> Destacada (arriba del todo)</label>
+        <p class="err" id="eNews" style="color:#B03030;font-size:13px;min-height:18px;margin-top:6px"></p>
+        <div class="acts"><button class="btn sm" type="submit">Guardar</button></div>
+      </form>`);
+  }
+
   async function vChats() {
     const [reqs, blocked] = await Promise.all([
       A.select('re_requests', 'select=id,status,check_in,check_out,total_cents,guest_alias,owner_id,created_at,re_listings(title)&order=created_at.desc&limit=300'),
@@ -180,11 +242,11 @@
 
   async function vSettings() {
     const rows = await A.select('re_settings', 'select=key,value&order=key');
-    const NAMES = { commission_first_pct: 'Comisión del primer alquiler (%)', commission_next_pct: 'Comisión a partir del segundo (%)', payment_link: 'Enlace de pago de la comisión', pro_payment_link: 'Enlace de pago de Pro', pro_price_cents: 'Precio de Pro (céntimos)', pro_contacts: 'Contactos con Pro', free_contacts: 'Contactos sin Pro', free_visible_requests: 'Solicitudes visibles sin Pro', require_registration_short_stay: 'Exigir registro en estancias cortas (true/false)', agency_fee_share_pct: 'Empresas: % de sus honorarios para nuevas altas', agency_min_fee_pct: 'Empresas: honorarios mínimos (% del alquiler, 0 = sin mínimo)', agency_vat_pct: 'Empresas: IVA (%)', agency_pay_days: 'Empresas: días para pagar', agency_payment_link: 'Empresas: enlace de pago (vacío = el de la comisión)', agency_bank_details: 'Empresas: datos para transferencia (IBAN y titular)' };
+    const NAMES = { commission_first_pct: 'Comisión del primer alquiler (%)', commission_next_pct: 'Comisión a partir del segundo (%)', payment_link: 'Enlace de pago de la comisión', pro_payment_link: 'Enlace de pago de Pro', pro_price_cents: 'Precio de Pro (céntimos)', pro_contacts: 'Contactos con Pro', free_contacts: 'Contactos sin Pro', free_visible_requests: 'Solicitudes visibles sin Pro', require_registration_short_stay: 'Exigir registro en estancias cortas (true/false)', agency_fee_share_pct: 'Empresas: % de sus honorarios para nuevas altas', agency_min_fee_pct: 'Empresas: honorarios mínimos (% del alquiler, 0 = sin mínimo)', agency_vat_pct: 'Empresas: IVA (%)', agency_pay_days: 'Empresas: días para pagar', agency_payment_link: 'Empresas: enlace de pago (vacío = el de la comisión)', agency_bank_details: 'Empresas: datos para transferencia (IBAN y titular)', whatsapp_number: 'Tu WhatsApp para colaboraciones (con prefijo, p. ej. 34600111222)' };
     return head('Ajustes', 'Cambios que afectan a toda la web', '') + `<div class="panel">${rows.filter(r => NAMES[r.key]).map(r => `<form class="fg" data-set-key="${esc(r.key)}" style="margin-bottom:12px;align-items:end"><label class="fld">${esc(NAMES[r.key])}<input name="v" maxlength="300" value="${esc(r.value)}"></label><div><button class="btn sm" type="submit">Guardar</button></div></form>`).join('')}</div>`;
   }
 
-  const VIEWS = { resumen: vSummary, anuncios: vListings, cobros: vMoney, empresas: vAgencies, chats: vChats, avisos: vReports, ajustes: vSettings };
+  const VIEWS = { resumen: vSummary, anuncios: vListings, cobros: vMoney, empresas: vAgencies, colabora: vLeads, novedades: vNews, chats: vChats, avisos: vReports, ajustes: vSettings };
   async function render() {
     const r = route();
     paintNav();
@@ -218,10 +280,23 @@
     if ((el = t.closest('[data-adj]'))) { const v = window.prompt('Honorarios reales comprobados de esta operación (€, sin IVA):', ''); if (v == null) return; const c = Math.round(Number(String(v).replace(',', '.')) * 100); if (!(c >= 0)) return toast('Importe no válido'); const note = window.prompt('Nota (opcional):', 'Ajustado tras revisión') || null; return act(() => A.rpc('re_admin_adjust_commission', { p_commission: el.dataset.adj, p_fee_cents: c, p_note: note }), 'Comisión recalculada'); }
     if ((el = t.closest('[data-inv]'))) { const v = window.prompt('Número de factura emitida:', ''); if (v == null) return; return act(() => A.rpc('re_admin_set_invoice', { p_commission: el.dataset.inv, p_number: v }), 'Factura anotada'); }
     if (t.closest('[data-csv]')) return csv();
+    if ((el = t.closest('[data-leadst]'))) { ui.leadSt = el.dataset.leadst; return render(); }
+    if ((el = t.closest('[data-lead]'))) return leadModal(el.dataset.lead);
+    if ((el = t.closest('[data-newsdel]'))) { if (!window.confirm('¿Borrar esta novedad?')) return; return act(() => A.rpc('re_admin_delete_news', { p_id: Number(el.dataset.newsdel) }), 'Novedad borrada'); }
+    if ((el = t.closest('[data-news]'))) return newsModal(el.dataset.news);
     if ((el = t.closest('[data-pro]'))) return act(() => A.rpc('re_admin_activate_pro', { p_pro: el.dataset.pro }), 'Pro activado');
     if ((el = t.closest('[data-rep]'))) { const [id, st, pause] = el.dataset.rep.split(':'); return act(() => A.rpc('re_admin_resolve_report', { p_report: Number(id), p_status: st, p_pause: pause === '1' }), 'Aviso resuelto'); }
   });
   document.addEventListener('submit', e => {
+    const lf = e.target.closest('[data-leadform]');
+    if (lf) { e.preventDefault(); return act(() => A.rpc('re_admin_set_lead', { p_lead: Number(lf.dataset.leadform), p_status: lf.elements.st.value, p_note: lf.elements.note.value.trim() || null }), 'Colaboración actualizada'); }
+    const nf = e.target.closest('[data-newsform]');
+    if (nf) {
+      e.preventDefault(); const g = n => nf.elements[n].value.trim(), er = nf.querySelector('#eNews');
+      if (g('title').length < 3) { er.textContent = 'El título debe tener al menos 3 caracteres.'; return; }
+      if (g('link') && !/^[a-z0-9_.-]+\.html([?#][A-Za-z0-9_=&#.%-]*)?$/.test(g('link'))) { er.textContent = 'El enlace debe ser una página de la web, por ejemplo habitaciones.html'; return; }
+      return act(() => A.rpc('re_admin_save_news', { p_id: nf.dataset.newsform ? Number(nf.dataset.newsform) : null, p_title: g('title'), p_body: g('body') || null, p_link: g('link') || null, p_link_label: g('label') || null, p_audience: nf.elements.aud.value, p_published: nf.elements.pub.checked, p_pinned: nf.elements.pin.checked }), 'Novedad guardada');
+    }
     const f = e.target.closest('[data-set-key]'); if (!f) return; e.preventDefault();
     act(() => A.rpc('re_admin_set_setting', { p_key: f.dataset.setKey, p_value: f.elements.v.value.trim() }), 'Ajuste guardado');
   });
