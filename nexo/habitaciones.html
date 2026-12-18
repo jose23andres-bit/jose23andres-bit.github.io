@@ -65,9 +65,13 @@ button{cursor:pointer;border:0;background:none}
 .res form{border-radius:12px;background:var(--ink);color:var(--white);display:grid;grid-template-columns:1.1fr 1.4fr 1fr 1fr auto;align-items:center;gap:20px;padding:26px 34px}
 .res h2{font-size:18px;font-weight:600}
 .res .f{text-align:center}
-.res label,.res .lb{display:block;font-size:12px;color:rgba(255,255,255,.65);margin-bottom:6px}
+.res label:not(.dl),.res .lb{display:block;font-size:12px;color:rgba(255,255,255,.65);margin-bottom:6px}
+.res .dl{margin:0}
 .res input[type=date]{background:transparent;border:0;color:var(--white);font-size:13.5px;font-weight:500;color-scheme:dark;width:118px}
 .res .dates{display:flex;justify-content:center;align-items:center;gap:6px}
+.res .dl{display:block}
+.res .dl small{display:none}
+@media(max-width:600px){.res .dates{flex-direction:column;gap:8px}.res .dash{display:none}.res .dl{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(100%,280px);padding:6px 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px}.res .dl small{display:block;font-size:12px;color:rgba(255,255,255,.65)}.res input[type=date]{width:auto;flex:1;min-width:0;text-align:right}}
 .step{display:flex;justify-content:center;align-items:center;gap:12px}
 .step button{width:26px;height:26px;border-radius:50%;background:var(--grad);color:var(--ink);font-size:16px;line-height:1}
 .step button:hover{filter:brightness(1.08)}
@@ -165,6 +169,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
 @media(max-width:760px){.hacts{gap:2px}}
 @media(max-width:400px){.hdr .wrap{padding:0 12px;gap:8px}.hdr .brand{width:130px}}
 </style>
+<link rel="stylesheet" href="re-mobile.css">
 </head>
 <body>
 
@@ -202,7 +207,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
     <form id="resForm">
       <h2>Busca tu estancia</h2>
       <div class="f"><span class="lb">Elige fechas</span>
-        <div class="dates"><input id="dIn" type="date" aria-label="Entrada"><span>–</span><input id="dOut" type="date" aria-label="Salida"></div></div>
+        <div class="dates"><label class="dl"><small>Entrada</small><input id="dIn" type="date" aria-label="Entrada"></label><span class="dash">–</span><label class="dl"><small>Salida</small><input id="dOut" type="date" aria-label="Salida"></label></div></div>
       <div class="f"><span class="lb" id="lA">Adultos</span>
         <div class="step" role="group" aria-labelledby="lA"><button type="button" data-step="a" data-d="-1" aria-label="Menos adultos">−</button><output id="a">1</output><button type="button" data-step="a" data-d="1" aria-label="Más adultos">+</button></div></div>
       <div class="f"><span class="lb" id="lN">Niños</span>

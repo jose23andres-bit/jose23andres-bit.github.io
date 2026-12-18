@@ -68,6 +68,7 @@ button{cursor:pointer;border:0;background:none}
 .res label,.res .lb{display:block;font-size:12px;color:rgba(255,255,255,.65);margin-bottom:6px}
 .res input[type=date]{background:transparent;border:0;color:var(--white);font-size:13.5px;font-weight:500;color-scheme:dark;width:118px}
 .res .dates{display:flex;justify-content:center;align-items:center;gap:6px}
+@media(max-width:600px){.res input[type=date]{width:min(100%,220px)}}
 .step{display:flex;justify-content:center;align-items:center;gap:12px}
 .step button{width:26px;height:26px;border-radius:50%;background:var(--grad);color:var(--ink);font-size:16px;line-height:1}
 .step button:hover{filter:brightness(1.08)}
@@ -159,6 +160,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
 @media(max-width:760px){.hacts{gap:2px}}
 @media(max-width:400px){.hdr .wrap{padding:0 12px;gap:8px}.hdr .brand{width:130px}}
 </style>
+<link rel="stylesheet" href="re-mobile.css">
 </head>
 <body>
 
