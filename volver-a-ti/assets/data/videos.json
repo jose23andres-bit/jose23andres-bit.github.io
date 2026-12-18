@@ -1,8 +1,14 @@
 {
   "channelId": "UCTq2U_TT7BjBU3QTsp5ah0Q",
   "live": false,
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "videos": [
+    {
+      "id": "9EoO6axoW8o",
+      "title": "Música 432 Hz para Calmar la Mente 🌲 Bosque al Amanecer · Deja de Pensar y Relájate",
+      "published": "2026-12-18T00:35:36+00:00",
+      "series": "paz"
+    },
     {
       "id": "CHIP0rmLxGw",
       "title": "Cómo respirar para calmarte 💜 #Shorts",
@@ -68,12 +74,6 @@
       "title": "Suelta el día 🌙 Música para dormir #Shorts",
       "published": "2026-12-15T03:08:37+00:00",
       "series": "dormir"
-    },
-    {
-      "id": "zf4LqfIfbTA",
-      "title": "963 Hz Frecuencia de los Dioses ✨ Geometría Sagrada · Activa tu Chakra Corona",
-      "published": "2026-12-14T00:54:25+00:00",
-      "series": "chakras"
     }
   ]
 }
