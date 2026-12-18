@@ -22,4 +22,4 @@
 }
 @media(prefers-reduced-motion:reduce){
  .card .im>img.pack-photo{transition:none}
-}
+}\n.card .im .photo-note{position:absolute;right:10px;bottom:9px;z-index:2;color:#fff;background:rgba(5,13,28,.58);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:3px 8px;font-size:9px;letter-spacing:.04em;backdrop-filter:blur(5px)}\n
