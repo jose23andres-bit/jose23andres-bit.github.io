@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FBF7F0">
 <title>Mi cuenta — ROOMSEDITION®</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,6 +40,19 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
 .tabs button.on{color:var(--ink);border-color:var(--gold)}
 .tabs .n{display:inline-block;min-width:18px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:11px;line-height:18px;text-align:center}
 .tabs .n[hidden]{display:none}
+.prof{display:flex;gap:20px;align-items:center;margin-bottom:8px}
+.pav{position:relative;flex:none;width:96px;height:96px;border-radius:50%;padding:0;background:var(--grad);color:var(--ink);font:600 30px/1 var(--sans);letter-spacing:.03em;display:grid;place-items:center;box-shadow:0 0 0 3px var(--white),0 0 0 4px var(--gold),0 10px 24px rgba(22,19,15,.15);overflow:visible}
+.pav img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.pav .cam{position:absolute;right:-2px;bottom:-2px;width:32px;height:32px;border-radius:50%;background:var(--ink);display:grid;place-items:center;box-shadow:0 0 0 3px var(--cream)}
+.pav .cam svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pav:hover .cam{background:#2a241c}
+.pav.busy{opacity:.6;pointer-events:none}
+.prof h1{margin:0}
+.prof .sub{margin:6px 0 10px}
+.prof .links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px}
+.prof .links button{text-decoration:underline;color:var(--ink2)}
+.prof .links button:hover{color:var(--gold-d)}
+@media(max-width:560px){.prof{flex-direction:column;align-items:flex-start;gap:14px}.pav{width:80px;height:80px;font-size:25px}}
 .av{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
 .av:first-child{border-top:0}
 .av .dot{width:8px;height:8px;border-radius:50%;margin-top:8px;flex:none;background:transparent}
@@ -133,17 +148,29 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
     try { await A.rpc('re_ensure_profile'); } catch (e) {}
     await A.syncUser();
     let mine = []; try { mine = await A.select('re_listings', 'owner_id=eq.' + uid + '&select=id&limit=1'); } catch (e) {}
-    ui.askName = location.hash === '#nombre';
+    ui.askName = location.hash === '#nombre'; ui.askPhoto = location.hash === '#perfil';
     if (location.hash === '#chats') ui.tab = 'chats'; else if (location.hash === '#avisos') ui.tab = 'avisos'; else if (mine.length && ui.tab === 'solicitudes' && !location.hash) ui.tab = 'anuncios';
     shell();
   }
   function shell() {
     stopPoll();
     const nm = A.displayName(), at = A.loginAt(), ses = at && window.REAccount ? 'Sesión iniciada ' + window.REAccount.when(at) : '';
-    page.innerHTML = `<h1>${nm ? 'Hola, ' + esc(nm) : 'Mi cuenta'}</h1><p class="sub">${esc(A.user().email || '')}${ses ? ' · ' + esc(ses) : ''} · <button type="button" id="nameBtn" style="text-decoration:underline">${nm ? 'Cambiar mi nombre' : 'Pon tu nombre'}</button></p>
+    const av = A.avatar(), ini = (nm || A.user().email || '·').split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toLocaleUpperCase('es');
+    page.innerHTML = `<div class="prof">
+        <button class="pav" type="button" id="pav" aria-label="${av ? 'Cambiar tu foto de perfil' : 'Añadir una foto de perfil'}">${av ? `<img src="${esc(av)}" alt="" referrerpolicy="no-referrer">` : esc(ini)}<span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></button>
+        <div><h1>${nm ? 'Hola, ' + esc(nm) : 'Mi cuenta'}</h1><p class="sub">${esc(A.user().email || '')}${ses ? ' · ' + esc(ses) : ''}</p>
+        <div class="links"><button type="button" id="nameBtn">${nm ? 'Cambiar mi nombre' : 'Pon tu nombre'}</button><button type="button" id="photoBtn">${av ? 'Cambiar foto' : 'Añadir foto de perfil'}</button>${av ? '<button type="button" id="photoDel">Quitar foto</button>' : ''}</div>
+        <p class="err" id="ePhoto" role="alert" style="margin-top:6px"></p></div></div>
+      <input type="file" id="photoIn" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" hidden>
       <form id="fName" class="card" hidden style="max-width:460px"><label class="fld">Cómo quieres que te llamemos<small style="display:block;font-weight:400;color:var(--muted)">Lo verás en la bienvenida de la web. No lo ven los anunciantes.</small><input name="n" maxlength="40" autocomplete="given-name" value="${esc(nm)}" placeholder="Por ejemplo: José Andrés"></label><p class="err" id="eName"></p><div class="acts"><button class="btn sm" type="submit">Guardar</button><button class="btn sm line" type="button" id="nameX">Cancelar</button></div></form>
       <div class="tabs" role="tablist">${[['solicitudes', 'Mis solicitudes'], ['anuncios', 'Mis anuncios'], ['chats', 'Chats'], ['avisos', 'Avisos']].map(([k, n]) => `<button type="button" role="tab" data-tab="${k}" class="${ui.tab === k ? 'on' : ''}" aria-selected="${ui.tab === k}">${n}${k === 'avisos' ? '<span class="n" id="nAv"' + (ui.unread ? '' : ' hidden') + '>' + ui.unread + '</span>' : ''}</button>`).join('')}</div>
       <div id="tab"><div class="card empty">Cargando…</div></div>`;
+    document.getElementById('photoIn').addEventListener('change', async e => {
+      const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+      const b = document.getElementById('pav'), er = document.getElementById('ePhoto'); er.textContent = ''; b.classList.add('busy'); b.setAttribute('aria-busy', 'true');
+      try { await A.setAvatar(file); shell(); } catch (x) { b.classList.remove('busy'); b.removeAttribute('aria-busy'); er.textContent = A.friendly(x); }
+    });
+    if (ui.askPhoto) { ui.askPhoto = false; document.getElementById('pav').focus(); }
     if (ui.askName) { ui.askName = false; const fN = document.getElementById('fName'); fN.hidden = false; fN.elements.n.focus(); }
     ({ solicitudes: tSolicitudes, anuncios: tAnuncios, chats: tChats, avisos: tAvisos })[ui.tab]().catch(e => { document.getElementById('tab').innerHTML = `<div class="card empty">${esc(A.friendly(e))}</div>`; });
   }
@@ -251,6 +278,8 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
   document.addEventListener('click', e => {
     const t = e.target; let el;
     if (t.closest('#out')) { if (ui.npoll) { clearInterval(ui.npoll); ui.npoll = null; } ui.unread = 0; A.signOut().then(() => { location.hash = ''; ui.tab = 'solicitudes'; document.getElementById('out').hidden = true; boot(); }); return; }
+    if (t.closest('#pav') || t.closest('#photoBtn')) { document.getElementById('photoIn').click(); return; }
+    if (t.closest('#photoDel')) { if (!confirm('¿Quitar tu foto de perfil?')) return; run(async () => { await A.removeAvatar(); shell(); }, '#ePhoto'); return; }
     if (t.closest('#nameBtn')) { const f = document.getElementById('fName'); f.hidden = !f.hidden; if (!f.hidden) f.elements.n.focus(); return; }
     if (t.closest('#nameX')) { document.getElementById('fName').hidden = true; return; }
     if ((el = t.closest('[data-tab]'))) { ui.tab = el.dataset.tab; shell(); return; }
@@ -286,7 +315,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
     } else if (f.dataset.pay) { run(async () => { await A.rpc('re_report_commission_payment', { p_commission: f.dataset.pay, p_ref: f.elements.ref.value }); ui.tab = 'anuncios'; shell(); }); }
     else if (f.dataset.propay) { run(async () => { await A.rpc('re_report_pro_payment', { p_pro: f.dataset.propay, p_ref: f.elements.ref.value }); f.insertAdjacentHTML('afterend', '<p class="sub" style="margin:6px 0 0">Gracias. Comprobaremos el pago.</p>'); }); }
   });
-  addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'chats' || h === 'avisos') { ui.tab = h; if (A && A.user()) shell(); } else if (h === 'nombre' && A && A.user()) { ui.askName = true; shell(); } });
+  addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'chats' || h === 'avisos') { ui.tab = h; if (A && A.user()) shell(); } else if (h === 'nombre' && A && A.user()) { ui.askName = true; shell(); } else if (h === 'perfil' && A && A.user()) { ui.askPhoto = true; shell(); } });
   addEventListener('beforeunload', stopPoll);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopPoll(); else if (ui.tab === 'chats' && A && A.user()) shell(); });
   if (window.RELogo) window.RELogo.render();

@@ -24,7 +24,9 @@
     const email = String(s.user.email || '');
     const name = String(get('re-name') || '').slice(0, 40);
     const at = get('re-login-at') || s.user.last_sign_in_at || null;
-    return { email, name, display: name || email.split('@')[0] || 'Mi cuenta', at: at && !isNaN(new Date(at)) ? new Date(at) : null };
+    const av = String(get('re-avatar') || '');
+    const avatar = /^https:\/\/[^/?#"'<>\s]+\/storage\/v1\/object\/public\/re-listings\/[0-9a-f-]{36}\/perfil\/[0-9]{10,16}\.jpg$/i.test(av) ? av : '';
+    return { email, name, avatar, display: name || email.split('@')[0] || 'Mi cuenta', at: at && !isNaN(new Date(at)) ? new Date(at) : null };
   }
   const initials = t => (String(t).match(/\p{L}/gu) ? String(t).split(/[\s._-]+/).filter(Boolean).slice(0, 2).map(w => w.match(/\p{L}/u)[0]).join('') : '·').toLocaleUpperCase('es');
   function when(d) {
@@ -57,7 +59,9 @@
 .re-acc-in:hover{color:#A9843F}
 .re-acc-btn{display:inline-flex;align-items:center;gap:9px;max-width:230px;padding:4px 10px 4px 4px;border:1px solid #E9E1D4;border-radius:999px;background:#fff;cursor:pointer;font:inherit;color:inherit}
 .re-acc-btn:hover{border-color:#C9A35A}
-.re-av{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;flex:none;background:linear-gradient(180deg,#E3C381,#C9A35A 55%,#B48C45);color:#16130F;font:600 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.04em}
+.re-av{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;flex:none;overflow:hidden;background:linear-gradient(180deg,#E3C381,#C9A35A 55%,#B48C45);color:#16130F;font:600 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.04em}
+.re-av img{width:100%;height:100%;object-fit:cover;display:block}
+.re-av.ph{box-shadow:0 0 0 2px #fff,0 0 0 3px #C9A35A}
 .re-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .re-chev{width:14px!important;height:14px!important;transition:transform .2s}
 .re-acc.open .re-chev{transform:rotate(180deg)}
@@ -105,10 +109,11 @@
       if (!u) { el.innerHTML = `<a class="re-acc-in" href="cuenta.html">${ico(USER)}<span>Entrar</span></a>`; return; }
       const ses = u.at ? 'Sesión iniciada ' + when(u.at) : 'Sesión iniciada';
       const id = 're-menu-' + n;
+      const av = cls => u.avatar ? `<span class="re-av ph ${cls || ''}" aria-hidden="true"><img src="${esc(u.avatar)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('ph');this.replaceWith(document.createTextNode('${esc(initials(u.display))}'))"></span>` : `<span class="re-av ${cls || ''}" aria-hidden="true">${esc(initials(u.display))}</span>`;
       el.innerHTML = `<button class="re-acc-btn" type="button" aria-expanded="false" aria-controls="${id}" aria-label="Tu cuenta: ${esc(u.display)}. ${esc(ses)}">
-          <span class="re-av" aria-hidden="true">${esc(initials(u.display))}</span><span class="re-nm">${esc(u.display)}</span>${ico('<path d="m6 9 6 6 6-6"/>').replace('<svg', '<svg class="re-chev"')}</button>
+          ${av()}<span class="re-nm">${esc(u.display)}</span>${ico('<path d="m6 9 6 6 6-6"/>').replace('<svg', '<svg class="re-chev"')}</button>
         <div class="re-menu" id="${id}">
-          <div class="hd"><span class="re-av" aria-hidden="true">${esc(initials(u.display))}</span><div><b>${esc(u.display)}</b><small>${esc(u.email)}</small></div></div>
+          <div class="hd">${av()}<div><b>${esc(u.display)}</b><small>${esc(u.email)}</small></div></div>
           <div class="ses">${ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<span>${esc(ses)}</span></div>
           <a href="cuenta.html">${ico(USER)}Mi cuenta</a>
           <a href="cuenta.html#avisos">${ico('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>')}Avisos</a>
@@ -117,6 +122,7 @@
           <div class="sep"></div>
           <a href="publicar.html">${ico('<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>')}Publicar una habitación</a>
           <a href="publicar-espacio.html">${ico('<path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/>')}Publicar un espacio</a>
+          ${u.avatar ? '' : `<a href="cuenta.html#perfil">${ico('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>')}Añadir foto de perfil</a>`}
           ${u.name ? '' : `<a href="cuenta.html#nombre">${ico('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>')}Pon tu nombre</a>`}
           <div class="sep"></div>
           <a class="out" href="cuenta.html?salir=1">${ico('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>')}Salir</a>
@@ -155,7 +161,7 @@
     if (!e.target.closest('.re-menu')) close();
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.querySelector('.re-acc.open')) { const b = document.querySelector('.re-acc.open .re-acc-btn'); close(); if (b) b.focus(); } });
-  addEventListener('storage', e => { if (!e.key || /^re-(session|name|login-at)$/.test(e.key)) paintAccount(); if (!e.key || e.key === FK) paintFavs(); });
+  addEventListener('storage', e => { if (!e.key || /^re-(session|name|login-at|avatar)$/.test(e.key)) paintAccount(); if (!e.key || e.key === FK) paintFavs(); });
   // Las rejillas se pintan después de consultar la base de datos: sincroniza los corazones nuevos
   new MutationObserver(muts => { if (muts.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && (n.matches('[data-fav]') || n.querySelector('[data-fav]'))))) paintFavs(); })
     .observe(document.documentElement, { childList: true, subtree: true });

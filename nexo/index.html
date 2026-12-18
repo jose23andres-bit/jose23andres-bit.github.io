@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="ROOMSEDITION® — Luxury Living Spaces. Habitaciones exclusivas y espacios únicos para vivir, trabajar o celebrar eventos en España.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FBF7F0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ROOMSEDITION®">
+<meta property="og:title" content="ROOMSEDITION® — Luxury Living Spaces">
+<meta property="og:description" content="Habitaciones exclusivas y espacios únicos para vivir, trabajar o celebrar eventos en España.">
+<meta property="og:url" content="https://jose23andres-bit.github.io/nexo/index.html">
+<meta property="og:image" content="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1200&h=630&fit=crop&q=80">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jose23andres-bit.github.io/nexo/index.html">
 <title>ROOMSEDITION® — Encuentra tu espacio perfecto</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -142,6 +153,8 @@ html.re-intro-on .intro{display:flex}
 .intro [data-logo]{display:block;width:100%}
 .intro .shine{display:none}
 .intro .rule{width:min(220px,44vw);height:1px;margin:26px 0 18px;background:linear-gradient(90deg,transparent,#C9A35A 30%,#E3C381 50%,#C9A35A 70%,transparent);transform:scaleX(0);animation:reRule 1s cubic-bezier(.65,0,.25,1) 1.7s forwards}
+.intro .iav{width:84px;height:84px;border-radius:50%;object-fit:cover;margin:0 0 16px;box-shadow:0 0 0 3px #0E0C09,0 0 0 4px #C9A35A,0 12px 30px rgba(0,0,0,.45);opacity:0;transform:scale(.85);animation:reUp 1s cubic-bezier(.2,.7,.2,1) 1.9s forwards}
+.intro .iav[hidden]{display:none}
 .intro .hello{font:500 11.5px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:#CFC2A6;opacity:0;transform:translateY(8px);animation:reUp .9s ease 2s forwards}
 .intro .name{margin-top:14px;font:italic 500 clamp(32px,8vw,62px)/1.1 "Playfair Display",Georgia,serif;letter-spacing:.12em;color:#E3C381;opacity:0;transform:translateY(12px);animation:reName 1.3s cubic-bezier(.2,.7,.2,1) 2.3s forwards;overflow-wrap:anywhere}
 .intro .name:empty{display:none}
@@ -164,9 +177,9 @@ html.re-intro-on .intro{display:flex}
 @keyframes reName{to{opacity:1;transform:none;letter-spacing:.01em}}
 @keyframes reShine{to{-webkit-mask-position:0 0;mask-position:0 0}}
 @keyframes reBar{to{transform:scaleX(1)}}
-@media(max-width:640px){.intro .bar{bottom:30px}.intro .skip{bottom:44px}.intro .rule{margin:20px 0 14px}}
+@media(max-width:640px){.intro .iav{width:70px;height:70px;margin-bottom:12px}.intro .bar{bottom:30px}.intro .skip{bottom:44px}.intro .rule{margin:20px 0 14px}}
 @media (prefers-reduced-motion:reduce){
-  .intro .bg,.intro .glow,.intro .logo,.intro .rule,.intro .hello,.intro .name,.intro .skip{animation:none;opacity:1;transform:none;letter-spacing:.01em}
+  .intro .bg,.intro .glow,.intro .logo,.intro .rule,.intro .iav,.intro .hello,.intro .name,.intro .skip{animation:none;opacity:1;transform:none;letter-spacing:.01em}
   .intro .hello{letter-spacing:.34em}
   .intro .bg{opacity:.45}
   .intro .shine,.intro .bar{display:none}
@@ -224,6 +237,7 @@ html.re-intro-on .intro{display:flex}
   <div class="lift">
     <div class="logo"><span data-logo="full" data-tone="light"></span><span class="shine" aria-hidden="true" data-logo="full" data-tone="light"></span></div>
     <div class="rule"></div>
+    <img class="iav" id="introAv" alt="" hidden referrerpolicy="no-referrer">
     <p class="hello">Te damos la bienvenida</p>
     <p class="name" id="introName"></p>
   </div>
@@ -358,6 +372,10 @@ html.re-intro-on .intro{display:flex}
     let name = '';
     try { name = String(localStorage.getItem('re-name') || '').slice(0, 40); } catch (e) {}
     $('#introName').textContent = name;                     // textContent: nunca se interpreta como HTML
+    let av = ''; try { av = String(localStorage.getItem('re-avatar') || ''); } catch (e) {}
+    if (/^https:\/\/[^/?#"'<>\s]+\/storage\/v1\/object\/public\/re-listings\/[0-9a-f-]{36}\/perfil\/[0-9]{10,16}\.jpg$/i.test(av)) {
+      const im = $('#introAv'); im.onerror = () => { im.hidden = true; }; im.src = av; im.hidden = false;
+    }
     if (name) intro.setAttribute('aria-label', 'Te damos la bienvenida, ' + name + '. Entrar en ROOMSEDITION');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const dur = reduced ? 2000 : (name ? 4400 : 3600);

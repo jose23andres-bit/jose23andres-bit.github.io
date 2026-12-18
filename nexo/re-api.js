@@ -25,12 +25,16 @@
     return t.split(' ').map((w, i) => i && PARTICLES.includes(w.toLowerCase()) ? w.toLowerCase() : w.charAt(0).toLocaleUpperCase('es') + w.slice(1)).join(' ');
   };
   const nameOf = u => cleanName(u && u.user_metadata && u.user_metadata.display_name);
+  const AVATAR = /^https:\/\/[^/?#]+\/storage\/v1\/object\/public\/re-listings\/[0-9a-f-]{36}\/perfil\/[0-9]{10,16}\.jpg$/i;
+  const avatarOf = u => { const a = String((u && u.user_metadata && u.user_metadata.avatar_url) || ''); return AVATAR.test(a) && a.indexOf(base + '/') === 0 ? a : ''; };
   const saveSession = s => {
     session = s;
     try {
       s ? localStorage.setItem(SK, JSON.stringify(s)) : localStorage.removeItem(SK);
       const n = s ? nameOf(s.user) : '';
       n ? localStorage.setItem('re-name', n) : localStorage.removeItem('re-name');   // lo lee la intro de la portada
+      const av = s ? avatarOf(s.user) : '';
+      av ? localStorage.setItem('re-avatar', av) : localStorage.removeItem('re-avatar');   // cabecera e intro
       if (!s) localStorage.removeItem('re-login-at');
     } catch (e) {}
     if (root.REAccount) root.REAccount.refresh();   // cabecera: nombre y hora de inicio de sesión
@@ -51,6 +55,8 @@
     ENLACE_DE_PAGO_NO_CONFIGURADO: 'Falta configurar el enlace de pago.', NO_AUTORIZADO: 'No tienes permiso para hacer esto.',
     AFORO_SUPERADO: 'Sois más personas que el aforo de este espacio.', AFORO_OBLIGATORIO: 'Indica el aforo máximo del espacio.',
     TIPO_DE_EVENTO_OBLIGATORIO: 'Marca al menos un tipo de evento.', PRECIO_POR_EVENTO: 'El precio de un espacio es por evento.',
+    FOTO_NO_VALIDA: 'Esa imagen no se puede usar. Elige una foto JPG, PNG o WebP.', FOTO_DEMASIADO_GRANDE: 'La foto es demasiado grande (máximo 15 MB).',
+    FOTO_DEMASIADO_PEQUENA: 'La foto es demasiado pequeña. Usa una de al menos 64 × 64 píxeles.',
     NOMBRE_NO_VALIDO: 'El nombre solo puede tener letras y espacios (máximo 40).',
     PAGOS_VENCIDOS: 'Tienes pagos vencidos con ROOMSEDITION. Págalos para poder confirmar más alquileres.',
     EMPRESA_NO_ACTIVA: 'La cuenta de empresa no está activa.', EMPRESA_YA_REGISTRADA: 'Esta cuenta ya está registrada como empresa.',
@@ -117,6 +123,42 @@
   };
   API.updatePassword = password => req('/auth/v1/user', { method: 'PUT', body: { password } });
   API.displayName = () => nameOf(API.user());
+  API.avatar = () => avatarOf(API.user());
+  // Recorta en cuadrado y reduce a 400 px en el propio dispositivo. Al redibujar se pierden los
+  // metadatos de la foto (ubicación GPS, modelo de cámara…).
+  async function squareJpeg(file) {
+    if (!file || !/^image\//.test(file.type || 'image/')) throw new Error('FOTO_NO_VALIDA');
+    if (file.size > 15 * 1024 * 1024) throw new Error('FOTO_DEMASIADO_GRANDE');
+    let img;
+    try { img = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+    catch (e) {
+      img = await new Promise((ok, ko) => { const u = URL.createObjectURL(file), i = new Image(); i.onload = () => { URL.revokeObjectURL(u); ok(i); }; i.onerror = () => { URL.revokeObjectURL(u); ko(new Error('FOTO_NO_VALIDA')); }; i.src = u; });
+    }
+    const w = img.width, h = img.height, side = Math.min(w, h);
+    if (side < 64) throw new Error('FOTO_DEMASIADO_PEQUENA');
+    const out = Math.min(400, side), c = document.createElement('canvas'); c.width = c.height = out;
+    const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+    g.drawImage(img, (w - side) / 2, (h - side) / 2, side, side, 0, 0, out, out);
+    if (img.close) img.close();
+    const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .88));
+    if (!blob) throw new Error('FOTO_NO_VALIDA');
+    return blob;
+  }
+  const objPath = url => url && url.indexOf(base + '/storage/v1/object/public/re-listings/') === 0 ? url.slice((base + '/storage/v1/object/public/re-listings/').length) : '';
+  const dropObject = async url => { const p = objPath(url); if (p) { try { await req('/storage/v1/object/re-listings/' + p, { method: 'DELETE' }); } catch (e) {} } };
+  async function setMeta(data) {
+    const u = await req('/auth/v1/user', { method: 'PUT', body: { data } });
+    saveSession(Object.assign({}, session, { user: u && u.id ? u : Object.assign({}, session.user, { user_metadata: Object.assign({}, session.user.user_metadata, data) }) }));
+  }
+  API.setAvatar = async file => {
+    if (!API.user()) throw new Error('LOGIN_REQUERIDO');
+    const old = API.avatar(), blob = await squareJpeg(file);
+    const url = await API.upload('re-listings', API.user().id + '/perfil/' + Date.now() + '.jpg', blob);
+    await setMeta({ avatar_url: url });
+    if (old && old !== url) dropObject(old);
+    return url;
+  };
+  API.removeAvatar = async () => { const old = API.avatar(); await setMeta({ avatar_url: null }); if (old) dropObject(old); };
   API.loginAt = () => { let t = null; try { t = localStorage.getItem('re-login-at'); } catch (e) {} t = t || (API.user() && API.user().last_sign_in_at); return t && !isNaN(new Date(t)) ? new Date(t) : null; };
   // Trae del servidor el nombre y los datos actuales (por si se cambiaron en otro dispositivo)
   API.syncUser = async () => { if (!session) return null; try { const u = await req('/auth/v1/user'); if (u && u.id) saveSession(Object.assign({}, session, { user: u })); } catch (e) {} return API.user(); };
