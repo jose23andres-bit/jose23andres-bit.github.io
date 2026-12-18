@@ -126,6 +126,8 @@ body.lock{overflow:hidden}
 .fld textarea{min-height:90px;resize:vertical}
 .fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--ink)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two > *{min-width:0}
+@media(max-width:480px){.two{grid-template-columns:1fr;gap:0}}
 .err{color:#B03030;font-size:13px;margin-top:8px;min-height:18px}
 .est{display:flex;justify-content:space-between;margin-top:14px;padding:12px 14px;background:var(--soft);border-radius:10px;font-size:14px}
 .box .btn{width:100%;margin-top:14px}
@@ -214,6 +216,7 @@ footer .fl{width:200px}
 .hacts .back{margin-left:6px}
 .favrow{margin:14px 0 0}
 </style>
+<link rel="stylesheet" href="re-mobile.css">
 </head>
 <body>
 <header class="hdr">
