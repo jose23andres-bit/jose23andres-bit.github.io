@@ -206,6 +206,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
   </div>
 </footer>
 
+<script src="re-config.js"></script>
+<script src="re-api.js"></script>
+<script src="re-live.js"></script>
 <script src="re-logo.js"></script>
 <script src="fichas.js"></script>
 <script>
@@ -234,15 +237,20 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
     location.href = '../habinza/buscar.html' + (q.toString() ? '?' + q : '');
   });
 
-  /* Rejilla de habitaciones (fichas de ejemplo) */
-  const rooms = (window.RE_FICHAS || []).filter(f => f.kind === 'rooms');
-  $('#grid').innerHTML = rooms.map(f => `
+  /* Rejilla de habitaciones: reales (aprobadas) si las hay; si no, fichas de ejemplo */
+  const img = x => /^https:\/\//.test(x) ? x : 'https://images.unsplash.com/photo-' + x + '?w=800&q=80';
+  function paint(list, real) {
+    $('#grid').innerHTML = list.map(f => `
     <article class="room">
-      <a class="ph" href="ficha.html?id=${encodeURIComponent(f.id)}"><img src="https://images.unsplash.com/photo-${f.imgs[0]}?w=800&q=80" alt="${esc(f.name)}" loading="lazy"></a>
+      <a class="ph" href="ficha.html?id=${encodeURIComponent(f.id)}"><img src="${esc(img(f.imgs[0]))}" alt="${esc(f.name)}" loading="lazy"></a>
       <h3>${esc(f.name)}</h3>
       <div class="meta">${esc(f.zone)}, ${esc(f.city)}<i>|</i>${esc(f.price)}</div>
       <a class="btn" href="ficha.html?id=${encodeURIComponent(f.id)}">Reservar</a>
     </article>`).join('');
+    const n = document.querySelector('.note'); if (n) n.innerHTML = real ? '<a href="../habinza/buscar.html">Ver todo el catálogo</a>' : '<a href="../habinza/buscar.html">Ver todas</a> · Fichas de ejemplo';
+  }
+  paint((window.RE_FICHAS || []).filter(f => f.kind === 'rooms'), false);
+  if (window.RELive) window.RELive.rooms().then(list => { if (list.length) paint(list, true); });
 })();
 </script>
 </body>

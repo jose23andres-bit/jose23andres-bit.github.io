@@ -52,6 +52,13 @@ body.lock{overflow:hidden}
 .gal button img{width:100%;height:100%;object-fit:cover}
 .gal button:hover img{filter:brightness(.95)}
 .gal .g0{grid-row:1/3}
+.gal.n1{grid-template-columns:1fr;grid-template-rows:440px}
+.gal.n1 .g0{grid-row:1}
+.gal.n2{grid-template-columns:2fr 1fr;grid-template-rows:200px 200px}
+.gal.n2 .g1{grid-row:1/3}
+.gal.n3{grid-template-columns:2fr 1fr;grid-template-rows:200px 200px}
+.gal.n4{grid-template-columns:2fr 1fr 1fr}
+.gal.n4 .g3{grid-column:2/4}
 .gal .pill{position:absolute;bottom:14px;height:40px;padding:0 16px;border-radius:999px;background:var(--white);font-weight:600;font-size:13.5px;box-shadow:0 2px 10px rgba(22,19,15,.2);display:inline-flex;align-items:center;gap:8px}
 .gal .pill:hover{background:var(--cream)}
 .gal .p-tour{left:14px}
@@ -224,6 +231,7 @@ footer .fl{width:200px}
 
 <script src="re-config.js"></script>
 <script src="re-api.js"></script>
+<script src="re-live.js"></script>
 <script src="re-logo.js"></script>
 <script src="contact-guard.js"></script>
 <script src="tour360.js"></script>
@@ -232,16 +240,22 @@ footer .fl{width:200px}
 (function () {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
-  const U = (id, w) => 'https://images.unsplash.com/photo-' + id + '?w=' + (w || 1400) + '&q=80';
+  const U = (id, w) => /^https:\/\//.test(id) ? id : 'https://images.unsplash.com/photo-' + id + '?w=' + (w || 1400) + '&q=80';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ico = d => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
   const eur = c => (c / 100).toLocaleString('es-ES', { useGrouping: 'always', maximumFractionDigits: 0 }) + ' €';
   const main = $('#main');
   const id = new URLSearchParams(location.search).get('id');
-  const f = (window.RE_FICHAS || []).find(x => x.id === id);
-  if (!f) { main.innerHTML = '<div class="missing"><h1>Ficha no encontrada</h1><a href="index.html">Volver a la portada</a></div>'; return; }
-  document.title = f.name + ' — ROOMSEDITION®';
-  f.kind === 'events' ? renderEvent() : renderRoom();
+  let f = (window.RE_FICHAS || []).find(x => x.id === id);
+  const start = () => {
+    if (!f) { main.innerHTML = '<div class="missing"><h1>Ficha no encontrada</h1><a href="index.html">Volver a la portada</a></div>'; return; }
+    document.title = f.name + ' — ROOMSEDITION®';
+    f.kind === 'events' ? renderEvent() : renderRoom();
+    if (f._real) { const ft = document.querySelector('footer .wrap span'); if (ft) ft.textContent = '© 2026 ROOMSEDITION® · Luxury Living Spaces'; }
+  };
+  if (f) start();
+  else if (window.RELive && window.REApi && window.REApi.isUuid(id)) window.RELive.byId(id).then(x => { f = x; start(); });
+  else start();
 
   /* ═════════ Ventanas ═════════ */
   function openModal(m) { m.classList.add('open'); document.body.classList.add('lock'); }
@@ -283,24 +297,25 @@ footer .fl{width:200px}
 
   /* ═════════ HABITACIÓN ═════════ */
   function renderRoom() {
-    const D = (window.RE_DETAILS || {})[f.id] || {};
+    const D = f._details || (window.RE_DETAILS || {})[f.id] || {};
     const AM = window.RE_AMENITIES || {};
     const priceNum = parseInt(String(f.price).replace(/\D/g, ''), 10) || 0;
     // Fotos: las de la ficha y, para completar la galería de ejemplo, las de otras habitaciones
-    const photos = f.imgs.concat(window.RE_FICHAS.filter(x => x.kind === 'rooms' && x.id !== f.id).map(x => x.imgs[0])).slice(0, 5);
+    const photos = (f._real ? f.imgs : f.imgs.concat(window.RE_FICHAS.filter(x => x.kind === 'rooms' && x.id !== f.id).map(x => x.imgs[0]))).slice(0, 5);
     const place = f.zone + ', ' + f.city;
     const rType = (D.roomType || f.type).toLowerCase();
-    const title = (rType === 'estudio' ? 'Estudio' : 'Habitación ' + rType) + ' en ' + place;
-    const scenes = (D.scenes || ['habitacion']).map(k => ({ name: { habitacion: 'Habitación', salon: 'Salón', bano: 'Baño' }[k] || k, src: 'demo:' + k }));
+    const title = f._real ? f.name : (rType === 'estudio' ? 'Estudio' : 'Habitación ' + rType) + ' en ' + place;
+    const scenes = D.panos ? D.panos : (D.scenes || ['habitacion']).map(k => ({ name: { habitacion: 'Habitación', salon: 'Salón', bano: 'Baño' }[k] || k, src: 'demo:' + k }));
+    const hasTour = scenes.length > 0;
     const dateFmt = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : 'A convenir';
     const fact = (d, a, b) => '<div class="fact">' + ico(d) + '<div><b>' + esc(a) + '</b><span>' + esc(b) + '</span></div></div>';
 
     main.innerHTML = `
     <div class="wrap">
       <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a> › <a href="habitaciones.html">Habitaciones</a> › ${esc(f.city)} › ${esc(f.zone)}</nav>
-      <section class="gal" aria-label="Fotografías">
+      <section class="gal n${photos.length}" aria-label="Fotografías">
         ${photos.map((p, i) => `<button type="button" class="g${i}" data-ph="${i}" aria-label="Ver foto ${i + 1}"><img src="${U(p, i ? 600 : 1200)}" alt="${esc(title)} — foto ${i + 1}" loading="${i ? 'lazy' : 'eager'}"></button>`).join('')}
-        <button type="button" class="pill p-tour" id="goTour">${ico('<path d="M12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/>')}Tour 3D</button>
+        ${hasTour ? `<button type="button" class="pill p-tour" id="goTour">${ico('<path d="M12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/>')}Tour 3D</button>` : ''}
         <button type="button" class="pill p-all" data-ph="0">Ver las ${photos.length} fotos</button>
       </section>
 
@@ -308,7 +323,7 @@ footer .fl{width:200px}
         <div>
           <header class="top">
             <h1>${esc(title)}</h1>
-            <p class="sub">${esc(f.city)} · ${esc(f.zone)} · Ficha de ejemplo</p>
+            <p class="sub">${esc(f.city)} · ${esc(f.zone)}${f._real ? '' : ' · Ficha de ejemplo'}</p>
             <div class="chips">
               <span>${esc(f.specs[0])}</span>
               ${D.furnished ? '<span>Amueblada</span>' : ''}
@@ -329,10 +344,10 @@ footer .fl{width:200px}
             </div>
           </section>
 
-          <section class="sec" id="s-tour"><h2>Recorre la habitación en 3D</h2>
+          ${hasTour ? `<section class="sec" id="s-tour"><h2>Recorre la habitación en 3D</h2>
             <div class="tourbox" id="tour"></div>
-            <p class="tour-note">Recorrido de muestra generado para esta ficha de ejemplo. Los anunciantes suben sus propias fotos 360°.</p>
-          </section>
+            <p class="tour-note">${f._real ? 'Recorrido 3D subido por el anunciante.' : 'Recorrido de muestra generado para esta ficha de ejemplo. Los anunciantes suben sus propias fotos 360°.'}</p>
+          </section>` : ''}
 
           <section class="sec"><h2>Descripción</h2><p class="desc">${esc(f.text)}</p></section>
 
@@ -366,7 +381,7 @@ footer .fl{width:200px}
           </section>
 
           <section class="sec"><h2>Anunciante</h2>
-            <div class="host"><div class="av">A</div><div><b>Anunciante de ejemplo</b><span>Identidad por verificar · Ficha ilustrativa</span></div></div>
+            <div class="host"><div class="av">A</div><div>${f._real ? `<b>${esc(D.advertiser || 'Anunciante')}</b><span>Anunciante en ROOMSEDITION</span>` : '<b>Anunciante de ejemplo</b><span>Identidad por verificar · Ficha ilustrativa</span>'}</div></div>
           </section>
 
           <p class="legal">ROOMSEDITION® es una plataforma de intermediación: pone en contacto a anunciantes y personas interesadas. El anunciante es responsable de la veracidad del anuncio y del cumplimiento de la normativa aplicable a su alquiler.
@@ -390,8 +405,10 @@ footer .fl{width:200px}
     document.body.classList.add('has-mbar');
 
     // Recorrido 3D
-    RETour.mount($('#tour'), scenes);
-    $('#goTour').addEventListener('click', () => $('#s-tour').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    if (hasTour) {
+      RETour.mount($('#tour'), scenes);
+      $('#goTour').addEventListener('click', () => $('#s-tour').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
 
     // Fotos ampliadas
     let cur = 0;

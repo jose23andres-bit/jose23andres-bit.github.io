@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mi cuenta — ROOMSEDITION®</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ROOMSEDITION® — Mi cuenta: solicitudes, anuncios y chats (colores de la web) */
+:root{--ink:#16130F;--ink2:#3A352E;--muted:#7A7268;--line:#E9E1D4;--cream:#FBF7F0;--soft:#F6F1E8;--white:#fff;--gold:#C9A35A;--gold-d:#A9843F;--bad:#B03030;--ok:#2F7A4F;
+  --grad:linear-gradient(180deg,#E3C381 0%,#C9A35A 55%,#B48C45 100%);--serif:"Playfair Display",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[data-logo] svg{display:block;width:100%;height:auto}
+.hdr{background:var(--white);border-bottom:1px solid var(--line)}
+.hdr .in{max-width:1080px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:20px}
+.hdr .brand{width:190px}
+.hdr nav{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:14px;font-weight:500}
+.hdr nav a:hover{color:var(--gold-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 20px;border-radius:10px;background:var(--grad);color:var(--ink);font-weight:600;box-shadow:0 3px 10px rgba(169,132,63,.25)}
+.btn:hover{filter:brightness(1.05)}
+.btn.line{background:transparent;border:1px solid var(--line);box-shadow:none}
+.btn.line:hover{background:var(--soft)}
+.btn.sm{height:34px;padding:0 14px;font-size:13.5px;border-radius:8px}
+.btn[disabled]{opacity:.5;cursor:default}
+.page{max-width:1080px;margin:0 auto;padding:28px 24px 80px}
+h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
+.sub{color:var(--muted);margin:6px 0 20px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto}
+.tabs button{padding:10px 16px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-color:var(--gold)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.card h2{font-family:var(--serif);font-weight:500;font-size:20px;margin-bottom:4px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .l{min-width:0}
+.row small{color:var(--muted);display:block}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.pill.gold{background:#FBF3E1;border-color:var(--gold)}
+.pill.ok{background:#E9F5EE;border-color:#B7DCC5;color:var(--ok)}
+.pill.bad{background:#FBECEC;border-color:#E5B4B4;color:var(--bad)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.note{background:#FBF3E1;border:1px solid var(--gold);border-radius:10px;padding:12px 14px;font-size:13.5px;margin:10px 0}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-top:6px}
+.empty{text-align:center;color:var(--muted);padding:34px 10px}
+.fld{display:block;font-size:12px;font-weight:600;color:var(--ink2)}
+.fld input{display:block;width:100%;margin-top:5px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--white);font-weight:400;outline:0}
+.fld input:focus{border-color:var(--ink)}
+.chat{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start}
+.clist{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.clist button{display:block;width:100%;text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+.clist button:last-child{border-bottom:0}
+.clist button.on{background:#FBF3E1}
+.clist small{color:var(--muted);display:block}
+.cbox{background:var(--white);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;min-height:420px}
+.cbox .hd{padding:12px 16px;border-bottom:1px solid var(--line)}
+.cbox .msgs{flex:1;padding:14px;display:grid;gap:8px;align-content:start;max-height:52vh;overflow:auto}
+.bub{max-width:80%;padding:9px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+.bub.me{margin-left:auto;background:#FBF3E1;border-color:var(--gold)}
+.bub small{display:block;color:var(--muted);font-size:11px}
+.cbox form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.cbox form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:0}
+.cbox .fine{font-size:12px;color:var(--muted);padding:0 14px 10px}
+@media(max-width:760px){.page{padding:18px 14px 80px}.hdr .brand{width:150px}.hdr .in{padding:0 14px}.chat{grid-template-columns:1fr}.cbox .msgs{max-height:44vh}}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="in">
+  <a class="brand" href="index.html" aria-label="ROOMSEDITION inicio"><span data-logo="horizontal"></span></a>
+  <nav><a href="habitaciones.html">Habitaciones</a><a href="eventos.html">Eventos</a><a href="publicar.html">Publicar</a><button class="btn line sm" id="out" type="button" hidden>Salir</button></nav>
+</div></header>
+<div class="page" id="page"></div>
+<script src="re-config.js"></script>
+<script src="re-api.js"></script>
+<script src="contact-guard.js"></script>
+<script src="re-logo.js"></script>
+<script>
+(function () {
+  'use strict';
+  const A = window.REApi, page = document.getElementById('page');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const eur = c => ((Number(c) || 0) / 100).toLocaleString('es-ES', { maximumFractionDigits: 2, useGrouping: 'always' }) + ' €';
+  const fd = d => d ? new Date(String(d).length > 10 ? d : d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+  const ft = d => d ? new Date(d).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+  const link = u => /^https:\/\//.test(String(u || '')) ? String(u) : '';
+  const REQ = { pending: ['Esperando respuesta', ''], accepted: ['Aceptada: ya puedes chatear', 'gold'], confirmed: ['Alquiler confirmado', 'ok'], declined: ['No aceptada', 'bad'], cancelled: ['Cancelada', 'bad'] };
+  const pill = (st) => { const [t, c] = REQ[st] || [st, '']; return `<span class="pill ${c}">${esc(t)}</span>`; };
+  const ui = { tab: 'solicitudes', chat: null, poll: null };
+  let uid = null;
+  const stopPoll = () => { if (ui.poll) { clearInterval(ui.poll); ui.poll = null; } };
+  const say = (t, extra) => { page.innerHTML = `<h1>Mi cuenta</h1><div class="card empty">${t}${extra || ''}</div>`; };
+
+  async function boot() {
+    stopPoll();
+    if (!A || !A.configured) return say('La conexión con la plataforma aún no está configurada.');
+    if (!(await A.whenReady)) return say('Estamos preparando la plataforma. Vuelve en un rato.');
+    if (!A.user()) {
+      say('Entra para ver tus solicitudes, tus anuncios y tus chats.', '<div class="acts" style="justify-content:center;margin-top:14px"><button class="btn" id="in" type="button">Entrar o crear cuenta</button></div>');
+      document.getElementById('in').onclick = () => A.ensureLogin({ reason: 'Entra para ver tus solicitudes, anuncios y chats.' }).then(boot).catch(() => {});
+      return;
+    }
+    uid = A.user().id; document.getElementById('out').hidden = false;
+    try { await A.rpc('re_ensure_profile'); } catch (e) {}
+    let mine = []; try { mine = await A.select('re_listings', 'owner_id=eq.' + uid + '&select=id&limit=1'); } catch (e) {}
+    if (location.hash === '#chats') ui.tab = 'chats'; else if (mine.length && ui.tab === 'solicitudes' && !location.hash) ui.tab = 'anuncios';
+    shell();
+  }
+  function shell() {
+    stopPoll();
+    page.innerHTML = `<h1>Mi cuenta</h1><p class="sub">${esc(A.user().email || '')}</p>
+      <div class="tabs" role="tablist">${[['solicitudes', 'Mis solicitudes'], ['anuncios', 'Mis anuncios'], ['chats', 'Chats']].map(([k, n]) => `<button type="button" role="tab" data-tab="${k}" class="${ui.tab === k ? 'on' : ''}" aria-selected="${ui.tab === k}">${n}</button>`).join('')}</div>
+      <div id="tab"><div class="card empty">Cargando…</div></div>`;
+    ({ solicitudes: tSolicitudes, anuncios: tAnuncios, chats: tChats })[ui.tab]().catch(e => { document.getElementById('tab').innerHTML = `<div class="card empty">${esc(A.friendly(e))}</div>`; });
+  }
+  const T = () => document.getElementById('tab');
+
+  /* ── Mis solicitudes (como huésped) ── */
+  async function tSolicitudes() {
+    const rows = await A.select('re_requests', 'guest_id=eq.' + uid + '&select=id,status,check_in,check_out,total_cents,re_listings(title,city,zone)&order=created_at.desc&limit=100');
+    T().innerHTML = rows.length ? rows.map(r => `<div class="card"><div class="row" style="border:0;padding:0"><div class="l"><h2>${esc((r.re_listings || {}).title || 'Anuncio')}</h2><small>${esc([(r.re_listings || {}).zone, (r.re_listings || {}).city].filter(Boolean).join(', '))} · ${fd(r.check_in)} – ${fd(r.check_out)} · ${eur(r.total_cents)}</small></div>${pill(r.status)}</div>
+      <div class="acts" style="margin-top:12px">${['accepted', 'confirmed'].includes(r.status) ? `<button class="btn sm" type="button" data-chat="${esc(r.id)}">Abrir chat</button>` : ''}${r.status === 'confirmed' ? `<button class="btn sm line" type="button" data-addr="${esc(r.id)}">Ver dirección</button>` : ''}</div><p class="err" data-e="${esc(r.id)}"></p></div>`).join('')
+      : '<div class="card empty">Todavía no has enviado solicitudes. <a href="habitaciones.html" style="text-decoration:underline">Ver habitaciones</a></div>';
+  }
+
+  /* ── Mis anuncios (como propietario) ── */
+  async function tAnuncios() {
+    const [ls, coms] = await Promise.all([
+      A.select('re_listings', 'owner_id=eq.' + uid + '&select=id,title,city,zone,status,price_cents,price_unit,created_at&order=created_at.desc&limit=100'),
+      A.select('re_commissions', 'owner_id=eq.' + uid + '&select=id,request_id,pct,amount_cents,status,pay_link,reference&order=created_at.desc&limit=100')]);
+    const ST = { pending: ['En revisión', ''], approved: ['Publicado', 'ok'], rejected: ['Rechazado', 'bad'], paused: ['Pausado', ''] };
+    let html = '';
+    const due = coms.filter(c => c.status === 'due');
+    if (due.length) html += `<div class="card"><h2>Pagos pendientes</h2><p class="sub" style="margin:2px 0 8px">La parte de ROOMSEDITION de tus alquileres confirmados.</p>${due.map(c => `<div class="row"><div class="l"><b>${eur(c.amount_cents)}</b><small>${c.pct}% del primer alquiler${c.reference ? ' · avisaste con la referencia ' + esc(c.reference) : ''}</small></div><div class="acts">${link(c.pay_link) ? `<a class="btn sm" href="${esc(link(c.pay_link))}" target="_blank" rel="noopener noreferrer">Pagar ${eur(c.amount_cents)}</a>` : ''}<form data-pay="${esc(c.id)}" class="acts"><input name="ref" maxlength="80" placeholder="Referencia del pago" aria-label="Referencia del pago" style="border:1px solid var(--line);border-radius:8px;padding:7px 10px"><button class="btn sm line" type="submit">Ya he pagado</button></form></div></div>`).join('')}</div>`;
+    html += ls.length ? ls.map(l => { const [t, c] = ST[l.status] || [l.status, '']; return `<div class="card" data-l="${esc(l.id)}"><div class="row" style="border:0;padding:0"><div class="l"><h2>${esc(l.title)}</h2><small>${esc([l.zone, l.city].filter(Boolean).join(', '))} · ${eur(l.price_cents)}${l.price_unit === 'night' ? ' /noche' : ' /mes'}</small></div><span class="pill ${c}">${t}</span></div>${l.status === 'approved' ? `<div class="acts" style="margin-top:12px"><button class="btn sm" type="button" data-open="${esc(l.id)}">Solicitudes y membresía</button><a class="btn sm line" href="ficha.html?id=${esc(l.id)}">Ver anuncio</a></div><div data-body="${esc(l.id)}"></div>` : ''}</div>`; }).join('')
+      : '<div class="card empty">Aún no has publicado ninguna habitación. <a href="publicar.html" style="text-decoration:underline">Publicar una</a></div>';
+    T().innerHTML = html;
+  }
+  async function openListing(id) {
+    const box = document.querySelector('[data-body="' + id + '"]'); if (!box) return;
+    box.innerHTML = '<p class="sub" style="margin-top:12px">Cargando…</p>';
+    const [st, reqs, pro] = await Promise.all([A.rpc('re_my_listing_status', { p_listing: id }), A.rpc('re_owner_requests', { p_listing: id }), A.select('re_pro', 'listing_id=eq.' + id + '&select=id,status,reference,pay_link')]);
+    const s = (Array.isArray(st) ? st[0] : st) || {}, p = (pro && pro[0]) || null, locked = reqs.filter(r => r.locked).length;
+    let h = '';
+    if (s.is_pro) h += `<div class="note"><b>ROOMSDELUXE Pro activo.</b> Contactos usados: ${s.contacts_used} de ${s.contacts_limit}.</div>`;
+    else {
+      h += `<div class="note"><b>Sin membresía:</b> ves ${s.visible_limit} solicitudes y puedes hablar con ${s.contacts_limit} candidato (${s.contacts_used} usados). Con <b>ROOMSDELUXE Pro</b> (${eur(s.pro_price_cents)} por anuncio) ves todas y puedes hablar con más.`;
+      if (!p) h += `<div class="acts" style="margin-top:8px"><button class="btn sm" type="button" data-pro="${esc(id)}">Activar Pro</button></div>`;
+      else if (p.status === 'pending') h += `<div class="acts" style="margin-top:8px">${link(p.pay_link) ? `<a class="btn sm" href="${esc(link(p.pay_link))}" target="_blank" rel="noopener noreferrer">Pagar ${eur(s.pro_price_cents)}</a>` : ''}<form data-propay="${esc(p.id)}" class="acts"><input name="ref" maxlength="80" placeholder="Referencia del pago" aria-label="Referencia del pago" style="border:1px solid var(--line);border-radius:8px;padding:7px 10px" value="${esc(p.reference || '')}"><button class="btn sm line" type="submit">Ya he pagado</button></form></div><p class="sub" style="margin:6px 0 0">Lo activaremos cuando comprobemos el pago.</p>`;
+      h += '</div>';
+    }
+    h += reqs.length ? reqs.map(r => r.locked ? `<div class="row"><div class="l"><b>Solicitud bloqueada</b><small>Disponible con ROOMSDELUXE Pro</small></div><span class="pill gold">Pro</span></div>`
+      : `<div class="row"><div class="l"><b>${esc(r.guest_alias)}</b><small>${fd(r.check_in)} – ${fd(r.check_out)} · ${r.guests} pers. · ${eur(r.total_cents)}${r.note ? '<br>“' + esc(r.note) + '”' : ''}</small></div><div class="acts">${pill(r.status)}${r.status === 'pending' ? `<button class="btn sm" type="button" data-resp="${esc(r.id)}:1">Aceptar</button><button class="btn sm line" type="button" data-resp="${esc(r.id)}:0">Rechazar</button>` : ''}${r.status === 'accepted' ? `<button class="btn sm line" type="button" data-chat="${esc(r.id)}">Chat</button><button class="btn sm" type="button" data-conf="${esc(r.id)}">Confirmar alquiler</button>` : ''}${r.status === 'confirmed' ? `<button class="btn sm line" type="button" data-chat="${esc(r.id)}">Chat</button>` : ''}</div></div>`).join('')
+      : '<p class="sub" style="margin-top:12px">Aún no hay solicitudes.</p>';
+    if (locked) h += `<p class="sub" style="margin-top:8px">${locked} solicitud(es) más con Pro.</p>`;
+    h += `<p class="err" data-eb="${esc(id)}"></p>`;
+    box.innerHTML = h;
+  }
+
+  /* ── Chats ── */
+  async function tChats() {
+    const chats = await A.rpc('re_my_chats');
+    if (!chats.length) { T().innerHTML = '<div class="card empty">Todavía no tienes conversaciones. Se abren cuando un anunciante acepta una solicitud.</div>'; return; }
+    if (!ui.chat || !chats.some(c => c.request_id === ui.chat)) ui.chat = chats[0].request_id;
+    T().innerHTML = `<div class="chat"><div class="clist">${chats.map(c => `<button type="button" data-chat="${esc(c.request_id)}" class="${c.request_id === ui.chat ? 'on' : ''}"><b>${esc(c.listing_title)}</b><small>${esc(c.other_label)} · ${fd(c.check_in)}</small></button>`).join('')}</div>
+      <div class="cbox"><div class="hd"><b>${esc((chats.find(c => c.request_id === ui.chat) || {}).listing_title || '')}</b><small style="display:block;color:var(--muted)">Los mensajes pueden ser revisados por ROOMSEDITION para garantizar la seguridad.</small></div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <form id="fm" novalidate><input name="t" maxlength="1000" placeholder="Escribe un mensaje…" autocomplete="off" aria-label="Mensaje"><button class="btn sm" type="submit">Enviar</button></form>
+      <p class="err" id="em" role="alert" style="padding:0 14px"></p><p class="fine">Por seguridad, no se pueden compartir teléfonos, correos ni enlaces. Hablad por aquí.</p></div></div>`;
+    await loadMsgs(); ui.poll = setInterval(() => loadMsgs().catch(() => {}), 5000);
+  }
+  async function loadMsgs() {
+    const el = document.getElementById('msgs'); if (!el || !ui.chat) return;
+    const ms = await A.select('re_messages', 'request_id=eq.' + ui.chat + '&select=id,sender_id,body,created_at&order=created_at.asc&limit=500');
+    const stick = el.scrollTop + el.clientHeight >= el.scrollHeight - 40;
+    el.innerHTML = ms.length ? ms.map(m => `<div class="bub ${m.sender_id === uid ? 'me' : ''}"><small>${m.sender_id === uid ? 'Tú' : 'Otra persona'} · ${ft(m.created_at)}</small>${esc(m.body)}</div>`).join('') : '<p class="sub">Escribe el primer mensaje.</p>';
+    if (stick || ms.length < 3) el.scrollTop = el.scrollHeight;
+  }
+
+  /* ── Acciones ── */
+  const run = async (fn, errSel) => { try { await fn(); } catch (e) { const el = errSel && document.querySelector(errSel); if (el) el.textContent = A.friendly(e); else alert(A.friendly(e)); } };
+  document.addEventListener('click', e => {
+    const t = e.target; let el;
+    if (t.closest('#out')) { A.signOut().then(() => { location.hash = ''; ui.tab = 'solicitudes'; document.getElementById('out').hidden = true; boot(); }); return; }
+    if ((el = t.closest('[data-tab]'))) { ui.tab = el.dataset.tab; shell(); return; }
+    if ((el = t.closest('[data-chat]'))) { ui.chat = el.dataset.chat; ui.tab = 'chats'; shell(); return; }
+    if ((el = t.closest('[data-addr]'))) { const id = el.dataset.addr; run(async () => { const a = await A.rpc('re_confirmed_address', { p_request: id }); const m = document.querySelector('[data-e="' + id + '"]'); m.style.color = 'var(--ink)'; m.textContent = a ? 'Dirección: ' + a : 'La dirección todavía no está disponible.'; }, '[data-e="' + id + '"]'); return; }
+    if ((el = t.closest('[data-open]'))) { run(() => openListing(el.dataset.open), '[data-eb="' + el.dataset.open + '"]'); return; }
+    if ((el = t.closest('[data-pro]'))) { const id = el.dataset.pro; run(async () => { await A.rpc('re_request_pro', { p_listing: id }); await openListing(id); }, '[data-eb="' + id + '"]'); return; }
+    if ((el = t.closest('[data-resp]'))) { const [rid, ok] = el.dataset.resp.split(':'), lid = el.closest('[data-l]').dataset.l; run(async () => { await A.rpc('re_respond_request', { p_request: rid, p_accept: ok === '1' }); await openListing(lid); }, '[data-eb="' + lid + '"]'); return; }
+    if ((el = t.closest('[data-conf]'))) { const rid = el.dataset.conf, lid = el.closest('[data-l]').dataset.l; if (!confirm('¿Confirmas que alquilas a esta persona? A partir de ahí se genera la parte de ROOMSEDITION que debes pagar.')) return; run(async () => { await A.rpc('re_confirm_rental', { p_request: rid }); ui.tab = 'anuncios'; shell(); }, '[data-eb="' + lid + '"]'); return; }
+  });
+  document.addEventListener('submit', e => {
+    const f = e.target; e.preventDefault();
+    if (f.id === 'fm') {
+      const t = f.elements.t.value.trim(), em = document.getElementById('em'); em.textContent = ''; if (!t) return;
+      if (window.REGuard.check(t)) { em.textContent = 'No se pueden compartir datos de contacto. Hablad por este chat.'; return; }
+      run(async () => { const r = await A.rpc('re_send_message', { p_request: ui.chat, p_body: t }); if (r && r.ok) { f.elements.t.value = ''; await loadMsgs(); } else em.textContent = r && r.error === 'CONTACTO_BLOQUEADO' ? 'No se pueden compartir datos de contacto. Hablad por este chat.' : 'No se pudo enviar el mensaje.'; }, '#em');
+    } else if (f.dataset.pay) { run(async () => { await A.rpc('re_report_commission_payment', { p_commission: f.dataset.pay, p_ref: f.elements.ref.value }); ui.tab = 'anuncios'; shell(); }); }
+    else if (f.dataset.propay) { run(async () => { await A.rpc('re_report_pro_payment', { p_pro: f.dataset.propay, p_ref: f.elements.ref.value }); f.insertAdjacentHTML('afterend', '<p class="sub" style="margin:6px 0 0">Gracias. Comprobaremos el pago.</p>'); }); }
+  });
+  addEventListener('hashchange', () => { if (location.hash === '#chats') { ui.tab = 'chats'; if (A && A.user()) shell(); } });
+  addEventListener('beforeunload', stopPoll);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopPoll(); else if (ui.tab === 'chats' && A && A.user()) shell(); });
+  if (window.RELogo) window.RELogo.render();
+  boot();
+})();
+</script>
+</body>
+</html>
