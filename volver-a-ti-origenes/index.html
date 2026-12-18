@@ -251,6 +251,11 @@ section{padding-top:96px}.sh{margin-bottom:34px}.sh h2{letter-spacing:-.025em}.s
 @media(max-width:980px){.ev-in{grid-template-columns:1fr;padding:34px 22px}.cl-g{grid-template-columns:1fr}.team{grid-template-columns:1fr}.cl-m{grid-template-columns:1fr}}
 @media(max-width:900px){.radio{left:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));padding:5px}.radio .rx{display:none}.minibar.on~.radio{bottom:calc(146px + env(safe-area-inset-bottom,0px))}}
 @media(max-width:600px){.vf{padding:20px}.vf .g2{grid-template-columns:1fr}.ev-g{grid-template-columns:1fr}.tm{padding:24px 20px}.tm h3{font-size:26px}.wa3.cp .wa-b small{display:none}}
+
+/* V8 · móvil: sin zoom al tocar un campo (iOS amplía los de menos de 16 px) ni por doble toque */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,input,select,textarea,label,summary,[role=button],.card{touch-action:manipulation}
+@media (max-width:1024px),(pointer:coarse){input,select,textarea{font-size:16px!important}}
 </style></head><body>
 <a class="skip-l" href="#colecciones">Saltar al contenido</a><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="e-bottle" viewBox="0 0 100 100"><rect x="38" y="6" width="24" height="12" rx="3" fill="#D4AF37"/><path d="M40 18h20v10c10 6 14 14 14 24v38a6 6 0 0 1-6 6H32a6 6 0 0 1-6-6V52c0-10 4-18 14-24z" fill="currentColor"/><rect x="34" y="52" width="32" height="26" rx="3" fill="#fff" opacity=".88"/><path d="M34 40c0-4 2-8 6-10" stroke="#fff" stroke-width="3" opacity=".4" fill="none"/></symbol>
