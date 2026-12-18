@@ -11,7 +11,8 @@
   Ficha `nexo/ficha.html?id=` (habitación tipo Badi con tour 360°; espacio tipo ARK).
 - Solo anuncios reales aprobados desde Supabase (`re-live.js`). Nada de fichas inventadas.
 - Cuenta `cuenta.html`, publicar `publicar.html` y `publicar-espacio.html`, empresas `empresas.html`,
-  administración `admin/` (usa `crm/crm.css`), CRM local `crm/`.
+  administración `admin/` (usa `crm/crm.css`), CRM `crm/` (solo administrador; datos en Supabase con `08_crm.sql`,
+  en el navegador si no está instalado). Los accesos a Panel y CRM salen en el menú de la cuenta cuando `re-admin` = 1.
 - Textos legales: `nexo/legal/` (aviso-legal, privacidad, cookies, terminos). Borradores pendientes de revisión.
 - `habinza/`, `venuzo/`, `nexo/habitaciones/` y `nexo/espacios/` ya no tienen código: solo páginas que redirigen
   a las nuevas para no romper enlaces antiguos. No añadir nada ahí.

@@ -38,6 +38,7 @@
       gate('<h1>Sin permiso</h1><p>Esta cuenta no es de administrador.</p><div class="acts"><button class="btn line" id="so" type="button">Salir</button></div>');
       $('#so').onclick = async () => { await A.signOut(); loginForm(); }; return;
     }
+    A.checkAdmin().catch(() => {});
     $('#gate').hidden = true; $('#app').hidden = false; $('#who').textContent = A.user().email || ''; render();
   }
 
@@ -64,6 +65,9 @@
       get('re_requests', 'select=status,created_at&created_at=gte.' + since(30) + '&limit=5000'),
       get('re_blocked', 'select=id&created_at=gte.' + since(7) + '&limit=5000')]);
     const leads = await get('re_partner_leads', 'select=status&limit=5000');
+    let crmDue = 0;
+    try { const c = await A.rpc('re_admin_crm_get'); const d = (Array.isArray(c) ? c[0] : c) || {}; const t = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+      crmDue = ((d.data && d.data.tasks) || []).filter(x => x && !x.done && x.due && x.due <= t).length; } catch (e) {}
     const now = new Date(), m0 = new Date(now.getFullYear(), now.getMonth(), 1);
     const tot = c => (c.amount_cents || 0) + (c.vat_cents || 0);
     const due = com.filter(c => c.status === 'due'), paid = com.filter(c => c.status === 'paid');
@@ -77,7 +81,7 @@
       monthSum: paid.filter(c => c.paid_at && new Date(c.paid_at) >= m0).reduce((a, c) => a + tot(c), 0) + proPaid.filter(p => p.activated_at && new Date(p.activated_at) >= m0).reduce((a, p) => a + p.price_cents, 0),
       allSum: paid.reduce((a, c) => a + tot(c), 0) + proPaid.reduce((a, p) => a + p.price_cents, 0),
       reqs: reqs.length, confirmed: reqs.filter(r => r.status === 'confirmed').length, blocked: blk.length,
-      leads: leads.filter(l => l.status === 'new').length, leadsOpen: leads.filter(l => ['new', 'contacted', 'in_progress'].includes(l.status)).length,
+      crmDue, leads: leads.filter(l => l.status === 'new').length, leadsOpen: leads.filter(l => ['new', 'contacted', 'in_progress'].includes(l.status)).length,
     };
   }
   async function vSummary() {
@@ -90,9 +94,10 @@
       [s.late, 'cobros', s.late === 1 ? 'pago vencido de empresa' : 'pagos vencidos de empresas'],
       [s.pro, 'cobros', s.pro === 1 ? 'Pro por activar' : 'Pro por activar'],
       [s.leads, 'colabora', s.leads === 1 ? 'colaboración nueva (hotel, hostal…)' : 'colaboraciones nuevas (hoteles, hostales…)'],
+      [s.crmDue, '../crm/index.html#/agenda', s.crmDue === 1 ? 'tarea del CRM para hoy' : 'tareas del CRM para hoy'],
       [s.reports, 'avisos', s.reports === 1 ? 'aviso abierto' : 'avisos abiertos']].filter(t => t[0]);
     return head('Resumen', 'Lo que tienes pendiente hoy', '') + `
-      <div class="panel" style="margin-bottom:16px"><h2>Por hacer</h2><div class="list">${todo.map(([n, h, t]) => `<div class="row"><div class="l"><b>${n} ${esc(t)}</b></div><div class="tools"><a class="btn sm" href="#/${h}">Ir</a></div></div>`).join('') || '<p class="empty">Nada pendiente.</p>'}</div></div>
+      <div class="panel" style="margin-bottom:16px"><h2>Por hacer</h2><div class="list">${todo.map(([n, h, t]) => `<div class="row"><div class="l"><b>${n} ${esc(t)}</b></div><div class="tools"><a class="btn sm" href="${h.startsWith('../') ? h : '#/' + h}">Ir</a></div></div>`).join('') || '<p class="empty">Nada pendiente.</p>'}</div></div>
       <div class="kpis" style="margin-bottom:14px">${card('cobros', 'Pendiente de cobrar', eur(s.dueSum))}${card('cobros', 'Cobrado este mes', eur(s.monthSum))}${card('cobros', 'Cobrado en total', eur(s.allSum))}${card('cobros', 'Pagos vencidos', s.late, true)}</div>
       <div class="kpis">${card('anuncios', 'Anuncios publicados', s.live)}${card('empresas', 'Empresas activas', s.agenciesOn)}${card('chats', 'Solicitudes (30 días)', s.reqs)}${card('chats', 'Alquileres confirmados (30 días)', s.confirmed)}</div>
       <div class="kpis" style="margin-top:14px">${card('colabora', 'Colaboraciones en curso', s.leadsOpen)}</div>
@@ -101,7 +106,8 @@
   function paintNav() {
     const s = ui.stats || {}, r = route();
     const n = { anuncios: s.listings, cobros: (s.reported || 0) + (s.late || 0) + (s.pro || 0), empresas: s.agencies, colabora: s.leads, avisos: s.reports };
-    $('#nav').innerHTML = ROUTES.map(([k, t]) => `<a href="#/${k}" class="${r === k ? 'on' : ''}">${t}${n[k] ? `<span class="n hot">${n[k]}</span>` : ''}</a>`).join('');
+    $('#nav').innerHTML = ROUTES.map(([k, t]) => `<a href="#/${k}" class="${r === k ? 'on' : ''}">${t}${n[k] ? `<span class="n hot">${n[k]}</span>` : ''}</a>`).join('')
+      + `<a href="../crm/index.html" class="ext">CRM${s.crmDue ? `<span class="n hot">${s.crmDue}</span>` : ' <span aria-hidden="true">↗</span>'}</a>`;
   }
 
   async function vListings() {

@@ -196,7 +196,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
     uid = A.user().id; document.getElementById('out').hidden = false;
     countUnread(); if (!ui.npoll) ui.npoll = setInterval(() => { if (!document.hidden) countUnread(); }, 30000);
     try { await A.rpc('re_ensure_profile'); } catch (e) {}
-    await A.syncUser();
+    await Promise.all([A.syncUser(), A.checkAdmin()]);
     let mine = []; try { mine = await A.select('re_listings', 'owner_id=eq.' + uid + '&select=id&limit=1'); } catch (e) {}
     ui.askName = location.hash === '#nombre'; ui.askPhoto = location.hash === '#perfil';
     if (location.hash === '#chats') ui.tab = 'chats'; else if (location.hash === '#avisos') ui.tab = 'avisos'; else if (location.hash === '#solicitudes' || location.hash === '#anuncios') ui.tab = location.hash.slice(1);
@@ -204,12 +204,14 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
   }
   function shell() {
     stopPoll();
+    let isAdm = false; try { isAdm = localStorage.getItem('re-admin') === '1'; } catch (e) {}
+    ui.admin = isAdm;
     const nm = A.displayName(), at = A.loginAt(), ses = at && window.REAccount ? 'Sesión iniciada ' + window.REAccount.when(at) : '';
     const av = A.avatar(), ini = (nm || A.user().email || '·').split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toLocaleUpperCase('es');
     page.innerHTML = `<div class="prof">
         <button class="pav" type="button" id="pav" aria-label="${av ? 'Cambiar tu foto de perfil' : 'Añadir una foto de perfil'}">${av ? `<img src="${esc(av)}" alt="" referrerpolicy="no-referrer">` : esc(ini)}<span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></button>
         <div><h1>${nm ? 'Hola, ' + esc(nm) : 'Mi cuenta'}</h1><p class="sub">${esc(A.user().email || '')}${ses ? ' · ' + esc(ses) : ''}</p>
-        <div class="links"><button type="button" id="nameBtn">${nm ? 'Cambiar mi nombre' : 'Pon tu nombre'}</button><button type="button" id="photoBtn">${av ? 'Cambiar foto' : 'Añadir foto de perfil'}</button>${av ? '<button type="button" id="photoDel">Quitar foto</button>' : ''}</div>
+        <div class="links"><button type="button" id="nameBtn">${nm ? 'Cambiar mi nombre' : 'Pon tu nombre'}</button><button type="button" id="photoBtn">${av ? 'Cambiar foto' : 'Añadir foto de perfil'}</button>${av ? '<button type="button" id="photoDel">Quitar foto</button>' : ''}${isAdm ? '<a href="admin/index.html" style="text-decoration:underline;font-weight:600">Panel de administración</a><a href="crm/index.html" style="text-decoration:underline;font-weight:600">CRM</a>' : ''}</div>
         <p class="err" id="ePhoto" role="alert" style="margin-top:6px"></p></div></div>
       <input type="file" id="photoIn" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" hidden>
       <form id="fName" class="card" hidden style="max-width:460px"><label class="fld">Cómo quieres que te llamemos<small style="display:block;font-weight:400;color:var(--muted)">Lo verás en la bienvenida de la web. No lo ven los anunciantes.</small><input name="n" maxlength="40" autocomplete="given-name" value="${esc(nm)}" placeholder="Por ejemplo: José Andrés"></label><p class="err" id="eName"></p><div class="acts"><button class="btn sm" type="submit">Guardar</button><button class="btn sm line" type="button" id="nameX">Cancelar</button></div></form>
@@ -284,6 +286,9 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
         <div class="mini" style="margin-top:12px">${FR.map(({ x, img }) => `<a href="ficha.html?id=${encodeURIComponent(x.id)}"><div class="ph" style="background-image:url('${esc(img)}')">${isNew(x.created_at) ? '<em>Nuevo</em>' : ''}</div><div class="bd"><b>${esc(x.title)}</b><small>${esc(x.city)} · ${eur(x.price_cents)}${x.price_unit === 'night' ? ' /noche' : x.price_unit === 'month' ? ' /mes' : ''}</small></div></a>`).join('')}</div></div>`;
     }
     h += '</div><div>';
+
+    // Administrador: accesos directos
+    if (ui.admin) h += `<div class="card collab"><div><h2>Administración</h2><p>Revisa anuncios, cobros y colaboraciones, y gestiona tus contactos en el CRM.</p></div><div class="acts" style="margin:0"><a class="btn sm" href="admin/index.html">Panel</a><a class="btn sm" href="crm/index.html">CRM</a></div></div>`;
 
     // Para anunciantes: cómo mejorar cada anuncio
     if (owner) {

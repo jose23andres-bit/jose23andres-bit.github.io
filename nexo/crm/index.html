@@ -14,12 +14,13 @@
 <link rel="stylesheet" href="../re-mobile.css">
 </head>
 <body>
-<div class="app">
+<div id="gate" class="gate" hidden></div>
+<div class="app" id="app" hidden>
   <aside class="side" id="side">
     <a class="logo" href="../index.html" aria-label="ROOMSEDITION"><span data-logo="horizontal" data-tone="light"></span></a>
     <p class="tag">CRM interno</p>
     <nav id="nav" aria-label="Secciones"></nav>
-    <p class="foot">Datos guardados solo en este navegador. Haz copias desde Ajustes.</p>
+    <div class="foot who" id="who"></div>
   </aside>
   <div class="main">
     <header class="top">
@@ -41,6 +42,8 @@
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="box" id="box"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../re-config.js"></script>
+<script src="../re-api.js"></script>
 <script src="../re-logo.js"></script>
 <script src="crm.js"></script>
 </body>
