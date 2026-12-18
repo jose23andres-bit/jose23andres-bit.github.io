@@ -15,6 +15,16 @@
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const API = { configured, ready: false, isUuid: s => UUID.test(String(s || '')) };
 
+  // Recomendaciones y origen: ?ref=CODIGO (60 días) y ?utm_source=… (esta visita)
+  try {
+    const q = new URLSearchParams(location.search), rc = String(q.get('ref') || '').trim().toUpperCase();
+    if (/^[A-Z0-9]{6,10}$/.test(rc)) localStorage.setItem('re-ref', JSON.stringify({ c: rc, t: Date.now() }));
+    const us = [q.get('utm_source'), q.get('utm_campaign')].filter(Boolean).join('/').replace(/[^A-Za-z0-9 _./-]/g, '').slice(0, 80);
+    if (us) sessionStorage.setItem('re-src', us);
+  } catch (e) {}
+  API.referral = () => { try { const r = JSON.parse(localStorage.getItem('re-ref') || 'null'); return r && /^[A-Z0-9]{6,10}$/.test(r.c) && Date.now() - r.t < 60 * 864e5 ? r.c : ''; } catch (e) { return ''; } };
+  API.source = () => { try { return sessionStorage.getItem('re-src') || ''; } catch (e) { return ''; } };
+
   let session = null;
   try { session = JSON.parse(localStorage.getItem(SK) || 'null'); } catch (e) { session = null; }
   // Nombre elegido por el usuario: «jose andres» → «Jose Andres». Solo letras, espacios y . ' -
@@ -108,7 +118,7 @@
   API.signUp = async (email, password, name) => {
     const accepted = new Date().toISOString(), display_name = cleanName(name) || undefined;
     const d = await raw('/auth/v1/signup', { method: 'POST', anon: true, body: { email, password,
-      data: { display_name, accepted_terms_version: '2026-01', accepted_privacy_version: '2026-01', accepted_at: accepted } } });
+      data: { display_name, ref: API.referral() || undefined, src: API.source() || undefined, accepted_terms_version: '2026-01', accepted_privacy_version: '2026-01', accepted_at: accepted } } });
     const s = toSession(d); if (s) { saveSession(s); markLogin(); return { user: s.user, needsConfirm: false }; }
     return { user: null, needsConfirm: true };
   };
