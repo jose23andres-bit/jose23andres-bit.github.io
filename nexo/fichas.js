@@ -1,77 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
-   ROOMSEDITION® — Fichas de EJEMPLO (ilustrativas, no son anuncios reales).
-   Las usan la portada (nexo/index.html) y la ficha (nexo/ficha.html).
-   No se guardan en localStorage ni entran en el motor de matching.
-   ═══════════════════════════════════════════════════════════ */
-window.RE_FICHAS = (function () {
-  const R = 'rooms', E = 'events';
-  return [
-    { id: 'chamberi', guests: 1, kind: R, type: 'Individual', name: 'Habitación Chamberí', city: 'Madrid', zone: 'Chamberí',
-      price: '580 € /mes', specs: ['14 m²', 'Baño privado', 'Gastos incluidos'],
-      imgs: ['1522708323590-d24dbb6b0267', '1502672260266-1c1ef2d93688', '1560185893-a55cbc8c57e8'],
-      text: 'Habitación exterior en un piso señorial de techos altos, a dos calles de la plaza de Olavide. Luz de mañana, escritorio amplio y un baño solo para ti.',
-      features: ['Exterior, orientación este', 'Baño privado', 'Escritorio y armario empotrado', 'Luz, agua y wifi incluidos', 'Metro Iglesia a 4 minutos', 'Estancia mínima: 6 meses'] },
-    { id: 'eixample', guests: 2, kind: R, type: 'Doble', name: 'Suite Eixample', city: 'Barcelona', zone: 'Eixample',
-      price: '650 € /mes', specs: ['18 m²', 'Balcón', 'Amueblada'],
-      imgs: ['1540518614846-7eded433c457', '1555041469-a586c61ea9bc', '1505691938895-1758d7feb511'],
-      text: 'Suite doble con balcón a la calle en una finca modernista restaurada. Suelos hidráulicos originales y cocina compartida con otra persona.',
-      features: ['Balcón a calle', 'Cama de 150 cm', 'Suelos hidráulicos originales', 'Cocina compartida (2 personas)', 'Ascensor', 'Apta para pareja'] },
-    { id: 'ruzafa', guests: 1, kind: R, type: 'Estudio', name: 'Estudio Ruzafa', city: 'Valencia', zone: 'Ruzafa',
-      price: '490 € /mes', specs: ['24 m²', 'Cocina propia', 'Wifi'],
-      imgs: ['1555041469-a586c61ea9bc', '1522708323590-d24dbb6b0267', '1560448204-603b3fc33ddc'],
-      text: 'Estudio independiente con cocina propia en el barrio más creativo de Valencia. Silencioso, luminoso y a diez minutos andando del centro.',
-      features: ['Totalmente independiente', 'Cocina equipada', 'Lavadora', 'Wifi de fibra', 'Mercado de Ruzafa a 3 minutos', 'Estancia mínima: 4 meses'] },
-    { id: 'triana', guests: 1, kind: R, type: 'Individual', name: 'Habitación Triana', city: 'Sevilla', zone: 'Triana',
-      price: '420 € /mes', specs: ['12 m²', 'Patio', 'Gastos incluidos'],
-      imgs: ['1560448204-603b3fc33ddc', '1560185893-a55cbc8c57e8', '1540518614846-7eded433c457'],
-      text: 'Habitación tranquila en una casa con patio andaluz, a un paseo del puente de Triana. Ideal para estudiantes y para quien trabaja en remoto.',
-      features: ['Patio compartido', 'Aire acondicionado', 'Gastos incluidos', 'Casa de 3 habitaciones', 'Junto al río', 'Estancia mínima: 5 meses'] },
-    { id: 'malasana', kind: R, type: 'Doble', name: 'Ático Malasaña', city: 'Madrid', zone: 'Malasaña', guests: 2, best: true,
-      price: '720 € /mes', specs: ['20 m²', 'Terraza', 'Amueblada'],
-      imgs: ['1502672260266-1c1ef2d93688', '1522708323590-d24dbb6b0267', '1505691938895-1758d7feb511'],
-      text: 'Habitación doble en un ático con terraza propia sobre los tejados de Malasaña. Luz todo el día y el barrio a tus pies.',
-      features: ['Terraza privada', 'Cama de 150 cm', 'Aire acondicionado', 'Ascensor', 'Metro Tribunal a 3 minutos', 'Apta para pareja'] },
-    { id: 'abando', kind: R, type: 'Doble', name: 'Habitación Abando', city: 'Bilbao', zone: 'Abando', guests: 2,
-      price: '510 € /mes', specs: ['16 m²', 'Exterior', 'Wifi'],
-      imgs: ['1505691938895-1758d7feb511', '1540518614846-7eded433c457', '1560185893-a55cbc8c57e8'],
-      text: 'Habitación doble exterior en un edificio clásico del Ensanche, a cinco minutos del Guggenheim y de la estación de Abando.',
-      features: ['Exterior', 'Calefacción central', 'Wifi de fibra', 'Cocina equipada', 'Junto a la estación', 'Estancia mínima: 3 meses'] },
-    { id: 'eclipse', kind: E, type: 'Club', name: 'Sala Eclipse', city: 'Madrid', zone: 'Centro',
-      price: 'desde 2.000 €', specs: ['Hasta 200 pax', 'Sonido propio', 'Noche'], pax: 200,
-      imgs: ['1566737236500-c8ac43014a67', '1492684223066-81342ee5ff30', '1470337458703-46ad1756a187'],
-      text: 'Club privatizable en pleno centro, con equipo de sonido e iluminación propios. Pensado para fiestas privadas, lanzamientos y aniversarios.',
-      features: ['Capacidad: 200 personas', 'Sonido e iluminación profesional', 'Barra completa', 'Guardarropa', 'Horario hasta las 6:00', 'Seguridad incluida'] },
-    { id: 'cima', kind: E, type: 'Rooftop', name: 'Rooftop Cima', city: 'Barcelona', zone: 'Eixample',
-      price: 'desde 1.500 €', specs: ['Hasta 120 pax', 'Vistas', 'Cóctel'], pax: 120,
-      imgs: ['1492684223066-81342ee5ff30', '1571896349842-33c89424de2d', '1414235077428-338989a2e8c0'],
-      text: 'Azotea con vistas a la Sagrada Familia para cócteles al atardecer. Zona cubierta para invierno y catering de la casa.',
-      features: ['Capacidad: 120 personas', 'Vistas a la Sagrada Familia', 'Zona cubierta', 'Catering propio', 'DJ o música en directo', 'Accesible'] },
-    { id: 'villa-dorada', kind: E, type: 'Finca', name: 'Villa Dorada', city: 'Valencia', zone: 'L\'Horta',
-      price: 'desde 3.500 €', specs: ['Hasta 300 pax', 'Jardín', 'Bodas'], pax: 300,
-      imgs: ['1519671482749-fd09be7ccebf', '1519225421980-715cb0215aed', '1464349153735-7db50ed83c84'],
-      text: 'Finca rodeada de naranjos a veinte minutos de Valencia. Jardín para ceremonia, salón para banquete y alojamiento para los novios.',
-      features: ['Capacidad: 300 personas', 'Jardín para ceremonia', 'Salón para banquete', 'Suite nupcial', 'Aparcamiento', 'Sin límite de horario'] },
-    { id: 'velvet', kind: E, type: 'Coctelería', name: 'Bar Velvet', city: 'Madrid', zone: 'Salamanca',
-      price: 'desde 800 €', specs: ['Hasta 60 pax', 'Privatización', 'Barra'], pax: 60,
-      imgs: ['1470337458703-46ad1756a187', '1414235077428-338989a2e8c0', '1566737236500-c8ac43014a67'],
-      text: 'Coctelería de terciopelo y madera, privatizable para grupos pequeños. Carta de cócteles a medida para tu evento.',
-      features: ['Capacidad: 60 personas', 'Privatización total', 'Cócteles a medida', 'Música ambiente', 'Barrio de Salamanca', 'Ideal para cumpleaños'] },
-    { id: 'terraza-sol', kind: E, type: 'Terraza', name: 'Terraza Sol', city: 'Sevilla', zone: 'Centro',
-      price: 'desde 1.800 €', specs: ['Hasta 150 pax', 'Exterior', 'Catering'], pax: 150,
-      imgs: ['1571896349842-33c89424de2d', '1492684223066-81342ee5ff30', '1519225421980-715cb0215aed'],
-      text: 'Terraza con vistas a la Giralda para cócteles, presentaciones y celebraciones al aire libre. Catering y barra de la casa.',
-      features: ['Capacidad: 150 personas', 'Vistas a la Giralda', 'Toldo retráctil', 'Catering propio', 'Barra completa', 'Accesible'] },
-    { id: 'comedor', kind: E, type: 'Restaurante', name: 'Comedor Privado', city: 'Madrid', zone: 'Chamberí',
-      price: 'desde 1.200 €', specs: ['Hasta 40 pax', 'Menú a medida', 'Cena'], pax: 40,
-      imgs: ['1414235077428-338989a2e8c0', '1470337458703-46ad1756a187', '1519671482749-fd09be7ccebf'],
-      text: 'Comedor reservado para cenas privadas y comidas de empresa, con menú diseñado por el chef para tu grupo.',
-      features: ['Capacidad: 40 personas', 'Menú a medida', 'Maridaje de vinos', 'Proyector y pantalla', 'Entrada independiente', 'Ideal para empresa'] },
-  ];
-})();
-
-/* ═══════════════════════════════════════════════════════════
-   Servicios (catálogo común de ficha y formulario de publicación)
-   y detalles de las habitaciones de EJEMPLO (ilustrativos).
+   ROOMSEDITION® — Catálogo de servicios (ficha y formulario de publicación).
+   La web solo muestra anuncios reales aprobados (ver re-live.js).
    ═══════════════════════════════════════════════════════════ */
 window.RE_AMENITIES = {
   wifi:      { label: 'Wifi',                    d: '<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14 14 0 0 1 20 0"/><circle cx="12" cy="19" r="1"/>' },
@@ -86,31 +15,4 @@ window.RE_AMENITIES = {
   tv:        { label: 'Televisión',              d: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>' },
   cerradura: { label: 'Cerradura en la puerta',  d: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>' },
   portero:   { label: 'Portero / acceso seguro', d: '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/>' },
-};
-
-window.RE_DETAILS = {
-  chamberi: { roomType: 'Individual', size: 14, bed: 'Cama de 90 cm', furnished: true, privateBath: true, exterior: true,
-    flatRooms: 4, flatBaths: 2, flatM2: 110, flatmates: 2, bills: true, deposit: 1, availableFrom: '2027-02-01', minStay: '3 meses', maxStay: 'Sin límite',
-    amenities: ['wifi', 'calefaccion', 'lavadora', 'cocina', 'ascensor', 'escritorio', 'armario', 'cerradura'],
-    rules: ['No se permite fumar', 'Mascotas: consultar'], scenes: ['habitacion', 'salon', 'bano'] },
-  eixample: { roomType: 'Doble', size: 18, bed: 'Cama de 150 cm', furnished: true, privateBath: false, exterior: true,
-    flatRooms: 3, flatBaths: 1, flatM2: 95, flatmates: 1, bills: true, deposit: 1, availableFrom: '2027-01-15', minStay: '1 mes', maxStay: 'Sin límite',
-    amenities: ['wifi', 'aire', 'calefaccion', 'cocina', 'ascensor', 'balcon', 'armario', 'tv'],
-    rules: ['Parejas bienvenidas', 'No se permite fumar'], scenes: ['habitacion', 'salon'] },
-  ruzafa: { roomType: 'Estudio', size: 24, bed: 'Cama de 135 cm', furnished: true, privateBath: true, exterior: true,
-    flatRooms: 1, flatBaths: 1, flatM2: 24, flatmates: 0, bills: false, deposit: 2, availableFrom: '2027-03-01', minStay: '1 noche', maxStay: 'Sin límite',
-    amenities: ['wifi', 'aire', 'lavadora', 'cocina', 'escritorio', 'armario', 'tv', 'cerradura'],
-    rules: ['Mascotas permitidas', 'Entrada autónoma'], scenes: ['habitacion', 'bano'] },
-  triana: { roomType: 'Individual', size: 12, bed: 'Cama de 90 cm', furnished: true, privateBath: false, exterior: false,
-    flatRooms: 3, flatBaths: 1, flatM2: 85, flatmates: 2, bills: true, deposit: 1, availableFrom: '2027-02-10', minStay: '5 meses', maxStay: '12 meses',
-    amenities: ['wifi', 'aire', 'lavadora', 'cocina', 'escritorio', 'armario'],
-    rules: ['No se permite fumar', 'Horario de descanso 23:00 a 8:00'], scenes: ['habitacion', 'salon'] },
-  malasana: { roomType: 'Doble', size: 20, bed: 'Cama de 150 cm', furnished: true, privateBath: true, exterior: true,
-    flatRooms: 2, flatBaths: 1, flatM2: 70, flatmates: 1, bills: false, deposit: 1, availableFrom: '2027-01-20', minStay: '2 noches', maxStay: 'Sin límite',
-    amenities: ['wifi', 'aire', 'calefaccion', 'cocina', 'balcon', 'escritorio', 'armario', 'tv', 'ascensor'],
-    rules: ['Parejas bienvenidas', 'No se permiten fiestas'], scenes: ['habitacion', 'salon', 'bano'] },
-  abando: { roomType: 'Doble', size: 16, bed: 'Cama de 135 cm', furnished: true, privateBath: false, exterior: true,
-    flatRooms: 4, flatBaths: 2, flatM2: 120, flatmates: 3, bills: true, deposit: 1, availableFrom: '2027-02-20', minStay: '3 meses', maxStay: 'Sin límite',
-    amenities: ['wifi', 'calefaccion', 'lavadora', 'cocina', 'portero', 'escritorio', 'armario'],
-    rules: ['No se permite fumar', 'Mascotas: no'], scenes: ['habitacion', 'salon'] },
 };

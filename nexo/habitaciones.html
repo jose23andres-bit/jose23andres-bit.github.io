@@ -209,7 +209,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
     </div>
     <p class="count" id="count" aria-live="polite"></p>
     <div class="grid" id="grid"></div>
-    <p class="note"><a href="habitaciones.html">Ver todas</a> · Fichas de ejemplo</p>
+    <p class="note"></p>
   </div>
 </section>
 
@@ -226,7 +226,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
 <script src="re-api.js"></script>
 <script src="re-live.js"></script>
 <script src="re-logo.js"></script>
-<script src="fichas.js"></script>
 <script>
 (function () {
   'use strict';
@@ -250,12 +249,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
     apply(); document.getElementById('grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  /* Rejilla: reales (aprobadas) si las hay; si no, fichas de ejemplo. Con filtros. */
+  /* Rejilla: solo anuncios reales aprobados. Con filtros. */
   const img = x => /^https:\/\//.test(x) ? x : 'https://images.unsplash.com/photo-' + x + '?w=800&q=80';
   const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
   const F = { city: '', type: '', max: 0, date: '', guests: 1 };
-  let ALL = (window.RE_FICHAS || []).filter(f => f.kind === 'rooms'), REAL = false;
-  const detail = f => f._details || (window.RE_DETAILS || {})[f.id] || {};
+  let ALL = [], LOADED = false;
+  const detail = f => f._details || {};
   const priceOf = f => parseInt(String(f.price).replace(/\D/g, ''), 10) || 0;
   const monthly = f => /noche/.test(f.price) ? priceOf(f) * 30 : priceOf(f);
   function match(f) {
@@ -268,6 +267,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
     return true;
   }
   function paint(list) {
+    if (!LOADED) { $('#grid').innerHTML = '<p class="none">Cargando habitaciones…</p>'; return; }
+    if (!ALL.length) { $('#grid').innerHTML = '<p class="none">Todavía no hay habitaciones publicadas. Muy pronto verás aquí las primeras.<br><a href="publicar.html" style="text-decoration:underline">¿Tienes una habitación? Publícala</a></p>'; return; }
     $('#grid').innerHTML = list.length ? list.map(f => `
     <article class="room">
       <a class="ph" href="ficha.html?id=${encodeURIComponent(f.id)}"><img src="${esc(img(f.imgs[0]))}" alt="${esc(f.name)}" loading="lazy"></a>
@@ -280,7 +281,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
     const list = ALL.filter(match); paint(list);
     const active = F.city || F.type || F.max || F.date || F.guests > 1;
     $('#count').textContent = active ? list.length + (list.length === 1 ? ' habitación' : ' habitaciones') : '';
-    const n = document.querySelector('.note'); if (n) n.innerHTML = REAL ? '' : 'Habitaciones de ejemplo, ilustrativas.';
   }
   const q = new URLSearchParams(location.search);
   F.city = (q.get('ciudad') || '').slice(0, 60); F.type = norm(q.get('tipo')); F.date = /^\d{4}-\d{2}-\d{2}$/.test(q.get('fecha') || '') ? q.get('fecha') : '';
@@ -291,7 +291,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
   $('#fMax').addEventListener('input', e => { F.max = Math.max(0, +e.target.value || 0); apply(); });
   $('#fClear').addEventListener('click', () => { Object.assign(F, { city: '', type: '', max: 0, date: '', guests: 1 }); $('#fCity').value = ''; $('#fType').value = ''; $('#fMax').value = ''; $('#dIn').value = ''; apply(); });
   apply();
-  if (window.RELive) window.RELive.rooms().then(list => { if (list.length) { ALL = list; REAL = true; apply(); } });
+  (window.RELive ? window.RELive.rooms() : Promise.resolve([])).catch(() => []).then(list => { ALL = list; LOADED = true; apply(); });
 })();
 </script>
 </body>

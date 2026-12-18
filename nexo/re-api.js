@@ -30,6 +30,14 @@
     ESTANCIA_MINIMA: 'La estancia es menor que la mínima del anuncio.', FECHAS_OCUPADAS: 'Esas fechas ya están ocupadas.',
     SOLICITUD_BLOQUEADA_PRO: 'Esta solicitud solo se ve con ROOMSDELUXE Pro.', LIMITE_DE_CONTACTOS: 'Has llegado al límite de contactos de este anuncio.',
     ENLACE_DE_PAGO_NO_CONFIGURADO: 'Falta configurar el enlace de pago.', NO_AUTORIZADO: 'No tienes permiso para hacer esto.',
+    PAGOS_VENCIDOS: 'Tienes pagos vencidos con ROOMSEDITION. Págalos para poder confirmar más alquileres.',
+    EMPRESA_NO_ACTIVA: 'La cuenta de empresa no está activa.', EMPRESA_YA_REGISTRADA: 'Esta cuenta ya está registrada como empresa.',
+    HONORARIOS_NO_VALIDOS: 'Indica un importe de honorarios válido.', CONFIRMACION_DE_EMPRESA: 'Este anuncio es de empresa: confirma indicando tus honorarios.',
+    CONDICIONES_NO_ACEPTADAS: 'Acepta las condiciones vigentes para continuar.', PRO_NO_NECESARIO: 'Los anuncios de empresa no necesitan Pro.',
+    re_agencies_tax_id_check: 'Revisa el CIF/NIF.', re_agencies_billing_email_check: 'Revisa el correo de facturación.',
+    re_agencies_phone_check: 'Revisa el teléfono.', re_agencies_website_check: 'La web debe empezar por https://',
+    re_agencies_address_check: 'Revisa la dirección fiscal.', re_agencies_legal_name_check: 'Revisa la razón social.',
+    re_agencies_contact_name_check: 'Revisa la persona de contacto.', re_agencies_trade_name_check: 'Revisa el nombre comercial.',
   };
   function friendly(e) {
     const raw = String((e && e.message) || e || '');
