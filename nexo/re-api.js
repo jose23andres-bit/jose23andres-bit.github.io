@@ -17,7 +17,23 @@
 
   let session = null;
   try { session = JSON.parse(localStorage.getItem(SK) || 'null'); } catch (e) { session = null; }
-  const saveSession = s => { session = s; try { s ? localStorage.setItem(SK, JSON.stringify(s)) : localStorage.removeItem(SK); } catch (e) {} };
+  // Nombre elegido por el usuario: «jose andres» → «Jose Andres». Solo letras, espacios y . ' -
+  const PARTICLES = ['de', 'del', 'la', 'las', 'los', 'y', 'da', 'di', 'van', 'von'];
+  const cleanName = v => {
+    const t = String(v || '').normalize('NFC').replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (!t || !/^[\p{L}][\p{L} .'’-]*$/u.test(t)) return '';
+    return t.split(' ').map((w, i) => i && PARTICLES.includes(w.toLowerCase()) ? w.toLowerCase() : w.charAt(0).toLocaleUpperCase('es') + w.slice(1)).join(' ');
+  };
+  const nameOf = u => cleanName(u && u.user_metadata && u.user_metadata.display_name);
+  const saveSession = s => {
+    session = s;
+    try {
+      s ? localStorage.setItem(SK, JSON.stringify(s)) : localStorage.removeItem(SK);
+      const n = s ? nameOf(s.user) : '';
+      n ? localStorage.setItem('re-name', n) : localStorage.removeItem('re-name');   // lo lee la intro de la portada
+    } catch (e) {}
+  };
+  API.cleanName = cleanName;
   const toSession = d => d && d.access_token ? { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: Date.now() + (Number(d.expires_in) || 3600) * 1000 - 30000, user: d.user } : null;
 
   class ApiError extends Error { constructor(msg, status, code) { super(msg); this.status = status; this.code = code; } }
@@ -32,6 +48,7 @@
     ENLACE_DE_PAGO_NO_CONFIGURADO: 'Falta configurar el enlace de pago.', NO_AUTORIZADO: 'No tienes permiso para hacer esto.',
     AFORO_SUPERADO: 'Sois más personas que el aforo de este espacio.', AFORO_OBLIGATORIO: 'Indica el aforo máximo del espacio.',
     TIPO_DE_EVENTO_OBLIGATORIO: 'Marca al menos un tipo de evento.', PRECIO_POR_EVENTO: 'El precio de un espacio es por evento.',
+    NOMBRE_NO_VALIDO: 'El nombre solo puede tener letras y espacios (máximo 40).',
     PAGOS_VENCIDOS: 'Tienes pagos vencidos con ROOMSEDITION. Págalos para poder confirmar más alquileres.',
     EMPRESA_NO_ACTIVA: 'La cuenta de empresa no está activa.', EMPRESA_YA_REGISTRADA: 'Esta cuenta ya está registrada como empresa.',
     HONORARIOS_NO_VALIDOS: 'Indica un importe de honorarios válido.', CONFIRMACION_DE_EMPRESA: 'Este anuncio es de empresa: confirma indicando tus honorarios.',
@@ -77,10 +94,10 @@
   /* ── Sesión ── */
   API.user = () => session && session.user ? session.user : null;
   API.signIn = async (email, password) => { const d = await raw('/auth/v1/token?grant_type=password', { method: 'POST', anon: true, body: { email, password } }); saveSession(toSession(d)); return API.user(); };
-  API.signUp = async (email, password) => {
-    const accepted = new Date().toISOString();
+  API.signUp = async (email, password, name) => {
+    const accepted = new Date().toISOString(), display_name = cleanName(name) || undefined;
     const d = await raw('/auth/v1/signup', { method: 'POST', anon: true, body: { email, password,
-      data: { accepted_terms_version: '2026-01', accepted_privacy_version: '2026-01', accepted_at: accepted } } });
+      data: { display_name, accepted_terms_version: '2026-01', accepted_privacy_version: '2026-01', accepted_at: accepted } } });
     const s = toSession(d); if (s) { saveSession(s); return { user: s.user, needsConfirm: false }; }
     return { user: null, needsConfirm: true };
   };
@@ -96,6 +113,15 @@
     API.recovery = false; history.replaceState(null, '', location.pathname + location.search); return u;
   };
   API.updatePassword = password => req('/auth/v1/user', { method: 'PUT', body: { password } });
+  API.displayName = () => nameOf(API.user());
+  API.setDisplayName = async name => {
+    const display_name = cleanName(name);
+    if (!display_name) throw new Error('NOMBRE_NO_VALIDO');
+    const u = await req('/auth/v1/user', { method: 'PUT', body: { data: { display_name } } });
+    saveSession(Object.assign({}, session, { user: u && u.id ? u : Object.assign({}, session.user, { user_metadata: Object.assign({}, session.user.user_metadata, { display_name }) }) }));
+    try { await API.update('re_profiles', 'id=eq.' + encodeURIComponent(API.user().id), { full_name: display_name }); } catch (e) {}   // para el panel del admin
+    return display_name;
+  };
   API.signOut = async () => { try { if (session) await raw('/auth/v1/logout', { method: 'POST' }); } catch (e) {} saveSession(null); };
 
   /* ── Datos ── */
@@ -129,6 +155,7 @@
           <h2 id="reLoginH" style="font:500 24px Georgia,serif;margin:0 0 4px">${mode === 'in' ? 'Entrar' : 'Crear cuenta'}</h2>
           <p style="margin:0 0 14px;color:#7A7268;font-size:13.5px">${esc(opts.reason || 'Necesitas una cuenta para continuar.')}</p>
           <form novalidate>
+            ${mode === 'up' ? `<label style="display:block;font-size:12px;font-weight:600;color:#3A352E">Tu nombre <span style="font-weight:400;color:#7A7268">(así te saludaremos; no lo ven los anunciantes)</span><input name="name" autocomplete="given-name" maxlength="40" placeholder="Por ejemplo: José Andrés" style="display:block;width:100%;margin:5px 0 12px;padding:11px 13px;border:1px solid #E9E1D4;border-radius:10px;font:inherit"></label>` : ''}
             <label style="display:block;font-size:12px;font-weight:600;color:#3A352E">Correo<input name="email" type="email" autocomplete="email" style="display:block;width:100%;margin:5px 0 12px;padding:11px 13px;border:1px solid #E9E1D4;border-radius:10px;font:inherit"></label>
             <label style="display:block;font-size:12px;font-weight:600;color:#3A352E">Contraseña${mode === 'up' ? ' (mínimo 8 caracteres)' : ''}<input name="password" type="password" autocomplete="${mode === 'in' ? 'current-password' : 'new-password'}" style="display:block;width:100%;margin:5px 0 8px;padding:11px 13px;border:1px solid #E9E1D4;border-radius:10px;font:inherit"></label>
             ${mode === 'up' ? `<label style="display:flex;gap:8px;align-items:flex-start;margin:2px 0 10px;font-size:12px;color:#3A352E"><input name="terms" type="checkbox" style="margin-top:3px"> <span>Acepto los <a href="habitaciones/legal/terminos-intermediacion.html" target="_blank" rel="noopener" style="color:inherit">términos</a> y la <a href="habitaciones/legal/privacidad.html" target="_blank" rel="noopener" style="color:inherit">privacidad</a>.</span></label>` : `<div style="text-align:right;margin:-2px 0 8px"><button type="button" data-r style="border:0;background:none;text-decoration:underline;cursor:pointer;font:12px inherit;color:#3A352E">He olvidado mi contraseña</button></div>`}
@@ -152,11 +179,12 @@
           const email = f.elements.email.value.trim(), pw = f.elements.password.value;
           if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) { err.textContent = 'Escribe un correo válido.'; return; }
           if (pw.length < 8) { err.textContent = 'La contraseña debe tener al menos 8 caracteres.'; return; }
+          if (mode === 'up' && f.elements.name.value.trim() && !cleanName(f.elements.name.value)) { err.textContent = 'El nombre solo puede tener letras y espacios.'; return; }
           if (mode === 'up' && !f.elements.terms.checked) { err.textContent = 'Acepta los términos y la política de privacidad.'; return; }
           const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
           try {
             if (mode === 'in') { const u = await API.signIn(email, pw); wrap.remove(); resolve(u); }
-            else { const r = await API.signUp(email, pw); if (r.needsConfirm) { err.style.color = '#2F7A4F'; err.textContent = 'Te hemos enviado un correo. Confírmalo y vuelve a entrar.'; btn.disabled = false; mode = 'in'; setTimeout(paint, 3500); } else { wrap.remove(); resolve(r.user); } }
+            else { const r = await API.signUp(email, pw, f.elements.name.value); if (r.needsConfirm) { err.style.color = '#2F7A4F'; err.textContent = 'Te hemos enviado un correo. Confírmalo y vuelve a entrar.'; btn.disabled = false; mode = 'in'; setTimeout(paint, 3500); } else { wrap.remove(); resolve(r.user); } }
           } catch (x) { err.textContent = friendly(x); btn.disabled = false; }
         });
       };
