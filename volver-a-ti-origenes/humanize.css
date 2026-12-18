@@ -101,3 +101,7 @@
  #grid .stilllife-heading span{font-size:7px}
  #grid .stilllife-heading b{font-size:11px}
 }
+
+#grid .card .im:after{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(20,25,34,.035));z-index:1}
+#grid .card .im .pack-stilllife{z-index:0}
+#grid .card .im .badge,#grid .card .im .kgb{z-index:3}
