@@ -51,6 +51,10 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .hdr .right{display:flex;align-items:center;gap:18px}
 .hdr .right a.ic{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500}
 .hdr .right a.ic:hover{color:var(--gold-d)}
+.hdr .right .btn-dark{white-space:nowrap}
+@media(max-width:1199px) and (min-width:861px){.hdr nav{gap:14px}.hdr nav a[href="#contacto"]{display:none}.re-acc-in span{display:none}.hdr .wrap{gap:18px}}
+@media(max-width:1024px) and (min-width:861px){.hdr nav a[href="publicar.html"]{display:none}}
+@media(max-width:400px){.logo-tab{width:140px!important;padding:6px 10px 10px!important}.hdr .right{gap:4px!important}.hdr .wrap{padding:0 12px}}
 .btn-dark{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:8px;background:var(--ink);color:var(--gold-l);font-size:14px;font-weight:600;border:1px solid #3a3020}
 .btn-dark:hover{background:#2a241c}
 .burger{display:none}
@@ -247,8 +251,8 @@ html.re-intro-on .intro{display:flex}
       <a href="#contacto">Contacto</a>
     </nav>
     <div class="right">
-      <a class="ic" href="cuenta.html" aria-label="Favoritos"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3.2 4.5 6.8 4.5c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.6 0 5.6 3.7 4 6.9C19 15.6 12 20 12 20z"/></svg></a>
-      <a class="ic" href="cuenta.html"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Entrar · Crear cuenta</span></a>
+      <a data-favs href="favoritos.html" aria-label="Favoritos"></a>
+      <span data-account></span>
       <a class="btn-dark" href="publicar.html">Publicar Espacio</a>
       <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
@@ -340,6 +344,7 @@ html.re-intro-on .intro{display:flex}
 </footer>
 
 <script src="re-logo.js"></script>
+<script src="re-account.js"></script>
 <script>
 (function () {
   'use strict';

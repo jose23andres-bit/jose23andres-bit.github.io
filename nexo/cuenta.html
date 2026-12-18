@@ -86,6 +86,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
 </div></header>
 <div class="page" id="page"></div>
 <script src="re-config.js"></script>
+<script src="re-account.js"></script>
 <script src="re-api.js"></script>
 <script src="contact-guard.js"></script>
 <script src="re-logo.js"></script>
@@ -108,6 +109,11 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
   async function boot() {
     stopPoll();
     if (!A || !A.configured) return say('La conexión con la plataforma aún no está configurada.');
+    if (new URLSearchParams(location.search).get('salir') === '1') {
+      history.replaceState(null, '', location.pathname);
+      if (A.user()) await A.signOut();
+      document.getElementById('out').hidden = true;
+    }
     if (!(await A.whenReady)) return say('No podemos conectar con la plataforma ahora mismo. Inténtalo de nuevo en unos minutos.');
     if (A.recovery) {
       try { await A.consumeRecovery(); }
@@ -125,17 +131,20 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
     uid = A.user().id; document.getElementById('out').hidden = false;
     countUnread(); if (!ui.npoll) ui.npoll = setInterval(() => { if (!document.hidden) countUnread(); }, 30000);
     try { await A.rpc('re_ensure_profile'); } catch (e) {}
+    await A.syncUser();
     let mine = []; try { mine = await A.select('re_listings', 'owner_id=eq.' + uid + '&select=id&limit=1'); } catch (e) {}
+    ui.askName = location.hash === '#nombre';
     if (location.hash === '#chats') ui.tab = 'chats'; else if (location.hash === '#avisos') ui.tab = 'avisos'; else if (mine.length && ui.tab === 'solicitudes' && !location.hash) ui.tab = 'anuncios';
     shell();
   }
   function shell() {
     stopPoll();
-    const nm = A.displayName();
-    page.innerHTML = `<h1>${nm ? 'Hola, ' + esc(nm) : 'Mi cuenta'}</h1><p class="sub">${esc(A.user().email || '')} · <button type="button" id="nameBtn" style="text-decoration:underline">${nm ? 'Cambiar mi nombre' : 'Pon tu nombre'}</button></p>
+    const nm = A.displayName(), at = A.loginAt(), ses = at && window.REAccount ? 'Sesión iniciada ' + window.REAccount.when(at) : '';
+    page.innerHTML = `<h1>${nm ? 'Hola, ' + esc(nm) : 'Mi cuenta'}</h1><p class="sub">${esc(A.user().email || '')}${ses ? ' · ' + esc(ses) : ''} · <button type="button" id="nameBtn" style="text-decoration:underline">${nm ? 'Cambiar mi nombre' : 'Pon tu nombre'}</button></p>
       <form id="fName" class="card" hidden style="max-width:460px"><label class="fld">Cómo quieres que te llamemos<small style="display:block;font-weight:400;color:var(--muted)">Lo verás en la bienvenida de la web. No lo ven los anunciantes.</small><input name="n" maxlength="40" autocomplete="given-name" value="${esc(nm)}" placeholder="Por ejemplo: José Andrés"></label><p class="err" id="eName"></p><div class="acts"><button class="btn sm" type="submit">Guardar</button><button class="btn sm line" type="button" id="nameX">Cancelar</button></div></form>
       <div class="tabs" role="tablist">${[['solicitudes', 'Mis solicitudes'], ['anuncios', 'Mis anuncios'], ['chats', 'Chats'], ['avisos', 'Avisos']].map(([k, n]) => `<button type="button" role="tab" data-tab="${k}" class="${ui.tab === k ? 'on' : ''}" aria-selected="${ui.tab === k}">${n}${k === 'avisos' ? '<span class="n" id="nAv"' + (ui.unread ? '' : ' hidden') + '>' + ui.unread + '</span>' : ''}</button>`).join('')}</div>
       <div id="tab"><div class="card empty">Cargando…</div></div>`;
+    if (ui.askName) { ui.askName = false; const fN = document.getElementById('fName'); fN.hidden = false; fN.elements.n.focus(); }
     ({ solicitudes: tSolicitudes, anuncios: tAnuncios, chats: tChats, avisos: tAvisos })[ui.tab]().catch(e => { document.getElementById('tab').innerHTML = `<div class="card empty">${esc(A.friendly(e))}</div>`; });
   }
   const T = () => document.getElementById('tab');
@@ -277,7 +286,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
     } else if (f.dataset.pay) { run(async () => { await A.rpc('re_report_commission_payment', { p_commission: f.dataset.pay, p_ref: f.elements.ref.value }); ui.tab = 'anuncios'; shell(); }); }
     else if (f.dataset.propay) { run(async () => { await A.rpc('re_report_pro_payment', { p_pro: f.dataset.propay, p_ref: f.elements.ref.value }); f.insertAdjacentHTML('afterend', '<p class="sub" style="margin:6px 0 0">Gracias. Comprobaremos el pago.</p>'); }); }
   });
-  addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'chats' || h === 'avisos') { ui.tab = h; if (A && A.user()) shell(); } });
+  addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'chats' || h === 'avisos') { ui.tab = h; if (A && A.user()) shell(); } else if (h === 'nombre' && A && A.user()) { ui.askName = true; shell(); } });
   addEventListener('beforeunload', stopPoll);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopPoll(); else if (ui.tab === 'chats' && A && A.user()) shell(); });
   if (window.RELogo) window.RELogo.render();

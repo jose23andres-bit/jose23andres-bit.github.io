@@ -31,8 +31,11 @@
       s ? localStorage.setItem(SK, JSON.stringify(s)) : localStorage.removeItem(SK);
       const n = s ? nameOf(s.user) : '';
       n ? localStorage.setItem('re-name', n) : localStorage.removeItem('re-name');   // lo lee la intro de la portada
+      if (!s) localStorage.removeItem('re-login-at');
     } catch (e) {}
+    if (root.REAccount) root.REAccount.refresh();   // cabecera: nombre y hora de inicio de sesión
   };
+  const markLogin = () => { try { localStorage.setItem('re-login-at', new Date().toISOString()); } catch (e) {} if (root.REAccount) root.REAccount.refresh(); };
   API.cleanName = cleanName;
   const toSession = d => d && d.access_token ? { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: Date.now() + (Number(d.expires_in) || 3600) * 1000 - 30000, user: d.user } : null;
 
@@ -93,12 +96,12 @@
 
   /* ── Sesión ── */
   API.user = () => session && session.user ? session.user : null;
-  API.signIn = async (email, password) => { const d = await raw('/auth/v1/token?grant_type=password', { method: 'POST', anon: true, body: { email, password } }); saveSession(toSession(d)); return API.user(); };
+  API.signIn = async (email, password) => { const d = await raw('/auth/v1/token?grant_type=password', { method: 'POST', anon: true, body: { email, password } }); saveSession(toSession(d)); markLogin(); return API.user(); };
   API.signUp = async (email, password, name) => {
     const accepted = new Date().toISOString(), display_name = cleanName(name) || undefined;
     const d = await raw('/auth/v1/signup', { method: 'POST', anon: true, body: { email, password,
       data: { display_name, accepted_terms_version: '2026-01', accepted_privacy_version: '2026-01', accepted_at: accepted } } });
-    const s = toSession(d); if (s) { saveSession(s); return { user: s.user, needsConfirm: false }; }
+    const s = toSession(d); if (s) { saveSession(s); markLogin(); return { user: s.user, needsConfirm: false }; }
     return { user: null, needsConfirm: true };
   };
   API.recover = email => raw('/auth/v1/recover?redirect_to=' + encodeURIComponent(new URL('cuenta.html', location.href).href), {
@@ -110,10 +113,13 @@
     const access_token = recoveryHash.get('access_token'), refresh_token = recoveryHash.get('refresh_token');
     const u = await raw('/auth/v1/user', { headers: { Authorization: 'Bearer ' + access_token } });
     saveSession({ access_token, refresh_token, expires_at: Date.now() + (Number(recoveryHash.get('expires_in')) || 3600) * 1000 - 30000, user: u });
-    API.recovery = false; history.replaceState(null, '', location.pathname + location.search); return u;
+    API.recovery = false; markLogin(); history.replaceState(null, '', location.pathname + location.search); return u;
   };
   API.updatePassword = password => req('/auth/v1/user', { method: 'PUT', body: { password } });
   API.displayName = () => nameOf(API.user());
+  API.loginAt = () => { let t = null; try { t = localStorage.getItem('re-login-at'); } catch (e) {} t = t || (API.user() && API.user().last_sign_in_at); return t && !isNaN(new Date(t)) ? new Date(t) : null; };
+  // Trae del servidor el nombre y los datos actuales (por si se cambiaron en otro dispositivo)
+  API.syncUser = async () => { if (!session) return null; try { const u = await req('/auth/v1/user'); if (u && u.id) saveSession(Object.assign({}, session, { user: u })); } catch (e) {} return API.user(); };
   API.setDisplayName = async name => {
     const display_name = cleanName(name);
     if (!display_name) throw new Error('NOMBRE_NO_VALIDO');
