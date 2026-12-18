@@ -1,25 +1,21 @@
 # ROOMSEDITION® — reglas del proyecto
 
-## Estructura
+## Estructura (todo vive en `nexo/`)
 - Entrada: `nexo/index.html` (la raíz redirige a `/nexo/`). Réplica de la MAQUETA del cliente: cabecera blanca con
-  el logo completo en una pestaña curva, hero con foto y texto a la izquierda ("Encuentra tu espacio perfecto"),
-  buscador de 4 campos con botón dorado, 4 ventajas con iconos dorados, 2 tarjetas oscuras (Habitaciones /
-  Espacios para Eventos), "Destinos Destacados en España" y footer negro. Sin animaciones.
-- Habitaciones: `nexo/habitaciones.html`, formato de plantilla de hotel (Almaris): hero crema con cifras e imagen,
-  barra negra de reserva con contadores, bienvenida con fotos superpuestas, rejilla 3x2 con botón RESERVAR en oro degradado
-  (mismos colores que la portada, NO marrón) y footer negro. POCA información: el usuario pidió quitar cifras, bienvenida y bloques extra.
-- Eventos: `nexo/eventos.html`, MISMO diseño que habitaciones.html (barra negra: fecha, personas, tipo →
-  venuzo/solicitar.html; rejilla 3x2 con botón SOLICITAR). La portada y los menús enlazan aquí.
-- Ficha: `nexo/ficha.html?id=…` con estilo de página de proyecto de ARK Architects (ark-architects.com):
-  foto a pantalla completa con nombre en mayúsculas Cinzel, texto en dos columnas, fotos grandes,
-  características y "Solicitar información". Datos de ejemplo en `nexo/fichas.js`.
-- Intro: solo el logo, 1,8 s, una vez por sesión, solo fundido.
-- Rooms (habitaciones): `habinza/`. Paleta crema `#FAF8F3`, negro `#0C0F0A`, oro `#C9A84C`.
-- Events (eventos): `venuzo/`. Misma paleta que la portada: negro cálido `#16130F`, crema `#FBF7F0`, oro `#C9A35A`
-  (botones en degradado dorado). El usuario rechazó la paleta azulada/naranja anterior.
-- `nexo/habitaciones/` y `nexo/espacios/` son copias antiguas no enlazadas: no editarlas.
-- Componentes compartidos: `habinza/assets/css/re-components.css` y `habinza/assets/js/re-components.js`
-  (los colores se leen de las variables CSS `--gold`, `--gold-l`, `--cream` de cada página).
+  el logo completo en una pestaña curva, hero con foto, buscador de 4 campos, 4 ventajas, 2 tarjetas oscuras,
+  destinos y footer negro.
+- Intro de la portada: foto del hero con zoom lento, logo en blanco y oro (`data-tone="light"`), línea dorada,
+  «Te damos la bienvenida» + nombre elegido por el usuario (`localStorage re-name`). Una vez por sesión
+  (`sessionStorage re-intro-v4`), `?intro=1` la fuerza. Solo opacidad/transformaciones.
+- Habitaciones `nexo/habitaciones.html` (estilo Almaris, oro, no marrón) · Eventos `nexo/eventos.html` (mismo diseño) ·
+  Ficha `nexo/ficha.html?id=` (habitación tipo Badi con tour 360°; espacio tipo ARK).
+- Solo anuncios reales aprobados desde Supabase (`re-live.js`). Nada de fichas inventadas.
+- Cuenta `cuenta.html`, publicar `publicar.html` y `publicar-espacio.html`, empresas `empresas.html`,
+  administración `admin/` (usa `crm/crm.css`), CRM local `crm/`.
+- Textos legales: `nexo/legal/` (aviso-legal, privacidad, cookies, terminos). Borradores pendientes de revisión.
+- `habinza/`, `venuzo/`, `nexo/habitaciones/` y `nexo/espacios/` ya no tienen código: solo páginas que redirigen
+  a las nuevas para no romper enlaces antiguos. No añadir nada ahí.
+- Radio de fondo `nexo/re-radio.js` (Afro House, arranca con el primer toque, botón para silenciar).
 
 ## Logo — NO CAMBIAR
 - Fuente única: `nexo/re-logo.js` (SVG). Usar `<span data-logo="full|horizontal|mark" data-tone="dark|light">`.
@@ -34,9 +30,9 @@
   Circular Navigation, 3D Globe, Progressive Blur Card, Interactive Selector, Card Fan Carousel,
   Apoteosis, Animated Mosaic Portrait, Shari, Dashboard Sidebar, Glass Folder, Norte.
 - Estilo editorial inmobiliario de lujo: JamesEdition, Sotheby's International Realty, BARNES.
-- El usuario prefiere diseños sencillos y quietos: drivercars.es es la referencia actual de la entrada.
+- El usuario prefiere diseños sencillos; la intro sí puede ser cinematográfica.
 
 ## Convenciones
 - HTML/CSS/JS sin frameworks ni dependencias. Respetar `prefers-reduced-motion`.
-- Datos de demostración siempre marcados como "ilustrativo" o "demo"; nunca escribirlos en localStorage.
+- No mostrar datos inventados. Nunca guardar en el navegador la dirección exacta ni datos personales de otros.
 - Publicación: GitHub Pages desde `gh-pages`. Trabajar en rama y abrir PR.

@@ -225,7 +225,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stro
       ${chk('decl.true_', 'La información y las fotos de este anuncio son veraces y actuales.')}
       ${chk('decl.law', 'Cumplo la normativa aplicable a este alquiler (contrato, registro, licencias, impuestos y consumo).')}
       ${chk('decl.nocontact', 'No incluiré datos de contacto en el anuncio ni en el chat, y entiendo que los mensajes pueden ser revisados.')}
-      ${chk('decl.terms', 'He leído y acepto los <a href="../habinza/legal/terminos-intermediacion.html" target="_blank" rel="noopener" style="text-decoration:underline">términos</a> y la <a href="../habinza/legal/privacidad.html" target="_blank" rel="noopener" style="text-decoration:underline">política de privacidad</a>.')}`;
+      ${chk('decl.terms', 'He leído y acepto los <a href="legal/terminos.html" target="_blank" rel="noopener" style="text-decoration:underline">términos</a> y la <a href="legal/privacidad.html" target="_blank" rel="noopener" style="text-decoration:underline">política de privacidad</a>.')}`;
     },
       check() { const e = {}; const short = +S.minStay < 30;
         if (short && REQUIRE_REG_SHORT && !/^[A-Za-z0-9 \/.-]{3,40}$/.test((S.regnum || '').trim())) e.regnum = 'Indica el número de registro (3 a 40 caracteres).';
