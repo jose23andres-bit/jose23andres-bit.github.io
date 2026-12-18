@@ -16,6 +16,9 @@
 - Textos legales: `nexo/legal/` (aviso-legal, privacidad, cookies, terminos). Borradores pendientes de revisión.
 - `habinza/`, `venuzo/`, `nexo/habitaciones/` y `nexo/espacios/` ya no tienen código: solo páginas que redirigen
   a las nuevas para no romper enlaces antiguos. No añadir nada ahí.
+- Captación: `nexo/propietarios.html` (página para anuncios con utm_source), «Recomienda y gana» en Mi cuenta (?ref=CÓDIGO),
+  pestaña Captación en el panel y entrada automática al CRM desde `re_crm_inbox` (SQL 09). Nunca scraping de portales
+  ni mensajes a quien no ha dado sus datos (LSSI art. 21, RGPD).
 - Radio de fondo `nexo/re-radio.js` (Afro House, arranca con el primer toque, botón para silenciar).
 
 ## Logo — NO CAMBIAR

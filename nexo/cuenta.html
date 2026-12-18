@@ -60,7 +60,8 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
 .stat small svg{width:16px;height:16px;fill:none;stroke:var(--gold-d);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .stat b{display:block;font:500 30px/1.1 var(--serif);margin-top:6px}
 .stat.hot{background:var(--ink);border-color:var(--ink);color:#fff}.stat.hot small{color:#CFC6B4}.stat.hot b{color:var(--gold-l)}
-.dash{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:start}
+.dash{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
+.dash > div{min-width:0}
 .dash .card{margin-bottom:14px}
 .prog{height:8px;border-radius:999px;background:var(--soft);overflow:hidden;margin:10px 0 14px}
 .prog i{display:block;height:100%;background:var(--grad);border-radius:999px}
@@ -97,9 +98,14 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
 .tips p{font-size:13.5px;color:var(--ink2);padding:8px 0;border-top:1px solid var(--line)}
 .tips p:first-of-type{border-top:0}
 .tips b{color:var(--ink)}
+.refbox{display:flex;gap:8px;margin:12px 0 8px}
+.refbox input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--cream);font-size:13px;color:var(--ink2)}
+.refst{display:flex;gap:18px;font-size:13px;color:var(--muted);margin-top:8px}
+.refst b{display:block;font:500 22px/1 var(--serif);color:var(--ink)}
+.card.ref{border-color:var(--gold);background:linear-gradient(180deg,#FBF3E1,#fff)}
 .card.collab{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#0E0C09;color:#fff;border-color:#0E0C09}
 .card.collab h2{color:#fff}.card.collab p{color:#CFC2A6;font-size:13.5px;margin-top:2px}
-@media(max-width:860px){.dash{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.dash{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.mini{grid-template-columns:1fr 1fr}.mini a:nth-child(3){display:none}}
 @media(max-width:560px){.prof{flex-direction:column;align-items:flex-start;gap:14px}.pav{width:80px;height:80px;font-size:25px}}
 .av{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
@@ -237,13 +243,14 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
   async function tInicio() {
     const ok = p => p.then(r => r, () => null);
     let lastVisit = null; try { lastVisit = localStorage.getItem('re-last-visit'); } catch (e) {}
-    const [unread, reqs, mineL, news, fresh, myChats] = await Promise.all([
+    const [unread, reqs, mineL, news, fresh, myChats, myRef] = await Promise.all([
       ok(A.select('re_notifications', 'user_id=eq.' + uid + '&read_at=is.null&select=id&limit=99')),
       ok(A.select('re_requests', 'guest_id=eq.' + uid + '&select=id,status&limit=200')),
       ok(A.select('re_listings', 'owner_id=eq.' + uid + '&select=id,title,status,kind,photos,panoramas,description,amenities,created_at&order=created_at.desc&limit=20')),
       ok(A.select('re_news', 'published=is.true&select=id,title,body,link,link_label,audience,pinned,created_at&order=pinned.desc,created_at.desc&limit=6')),
       ok(A.select('re_listings', 'status=eq.approved&select=id,title,city,zone,price_cents,price_unit,photos,kind,created_at&order=created_at.desc&limit=6')),
-      ok(A.rpc('re_my_chats'))]);
+      ok(A.rpc('re_my_chats')),
+      ok(A.rpc('re_my_referral'))]);
     const R0 = reqs || [], L = mineL || [], favN = window.REAccount ? window.REAccount.favs.list().length : 0;
     const owner = L.length > 0, nm = A.displayName(), av = A.avatar();
     const chats = Array.isArray(myChats) ? myChats.length : R0.filter(r => ['accepted', 'confirmed'].includes(r.status)).length, live = L.filter(l => l.status === 'approved').length;
@@ -306,6 +313,18 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
         <div class="acts" style="margin-top:10px"><button class="btn sm" type="button" data-tab="anuncios">Ver solicitudes</button><a class="btn sm line" href="publicar.html">Publicar otro</a></div></div>`;
     }
 
+    // Recomienda y gana (09_captacion.sql)
+    const RF = myRef && (Array.isArray(myRef) ? myRef[0] : myRef);
+    if (RF && /^[A-Z0-9]{6,10}$/.test(RF.code || '')) {
+      const link = new URL('propietarios.html?ref=' + RF.code, location.href).href;
+      const share = 'Si tienes una habitación para alquilar, publícala gratis en ROOMSEDITION: ' + link;
+      h += `<div class="card ref"><h2>Recomienda ROOMSEDITION</h2><p class="sub" style="margin:2px 0 0">${RF.reward ? 'Tu recompensa: <b>' + esc(RF.reward) + '</b> por cada persona que publique con tu enlace.' : '¿Conoces a alguien que alquila una habitación? Pásale tu enlace personal.'}</p>
+        <div class="refbox"><input id="refLink" readonly value="${esc(link)}" aria-label="Tu enlace personal"><button class="btn sm" type="button" data-copyref>Copiar</button></div>
+        <a class="btn sm line" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+        <div class="refst"><span><b>${Number(RF.invited) || 0}</b>se han registrado</span><span><b>${Number(RF.qualified) || 0}</b>ya han publicado</span></div>
+        <p class="sub" style="margin:10px 0 0;font-size:12px">Compártelo solo con personas que conozcas.</p></div>`;
+    }
+
     // Consejos
     const T1 = owner
       ? [['Responde pronto.', 'Quien busca suele quedarse con el primer anunciante que le contesta.'], ['Fotos con luz natural.', 'Haz las fotos de día, con las cortinas abiertas y la cama hecha.'], ['ROOMSDELUXE Pro.', 'Con Pro ves todas las solicitudes y hablas con más candidatos.']]
@@ -347,7 +366,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
       : `${c.pct}% del primer alquiler`;
     if (due.length) html += `<div class="card"><h2>Pagos pendientes</h2><p class="sub" style="margin:2px 0 8px">La parte de ROOMSEDITION de tus alquileres confirmados.</p>${due.map(c => `<div class="row"><div class="l"><b>${eur(total(c))}</b><small>${desc(c)}${c.reference ? ' · avisaste con la referencia ' + esc(c.reference) : ''}</small></div><div class="acts">${link(c.pay_link) ? `<a class="btn sm" href="${esc(link(c.pay_link))}" target="_blank" rel="noopener noreferrer">Pagar ${eur(total(c))}</a>` : ''}<form data-pay="${esc(c.id)}" class="acts"><input name="ref" maxlength="80" placeholder="Referencia del pago" aria-label="Referencia del pago" style="border:1px solid var(--line);border-radius:8px;padding:7px 10px"><button class="btn sm line" type="submit">Ya he pagado</button></form></div></div>`).join('')}</div>`;
     html += ls.length ? ls.map(l => { const [t, c] = ST[l.status] || [l.status, '']; return `<div class="card" data-l="${esc(l.id)}"><div class="row" style="border:0;padding:0"><div class="l"><h2>${esc(l.title)}</h2><small>${esc([l.zone, l.city].filter(Boolean).join(', '))} · ${eur(l.price_cents)}${l.price_unit === 'night' ? ' /noche' : l.price_unit === 'event' ? ' /evento' : ' /mes'}</small></div><span class="pill ${c}">${t}</span></div>${l.status === 'approved' ? `<div class="acts" style="margin-top:12px"><button class="btn sm" type="button" data-open="${esc(l.id)}">Solicitudes y membresía</button><a class="btn sm line" href="ficha.html?id=${esc(l.id)}">Ver anuncio</a></div><div data-body="${esc(l.id)}"></div>` : ''}</div>`; }).join('')
-      : '<div class="card empty">Aún no has publicado nada. <a href="publicar.html" style="text-decoration:underline">Publicar una habitación</a> · <a href="publicar-espacio.html" style="text-decoration:underline">Publicar un espacio para eventos</a></div>';
+      : '<div class="card empty">Aún no has publicado nada. <a href="propietarios.html" style="text-decoration:underline">Publicar una habitación</a> · <a href="publicar-espacio.html" style="text-decoration:underline">Publicar un espacio para eventos</a></div>';
     T().innerHTML = html;
   }
   async function openListing(id) {
@@ -417,6 +436,8 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
   document.addEventListener('click', e => {
     const t = e.target; let el;
     if (t.closest('#out')) { if (ui.npoll) { clearInterval(ui.npoll); ui.npoll = null; } ui.unread = 0; A.signOut().then(() => { location.hash = ''; ui.tab = 'inicio'; document.getElementById('out').hidden = true; boot(); }); return; }
+    if (t.closest('[data-copyref]')) { const i = document.getElementById('refLink'), b = t.closest('[data-copyref]'), done = () => { b.textContent = 'Copiado'; setTimeout(() => { b.textContent = 'Copiar'; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(i.value).then(done, () => { i.select(); document.execCommand('copy'); done(); }); else { i.select(); document.execCommand('copy'); done(); } return; }
     if ((el = t.closest('[data-act]'))) { if (el.dataset.act === 'photo') document.getElementById('photoIn').click(); else { const fN = document.getElementById('fName'); fN.hidden = false; fN.elements.n.focus(); fN.scrollIntoView({ behavior: 'smooth', block: 'center' }); } return; }
     if (t.closest('#pav') || t.closest('#photoBtn')) { document.getElementById('photoIn').click(); return; }
     if (t.closest('#photoDel')) { if (!confirm('¿Quitar tu foto de perfil?')) return; run(async () => { await A.removeAvatar(); shell(); }, '#ePhoto'); return; }

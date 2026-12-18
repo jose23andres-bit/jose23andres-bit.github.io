@@ -309,8 +309,11 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
     if (!A || !(await A.whenReady)) { er.textContent = 'No podemos enviar el formulario ahora mismo.' + (WA ? ' Escríbenos por WhatsApp.' : ' Inténtalo de nuevo en unos minutos.'); return; }
     btn.disabled = true; btn.textContent = 'Enviando…';
     try {
-      await A.rpc('re_partner_apply', { p_business_name: v('business'), p_business_type: type, p_city: v('city'), p_rooms: v('rooms') ? Math.round(+v('rooms')) : null,
-        p_contact_name: v('contact'), p_email: v('email'), p_phone: phone, p_website: v('web') || null, p_message: v('msg') || null, p_trap: f.elements.website_url.value || null }, { anon: !A.user() });
+      const payload = { p_business_name: v('business'), p_business_type: type, p_city: v('city'), p_rooms: v('rooms') ? Math.round(+v('rooms')) : null,
+        p_contact_name: v('contact'), p_email: v('email'), p_phone: phone, p_website: v('web') || null, p_message: v('msg') || null, p_trap: f.elements.website_url.value || null };
+      const ref = A.referral ? A.referral() : '', src = A.source ? A.source() : '';
+      try { await A.rpc('re_partner_apply', Object.assign({ p_source: src || null, p_ref: ref || null }, payload), { anon: !A.user() }); }
+      catch (x) { if (!(x && (x.status === 404 || /PGRST202/.test(String(x.message || '') + (x.code || ''))))) throw x; await A.rpc('re_partner_apply', payload, { anon: !A.user() }); }   // sin 09_captacion.sql
       const first = v('contact').split(/\s+/)[0];
       const msg = 'Hola, soy ' + v('contact') + ' de ' + v('business') + ' (' + TYPES[type] + ' en ' + v('city') + (v('rooms') ? ', ' + Math.round(+v('rooms')) + ' habitaciones' : '') + '). Acabo de enviar la solicitud de colaboración en ROOMSEDITION.';
       $('#fmain').innerHTML = `<div class="done" role="status"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>

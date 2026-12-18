@@ -10,7 +10,7 @@
   const fmt = d => d ? new Date(d).toLocaleString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
   const fmtD = d => d ? new Date(String(d).length > 10 ? d : d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
   const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2400); };
-  const ROUTES = [['resumen', 'Resumen'], ['anuncios', 'Anuncios'], ['cobros', 'Cobros y Pro'], ['empresas', 'Empresas'], ['colabora', 'Colaboraciones'], ['novedades', 'Novedades'], ['chats', 'Chats'], ['avisos', 'Avisos'], ['ajustes', 'Ajustes']];
+  const ROUTES = [['resumen', 'Resumen'], ['anuncios', 'Anuncios'], ['cobros', 'Cobros y Pro'], ['empresas', 'Empresas'], ['colabora', 'Colaboraciones'], ['captacion', 'Captación'], ['novedades', 'Novedades'], ['chats', 'Chats'], ['avisos', 'Avisos'], ['ajustes', 'Ajustes']];
   const LST = [['pending', 'Pendientes'], ['approved', 'Aprobados'], ['rejected', 'Rechazados'], ['paused', 'Pausados']];
   const ui = { status: 'pending', cache: {} };
   const route = () => { const h = (location.hash || '').replace(/^#\/?/, ''); return ROUTES.some(r => r[0] === h) ? h : 'resumen'; };
@@ -65,6 +65,7 @@
       get('re_requests', 'select=status,created_at&created_at=gte.' + since(30) + '&limit=5000'),
       get('re_blocked', 'select=id&created_at=gte.' + since(7) + '&limit=5000')]);
     const leads = await get('re_partner_leads', 'select=status&limit=5000');
+    const inbox = await get('re_crm_inbox', 'select=id&imported_at=is.null&limit=5000');
     let crmDue = 0;
     try { const c = await A.rpc('re_admin_crm_get'); const d = (Array.isArray(c) ? c[0] : c) || {}; const t = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
       crmDue = ((d.data && d.data.tasks) || []).filter(x => x && !x.done && x.due && x.due <= t).length; } catch (e) {}
@@ -81,7 +82,7 @@
       monthSum: paid.filter(c => c.paid_at && new Date(c.paid_at) >= m0).reduce((a, c) => a + tot(c), 0) + proPaid.filter(p => p.activated_at && new Date(p.activated_at) >= m0).reduce((a, p) => a + p.price_cents, 0),
       allSum: paid.reduce((a, c) => a + tot(c), 0) + proPaid.reduce((a, p) => a + p.price_cents, 0),
       reqs: reqs.length, confirmed: reqs.filter(r => r.status === 'confirmed').length, blocked: blk.length,
-      crmDue, leads: leads.filter(l => l.status === 'new').length, leadsOpen: leads.filter(l => ['new', 'contacted', 'in_progress'].includes(l.status)).length,
+      crmDue, inbox: inbox.length, leads: leads.filter(l => l.status === 'new').length, leadsOpen: leads.filter(l => ['new', 'contacted', 'in_progress'].includes(l.status)).length,
     };
   }
   async function vSummary() {
@@ -94,6 +95,7 @@
       [s.late, 'cobros', s.late === 1 ? 'pago vencido de empresa' : 'pagos vencidos de empresas'],
       [s.pro, 'cobros', s.pro === 1 ? 'Pro por activar' : 'Pro por activar'],
       [s.leads, 'colabora', s.leads === 1 ? 'colaboración nueva (hotel, hostal…)' : 'colaboraciones nuevas (hoteles, hostales…)'],
+      [s.inbox, '../crm/index.html', s.inbox === 1 ? 'contacto nuevo espera en el CRM (se añade al abrirlo)' : 'contactos nuevos esperan en el CRM (se añaden al abrirlo)'],
       [s.crmDue, '../crm/index.html#/agenda', s.crmDue === 1 ? 'tarea del CRM para hoy' : 'tareas del CRM para hoy'],
       [s.reports, 'avisos', s.reports === 1 ? 'aviso abierto' : 'avisos abiertos']].filter(t => t[0]);
     return head('Resumen', 'Lo que tienes pendiente hoy', '') + `
@@ -168,7 +170,7 @@
 
   /* ── Colaboraciones: hoteles, hostales… que escriben desde colaboraciones.html ── */
   const LEAD = { new: 'Nueva', contacted: 'Contactada', in_progress: 'En curso', won: 'Cerrada', lost: 'Descartada' };
-  const BTYPE = { hotel: 'Hotel', hostal: 'Hostal', apartamentos: 'Apartamentos', casa_rural: 'Casa rural', coliving: 'Coliving / residencia', eventos: 'Espacio para eventos', otro: 'Otro' };
+  const BTYPE = { propietario: 'Propietario particular', hotel: 'Hotel', hostal: 'Hostal', apartamentos: 'Apartamentos', casa_rural: 'Casa rural', coliving: 'Coliving / residencia', eventos: 'Espacio para eventos', otro: 'Otro' };
   const leadPill = st => pill(LEAD[st] || st, st === 'new' ? 'gold' : st === 'won' ? 'ok' : st === 'lost' ? 'bad' : '');
   const waTo = (phone, text) => { let d = String(phone || '').replace(/\D/g, ''); if (d.length === 9) d = '34' + d; return d.length >= 8 ? 'https://wa.me/' + d + (text ? '?text=' + encodeURIComponent(text) : '') : ''; };
   async function vLeads() {
@@ -188,12 +190,65 @@
     openModal(`<h2 id="mTitle">${esc(r.business_name)}</h2><div>${leadPill(r.status)}</div>
       <dl class="kv"><dt>Tipo</dt><dd>${esc(BTYPE[r.business_type] || r.business_type)}</dd><dt>Ciudad</dt><dd>${esc(r.city)}</dd><dt>Habitaciones</dt><dd>${r.rooms || '—'}</dd>
       <dt>Contacto</dt><dd>${esc(r.contact_name)}</dd><dt>Teléfono</dt><dd>${esc(r.phone)}</dd><dt>Correo</dt><dd>${esc(r.email)}</dd>
-      <dt>Web</dt><dd>${r.website && /^https?:\/\//.test(r.website) ? `<a href="${esc(r.website)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">${esc(r.website)}</a>` : '—'}</dd><dt>Recibida</dt><dd>${fmt(r.created_at)}</dd></dl>
+      ${r.source ? `<dt>Llegó desde</dt><dd>${esc(r.source)}</dd>` : ''}${r.ref_code ? `<dt>Recomendado</dt><dd>Sí (código ${esc(r.ref_code)})</dd>` : ''}<dt>Web</dt><dd>${r.website && /^https?:\/\//.test(r.website) ? `<a href="${esc(r.website)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">${esc(r.website)}</a>` : '—'}</dd><dt>Recibida</dt><dd>${fmt(r.created_at)}</dd></dl>
       ${r.message ? `<p style="white-space:pre-line;font-size:13.5px;background:var(--soft,#F6F1E8);padding:10px 12px;border-radius:10px">${esc(r.message)}</p>` : ''}
       <div class="acts" style="margin-top:12px">${wa ? `<a class="btn" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>` : ''}<a class="btn line" href="mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent('ROOMSEDITION · Colaboración con ' + r.business_name)}">Enviar correo</a></div>
       <form data-leadform="${r.id}" style="margin-top:16px"><label class="fld">Estado<select name="st" style="display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:8px">${Object.entries(LEAD).map(([k, n]) => `<option value="${k}"${k === r.status ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
       <label class="fld" style="margin-top:10px">Notas internas<textarea name="note" maxlength="1000" style="display:block;width:100%;min-height:80px;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:8px">${esc(r.admin_note || '')}</textarea></label>
       <div class="acts" style="margin-top:10px"><button class="btn sm" type="submit">Guardar</button></div></form>`);
+  }
+
+  /* ── Captación: enlaces para anuncios, textos, resultados y recomendaciones ── */
+  const SRC = [['instagram', 'Instagram'], ['facebook', 'Facebook'], ['tiktok', 'TikTok'], ['google', 'Google'], ['milanuncios', 'Milanuncios'], ['whatsapp', 'WhatsApp'], ['cartel', 'Cartel o QR'], ['otro', 'Otro']];
+  const landing = (src, camp) => { const u = new URL('../propietarios.html', location.href); if (src) u.searchParams.set('utm_source', src); if (camp) u.searchParams.set('utm_campaign', camp); return u.href; };
+  const camp0 = () => 'propietarios-' + new Date().toISOString().slice(0, 7);
+  const TEXTS = [
+    ['milanuncios', 'Milanuncios', 'Anuncio en la categoría de servicios inmobiliarios. Publica solo donde la categoría lo permita.',
+      'Publica tu habitación gratis · ROOMSEDITION\n\n¿Tienes una habitación para alquilar por días, semanas o meses? Publícala gratis en ROOMSEDITION y recibe solicitudes de personas que buscan habitación en tu ciudad.\n\n· Tú decides el precio, las normas y a quién alquilas.\n· Habláis por un chat seguro, sin dar tu teléfono.\n· Puedes añadir un recorrido 3D de la habitación.\n· Publicar es gratis: solo pagas una comisión si alquilas a través de la plataforma, y por el primer alquiler.\n\nPublícala aquí: {enlace}'],
+    ['facebook', 'Grupos de Facebook', 'Solo en grupos cuyas normas permitan publicaciones de servicios. Lee las normas antes.',
+      '¿Alquilas una habitación? 🏠\nEn ROOMSEDITION puedes publicarla gratis, recibir solicitudes y elegir a quién alquilas, hablando por un chat seguro sin dar tu teléfono.\nSi quieres, te ayudamos a publicarla: {enlace}'],
+    ['instagram', 'Instagram: publicación', 'Texto para acompañar una foto bonita de una habitación.',
+      'Tu habitación merece verse así ✨\nPublícala gratis en ROOMSEDITION y llega a quien busca habitación en tu ciudad. Tú decides el precio y a quién alquilas.\n\nEnlace en la bio · #alquilerhabitacion #habitacionenalquiler #roomsedition'],
+    ['instagram', 'Instagram: historia', 'Para una historia con el sticker de enlace.',
+      'TIENES UNA HABITACIÓN LIBRE?\nPublícala GRATIS en ROOMSEDITION\nTú eliges a quién alquilas 👇'],
+    ['facebook', 'Anuncio de Meta (Facebook e Instagram)', 'Segmenta por ciudad y por intereses como alquiler o inversión inmobiliaria.',
+      'TÍTULOS (elige uno)\n· Publica tu habitación gratis\n· Alquila tu habitación sin dar tu teléfono\n· Tú eliges a quién alquilas\n\nTEXTO PRINCIPAL\n¿Tienes una habitación libre? Publícala gratis en ROOMSEDITION y recibe solicitudes de personas que buscan habitación en tu ciudad. Tú decides el precio y las normas, y hablas con cada interesado por un chat seguro.\n\nDESCRIPCIÓN\nPublicar es gratis. Comisión solo si alquilas.\n\nENLACE\n{enlace}'],
+    ['google', 'Perfil de empresa en Google', 'Descripción para tu ficha de Google Business.',
+      'ROOMSEDITION es una plataforma de habitaciones y espacios para eventos en España. Los propietarios publican gratis, reciben solicitudes y eligen a quién alquilan, hablando por un chat seguro dentro de la plataforma. Quien busca encuentra habitaciones revisadas antes de publicarse, con fotos y recorridos 3D.'],
+    ['whatsapp', 'Mensaje para conocidos', 'Para enviar a personas que conoces, nunca a listas de desconocidos.',
+      'Hola, estoy con ROOMSEDITION, una web para alquilar habitaciones. Si tú o alguien que conozcas tiene una habitación libre, se publica gratis y eliges a quién alquilas: {enlace}'],
+  ];
+  async function vCapture() {
+    const since = new Date(Date.now() - 30 * 864e5).toISOString();
+    const [leads, inbox, refs, sets] = await Promise.all([
+      A.select('re_partner_leads', 'select=source,business_type,created_at&created_at=gte.' + since + '&limit=5000').catch(() => A.select('re_partner_leads', 'select=business_type,created_at&created_at=gte.' + since + '&limit=5000').catch(() => null)),
+      A.select('re_crm_inbox', 'select=kind,payload,imported_at&created_at=gte.' + since + '&limit=5000').catch(() => null),
+      A.rpc('re_admin_referrals').catch(() => null),
+      A.select('re_settings', 'select=key,value&key=in.(referral_reward,whatsapp_number)').catch(() => [])]);
+    const ready = inbox !== null && refs !== null;
+    const setv = k => ((sets || []).find(x => x.key === k) || {}).value || '';
+    ui.capSrc = ui.capSrc || 'instagram'; ui.capCamp = ui.capCamp || camp0();
+    const link = landing(ui.capSrc, ui.capCamp);
+    // Resultados por origen (30 días)
+    const tally = {}, add = (src, k) => { const key = String(src || 'directo').split('/')[0] || 'directo'; tally[key] = tally[key] || { signup: 0, listing: 0, partner: 0 }; tally[key][k]++; };
+    (inbox || []).forEach(i => add((i.payload || {}).source, i.kind));
+    if (inbox === null) (leads || []).forEach(l => add(l.source, 'partner'));
+    const rows = Object.entries(tally).sort((a, b) => (b[1].signup + b[1].listing + b[1].partner) - (a[1].signup + a[1].listing + a[1].partner));
+    const srcName = k => (SRC.find(x => x[0] === k) || [k, k === 'directo' ? 'Directo o sin origen' : k])[1];
+    let h = head('Captación', 'Consigue propietarios y hoteles que vengan a ti, de forma legal y medible', `<a class="btn sm line" href="../propietarios.html" target="_blank" rel="noopener">Ver página para propietarios</a>`);
+    if (!ready) h += '<div class="panel" style="margin-bottom:14px;border-color:var(--gold)"><p>Para que lleguen solos los contactos al CRM y funcionen las recomendaciones, instala <b>pendiente.sql</b> (o <b>09_captacion.sql</b>) en Supabase.</p></div>';
+    h += `<div class="panel" style="margin-bottom:14px"><h2>Tu enlace para anuncios</h2><p style="color:var(--muted);font-size:13.5px">Usa un enlace distinto en cada sitio: así sabrás de dónde llega cada propietario.</p>
+      <div class="fg" style="margin-top:12px;align-items:end"><label class="fld">Dónde lo vas a poner<select id="capSrc" style="display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:8px">${SRC.map(([k, n]) => `<option value="${k}"${k === ui.capSrc ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+      <label class="fld">Nombre de la campaña<input id="capCamp" maxlength="40" value="${esc(ui.capCamp)}" style="display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:8px"></label></div>
+      <div style="display:flex;gap:8px;margin-top:12px"><input id="capLink" readonly value="${esc(link)}" style="flex:1;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--cream,#FBF7F0);font-size:13px"><button class="btn sm" type="button" data-copy="#capLink">Copiar</button></div></div>`;
+    h += `<div class="panel" style="margin-bottom:14px"><h2>Resultados de los últimos 30 días</h2>${rows.length ? `<div class="tablewrap" style="margin-top:8px"><table><thead><tr><th>Origen</th><th>Registros</th><th>Anuncios publicados</th><th>Piden ayuda o colaborar</th></tr></thead><tbody>${rows.map(([k, v]) => `<tr><td><b>${esc(srcName(k))}</b></td><td>${v.signup}</td><td>${v.listing}</td><td>${v.partner}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">Todavía no hay datos. Cuando publiques tus enlaces, verás aquí de dónde llega la gente.</p>'}</div>`;
+    h += `<div class="panel" style="margin-bottom:14px"><h2>Textos listos para publicar</h2><p style="color:var(--muted);font-size:13.5px">Ya llevan tu enlace del sitio correspondiente. Idealista y Fotocasa son portales de inmuebles: revisa sus normas antes de publicar, porque en general no admiten anuncios de servicios.</p>
+      <div class="list" style="margin-top:10px">${TEXTS.map(([src, name, where, txt], i) => { const t = txt.replace('{enlace}', landing(src, ui.capCamp)); return `<div class="row" style="align-items:flex-start"><div class="l" style="flex:1"><b>${esc(name)}</b><small>${esc(where)}</small><textarea id="tx${i}" readonly style="display:block;width:100%;margin-top:8px;min-height:${Math.min(300, 60 + t.split('\n').length * 18)}px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:13px/1.5 inherit;background:var(--cream,#FBF7F0)">${esc(t)}</textarea></div><div class="tools"><button class="btn sm" type="button" data-copy="#tx${i}">Copiar</button></div></div>`; }).join('')}</div></div>`;
+    const reward = setv('referral_reward');
+    h += `<div class="panel"><h2>Recomienda y gana</h2><p style="color:var(--muted);font-size:13.5px">Cada usuario tiene su enlace en Mi cuenta. Cuenta como conseguida cuando alguien se registra con él y publica un anuncio aprobado.</p>
+      <form class="fg" data-set-key="referral_reward" style="margin:12px 0;align-items:end"><label class="fld">Recompensa que ven los usuarios (vacío = sin recompensa)<input name="v" maxlength="120" value="${esc(reward)}" placeholder="Por ejemplo: 1 mes de ROOMSDELUXE Pro gratis" style="display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:8px"></label><div><button class="btn sm" type="submit">Guardar</button></div></form>
+      ${refs === null ? '' : refs.length ? `<div class="tablewrap"><table><thead><tr><th>Usuario</th><th>Código</th><th>Registrados</th><th>Han publicado</th><th>Recompensas entregadas</th><th></th></tr></thead><tbody>${refs.map(r => { const pend = Math.max(0, (r.qualified || 0) - (r.rewarded || 0)); return `<tr><td><b>${esc(r.name || '—')}</b><br><small style="color:var(--muted)">${esc(r.email || '')}</small></td><td>${esc(r.code || '')}</td><td>${r.invited || 0}</td><td>${r.qualified || 0}</td><td>${r.rewarded || 0}</td><td>${pend ? `<button class="btn sm" type="button" data-reward="${esc(r.user_id)}">Marcar 1 entregada</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>` : '<p class="empty">Aún nadie se ha registrado con un enlace de recomendación.</p>'}</div>`;
+    return h;
   }
 
   /* ── Novedades que ven los usuarios en Mi cuenta → Inicio ── */
@@ -248,11 +303,11 @@
 
   async function vSettings() {
     const rows = await A.select('re_settings', 'select=key,value&order=key');
-    const NAMES = { commission_first_pct: 'Comisión del primer alquiler (%)', commission_next_pct: 'Comisión a partir del segundo (%)', payment_link: 'Enlace de pago de la comisión', pro_payment_link: 'Enlace de pago de Pro', pro_price_cents: 'Precio de Pro (céntimos)', pro_contacts: 'Contactos con Pro', free_contacts: 'Contactos sin Pro', free_visible_requests: 'Solicitudes visibles sin Pro', require_registration_short_stay: 'Exigir registro en estancias cortas (true/false)', agency_fee_share_pct: 'Empresas: % de sus honorarios para nuevas altas', agency_min_fee_pct: 'Empresas: honorarios mínimos (% del alquiler, 0 = sin mínimo)', agency_vat_pct: 'Empresas: IVA (%)', agency_pay_days: 'Empresas: días para pagar', agency_payment_link: 'Empresas: enlace de pago (vacío = el de la comisión)', agency_bank_details: 'Empresas: datos para transferencia (IBAN y titular)', whatsapp_number: 'Tu WhatsApp para colaboraciones (con prefijo, p. ej. 34600111222)' };
+    const NAMES = { commission_first_pct: 'Comisión del primer alquiler (%)', commission_next_pct: 'Comisión a partir del segundo (%)', payment_link: 'Enlace de pago de la comisión', pro_payment_link: 'Enlace de pago de Pro', pro_price_cents: 'Precio de Pro (céntimos)', pro_contacts: 'Contactos con Pro', free_contacts: 'Contactos sin Pro', free_visible_requests: 'Solicitudes visibles sin Pro', require_registration_short_stay: 'Exigir registro en estancias cortas (true/false)', agency_fee_share_pct: 'Empresas: % de sus honorarios para nuevas altas', agency_min_fee_pct: 'Empresas: honorarios mínimos (% del alquiler, 0 = sin mínimo)', agency_vat_pct: 'Empresas: IVA (%)', agency_pay_days: 'Empresas: días para pagar', agency_payment_link: 'Empresas: enlace de pago (vacío = el de la comisión)', agency_bank_details: 'Empresas: datos para transferencia (IBAN y titular)', whatsapp_number: 'Tu WhatsApp para colaboraciones (con prefijo, p. ej. 34600111222)', referral_reward: 'Recompensa por recomendar (la ven los usuarios; vacío = sin recompensa)' };
     return head('Ajustes', 'Cambios que afectan a toda la web', '') + `<div class="panel">${rows.filter(r => NAMES[r.key]).map(r => `<form class="fg" data-set-key="${esc(r.key)}" style="margin-bottom:12px;align-items:end"><label class="fld">${esc(NAMES[r.key])}<input name="v" maxlength="300" value="${esc(r.value)}"></label><div><button class="btn sm" type="submit">Guardar</button></div></form>`).join('')}</div>`;
   }
 
-  const VIEWS = { resumen: vSummary, anuncios: vListings, cobros: vMoney, empresas: vAgencies, colabora: vLeads, novedades: vNews, chats: vChats, avisos: vReports, ajustes: vSettings };
+  const VIEWS = { resumen: vSummary, anuncios: vListings, cobros: vMoney, empresas: vAgencies, colabora: vLeads, captacion: vCapture, novedades: vNews, chats: vChats, avisos: vReports, ajustes: vSettings };
   async function render() {
     const r = route();
     paintNav();
@@ -286,6 +341,8 @@
     if ((el = t.closest('[data-adj]'))) { const v = window.prompt('Honorarios reales comprobados de esta operación (€, sin IVA):', ''); if (v == null) return; const c = Math.round(Number(String(v).replace(',', '.')) * 100); if (!(c >= 0)) return toast('Importe no válido'); const note = window.prompt('Nota (opcional):', 'Ajustado tras revisión') || null; return act(() => A.rpc('re_admin_adjust_commission', { p_commission: el.dataset.adj, p_fee_cents: c, p_note: note }), 'Comisión recalculada'); }
     if ((el = t.closest('[data-inv]'))) { const v = window.prompt('Número de factura emitida:', ''); if (v == null) return; return act(() => A.rpc('re_admin_set_invoice', { p_commission: el.dataset.inv, p_number: v }), 'Factura anotada'); }
     if (t.closest('[data-csv]')) return csv();
+    if ((el = t.closest('[data-copy]'))) { const i = $(el.dataset.copy); if (!i) return; const done = () => toast('Copiado'); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(i.value).then(done, () => { i.select(); document.execCommand('copy'); done(); }); else { i.select(); document.execCommand('copy'); done(); } return; }
+    if ((el = t.closest('[data-reward]'))) { if (!window.confirm('¿Has entregado una recompensa a este usuario?')) return; return act(() => A.rpc('re_admin_reward', { p_user: el.dataset.reward }), 'Recompensa anotada'); }
     if ((el = t.closest('[data-leadst]'))) { ui.leadSt = el.dataset.leadst; return render(); }
     if ((el = t.closest('[data-lead]'))) return leadModal(el.dataset.lead);
     if ((el = t.closest('[data-newsdel]'))) { if (!window.confirm('¿Borrar esta novedad?')) return; return act(() => A.rpc('re_admin_delete_news', { p_id: Number(el.dataset.newsdel) }), 'Novedad borrada'); }
@@ -306,6 +363,13 @@
     const f = e.target.closest('[data-set-key]'); if (!f) return; e.preventDefault();
     act(() => A.rpc('re_admin_set_setting', { p_key: f.dataset.setKey, p_value: f.elements.v.value.trim() }), 'Ajuste guardado');
   });
+  document.addEventListener('input', e => {
+    if (e.target.id !== 'capCamp' && e.target.id !== 'capSrc') return;
+    ui.capSrc = $('#capSrc').value; ui.capCamp = $('#capCamp').value.trim().replace(/[^A-Za-z0-9_.-]/g, '-').slice(0, 40);
+    $('#capLink').value = landing(ui.capSrc, ui.capCamp);
+    TEXTS.forEach(([src, , , txt], i) => { const ta = $('#tx' + i); if (ta) ta.value = txt.replace('{enlace}', landing(src, ui.capCamp)); });
+  });
+  document.addEventListener('change', e => { if (e.target.id === 'capSrc') e.target.dispatchEvent(new Event('input', { bubbles: true })); });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
   addEventListener('hashchange', () => { $('#side').classList.remove('open'); if (!$('#app').hidden) render(); });
   if (window.RELogo) window.RELogo.render();

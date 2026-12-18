@@ -292,7 +292,7 @@
         <label class="fld">Origen<select name="source">${opt(SOURCES.map(s => [s, s]), c.source)}</select></label>
         <label class="fld">Fase<select name="stage">${opt(stages, c.stage)}</select></label>
         <div class="full"><label class="chk"><input type="checkbox" name="consent"${c.consent.ok ? ' checked' : ''}><span>Me ha dado permiso para guardar y usar sus datos${c.consent.date ? ' (' + fmtD(c.consent.date) + ')' : ''}</span></label></div>
-        <label class="fld full">Cómo lo dio<select name="how">${opt([['verbal', 'De palabra'], ['mensaje', 'Por mensaje'], ['formulario', 'Formulario']], c.consent.how)}</select></label>
+        <label class="fld full">Cómo lo dio<select name="how">${opt([['verbal', 'De palabra'], ['mensaje', 'Por mensaje'], ['formulario', 'Formulario'], ['web', 'Cuenta o formulario de la web']], c.consent.how)}</select></label>
       </div><p class="err" id="eC" role="alert"></p>
       <div class="acts"><button class="btn" type="submit">Guardar</button><button class="btn line" type="button" data-close>Cancelar</button>${isNew ? '' : '<button class="btn bad sp" type="button" data-delcontact="' + kind + ':' + esc(c.id) + '">Eliminar</button>'}</div></form>
       ${isNew ? '' : `${isO ? `<div class="sec"><h3>Habitaciones (${rooms.length})</h3>${rooms.map(r => `<div class="row" data-open="room:${esc(r.id)}" style="cursor:pointer"><div class="l"><b>${esc(r.title)}</b><small>${eur(r.price)}</small></div><span class="pill">${esc(stageName(ROOM_STATUS, r.status))}</span></div>`).join('')}<div class="acts"><button class="btn sm line" type="button" data-newroom="${esc(c.id)}">+ Habitación de este propietario</button></div></div>` : `<div class="sec"><h3>Mejores coincidencias</h3>${m.length ? m.map(({ r, p }) => `<div class="row" data-open="room:${esc(r.id)}" style="cursor:pointer"><div class="l"><b>${esc(r.title)}</b><small>${esc([r.zone, r.city].filter(Boolean).join(', '))} · ${eur(r.price)}</small></div><span class="score">${p}%</span></div>`).join('') : '<p class="empty" style="padding:6px 0;text-align:left">Aún no hay habitaciones compatibles.</p>'}</div>`}
@@ -445,6 +445,73 @@
     else render();
   });
 
+  /* ── Entrada automática: quien se registra, publica o escribe desde la web (09_captacion.sql) ── */
+  const BTYPE = { propietario: 'Propietario particular', hotel: 'Hotel', hostal: 'Hostal', apartamentos: 'Apartamentos', casa_rural: 'Casa rural', coliving: 'Coliving / residencia', eventos: 'Espacio para eventos', otro: 'Otro alojamiento' };
+  const day = d => (d ? new Date(d) : new Date()).toISOString().slice(0, 10);
+  const exts = c => Array.isArray(c.ext) ? c.ext : (c.ext ? [c.ext] : []);
+  const addExt = (c, e) => { const a = exts(c); if (!a.includes(e)) a.push(e); c.ext = a; };
+  const hasExt = e => [...db.owners, ...db.seekers, ...db.rooms].some(c => exts(c).includes(e));
+  const tail9 = p => phoneDigits(p).slice(-9);
+  const findContact = (col, email, phone, ext) => col.find(c => (ext && exts(c).includes(ext)) || (email && c.email && c.email.toLowerCase() === String(email).toLowerCase()) || (phone && tail9(phone).length === 9 && tail9(c.phone) === tail9(phone)));
+  function newContact(kind, base) {
+    const c = Object.assign({ id: uid(), name: '', phone: '', email: '', city: '', source: 'Web ROOMSEDITION', notes: [], created: nowISO(), updated: nowISO() }, base);
+    if (kind === 'owner') { c.zone = c.zone || ''; db.owners.push(c); } else { Object.assign(c, { zones: '', budgetMax: '', from: '', nights: '', people: '' }, base); db.seekers.push(c); }
+    return c;
+  }
+  const task = (text, kind, id) => db.tasks.push({ id: uid(), text: text.slice(0, 200), due: todayISO(), done: false, ref: { kind, id } });
+  function absorb(row) {
+    const p = row.payload || {}, at = p.at || row.created_at || nowISO(), note = (type, text) => ({ t: at, type, text: String(text).slice(0, 1000) });
+    const consent = { ok: true, date: day(at), how: 'web' }, from = [p.source ? 'llegó desde ' + p.source : '', p.referred ? 'por recomendación' : ''].filter(Boolean).join(' · ');
+    const nameOf = () => String(p.name || (p.email ? p.email.split('@')[0] : '') || 'Sin nombre').slice(0, 80);
+    if (row.kind === 'signup') {
+      const ext = 'signup:' + p.user_id; if (hasExt(ext)) return 0;
+      let c = findContact(db.seekers, p.email, null, 'user:' + p.user_id);
+      if (c) { addExt(c, ext); return 0; }
+      c = newContact('seeker', { name: nameOf(), email: p.email || '', stage: 'nuevo', consent, created: at, notes: [note('Nota', 'Se registró en la web' + (from ? ' · ' + from : ''))] });
+      addExt(c, ext); addExt(c, 'user:' + p.user_id); return 1;
+    }
+    if (row.kind === 'listing') {
+      const ext = 'listing:' + p.listing_id; if (hasExt(ext)) return 0;
+      let c = findContact(db.owners, p.email, p.phone, 'user:' + p.owner_id), isNew = !c;
+      if (!c) c = newContact('owner', { name: String(p.company || nameOf()).slice(0, 80), email: p.email || '', phone: p.phone || '', city: p.city || '', zone: p.zone || '', stage: 'visita', consent, created: at });
+      else if (['detectado', 'contactado'].includes(c.stage)) { c.notes.push(note('Fase', stageName(OWNER_STAGES, c.stage) + ' → ' + stageName(OWNER_STAGES, 'visita'))); c.stage = 'visita'; }
+      addExt(c, 'user:' + p.owner_id); c.updated = nowISO();
+      c.notes.push(note('Nota', (p.kind === 'event' ? 'Publicó el espacio «' : 'Publicó la habitación «') + (p.title || '') + '» en ' + (p.city || 'la web') + '. Pendiente de revisión.'));
+      if (p.kind !== 'event') db.rooms.push({ id: uid(), ownerId: c.id, title: String(p.title || 'Habitación').slice(0, 80), city: p.city || '', zone: p.zone || '', price: Math.round((Number(p.price_cents) || 0) / 100), unit: p.price_unit === 'night' ? 'night' : 'month', minStay: p.min_stay_nights ? String(p.min_stay_nights) : '', availableFrom: p.available_from || '', status: 'captada', notes: 'Publicada desde la web', ext: [ext] });
+      else addExt(c, ext);
+      task('Revisar el anuncio «' + (p.title || '') + '» y llamar a ' + c.name, 'owner', c.id);
+      return isNew ? 1 : 0;
+    }
+    if (row.kind === 'partner') {
+      const ext = 'partner:' + p.lead_id; if (hasExt(ext)) return 0;
+      const type = BTYPE[p.business_type] || 'Alojamiento', priv = p.business_type === 'propietario';
+      let c = findContact(db.owners, p.email, p.phone), isNew = !c;
+      if (!c) c = newContact('owner', { name: (priv ? nameOf() : nameOf() + ' · ' + (p.business_name || '')).slice(0, 80), email: p.email || '', phone: p.phone || '', city: p.city || '', stage: 'detectado', consent, created: at });
+      addExt(c, ext); c.updated = nowISO();
+      c.notes.push(note('Nota', (priv ? 'Pidió ayuda para publicar' : 'Solicitud de colaboración: ' + type + ' «' + (p.business_name || '') + '»') + (p.rooms ? ' · ' + p.rooms + ' habitaciones' : '') + (p.website ? ' · ' + p.website : '') + (from ? ' · ' + from : '')));
+      if (p.message) c.notes.push(note('Mensaje', p.message));
+      task('Escribir por WhatsApp a ' + c.name + (priv ? '' : ' (' + type.toLowerCase() + ')'), 'owner', c.id);
+      return isNew ? 1 : 0;
+    }
+    return 0;
+  }
+  let importing = false;
+  async function importInbox() {
+    if (store.mode !== 'cloud' || importing || store.dirty || store.saving) return;
+    importing = true;
+    try {
+      let rows; try { rows = await A.rpc('re_admin_crm_inbox'); } catch (e) { return; }   // sin 09_captacion.sql
+      if (!Array.isArray(rows) || !rows.length) return;
+      let added = 0; rows.forEach(r => { added += absorb(r); });
+      store.dirty = true; await push();
+      if (store.dirty || store.err) return;                    // no se guardó: se reintenta la próxima vez
+      try { await A.rpc('re_admin_crm_inbox_done', { p_ids: rows.map(r => r.id) }); } catch (e) {}
+      render(); paintBanner();
+      toast(added ? (added === 1 ? '1 contacto nuevo ha entrado solo al CRM' : added + ' contactos nuevos han entrado solos al CRM') : 'CRM actualizado con la actividad de la web');
+    } finally { importing = false; }
+  }
+  setInterval(() => { if (!document.hidden) importInbox(); }, 120000);
+
   /* ── Acceso: solo la cuenta de administrador ── */
   function gate(html) { $('#app').hidden = true; const g = $('#gate'); g.hidden = false; g.innerHTML = '<div class="box">' + html + '</div>'; if (window.RELogo) window.RELogo.render(g); }
   async function boot() {
@@ -482,11 +549,13 @@
     $('#who').innerHTML = `<span class="sync" id="sync"></span><b>${esc(A.displayName() || u.email || '')}</b><span>${esc(u.email || '')}</span><span class="links"><a href="../admin/index.html">Panel de administración</a><a href="../cuenta.html">Mi cuenta</a><button type="button" data-act="logout">Salir</button></span>`;
     $('#gate').hidden = true; $('#app').hidden = false;
     paintBanner(); paintSync(); render();
+    importInbox();
   }
   // Al volver a la pestaña, trae los cambios hechos desde otro dispositivo
   document.addEventListener('visibilitychange', async () => {
     if (document.hidden || store.mode !== 'cloud' || store.dirty || store.saving) return;
     try { const r = await pull(); if (r.version > store.version) { db = r.data || fresh(); store.version = r.version; store.savedAt = r.at ? new Date(r.at) : store.savedAt; render(); paintBanner(); paintSync(); toast('Actualizado con los cambios de otro dispositivo'); } } catch (e) {}
+    importInbox();
   });
   addEventListener('beforeunload', e => { if (store.mode === 'cloud' && (store.dirty || store.saving)) { push(); e.preventDefault(); e.returnValue = ''; } });
   addEventListener('online', () => { if (store.err === 'offline') { store.err = ''; push(); } });
