@@ -208,13 +208,16 @@ footer .fl{width:200px}
   .more{padding:56px 0}
   .more .row{grid-template-columns:1fr}
 }
+.hacts{display:flex;align-items:center;gap:10px;margin-left:auto}
+.hacts .back{margin-left:6px}
+.favrow{margin:14px 0 0}
 </style>
 </head>
 <body>
 <header class="hdr">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="ROOMSEDITION inicio"><span data-logo="horizontal"></span></a>
-    <a class="back" href="index.html">Volver</a>
+    <div class="hacts"><a data-favs href="favoritos.html" aria-label="Favoritos"></a><span data-account></span><a class="back" href="index.html">Volver</a></div>
   </div>
 </header>
 <main id="main"></main>
@@ -233,6 +236,7 @@ footer .fl{width:200px}
 <script src="re-api.js"></script>
 <script src="re-live.js"></script>
 <script src="re-logo.js"></script>
+<script src="re-account.js"></script>
 <script src="contact-guard.js"></script>
 <script src="tour360.js"></script>
 <script src="fichas.js"></script>
@@ -279,7 +283,7 @@ footer .fl{width:200px}
               <div><span>Ubicación</span><b>${esc(f.zone)}, ${esc(f.city)}</b></div>
               <div><span>Capacidad</span><b>${esc(f.specs[0])}</b></div>
             </div></div>
-          <div><p style="white-space:pre-line">${esc(f.text)}</p><button class="req" type="button" data-ereq>Solicitar disponibilidad</button></div>
+          <div><p style="white-space:pre-line">${esc(f.text)}</p><button class="req" type="button" data-ereq>Solicitar disponibilidad</button><p class="favrow"><button class="re-fav-inline" type="button" data-fav="${esc(f.id)}"></button></p></div>
         </section>
         ${f.imgs.length > 1 ? `<section class="egal" aria-label="Fotografías">
           <div class="full" style="background-image:url('${esc(U(im(1), 2000))}')" role="img" aria-label="${esc(f.name)}"></div>
@@ -377,7 +381,8 @@ footer .fl{width:200px}
         <div>
           <header class="top">
             <h1>${esc(title)}</h1>
-            <p class="sub">${esc(f.city)} · ${esc(f.zone)}${f._real ? '' : ' · Ficha de ejemplo'}</p>
+            <p class="sub">${esc(f.city)} · ${esc(f.zone)}</p>
+            <p class="favrow"><button class="re-fav-inline" type="button" data-fav="${esc(f.id)}"></button></p>
             <div class="chips">
               <span>${esc(f.specs[0])}</span>
               ${D.furnished ? '<span>Amueblada</span>' : ''}
