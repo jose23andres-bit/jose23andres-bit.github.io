@@ -181,11 +181,11 @@ footer{margin-top:80px;background:var(--ink);color:rgba(255,255,255,.7)}
       <div class="dd">
         <button type="button" aria-haspopup="true">Ciudades <svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
         <ul>
-          <li><a href="../habinza/buscar.html?ciudad=Madrid">Madrid</a></li>
-          <li><a href="../habinza/buscar.html?ciudad=Barcelona">Barcelona</a></li>
-          <li><a href="../habinza/buscar.html?ciudad=Valencia">Valencia</a></li>
-          <li><a href="../habinza/buscar.html?ciudad=Sevilla">Sevilla</a></li>
-          <li><a href="../habinza/buscar.html?ciudad=Málaga">Málaga</a></li>
+          <li><a href="habitaciones.html?ciudad=Madrid">Madrid</a></li>
+          <li><a href="habitaciones.html?ciudad=Barcelona">Barcelona</a></li>
+          <li><a href="habitaciones.html?ciudad=Valencia">Valencia</a></li>
+          <li><a href="habitaciones.html?ciudad=Sevilla">Sevilla</a></li>
+          <li><a href="habitaciones.html?ciudad=Málaga">Málaga</a></li>
         </ul>
       </div>
       <a href="publicar.html">Propietarios</a>
@@ -257,7 +257,7 @@ footer{margin-top:80px;background:var(--ink);color:rgba(255,255,255,.7)}
 
   <div class="dest-h" id="destinos">
     <h2>Destinos Destacados en España</h2>
-    <a href="../habinza/buscar.html">Ver todos los destinos <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="habitaciones.html">Ver todos los destinos <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
   <div class="dest" id="dest"></div>
 </div>
@@ -318,7 +318,7 @@ footer{margin-top:80px;background:var(--ink);color:rgba(255,255,255,.7)}
     if (d) q.set('fecha', d);
     const ev = $('#sType').value === 'events';
     if (ev && /^\d{1,5}$/.test(p)) q.set('pax', p);
-    location.href = (ev ? '../venuzo/solicitar.html' : '../habinza/buscar.html') + (q.toString() ? '?' + q : '');
+    location.href = (ev ? '../venuzo/solicitar.html' : 'habitaciones.html') + (q.toString() ? '?' + q : '');
   });
 
   /* Destinos (foto propia de cada ciudad; si no carga, foto de respaldo) */
@@ -331,7 +331,7 @@ footer{margin-top:80px;background:var(--ink);color:rgba(255,255,255,.7)}
     ['Sevilla', '1559386081-325882507af7', '1560448204-603b3fc33ddc'],
   ];
   $('#dest').innerHTML = DEST.map(([c, i, fb]) => `
-    <a href="../habinza/buscar.html?ciudad=${encodeURIComponent(c)}">
+    <a href="habitaciones.html?ciudad=${encodeURIComponent(c)}">
       <img src="${U(i)}" alt="${c}" loading="lazy" onerror="this.onerror=null;this.src='${U(fb)}'">
       <b>${c}</b>${ARROW}
     </a>`).join('');
