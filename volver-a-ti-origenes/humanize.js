@@ -50,7 +50,7 @@
         img.onload=function(){
           box.insertBefore(img,box.firstChild);
           box.classList.add('has-photo');
-          var credit=creditLink(photo);if(credit)box.appendChild(credit);
+          var note=document.createElement('span');note.className='photo-note';note.textContent='Imagen de referencia';box.appendChild(note);\n          var credit=creditLink(photo);if(credit)box.appendChild(credit);
         };
         img.src=photo.u;
       });
