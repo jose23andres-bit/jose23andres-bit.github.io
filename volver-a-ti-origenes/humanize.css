@@ -1,0 +1,25 @@
+/* VOLVER A TI · ORÍGENES — capa visual editorial
+   Complementa el diseño existente sin alterar el catálogo ni los flujos de compra. */
+.card .im{background:#e8dfce}
+.card .im>img.pack-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s,transform .8s;z-index:0}
+.card .im.has-photo>img.pack-photo{opacity:1}
+.card .im.has-photo>svg{display:none!important}
+.card .im:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,rgba(5,13,28,.32));pointer-events:none;z-index:1}
+.card .im .badge,.card .im .kgb,.card .im .phc{z-index:2}
+.card .im .phc{left:10px;right:auto;bottom:8px;max-width:62%;font-size:9px;opacity:.82}
+.card-preview{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 2px}
+.card-preview .preview-label{width:100%;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#9a7a28}
+.card-preview .preview-item{font-size:10px;line-height:1.35;color:#465064;background:#f7f4ed;border:1px solid #eee7d9;border-radius:20px;padding:4px 8px}
+.card-preview .preview-more{font-size:10px;color:#8b6d24;font-weight:700;padding:4px 2px}
+.pi .pa{position:relative;overflow:hidden;isolation:isolate}
+.pi .pa>img.product-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;z-index:-1;filter:saturate(.85)}
+.pi .pa b,.pi .pa span{position:relative;text-shadow:0 1px 5px rgba(255,255,255,.85)}
+.pi .pa.photo-ready{background:#d8c8a9}
+.pi .pa.photo-ready:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(245,241,232,.55));z-index:-1}
+@media(max-width:900px){
+ .card-preview{gap:5px}
+ .card-preview .preview-item{font-size:9.5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .card .im>img.pack-photo{transition:none}
+}
