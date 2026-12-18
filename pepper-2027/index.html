@@ -214,6 +214,22 @@ svg text{font-family:Inter,sans-serif}
 @media (max-width:640px){.c2,.c3,.c4{grid-template-columns:1fr}.gantt{grid-template-columns:110px 1fr}.tl{grid-template-columns:1fr}.tl:before{display:none}.tl button{padding:10px 0 14px 28px}.tl button:before{top:14px}}
 @media print{#side,#top,#fab,#pbar{display:none}main{margin:0}}
 
+.tw{transition:box-shadow .35s,outline-color .35s;outline:2px solid transparent;outline-offset:3px;border-radius:8px}
+.tw.focus{outline-color:#E4002B;box-shadow:0 0 0 7px #E4002B22}
+.pop{animation:pop .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:none}}
+.igrid{perspective:600px}.flip{animation:flip .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes flip{from{transform:rotateY(90deg);opacity:.2}to{transform:none;opacity:1}}
+.tctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tdots{display:flex;gap:6px;flex-wrap:wrap}.tdots button{display:flex;align-items:center;gap:6px;font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid var(--g2);color:var(--g4)}
+.tdots i{width:8px;height:8px;border-radius:50%;background:var(--g2);transition:.3s}.tdots button.done i{background:var(--red)}.tdots button.on{border-color:var(--red);color:var(--ink);font-weight:600}
+.tcmp{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:start}.tcmp p{font-size:17px;margin-top:6px}.tarrow{font-size:28px;color:var(--red);padding-top:16px}
+@media (max-width:640px){.tcmp{grid-template-columns:1fr}.tarrow{transform:rotate(90deg);padding:0;text-align:center}}
+.cmpbox{position:relative;width:320px;margin:0 auto;user-select:none}.cmpbox .cmpnew{position:absolute;inset:0}.cmpline{position:absolute;top:0;bottom:0;width:3px;background:#E4002B;transform:translateX(-50%);box-shadow:0 0 0 4px #E4002B33;border-radius:3px}
+.phone.static .screen{overflow:hidden}.phone.static{pointer-events:none}
+.upl{display:grid;gap:6px;cursor:pointer}.upl input{font-size:12px}
+.rprev{display:flex;gap:6px;flex-wrap:wrap}.rth{width:56px;height:70px;border-radius:6px;background:#eee center/cover}
+textarea{width:100%;border:1px solid var(--g2);border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;margin-top:4px;resize:vertical}
 .split{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:50px}
 .vidrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center}
 @media (max-width:1000px){.split,.vidrow{grid-template-columns:1fr}}
@@ -243,7 +259,7 @@ const num=n=>new Intl.NumberFormat('es-ES').format(Math.round(n));
 const T={v:['Dato real','v'],o:['De la captura','o'],h:['Mi opinión','h'],r:['Propuesta','r'],n:['Sin comprobar','n'],s:['Ejemplo','s']};
 const tag=k=>`<span class="tag ${T[k][1]}">${T[k][0]}</span>`;
 const S={}; // estado en memoria
-const SECS=[['idea','La idea'],['ig101','Instagram fácil'],['pepper','Lo que ya tenemos'],['perfil','El nuevo perfil'],['feed','Las 9 publicaciones'],['videos','Ideas de vídeo'],['plan','Cómo lo haríamos'],['medir','Cómo sabremos si funciona'],['necesito','Qué necesito'],['fin','Para cerrar']];
+const SECS=[['idea','De hoy al nuevo'],['ig101','Instagram fácil'],['pepper','Lo que ya tenemos'],['perfil','El nuevo perfil'],['feed','Las 9 publicaciones'],['videos','Ideas de vídeo'],['plan','Cómo lo haríamos'],['medir','Cómo sabremos si funciona'],['necesito','Qué necesito'],['fin','Para cerrar']];
 const sec=(id,title,kick,body,cls='')=>{const i=SECS.findIndex(s=>s[0]===id)+1;return `<section class="sec ${cls}" id="${id}" data-title="${title}"><div class="in"><div class="kicker">${String(i).padStart(2,'0')} / ${kick}</div>${body}</div></section>`};
 
 /* ===== charts ===== */
@@ -356,30 +372,87 @@ const COVER=`<section id="cover" class="sec" style="padding:0 6vw" data-title="P
  <div class="mono" style="color:#E4002B;letter-spacing:.3em;font-size:12px;margin-bottom:28px">PEPPER · INSTAGRAM · PROPUESTA INTERNA</div>
  <h1><span><b>Lo que somos,</b></span><span><b>que se vea en</b></span><span><b>Instagram.</b></span></h1>
  <p class="lead" style="color:#b3b3bc;max-width:30em;margin-top:34px">Una idea para nuestro perfil. Cinco minutos y todo se puede tocar.</p>
- <div class="cta"><button class="btn red" data-act="explore">Empezar</button><button class="btn ghost" data-act="present">Modo presentación</button></div>
+ <div class="cta"><button class="btn red" data-act="watch">Ver la transformación</button><button class="btn ghost" data-act="explore">Recorrer la propuesta</button><button class="btn ghost" data-act="present">Modo presentación</button></div>
  <div class="meta"><span>TECHNOLOGY MEETS FINANCE</span><span>INTELLIGENCE CREATES OPPORTUNITIES</span></div></div><div class="scrollcue">DESLIZA</div></section>`;
 function bioScore(){}
 
-/* 01 LA IDEA */
-S.view='new';
-function phoneBefore(){return `<div class="phone"><div class="screen"><div class="ig-top"><span>pepperfinance</span><span></span></div>
- <div class="ig-head"><div class="avatar" style="background:#e5e5e5;color:#aaa">?</div><div class="stats"><div><b>—</b><span>publicaciones</span></div><div><b>877</b><span>seguidores</span></div><div><b>922</b><span>seguidos</span></div></div></div>
- <div class="ig-bio"><b>Pepper</b>\nFinanciación rápida y pago aplazado.\n<span style="color:#999;font-size:10.5px">(resumen de la captura, no es el texto exacto)</span></div>
- <div class="ig-btns"><div class="f">Seguir</div><div>Mensaje</div></div>${IGTABS}
- <div class="igrid">${Array.from({length:9},()=>`<div style="background:#efefef;display:grid;place-items:center;color:#bbb;font-size:10px;text-align:center;padding:6px">publicación actual</div>`).join('')}</div>
- <p style="font-size:9.5px;color:#888;padding:10px 12px">Cifras de la captura que tenemos. Las publicaciones reales no se pueden cargar aquí.</p></div></div>`}
-const IDEA_TXT={old:[['Lo que se ve','Por la bio, el mensaje es solo comercial: financiación rápida y pago aplazado.'],['Lo que no se ve','La tecnología, el equipo, los comercios con los que trabajamos y el tamaño real de la empresa.'],['Seguidores','877 seguidores y 922 seguidos según la captura. Hay que confirmarlo.']],
- new:[['En 10 segundos','Quien entra entiende qué hacemos, para quién y que tenemos tecnología propia.'],['Más que ofertas','Personas reales, comercios reales, la app funcionando y datos con fuente.'],['Ordenado','Historias destacadas como un menú, y 3 publicaciones fijadas como portada.']]};
-function idea(){return sec('idea','La idea','La idea',`
- <h2 class="t">Pepper es más grande de lo que <em>parece en Instagram.</em></h2>
- <p class="lead">Llevamos desde 2006, trabajamos con miles de comercios y tenemos tecnología propia. Mi propuesta es que eso se note en el perfil.</p>
- <div class="row mt split" style="align-items:center" id="ideaRow">
-  <div><div class="seg" id="seg"><button data-act="view" data-v="old">Hoy</button><button data-act="view" data-v="new" class="on">Propuesta</button></div><div id="ideaPhone" class="mt3"></div></div>
-  <div><div id="ideaTxt"></div>
-   <div class="callout mt2"><b>No pido nada a cambio.</b> Conozco Instagram y creo que puedo aportar. Lo propongo para probar 90 días y decidir con datos.</div></div></div>`)}
-function drawIdea(){$('#ideaPhone').innerHTML=S.view==='old'?phoneBefore():igPhone();$$('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
- $('#ideaTxt').innerHTML=IDEA_TXT[S.view].map(x=>`<div style="padding:18px 0;border-bottom:1px solid var(--g2)"><h4 style="color:${S.view==='new'?'var(--red)':''}">${x[0]}</h4><p style="font-size:19px;margin-top:6px;letter-spacing:-.01em">${x[1]}</p></div>`).join('')}
-ACT.view=a=>{S.view=a.dataset.v;drawIdea()};
+/* 01 TRANSFORMACIÓN: de hoy a nuevo */
+const RK='pepperReal1';
+S.real=(()=>{try{return JSON.parse(localStorage.getItem(RK))||null}catch(e){return null}})()||{name:'',bio:'',fol:'877',fdos:'922',pubs:'',avatar:'',photos:[]};
+function saveReal(){try{localStorage.setItem(RK,JSON.stringify(S.real));return true}catch(e){return false}}
+const STEPS=[
+ ['Foto de perfil','¿Se reconoce la marca cuando la foto sale en pequeño?','Logo de Pepper sobre rojo, centrado. Se reconoce de un vistazo.'],
+ ['Nombre','El nombre en negrita también sirve para que nos encuentren al buscar.','"Pepper | Financiación inteligente": salimos cuando alguien busca "financiación".'],
+ ['Biografía','Según la captura, la bio habla solo de financiación rápida y pago aplazado.','Qué hacemos, para quién y con qué tecnología, en cuatro líneas.'],
+ ['Enlace y botones','Quien llega interesado necesita un sitio claro al que ir.','Enlace a la web de comercios y botón de contacto.'],
+ ['Historias destacadas','¿Hay un menú claro para quien entra por primera vez?','Siete círculos como un menú: comercios, cómo funciona, casos, app, equipo, partners, aprende.'],
+ ['Publicaciones fijadas','¿Lo primero que se ve es lo mejor que tenemos?','Tres fijadas: vídeo de marca, cómo funciona y el dato de los 2 minutos.'],
+ ['El feed','¿Se reconoce un estilo común entre publicaciones?','Nueve publicaciones con el mismo estilo y temas distintos.']];
+const ORDER=[9,2,6,1,3,4,5,7,8];
+const PIN=a=>`<svg class="pin${a?' pop':''}" viewBox="0 0 24 24"><path d="M14 3l7 7-3 1-3 3 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 3-3z"/></svg>`;
+function postImg(s,photo){if(!photo)return postHTML(s);const fs=s.fs||(s.b.length>38?10:s.b.length>22?12:15);const t=s.th==='red'?'228,0,43':'10,10,11';
+ return `<div class="post ${s.th==='red'?'red':'dark'}" style="--fs:${fs}cqw;background:url(${photo}) center/cover;color:#fff"><div class="pm" style="background:linear-gradient(180deg,rgba(${t},.35) 0%,rgba(${t},.2) 35%,rgba(${t},.92) 100%)"></div><div class="pk"><span><i class="mk">P</i>PEPPER</span><span>${s.k}</span></div><div><div class="pb">${s.b}</div>${s.s?`<div class="ps" style="margin-top:3cqw">${s.s}</div>`:''}</div></div>`}
+const photoFor=id=>S.real.photos[ORDER.indexOf(id)]||'';
+function realTile(i){const p=S.real.photos[i];return p?`<div style="width:100%;height:100%;background:url(${p}) center/cover"></div>`:`<div style="width:100%;height:100%;background:#efefef;display:grid;place-items:center;color:#bbb;font-size:10px;text-align:center;padding:6px">publicación<br>actual</div>`}
+function phoneT(st,focus,anim,stat){const R=S.real,a=i=>st>i,f=i=>focus===i?' focus':'',an=i=>anim===i;
+ const av=a(0)?`<div class="avatar${an(0)?' pop':''}">P</div>`:(R.avatar?`<div class="avatar" style="background:url(${R.avatar}) center/cover"></div>`:`<div class="avatar" style="background:#e5e5e5;color:#999;font-size:11px;font-weight:600;letter-spacing:0;text-align:center;line-height:1.1">foto<br>actual</div>`);
+ const bioOld=R.bio?esc(R.bio):'Financiación rápida y pago aplazado.\n<span style="color:#999;font-size:10.5px">(resumen de la captura)</span>';
+ const name=a(1)?`<b class="${an(1)?'pop':''}" style="display:inline-block">Pepper | Financiación inteligente</b>\n<span style="color:#666">Servicios financieros</span>`:`<b>${esc(R.name||'Pepper')}</b>`;
+ return `<div class="phone${stat?' static':''}"><div class="screen"><div class="ig-top"><span>pepperfinance</span><span></span></div>`+
+ `<div class="ig-head"><div class="tw${f(0)}" style="border-radius:50%">${av}</div><div class="stats"><div><b>${a(6)?9:esc(R.pubs||'—')}</b><span>publicaciones</span></div><div><b>${esc(R.fol||'—')}</b><span>seguidores</span></div><div><b>${esc(R.fdos||'—')}</b><span>seguidos</span></div></div></div>`+
+ `<div class="ig-bio"><div class="tw${f(1)}">${name}</div><div class="tw${f(2)}"><span data-bio>${a(2)?esc(BIOS[S.bio].t):bioOld}</span></div>${a(3)?`<div class="tw${f(3)}"><span class="${an(3)?'pop':''}" style="color:#00376b;font-weight:600;display:inline-block">pepperfinance.es/comercios</span></div>`:''}</div>`+
+ `<div class="ig-btns tw${f(3)}"><div class="f">Seguir</div><div>Mensaje</div>${a(3)?`<div class="${an(3)?'pop':''}">Contacto</div>`:''}</div>`+
+ `<div class="tw${f(4)}" style="min-height:10px">${a(4)?`<div class="hl">${HLS.map((h,i)=>`<button data-act="story" data-n="${h[0]}" class="${an(4)?'pop':''}" style="animation-delay:${i*90}ms"><div class="ring"><div><svg viewBox="0 0 24 24"><path d="${h[1]}"/></svg></div></div>${h[0]}</button>`).join('')}</div>`:''}</div>`+
+ `${IGTABS}<div class="igrid tw${f(5)}${f(6)}">${Array.from({length:9},(_,i)=>`<div ${a(6)?`data-act="post" data-id="${ORDER[i]}"`:''} class="${an(6)?'flip':''}" style="animation-delay:${i*130}ms">${a(5)&&i<3?PIN(an(5)):''}${a(6)?postImg(POSTS[ORDER[i]-1].slides[0],R.photos[i]):realTile(i)}</div>`).join('')}</div>`+
+ `<p style="font-size:9.5px;color:#888;padding:10px 12px">${R.photos.length?'Fotos: capturas reales cargadas en este dispositivo.':'Sin fotos reales todavía: pulsa "Cargar mi Instagram real".'} El monograma P es un ejemplo, no el logo oficial.</p></div></div>`}
+S.st=0;S.focus=-1;S.anim=null;S.playing=false;
+function idea(){return sec('idea','De hoy al nuevo','Del perfil de hoy al nuevo',`
+ <h2 class="t">Mira cómo cambia <em>nuestro perfil.</em></h2>
+ <p class="lead">A la izquierda, el Instagram de hoy. Pulsa Play y ve cómo lo arreglaría, paso a paso.</p>
+ <div class="row mt split" style="align-items:center"><div id="tPhone"></div>
+ <div><div id="tCap" style="min-height:250px"></div>
+  <div class="tctl mt2"><button class="btn red" data-act="tplay" id="tPlayB">Play</button><button class="btn line sm" data-act="tprev">Anterior</button><button class="btn line sm" data-act="tnext">Siguiente</button><button class="btn line sm" data-act="treset">Volver a hoy</button></div>
+  <div id="tDots" class="tdots mt2">${STEPS.map((s,i)=>`<button data-act="tgo" data-i="${i}" title="${s[0]}"><i></i><span>${s[0]}</span></button>`).join('')}</div>
+  <div class="card mt2" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-color:var(--red)"><div style="flex:1;min-width:220px"><b>¿Quieres ver nuestras fotos reales?</b><p class="small">Sube capturas de nuestro Instagram desde tu móvil. Se quedan solo en tu dispositivo.</p></div><button class="btn dk sm" data-act="real">Cargar mi Instagram real</button></div></div></div>
+ <h3 class="mt">Desliza para comparar</h3>
+ <div class="cmpwrap mt2"><div class="cmpbox" id="cmpBox"></div><div class="row c2" style="max-width:340px;margin:10px auto 0;font-size:12px;font-weight:700;letter-spacing:.1em"><span>HOY</span><span style="text-align:right;color:var(--red)">NUEVO</span></div><input type="range" min="0" max="100" value="50" data-in="cmp" style="max-width:340px;display:block;margin:10px auto 0" aria-label="Comparar"></div>`)}
+function drawT(){const box=$('#tPhone');clearInterval(S.typer);box.innerHTML=phoneT(S.st,S.focus,S.anim);
+ const sc=$('.screen',box),fe=$('.focus',box);if(fe&&sc)sc.scrollTo({top:Math.max(0,fe.offsetTop-130),behavior:'smooth'});else if(sc&&S.st===0)sc.scrollTop=0;
+ if(S.anim===2){const el=$('[data-bio]',box),full=BIOS[S.bio].t;let k=0;el.textContent='';S.typer=setInterval(()=>{k+=2;el.textContent=full.slice(0,k);if(k>=full.length)clearInterval(S.typer)},28)}
+ const i=S.focus,cap=$('#tCap');
+ if(i>=0)cap.innerHTML=`<div class="mono" style="color:var(--red);font-size:11px;letter-spacing:.18em">PASO ${i+1} DE ${STEPS.length}</div><h3 style="font-size:36px;margin:8px 0 22px;letter-spacing:-.03em">${STEPS[i][0]}</h3><div class="tcmp"><div><h4>Hoy</h4><p>${STEPS[i][1]}</p></div><div class="tarrow">→</div><div><h4 style="color:var(--red)">Nuevo</h4><p>${STEPS[i][2]}</p></div></div>`;
+ else if(S.st>=STEPS.length)cap.innerHTML=`<div class="mono" style="color:var(--red);font-size:11px;letter-spacing:.18em">LISTO</div><h3 style="font-size:40px;margin:8px 0 14px;letter-spacing:-.03em">Así quedaría.</h3><p style="font-size:18px;color:var(--g4)">Siete cambios, sin gastar en publicidad. Toca las destacadas y las publicaciones del móvil.</p>`;
+ else cap.innerHTML=`<div class="mono" style="color:var(--g3);font-size:11px;letter-spacing:.18em">HOY</div><h3 style="font-size:40px;margin:8px 0 14px;letter-spacing:-.03em">Nuestro perfil, tal como está.</h3><p style="font-size:18px;color:var(--g4)">Pulsa Play: el móvil se irá arreglando solo, parte por parte.</p>`;
+ $$('#tDots button').forEach((b,j)=>{b.classList.toggle('done',j<S.st);b.classList.toggle('on',j===S.focus)});$('#tPlayB').textContent=S.playing?'Pausa':(S.st>=STEPS.length?'Ver otra vez':'Play')}
+function tGo(i){S.st=i+1;S.focus=i;S.anim=i;drawT()}
+function tTick(){if(!S.playing)return;if(S.st>=STEPS.length){S.playing=false;S.focus=-1;S.anim=null;drawT();return}tGo(S.st);S.tt=setTimeout(tTick,S.st===3?4600:3300)}
+ACT.tplay=()=>{if(S.playing){S.playing=false;clearTimeout(S.tt);drawT();return}if(S.st>=STEPS.length){S.st=0;S.focus=-1;S.anim=null;drawT()}S.playing=true;clearTimeout(S.tt);S.tt=setTimeout(tTick,S.st===0?700:0);drawT()};
+const tStop=()=>{S.playing=false;clearTimeout(S.tt)};
+ACT.tnext=()=>{tStop();if(S.st<STEPS.length)tGo(S.st);else drawT()};
+ACT.tprev=()=>{tStop();if(S.st>1)tGo(S.st-2);else{S.st=0;S.focus=-1;S.anim=null;drawT()}};
+ACT.treset=()=>{tStop();S.st=0;S.focus=-1;S.anim=null;drawT()};
+ACT.tgo=a=>{tStop();tGo(+a.dataset.i)};
+S.cmp=50;
+function drawCompare(){$('#cmpBox').innerHTML=`<div>${phoneT(0,-1,null,1)}</div><div class="cmpnew" style="clip-path:inset(0 0 0 ${S.cmp}%)">${phoneT(STEPS.length,-1,null,1)}</div><div class="cmpline" style="left:${S.cmp}%"></div>`}
+INP.cmp=t=>{S.cmp=+t.value;$('.cmpnew').style.clipPath=`inset(0 0 0 ${S.cmp}%)`;$('.cmpline').style.left=S.cmp+'%'};
+ACT.watch=()=>{const i=SECS.findIndex(s=>s[0]==='idea')+1;if(document.body.classList.contains('present')){presIdx=i;showPres()}else document.getElementById('idea').scrollIntoView({behavior:'smooth'});setTimeout(()=>{if(!S.playing){S.st=0;S.focus=-1;S.anim=null;ACT.tplay()}},600)};
+
+/* cargar Instagram real */
+function shrink(file,max=440){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.74))};im.onerror=()=>res('');im.src=r.result};r.onerror=()=>res('');r.readAsDataURL(file)})}
+function realPrev(){const R=S.real;$('#rPrev').innerHTML=(R.avatar?`<div class="rth" style="border-radius:50%;background-image:url(${R.avatar})"></div>`:'')+R.photos.map(p=>`<div class="rth" style="background-image:url(${p})"></div>`).join('')||'<span class="small">Aún no hay fotos.</span>'}
+function refreshAll(){tStop();S.st=0;S.focus=-1;S.anim=null;drawT();drawCompare();const pb=$('#phoneBox');if(pb)pb.innerHTML=phoneT(STEPS.length,-1,null);const g=$('#g9');if(g)g.innerHTML=g9tiles()}
+ACT.real=()=>{const R=S.real;openModal(`<div style="padding:36px;max-width:780px;margin:auto"><div class="mono" style="color:var(--red);font-size:11px;letter-spacing:.2em">NUESTRO INSTAGRAM REAL</div><h3 style="font-size:30px;margin:8px 0 8px">Pon aquí el perfil de hoy</h3>
+ <p class="small">1. Abre Instagram en el móvil y haz capturas de la foto de perfil y de las publicaciones. 2. Súbelas aquí. Se guardan solo en este dispositivo: no se envían a ningún sitio.</p>
+ <div class="row c2 mt2"><label class="card upl"><b>Foto de perfil</b><span class="small">Una imagen</span><input type="file" accept="image/*" data-ch="rAvatar"></label><label class="card upl"><b>Publicaciones</b><span class="small">Hasta 9, en el orden del feed</span><input type="file" accept="image/*" multiple data-ch="rPhotos"></label></div>
+ <div id="rPrev" class="rprev mt3"></div><p id="rMsg" class="small mt3"></p>
+ <div class="row c2 mt2"><label class="small">Nombre que sale en negrita<input type="text" data-in="rf" data-k="name" value="${esc(R.name)}" placeholder="Pepper"></label><label class="small">Publicaciones<input type="text" data-in="rf" data-k="pubs" value="${esc(R.pubs)}" placeholder="ej. 120"></label><label class="small">Seguidores<input type="text" data-in="rf" data-k="fol" value="${esc(R.fol)}"></label><label class="small">Seguidos<input type="text" data-in="rf" data-k="fdos" value="${esc(R.fdos)}"></label></div>
+ <label class="small mt3" style="display:block">Bio actual (cópiala tal cual)<textarea data-in="rf" data-k="bio" rows="4" placeholder="Pega aquí la biografía de hoy">${esc(R.bio)}</textarea></label>
+ <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn red" data-act="realDone">Listo, ver la transformación</button><button class="btn line sm" data-act="realClear">Borrar todo</button></div></div>`);realPrev()};
+INP.rf=t=>{S.real[t.dataset.k]=t.value;saveReal()};
+INP.rAvatar=async t=>{const f=t.files[0];if(!f)return;$('#rMsg').textContent='Cargando...';S.real.avatar=await shrink(f,300);$('#rMsg').textContent=saveReal()?'Foto de perfil cargada.':'No se pudo guardar: prueba con menos fotos.';realPrev()};
+INP.rPhotos=async t=>{const fs=[...t.files].slice(0,9);if(!fs.length)return;$('#rMsg').textContent='Cargando '+fs.length+' fotos...';const out=[];for(const f of fs){const d=await shrink(f);if(d)out.push(d)}S.real.photos=out;$('#rMsg').textContent=saveReal()?out.length+' fotos cargadas.':'No se pudieron guardar todas. Prueba con menos fotos.';realPrev()};
+ACT.realDone=()=>{closeModal();refreshAll();ACT.watch()};
+ACT.realClear=()=>{S.real={name:'',bio:'',fol:'877',fdos:'922',pubs:'',avatar:'',photos:[]};try{localStorage.removeItem(RK)}catch(e){}closeModal();refreshAll()};
 
 /* 02 INSTAGRAM FÁCIL */
 const IG101=[['Reel','Vídeo vertical corto, de 15 a 60 segundos. Instagram se lo enseña a gente que no nos sigue, así que es lo que más nos da a conocer.','Contar quiénes somos, enseñar la app funcionando, entrevistas a comercios.',{k:'REEL',b:'Vídeo corto',s:'15–60 segundos',th:'dark',m:'rings',fs:16}],
@@ -431,10 +504,10 @@ const BIOWHY={A:'Seria, pero se parece a cualquier financiera.',B:'Dice qué hac
 function perfil(){return sec('perfil','El nuevo perfil','El nuevo perfil',`
  <h2 class="t">Así quedaría. <em>Tócalo.</em></h2>
  <p class="lead">Elige una de las tres biografías. Toca los círculos (historias destacadas) y las publicaciones.</p>
- <div class="row mt split" style="align-items:start"><div id="phoneBox">${igPhone()}</div>
+ <div class="row mt split" style="align-items:start"><div id="phoneBox">${phoneT(STEPS.length,-1,null)}</div>
  <div><h4>Elige la biografía</h4><div class="mt3" id="bioPick">${Object.entries(BIOS).map(([k,v])=>`<button class="card hov" data-act="bio" data-k="${k}" style="display:block;width:100%;text-align:left;margin-bottom:12px;padding:18px 20px;${k===S.bio?'border-color:var(--red);':''}"><b>${k}. ${v.n}${k==='B'?' <span class="tag r">Recomendada</span>':''}</b><p class="small" style="margin-top:6px;font-size:14px">${BIOWHY[k]}</p></button>`).join('')}</div>
  <div class="row c2 mt2">${[['Nombre','"Pepper | Financiación inteligente". Así nos encuentra quien busca "financiación" en Instagram.'],['Foto','El logo de Pepper sobre rojo, centrado y legible en pequeño. El monograma que ves aquí es solo un ejemplo.'],['Destacadas','Siete círculos ordenados como un menú: comercios, cómo funciona, casos, app, equipo, partners, aprende.'],['Fijadas','Las tres primeras: vídeo de marca, cómo funciona y el dato de los 2 minutos.']].map(c=>`<div class="card" style="padding:18px"><h4>${c[0]}</h4><p class="mt3" style="font-size:14px">${c[1]}</p></div>`).join('')}</div></div></div>`)}
-const _bio=ACT.bio;ACT.bio=a=>{_bio(a);if(S.view==='new')$('#ideaPhone').innerHTML=igPhone()};
+ACT.bio=a=>{S.bio=a.dataset.k;const pb=$('#phoneBox'),sc=$('.screen',pb).scrollTop;pb.innerHTML=phoneT(STEPS.length,-1,null);$('.screen',pb).scrollTop=sc;$$('#bioPick button').forEach(b=>b.style.borderColor=b.dataset.k===S.bio?'var(--red)':'');if(S.st>2&&!S.playing){S.anim=null;drawT()}drawCompare()};
 
 /* 05 LAS 9 PUBLICACIONES */
 const AUDN={B2B:'Para comercios',B2C:'Para clientes y equipo'};
@@ -442,10 +515,11 @@ function feed(){return sec('feed','Las 9 publicaciones','Las 9 publicaciones',`
  <h2 class="t">Nueve publicaciones. <em>Ninguna igual.</em></h2>
  <p class="lead">Toca una para verla entera. Lo que va entre corchetes son datos que tendríamos que conseguir.</p>
  <div class="chips mt2" id="gF">${[['all','Todas'],['B2B','Para comercios'],['B2C','Para clientes y equipo']].map((c,i)=>`<button class="chip ${i?'':'on'}" data-act="gf" data-f="${c[0]}">${c[1]}</button>`).join('')}</div>
- <div class="g9 mt2" id="g9">${POSTS.map(p=>`<button data-act="post" data-id="${p.id}" data-a="${p.aud}">${postHTML(p.slides[0])}<span class="lbl">${p.terr.toUpperCase()}</span></button>`).join('')}</div>`,'grey')}
+ <div class="g9 mt2" id="g9">${g9tiles()}</div>`,'grey')}
+function g9tiles(){return POSTS.map(p=>`<button data-act="post" data-id="${p.id}" data-a="${p.aud}">${postImg(p.slides[0],photoFor(p.id))}<span class="lbl">${p.terr.toUpperCase()}</span></button>`).join('')}
 ACT.gf=a=>{$$('#gF .chip').forEach(c=>c.classList.toggle('on',c===a));$$('#g9>button').forEach(b=>{const dim=a.dataset.f!=='all'&&b.dataset.a!==a.dataset.f;b.style.opacity=dim?.18:1;b.style.filter=dim?'grayscale(1)':''})};
 ACT.post=a=>{S.pid=+a.dataset.id;S.ps=0;closeModal();renderPost()};
-function renderPost(){const p=POSTS[S.pid-1],s=p.slides[S.ps];openModal(`<div class="mgrid"><div style="background:#ECECEF;display:grid;align-content:center;gap:14px"><div style="box-shadow:0 20px 50px #0003">${postHTML(s)}</div>${p.slides.length>1?`<div style="display:flex;justify-content:center;gap:10px;align-items:center"><button class="btn line sm" data-act="ps" data-d="-1">Anterior</button><span class="mono small">${S.ps+1} / ${p.slides.length}</span><button class="btn line sm" data-act="ps" data-d="1">Siguiente</button></div>`:''}</div>
+function renderPost(){const p=POSTS[S.pid-1],s=p.slides[S.ps];openModal(`<div class="mgrid"><div style="background:#ECECEF;display:grid;align-content:center;gap:14px"><div style="box-shadow:0 20px 50px #0003">${S.ps===0?postImg(s,photoFor(p.id)):postHTML(s)}</div>${p.slides.length>1?`<div style="display:flex;justify-content:center;gap:10px;align-items:center"><button class="btn line sm" data-act="ps" data-d="-1">Anterior</button><span class="mono small">${S.ps+1} / ${p.slides.length}</span><button class="btn line sm" data-act="ps" data-d="1">Siguiente</button></div>`:''}</div>
  <div><div class="mono" style="color:var(--red);font-size:11px;letter-spacing:.18em">${p.terr.toUpperCase()} · ${AUDN[p.aud].toUpperCase()}</div><h3 style="font-size:28px;margin:8px 0 18px">${p.title}</h3>
  ${[['Qué es',p.fmt],['Texto del post',p.copy],['Llamada a la acción',p.cta]].map(r=>`<div style="margin-bottom:16px"><h4>${r[0]}</h4><p style="font-size:15px;margin-top:4px">${r[1]}</p></div>`).join('')}<p class="small"><b>Ojo:</b> ${p.note}</p><button class="btn dk sm mt3" data-act="copyCopy">Copiar texto</button></div></div>`)}
 ACT.ps=a=>{const p=POSTS[S.pid-1];S.ps=(S.ps+ +a.dataset.d+p.slides.length)%p.slides.length;renderPost()};
@@ -528,5 +602,6 @@ ACT.toNeed=()=>{closeModal();if(document.body.classList.contains('present')){pre
 const BUILD=[idea,ig101,pepper,perfil,feed,videos,plan2,medir,necesito,fin];
 $('#main').innerHTML=COVER+BUILD.map(f=>f()).join('')+`<footer style="background:#050506;color:#666;padding:30px 6vw;font-size:12px">Propuesta interna. Hecha con datos públicos de Pepper y una captura del perfil. Las ideas y diseños son ejemplos, no publicaciones reales.</footer>`;
 $('#nav').innerHTML=SECS.map((s,i)=>`<a href="#${s[0]}" data-id="${s[0]}"><i>${String(i+1).padStart(2,'0')}</i>${s[1]}</a>`).join('');
-drawIdea();drawQuiz();drawPh2();drawMCards();initCover();onScroll();
+drawT();drawCompare();drawQuiz();drawPh2();drawMCards();initCover();onScroll();
+try{const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!S.autoDone){S.autoDone=1;if(S.st===0&&!S.playing)ACT.tplay()}})},{threshold:.45});io.observe(document.getElementById('tPhone'))}catch(e){}
 })();</script></body></html>
