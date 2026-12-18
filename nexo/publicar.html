@@ -137,12 +137,13 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stro
     rules: { smoke: false, pets: false, couples: true, parties: false }, regnum: '',
     decl: { owner: false, true_: false, law: false, nocontact: false, terms: false } };
   let S;
-  try { S = Object.assign({}, DEFAULT, JSON.parse(localStorage.getItem('re-draft') || '{}')); } catch (e) { S = Object.assign({}, DEFAULT); }
+  try { localStorage.removeItem('re-draft'); S = Object.assign({}, DEFAULT, JSON.parse(sessionStorage.getItem('re-draft') || '{}')); } catch (e) { S = Object.assign({}, DEFAULT); }
+  S.address = '';   // la dirección exacta nunca se conserva en el navegador
   S.rules = Object.assign({}, DEFAULT.rules, S.rules); S.decl = Object.assign({}, DEFAULT.decl, S.decl);
   const photos = [];   // { file, url }
   const panos = [];    // { file, url, ok, why }
   let step = 0, done = false;
-  const save = () => { try { localStorage.setItem('re-draft', JSON.stringify(S)); } catch (e) {} };
+  const save = () => { try { const d = Object.assign({}, S, { address: '' }); sessionStorage.setItem('re-draft', JSON.stringify(d)); } catch (e) {} };
   const get = (o, p) => p.split('.').reduce((a, k) => a && a[k], o);
   const set = (o, p, v) => { const ks = p.split('.'); const l = ks.pop(); ks.reduce((a, k) => a[k], o)[l] = v; };
 
@@ -327,7 +328,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stro
       house_rules: S.rules, registration_number: (S.regnum || '').trim() || null };
   }
   function finish(demo) {
-    done = true; paintSteps(); try { localStorage.removeItem('re-draft'); } catch (e) {}
+    done = true; paintSteps(); try { sessionStorage.removeItem('re-draft'); localStorage.removeItem('re-draft'); } catch (e) {}
     $('#card').innerHTML = `<div class="ok"><div class="big">${ico('<path d="m5 12 5 5 9-10"/>')}</div>
       <h2>${demo ? 'Anuncio guardado en modo demostración' : 'Anuncio enviado a revisión'}</h2>
       <p class="lead" style="max-width:48ch;margin:10px auto 0">${demo ? 'Todavía no está conectada la base de datos, así que el anuncio no se ha enviado. Cuando se conecte, aquí se enviará a revisión.' : 'Revisaremos tu anuncio y te avisaremos cuando esté publicado. Entonces podrás recibir solicitudes.'}</p>
@@ -342,8 +343,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stro
           .then(() => finish(false))
           .catch(x => reset(x && x.message === 'CANCELADO' ? '' : window.REApi.friendly(x)));
       }
-      try { const l = JSON.parse(localStorage.getItem('re-demo-listings') || '[]'); l.push(Object.assign(payload(), { saved_at: new Date().toISOString() })); localStorage.setItem('re-demo-listings', JSON.stringify(l)); } catch (e) {}
-      finish(true);
+      reset('No podemos conectar con la plataforma. No se ha enviado ni guardado la dirección. Comprueba tu conexión e inténtalo de nuevo.');
     });
   }
 

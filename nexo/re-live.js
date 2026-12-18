@@ -14,6 +14,9 @@
   const euro = c => (Number(c) / 100).toLocaleString('es-ES', { useGrouping: 'always', maximumFractionDigits: 0 });
   const rules = r => { r = r || {}; return [r.smoke ? 'Se permite fumar' : 'No se permite fumar', r.pets ? 'Mascotas permitidas' : 'Sin mascotas', r.couples ? 'Parejas bienvenidas' : 'No se admiten parejas', r.parties ? 'Se permiten reuniones' : 'No se permiten fiestas']; };
   const A = () => root.REApi;
+  const state = { lastError: null };
+  const begin = () => { state.lastError = null; };
+  const unavailable = e => { state.lastError = e || new Error('SERVICIO_NO_DISPONIBLE'); return []; };
 
   const EV_FIELDS = 'id,kind,status,title,description,city,zone,price_cents,price_unit,capacity,photos,venue_type,event_types,event_features,advertiser_type,trader_name,created_at';
   const VENUE = { finca: 'Finca', salon: 'Salón', terraza: 'Terraza', loft: 'Loft', restaurante: 'Restaurante', hotel: 'Hotel', otro: 'Espacio' };
@@ -48,23 +51,23 @@
     };
   }
   async function rooms() {
-    if (!A() || !(await A().whenReady)) return [];
+    begin(); if (!A() || !(await A().whenReady)) return unavailable();
     try { const rows = await A().select('re_listings', 'select=' + FIELDS + '&status=eq.approved&kind=eq.room&order=created_at.desc&limit=60'); return rows.map(toFicha).filter(f => f.imgs.length); }
-    catch (e) { return []; }
+    catch (e) { return unavailable(e); }
   }
   async function events() {
-    if (!A() || !(await A().whenReady)) return [];
+    begin(); if (!A() || !(await A().whenReady)) return unavailable();
     try { const rows = await A().select('re_listings', 'select=' + EV_FIELDS + '&status=eq.approved&kind=eq.event&order=created_at.desc&limit=60'); return rows.map(toEvent).filter(f => f.imgs.length); }
-    catch (e) { return []; }
+    catch (e) { return unavailable(e); }
   }
   async function byId(id) {
-    if (!A() || !A().isUuid(id) || !(await A().whenReady)) return null;
+    begin(); if (!A() || !A().isUuid(id) || !(await A().whenReady)) { state.lastError = new Error('SERVICIO_NO_DISPONIBLE'); return null; }
     try {
       const k = await A().select('re_listings', 'select=kind&id=eq.' + id + '&status=eq.approved');
       if (!k[0]) return null;
       if (k[0].kind === 'event') { const rows = await A().select('re_listings', 'select=' + EV_FIELDS + '&id=eq.' + id + '&status=eq.approved'); return rows[0] ? toEvent(rows[0]) : null; }
       const rows = await A().select('re_listings', 'select=' + FIELDS + '&id=eq.' + id + '&status=eq.approved&kind=eq.room'); return rows[0] ? toFicha(rows[0]) : null;
-    } catch (e) { return null; }
+    } catch (e) { state.lastError = e; return null; }
   }
-  root.RELive = { rooms, events, byId, toFicha, toEvent, VENUE, EVT, FEAT };
+  root.RELive = { rooms, events, byId, toFicha, toEvent, VENUE, EVT, FEAT, state };
 })(window);

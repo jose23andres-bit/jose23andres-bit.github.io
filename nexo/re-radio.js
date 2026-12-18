@@ -67,6 +67,8 @@
   function start() {
     paint(); document.body.appendChild(btn); place();
     addEventListener('resize', place);
+    // La ficha se pinta después de consultar Supabase: recoloca el botón cuando aparezca su barra móvil.
+    const observer = new MutationObserver(place); observer.observe(document.body, { childList: true, subtree: true });
     if (wantOn()) play().then(ok => { if (!ok) unlockOnce(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
