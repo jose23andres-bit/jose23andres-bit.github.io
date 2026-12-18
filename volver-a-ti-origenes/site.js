@@ -1,0 +1,80 @@
+
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var eur=function(n){return Number(n).toFixed(2).replace('.',',')+' €'},kgf=function(n){return Number(n).toFixed(2).replace('.',',')+' kg'};
+var D=window.VT_DATA,C=window.VT_CONFIG||{};
+function toast(t){var e=$('#toast');if(!e)return;e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},2400)}
+/* ---- intro ---- */
+(function(){var I=$('#intro');if(!I)return;var seen=0;try{seen=sessionStorage.getItem('vt-intro')==='1'}catch(e){}
+ if(seen){I.classList.add('gone');return}
+ var end=function(){if(I.classList.contains('out'))return;try{sessionStorage.setItem('vt-intro','1')}catch(e){}I.classList.add('out');setTimeout(function(){I.classList.add('gone')},1100)};
+ setTimeout(end,5200);I.addEventListener('click',end)})();
+/* ---- header, drawer, reveal ---- */
+var H=$('#hdr');function onS(){H.classList.toggle('solid',window.scrollY>40)}onS();window.addEventListener('scroll',onS,{passive:true});
+var dr=$('#drawer');function dro(o){dr.classList.toggle('on',o);dr.setAttribute('aria-hidden',o?'false':'true');document.body.style.overflow=o?'hidden':''}
+$('#burger').onclick=function(){dro(true)};$('#dx').onclick=function(){dro(false)};$$('#drawer a').forEach(function(a){a.addEventListener('click',function(){dro(false)})});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});$$('.rv').forEach(function(el){io.observe(el)})}else{$$('.rv').forEach(function(el){el.classList.add('in')})}
+/* ---- parallax hero ---- */
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce){var hero=$('#inicio'),layers=$$('#inicio [data-d]'),mx=0,my=0,sy=0,tick=false;
+ function paint(){tick=false;layers.forEach(function(l){var d=+l.dataset.d;l.style.transform='translate('+(mx*d*-1.2).toFixed(1)+'px,'+((my*d*-.6)+sy*d*.012).toFixed(1)+'px)'})}
+ function req(){if(!tick){tick=true;requestAnimationFrame(paint)}}
+ hero.addEventListener('mousemove',function(e){mx=(e.clientX/window.innerWidth-.5)*2;my=(e.clientY/window.innerHeight-.5)*2;req()});
+ window.addEventListener('scroll',function(){if(window.scrollY<window.innerHeight*1.2){sy=window.scrollY;req()}},{passive:true})}
+/* ---- escape cierra modales ---- */
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){$$('[data-close]').forEach(function(b){if(b.closest('.ov.on'))b.click()});dro(false)}});
+/* ---- fotos opcionales (VT_PHOTOS en config.js) ---- */
+var PH=C.PHOTOS||{};$$('.card').forEach(function(c){var u=PH[c.dataset.code];if(u){var im=$('.im',c),i=new Image();i.alt=c.dataset.name;i.loading='lazy';i.onload=function(){im.insertBefore(i,im.firstChild);var s=$('svg',im);if(s)s.style.display='none'};i.src=u}});
+/* ---- filtros ---- */
+var f={line:null,kg:null,gift:null,max:null},cards=$$('#grid .card'),maxP=Math.max.apply(null,cards.map(function(c){return +c.dataset.price}));
+var rg=$('#f-price');rg.max=Math.ceil(maxP);rg.value=Math.ceil(maxP);f.max=+rg.value;
+function applyF(){var n=0;cards.forEach(function(c){var ok=(!f.line||c.dataset.line==f.line)&&(!f.kg||c.dataset.kg==f.kg)&&(!f.gift||c.dataset.gift==f.gift)&&(+c.dataset.price<=f.max);c.classList.toggle('hide',!ok);if(ok)n++});
+ $('#fcount').textContent=n+(n==1?' pack':' packs');$('#empty').classList.toggle('on',n==0);$$('#chips button').forEach(function(b){b.classList.toggle('on',(b.dataset.line||'')==(f.line||''))});$('#f-price-o').textContent=eur(f.max)}
+function clearF(){f={line:null,kg:null,gift:null,max:Math.ceil(maxP)};rg.value=f.max;$('#f-kg').value='';$('#f-gift').value='';applyF()}
+$$('#chips button').forEach(function(b){b.onclick=function(){f.line=b.dataset.line||null;applyF()}});
+$('#f-kg').onchange=function(){f.kg=this.value||null;applyF()};$('#f-gift').onchange=function(){f.gift=this.value||null;applyF()};rg.oninput=function(){f.max=+this.value;applyF()};
+$('#fclear').onclick=clearF;$('#fclear2').onclick=clearF;$('#ftog').onclick=function(){var o=$('#fbar').classList.toggle('open');this.setAttribute('aria-expanded',o)};
+$$('[data-line-go]').forEach(function(a){a.addEventListener('click',function(){f.line=a.dataset.lineGo;applyF()})});applyF();
+/* ---- ficha de producto ---- */
+var ov=$('#ov-det'),pd=$('#pd-body');
+function openDet(card){var code=card.dataset.code,comp=D.comp[code]||{items:[],total:0};
+ var items=comp.items.map(function(i){return '<li><span>'+esc(i.n)+'</span><em>'+i.q+' × '+i.g+' g</em></li>'}).join('');
+ var msg=encodeURIComponent('Hola, quiero información sobre el pack '+code+' - '+card.dataset.name);var wa=(C.ORDER_PHONES&&C.ORDER_PHONES[0]?C.ORDER_PHONES[0].wa:'34722705922');
+ pd.innerHTML='<div class="pim">'+$('.im',card).innerHTML+'</div><div><span class="eyebrow">'+esc(card.dataset.cat)+' · Volver a Ti '+esc(card.dataset.line)+'</span><h3>'+esc(card.dataset.name)+'</h3><div class="pr">'+eur(card.dataset.price)+'</div><small style="color:var(--muted)">IVA no incluido · envío a Venezuela incluido en el precio</small>'+
+ '<div class="kvs"><div><b>Peso neto</b><br>'+card.dataset.kg+' kg</div><div><b>Peso embalado</b><br>'+card.dataset.gross+' kg</div><div><b>Referencia</b><br>'+esc(code)+'</div></div>'+
+ '<h4 style="font-family:var(--pf);font-size:20px;margin-top:8px">Qué incluye</h4><ul>'+items+'</ul><p class="hint">Composición orientativa (≈ '+(comp.total/1000).toFixed(2).replace('.',',')+' kg de producto). Las marcas concretas se confirman con el proveedor. Solo productos envasados no perecederos.</p>'+
+ '<button class="btn btn-gold" id="pd-add" style="width:100%;margin-top:14px">Añadir al pedido</button><a class="btn btn-dark sm" style="width:100%;margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+msg+'">Consultar por WhatsApp</a></div>';
+ $('#pd-add').onclick=function(){$('.add',card).click();ov.classList.remove('on')};$$('.ov').forEach(function(o){o.classList.remove('on')});ov.classList.add('on')}
+$$('#grid .card').forEach(function(c){$('.det',c).onclick=function(){openDet(c)};var im=$('.im',c);im.onclick=function(){openDet(c)};im.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openDet(c)}}});
+/* ---- CREA TU PACK ---- */
+var TARE={3:.5,5:.6,7:.7,10:.8,15:1,20:1.2},target=5,sel={},grp='Todos',RATE=D.rate,MK=D.markup,BOXF=.65,VDIV=6000;
+function calc(){var P=0,net=0,vol=0,k;for(k in sel){var p=D.products[k],q=sel[k];P+=p.cost*q;net+=p.g*q/1000;vol+=p.vol*q}
+ var gross=net>0?net+TARE[target]:0,volw=net>0?(vol/BOXF)/VDIV:0,bill=Math.max(gross,volw),kgn=net;
+ var pack=net>0?1.3+.1*kgn:0,prep=net>0?2+.15*kgn:0,trans=Math.ceil(bill)*RATE*(net>0?1:0)||bill*RATE,other=net>0?.8+.05*kgn+.01*(P+trans):0,C0=P+pack+trans+prep+other,price=net>0?Math.ceil(C0*(1+MK))-.1:0;
+ return{P:P,net:net,gross:gross,volw:volw,bill:Math.ceil(bill),trans:trans,price:price,prodShown:P*(1+MK),vol:vol}}
+function renderB(){var c=calc(),pct=Math.min(100,c.net/target*100),left=Math.max(0,target-c.net);
+ $('#b-bar').style.width=pct+'%';$('#b-barw').classList.toggle('full',left<.08&&c.net>0);$('#b-net').textContent=kgf(c.net);$('#b-left').textContent=kgf(left);$('#b-tg').textContent=target+' kg';
+ $('#b-gross').textContent=c.net>0?kgf(c.gross):'—';$('#b-vol').textContent=c.net>0?kgf(c.volw):'—';$('#b-bill').textContent=c.net>0?c.bill+' kg':'—';
+ $('#b-prod').textContent=eur(c.prodShown);$('#b-ship').textContent=eur(Math.max(0,c.price-c.prodShown));$('#b-total').textContent=c.net>0?eur(c.price):'0,00 €';
+ $('#b-warn').classList.toggle('on',c.volw>c.gross&&c.net>0);
+ var L=Object.keys(sel).map(function(k){var p=D.products[k];return '<div class="li"><span>'+esc(p.n)+' <small>× '+sel[k]+' · '+(p.g*sel[k])+' g</small></span><span class="step"><button data-m="'+k+'" aria-label="Quitar uno">−</button><button data-p="'+k+'" aria-label="Añadir uno">+</button></span></div>'}).join('');
+ $('#b-list').innerHTML=L||'<p class="hint">Aún no has añadido productos.</p>';
+ $$('#b-list [data-m]').forEach(function(b){b.onclick=function(){dec(b.dataset.m)}});$$('#b-list [data-p]').forEach(function(b){b.onclick=function(){inc(b.dataset.p)}});
+ $$('#bp .pi').forEach(function(el){var k=el.dataset.k,q=sel[k]||0,p=D.products[k];$('.q',el).textContent=q;$('[data-m]',el).disabled=q==0;$('[data-p]',el).disabled=(c.net+p.g/1000)>target+.0001});
+ var mb=$('#minibar');mb.classList.toggle('on',c.net>0);$('#mb-t').textContent=kgf(c.net)+' / '+target+' kg · '+eur(c.price);$('#b-send').disabled=c.net<=0}
+function inc(k){var p=D.products[k],c=calc();if(c.net+p.g/1000>target+.0001){toast('Superarías los '+target+' kg del pack');return}sel[k]=(sel[k]||0)+1;renderB()}
+function dec(k){if(sel[k]){sel[k]--;if(!sel[k])delete sel[k]}renderB()}
+$$('#bp .pi').forEach(function(el){$('[data-p]',el).onclick=function(){inc(el.dataset.k)};$('[data-m]',el).onclick=function(){dec(el.dataset.k)}});
+$$('#tgt button').forEach(function(b){b.onclick=function(){var t=+b.dataset.t,c=calc();if(c.net>t+.0001){toast('Tu cesta ya pesa más de '+t+' kg. Quita productos primero.');return}target=t;$$('#tgt button').forEach(function(x){x.classList.toggle('on',x===b)});renderB()}});
+$$('#gchips button').forEach(function(b){b.onclick=function(){grp=b.dataset.g;$$('#gchips button').forEach(function(x){x.classList.toggle('on',x===b)});$$('#bp .pi').forEach(function(el){el.style.display=(grp=='Todos'||D.products[el.dataset.k].grp==grp)?'':'none'})}});
+$('#b-clear').onclick=function(){sel={};renderB()};$('#mb-go').onclick=function(){$('#bsum').scrollIntoView({behavior:reduce?'auto':'smooth'})};
+$('#b-send').onclick=function(){var btn=this,c=calc();if(c.net<=0)return;btn.disabled=true;btn.dataset.busy='1';setTimeout(function(){
+ var L=['*Pack personalizado ('+target+' kg)*'];Object.keys(sel).forEach(function(k){L.push(sel[k]+' x '+D.products[k].n+' ('+D.products[k].g*sel[k]+' g)')});
+ L.push('Peso neto: '+kgf(c.net),'Peso embalado: '+kgf(c.gross),'Peso a cobrar (volumétrico incl.): '+c.bill+' kg','Precio orientativo: '+eur(c.price)+' (IVA no incl.)','Quiero confirmar disponibilidad y precio final.');
+ var m=encodeURIComponent(L.join('\n'));$('#b-wa').innerHTML=(C.ORDER_PHONES||[]).map(function(p,i){return '<a class="btn '+(i?'btn-dark':'btn-gold')+' sm" target="_blank" rel="noopener" style="width:100%;margin-top:8px" href="https://wa.me/'+p.wa+'?text='+m+'">Enviar a '+esc(p.label)+'</a>'}).join('');btn.disabled=false;delete btn.dataset.busy;toast('Tu pack está listo para enviar ♥')},450)};
+renderB();
+/* ---- barra inferior móvil ---- */
+var bn=$('#bnav');if(bn){var sc=$$('section[id],#inicio');window.addEventListener('scroll',function(){var y=window.scrollY+200,cur='inicio';sc.forEach(function(s){if(s.offsetTop<=y)cur=s.id});$$('#bnav [data-s]').forEach(function(a){a.classList.toggle('cur',a.dataset.s==cur)})},{passive:true});$('#bn-cart').onclick=function(){$('#b-cart').click()}}
+document.getElementById('tf').onsubmit=function(e){e.preventDefault();var n=document.getElementById('tn').value.trim(),w=(C.ORDER_PHONES&&C.ORDER_PHONES[0]?C.ORDER_PHONES[0].wa:'34722705922');window.open('https://wa.me/'+w+'?text='+encodeURIComponent('Hola, quiero consultar el seguimiento de mi pedido: '+n),'_blank','noopener')};
+})();
