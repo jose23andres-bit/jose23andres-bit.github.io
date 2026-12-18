@@ -130,3 +130,19 @@ begin
 end $$;
 revoke execute on function re_admin_resolve_report(bigint, text, boolean) from public, anon;
 grant execute on function re_admin_resolve_report(bigint, text, boolean) to authenticated;
+
+
+-- Ajustes que el administrador puede cambiar desde su panel (incluye el nuevo de registro)
+create or replace function re_admin_set_setting(p_key text, p_value text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not re_is_admin() then raise exception 'NO_AUTORIZADO'; end if;
+  if p_key not in ('commission_first_pct','commission_next_pct','payment_link','pro_payment_link',
+                   'pro_price_cents','pro_contacts','free_contacts','free_visible_requests',
+                   'require_registration_short_stay') then
+    raise exception 'AJUSTE_NO_VALIDO';
+  end if;
+  update re_settings set value = p_value where key = p_key;
+end $$;
+revoke execute on function re_admin_set_setting(text, text) from public, anon;
+grant execute on function re_admin_set_setting(text, text) to authenticated;
