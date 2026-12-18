@@ -40,3 +40,11 @@
 - HTML/CSS/JS sin frameworks ni dependencias. Respetar `prefers-reduced-motion`.
 - Datos de demostración siempre marcados como "ilustrativo" o "demo"; nunca escribirlos en localStorage.
 - Publicación: GitHub Pages desde `gh-pages`. Trabajar en rama y abrir PR.
+
+## CRM interno (nexo/crm/)
+- Captación manual de propietarios y buscadores: panel, tableros por fases con arrastrar y soltar, habitaciones,
+  coincidencias (ciudad, presupuesto, zona, fechas, estancia), agenda, plantillas, copias JSON/CSV.
+- v1 guarda en localStorage (solo en el navegador del usuario), sin login. La página es pública pero noindex y vacía.
+- NO es copia del CRM de Gianmarco (no se pudo ver: 403 en Netlify/Drive, repo vacío). Ajustar cuando el usuario
+  envíe capturas. No scrapear otros portales: captación solo a mano. Guardar consentimiento (RGPD) por contacto.
+- Pendiente: pasar a Supabase con login de administrador y conectar con los anuncios (re_listings).
