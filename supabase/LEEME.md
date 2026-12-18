@@ -8,6 +8,7 @@ Estos archivos **no cambian la web**. Preparan la base de datos para altas autom
 3. Nueva consulta: pega `02_schema.sql` y pulsa **Run**. Si da un error, copia el mensaje y me lo pasas.
 3b. Nueva consulta: pega `03_listing_details.sql` y pulsa **Run** (datos de la habitación, dirección privada y avisos).
 3c. Nueva consulta: pega `04_empresas.sql` y pulsa **Run** (empresas colaboradoras). Si ya instalaste `install.sql` antes, ejecuta solo este.
+3d. Nueva consulta: pega `05_eventos.sql` y pulsa **Run** (espacios para eventos: tipo de espacio, tipos de evento, características y aforo).
 4. Inicia sesión una vez en la web con tu correo y ejecuta (cambia el correo):
    ```sql
    update re_profiles set role = 'admin'
