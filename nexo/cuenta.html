@@ -36,6 +36,13 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
 .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto}
 .tabs button{padding:10px 16px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
 .tabs button.on{color:var(--ink);border-color:var(--gold)}
+.tabs .n{display:inline-block;min-width:18px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:11px;line-height:18px;text-align:center}
+.tabs .n[hidden]{display:none}
+.av{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.av:first-child{border-top:0}
+.av .dot{width:8px;height:8px;border-radius:50%;margin-top:8px;flex:none;background:transparent}
+.av.new .dot{background:var(--gold)}
+.av small{color:var(--muted);display:block}
 .card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
 .card h2{font-family:var(--serif);font-weight:500;font-size:20px;margin-bottom:4px}
 .row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
@@ -92,7 +99,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
   const link = u => /^https:\/\//.test(String(u || '')) ? String(u) : '';
   const REQ = { pending: ['Esperando respuesta', ''], accepted: ['Aceptada: ya puedes chatear', 'gold'], confirmed: ['Alquiler confirmado', 'ok'], declined: ['No aceptada', 'bad'], cancelled: ['Cancelada', 'bad'] };
   const pill = (st) => { const [t, c] = REQ[st] || [st, '']; return `<span class="pill ${c}">${esc(t)}</span>`; };
-  const ui = { tab: 'solicitudes', chat: null, poll: null };
+  const ui = { tab: 'solicitudes', chat: null, poll: null, unread: 0, npoll: null };
   let uid = null;
   const stopPoll = () => { if (ui.poll) { clearInterval(ui.poll); ui.poll = null; } };
   const say = (t, extra) => { page.innerHTML = `<h1>Mi cuenta</h1><div class="card empty">${t}${extra || ''}</div>`; };
@@ -107,17 +114,18 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
       return;
     }
     uid = A.user().id; document.getElementById('out').hidden = false;
+    countUnread(); if (!ui.npoll) ui.npoll = setInterval(() => { if (!document.hidden) countUnread(); }, 30000);
     try { await A.rpc('re_ensure_profile'); } catch (e) {}
     let mine = []; try { mine = await A.select('re_listings', 'owner_id=eq.' + uid + '&select=id&limit=1'); } catch (e) {}
-    if (location.hash === '#chats') ui.tab = 'chats'; else if (mine.length && ui.tab === 'solicitudes' && !location.hash) ui.tab = 'anuncios';
+    if (location.hash === '#chats') ui.tab = 'chats'; else if (location.hash === '#avisos') ui.tab = 'avisos'; else if (mine.length && ui.tab === 'solicitudes' && !location.hash) ui.tab = 'anuncios';
     shell();
   }
   function shell() {
     stopPoll();
     page.innerHTML = `<h1>Mi cuenta</h1><p class="sub">${esc(A.user().email || '')}</p>
-      <div class="tabs" role="tablist">${[['solicitudes', 'Mis solicitudes'], ['anuncios', 'Mis anuncios'], ['chats', 'Chats']].map(([k, n]) => `<button type="button" role="tab" data-tab="${k}" class="${ui.tab === k ? 'on' : ''}" aria-selected="${ui.tab === k}">${n}</button>`).join('')}</div>
+      <div class="tabs" role="tablist">${[['solicitudes', 'Mis solicitudes'], ['anuncios', 'Mis anuncios'], ['chats', 'Chats'], ['avisos', 'Avisos']].map(([k, n]) => `<button type="button" role="tab" data-tab="${k}" class="${ui.tab === k ? 'on' : ''}" aria-selected="${ui.tab === k}">${n}${k === 'avisos' ? '<span class="n" id="nAv"' + (ui.unread ? '' : ' hidden') + '>' + ui.unread + '</span>' : ''}</button>`).join('')}</div>
       <div id="tab"><div class="card empty">Cargando…</div></div>`;
-    ({ solicitudes: tSolicitudes, anuncios: tAnuncios, chats: tChats })[ui.tab]().catch(e => { document.getElementById('tab').innerHTML = `<div class="card empty">${esc(A.friendly(e))}</div>`; });
+    ({ solicitudes: tSolicitudes, anuncios: tAnuncios, chats: tChats, avisos: tAvisos })[ui.tab]().catch(e => { document.getElementById('tab').innerHTML = `<div class="card empty">${esc(A.friendly(e))}</div>`; });
   }
   const T = () => document.getElementById('tab');
   // Consulta con columnas nuevas; si la base aún no tiene 04_empresas.sql, repite con las de siempre
@@ -179,6 +187,25 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
     box.innerHTML = h;
   }
 
+  /* ── Avisos ── */
+  const linkOk = l => /^[a-z0-9_.-]+\.html([?#][A-Za-z0-9_=&#.%-]*)?$/.test(String(l || ''));
+  async function countUnread() {
+    try {
+      const r = await A.select('re_notifications', 'user_id=eq.' + uid + '&read_at=is.null&select=id&limit=99');
+      ui.unread = r.length; const b = document.getElementById('nAv');
+      if (b) { b.textContent = ui.unread; b.hidden = !ui.unread; }
+      document.title = (ui.unread ? '(' + ui.unread + ') ' : '') + 'Mi cuenta — ROOMSEDITION®';
+    } catch (e) { /* aún sin 06_avisos.sql */ }
+  }
+  async function tAvisos() {
+    let rows;
+    try { rows = await A.select('re_notifications', 'user_id=eq.' + uid + '&select=id,title,body,link,read_at,created_at&order=created_at.desc&limit=60'); }
+    catch (e) { T().innerHTML = '<div class="card empty">Los avisos estarán disponibles muy pronto.</div>'; return; }
+    T().innerHTML = rows.length ? `<div class="card">${rows.map(n => `<div class="av${n.read_at ? '' : ' new'}"><span class="dot" aria-hidden="true"></span><div class="l" style="flex:1"><b>${esc(n.title)}</b>${n.body ? '<small>' + esc(n.body) + '</small>' : ''}<small>${ft(n.created_at)}</small></div>${linkOk(n.link) ? `<a class="btn sm line" href="${esc(n.link)}">Ver</a>` : ''}</div>`).join('')}</div>`
+      : '<div class="card empty">No tienes avisos. Te avisaremos aquí de solicitudes, mensajes, reservas y pagos.</div>';
+    if (rows.some(n => !n.read_at)) { try { await A.rpc('re_mark_notifications_read', { p_ids: null }); } catch (e) {} countUnread(); }
+  }
+
   /* ── Chats ── */
   async function tChats() {
     const chats = await A.rpc('re_my_chats');
@@ -203,7 +230,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
   const run = async (fn, errSel) => { try { await fn(); } catch (e) { const el = errSel && document.querySelector(errSel); if (el) el.textContent = A.friendly(e); else alert(A.friendly(e)); } };
   document.addEventListener('click', e => {
     const t = e.target; let el;
-    if (t.closest('#out')) { A.signOut().then(() => { location.hash = ''; ui.tab = 'solicitudes'; document.getElementById('out').hidden = true; boot(); }); return; }
+    if (t.closest('#out')) { if (ui.npoll) { clearInterval(ui.npoll); ui.npoll = null; } ui.unread = 0; A.signOut().then(() => { location.hash = ''; ui.tab = 'solicitudes'; document.getElementById('out').hidden = true; boot(); }); return; }
     if ((el = t.closest('[data-tab]'))) { ui.tab = el.dataset.tab; shell(); return; }
     if ((el = t.closest('[data-chat]'))) { ui.chat = el.dataset.chat; ui.tab = 'chats'; shell(); return; }
     if ((el = t.closest('[data-addr]'))) { const id = el.dataset.addr; run(async () => { const a = await A.rpc('re_confirmed_address', { p_request: id }); const m = document.querySelector('[data-e="' + id + '"]'); m.style.color = 'var(--ink)'; m.textContent = a ? 'Dirección: ' + a : 'La dirección todavía no está disponible.'; }, '[data-e="' + id + '"]'); return; }
@@ -231,7 +258,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
     } else if (f.dataset.pay) { run(async () => { await A.rpc('re_report_commission_payment', { p_commission: f.dataset.pay, p_ref: f.elements.ref.value }); ui.tab = 'anuncios'; shell(); }); }
     else if (f.dataset.propay) { run(async () => { await A.rpc('re_report_pro_payment', { p_pro: f.dataset.propay, p_ref: f.elements.ref.value }); f.insertAdjacentHTML('afterend', '<p class="sub" style="margin:6px 0 0">Gracias. Comprobaremos el pago.</p>'); }); }
   });
-  addEventListener('hashchange', () => { if (location.hash === '#chats') { ui.tab = 'chats'; if (A && A.user()) shell(); } });
+  addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'chats' || h === 'avisos') { ui.tab = h; if (A && A.user()) shell(); } });
   addEventListener('beforeunload', stopPoll);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopPoll(); else if (ui.tab === 'chats' && A && A.user()) shell(); });
   if (window.RELogo) window.RELogo.render();
