@@ -1,19 +1,20 @@
 /* ═══════════════════════════════════════════════════════════
-   ROOMSEDITION® — Radio de música clásica de fondo
+   ROOMSEDITION® — Radio Afro House de fondo
    · Empieza sola. Los navegadores no dejan sonar audio hasta que el visitante
      toca la página, así que si el navegador lo bloquea, arranca con el primer
      toque, clic o tecla, sin que haya que pulsar nada concreto.
    · Botón discreto para silenciarla (obligatorio en accesibilidad: todo audio
      automático debe poder pararse). Si alguien la para, se respeta en su navegador.
-   · Emisora: Radio Swiss Classic (SRG SSR), emisión pública sin anuncios.
+   · Emisora principal: Technolovers AFRO HOUSE. United Music Afro House y
+     Pressure Radio actúan como reserva si la emisión principal falla.
    ═══════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
   if (window.__reRadio) return; window.__reRadio = true;
   const STREAMS = [
-    'https://stream.srg-ssr.ch/m/rsc_de/mp3_128',
-    'https://stream.srg-ssr.ch/m/rsc_fr/mp3_128',
-    'https://stream.srg-ssr.ch/m/rsc_it/mp3_128',
+    'https://stream.technolovers.fm/afro-house?ref=roomsedition',
+    'https://icy.unitedradio.it/um063.mp3',
+    'https://stream.pressureradio.com/live',
   ];
   const KEY = 're-radio', VOL = 0.3;
   const wantOn = () => { try { return localStorage.getItem(KEY) !== 'off'; } catch (e) { return true; } };
@@ -38,9 +39,9 @@
   const ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
   const OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>';
   function paint() {
-    btn.innerHTML = (playing ? ON : OFF) + '<span>' + (playing ? 'Música clásica' : 'Música en pausa') + '</span>';
-    btn.setAttribute('aria-label', playing ? 'Silenciar la música clásica' : 'Poner la música clásica');
-    btn.title = playing ? 'Radio Swiss Classic · pulsa para silenciar' : 'Pulsa para poner música clásica';
+    btn.innerHTML = (playing ? ON : OFF) + '<span>' + (playing ? 'Afro House' : 'Música en pausa') + '</span>';
+    btn.setAttribute('aria-label', playing ? 'Silenciar la radio Afro House' : 'Poner la radio Afro House');
+    btn.title = playing ? 'Technolovers AFRO HOUSE · pulsa para silenciar' : 'Pulsa para poner Afro House';
   }
   function place() {   // por encima de la barra fija de reservar en la ficha (móvil)
     const bar = document.querySelector('.mbar');
