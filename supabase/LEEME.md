@@ -9,6 +9,7 @@ Estos archivos **no cambian la web**. Preparan la base de datos para altas autom
 3b. Nueva consulta: pega `03_listing_details.sql` y pulsa **Run** (datos de la habitación, dirección privada y avisos).
 3c. Nueva consulta: pega `04_empresas.sql` y pulsa **Run** (empresas colaboradoras). Si ya instalaste `install.sql` antes, ejecuta solo este.
 3d. Nueva consulta: pega `05_eventos.sql` y pulsa **Run** (espacios para eventos: tipo de espacio, tipos de evento, características y aforo).
+3e. Nueva consulta: pega `06_avisos.sql` y pulsa **Run** (avisos en Mi cuenta y, si lo configuras, por correo).
 4. Inicia sesión una vez en la web con tu correo y ejecuta (cambia el correo):
    ```sql
    update re_profiles set role = 'admin'
@@ -52,6 +53,16 @@ Flujo: alta en `nexo/empresas.html` (`re_agency_apply`) → apruebas en el panel
 acepta solicitudes sin límites → confirma declarando sus honorarios (`re_agency_confirm_rental`) → nace tu parte + IVA con fecha límite →
 marca pagado → tú lo marcas cobrado y anotas el nº de factura (`re_admin_set_invoice`). Si una revisión muestra honorarios mayores,
 `re_admin_adjust_commission` recalcula. Suspender pausa todos sus anuncios.
+
+## Avisos por correo (opcional, `functions/avisos`)
+Los avisos aparecen siempre en Mi cuenta → Avisos. Para recibirlos también por correo:
+1. Crea una cuenta en https://resend.com **con tu correo de administrador** y crea una API Key.
+2. Supabase → **Edge Functions → Deploy a new function → Via Editor**. Nombre: `avisos`. Pega `functions/avisos/index.ts` y despliega.
+3. En la función → **Secrets**: `WEBHOOK_SECRET` (un texto largo inventado) y `RESEND_API_KEY`.
+4. Supabase → **Database → Webhooks → Create**: tabla `re_notifications`, evento **Insert**, tipo **Supabase Edge Functions**, función `avisos`,
+   método POST, añade la cabecera `x-webhook-secret` con el mismo texto del paso 3 (y la cabecera de autorización que ofrece el panel).
+5. Sin dominio propio solo te llegan **a ti** los avisos de administrador (anuncios nuevos, empresas, pagos avisados, denuncias).
+   Para que lleguen a todos los usuarios: verifica un dominio en Resend y añade el secreto `MAIL_FROM` = `ROOMSEDITION <avisos@tudominio.com>`.
 
 ## Detector de datos de contacto
 - Fuente: `nexo/contact-guard.js`. El SQL se genera con `node supabase/tools/build-guard-sql.js`.
