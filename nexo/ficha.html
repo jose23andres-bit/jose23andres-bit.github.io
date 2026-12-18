@@ -248,7 +248,7 @@ footer .fl{width:200px}
   const id = new URLSearchParams(location.search).get('id');
   let f = null;   // solo anuncios reales aprobados
   const start = () => {
-    if (!f) { main.innerHTML = '<div class="missing"><h1>Anuncio no disponible</h1><p>Puede que ya no esté publicado.</p><a href="habitaciones.html">Ver habitaciones</a></div>'; return; }
+    if (!f) { const fail = window.RELive && window.RELive.state.lastError; main.innerHTML = fail ? '<div class="missing"><h1>No podemos cargar este anuncio</h1><p>Comprueba tu conexión e inténtalo de nuevo.</p><button type="button" onclick="location.reload()" style="margin-top:20px;text-decoration:underline">Reintentar</button></div>' : '<div class="missing"><h1>Anuncio no disponible</h1><p>Puede que ya no esté publicado.</p><a href="habitaciones.html">Ver habitaciones</a></div>'; return; }
     document.title = f.name + ' — ROOMSEDITION®';
     f.kind === 'events' ? renderEvent() : renderRoom();
     if (f._real) { const ft = document.querySelector('footer .wrap span'); if (ft) ft.textContent = '© 2026 ROOMSEDITION® · Luxury Living Spaces'; }

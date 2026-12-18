@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ROOMSEDITION® — Habitaciones de lujo verificadas en España. Reserva tu estancia por días, semanas o meses.">
+<meta name="description" content="ROOMSEDITION® — Habitaciones seleccionadas en España. Solicita tu estancia por días, semanas o meses.">
 <title>Habitaciones — ROOMSEDITION®</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -163,7 +163,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
       <a href="eventos.html">Eventos</a>
       <a href="cuenta.html">Mi cuenta</a>
     </nav>
-    <a class="btn" href="#reserva">Reservar</a>
+    <a class="btn" href="#reserva">Ver habitación</a>
     <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -175,8 +175,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
   <div class="wrap">
     <div class="tx">
       <h1>Habitaciones de lujo</h1>
-      <p>Verificadas una a una en las mejores zonas de España.</p>
-      <a class="btn" href="#reserva">Reserva tu estancia</a>
+      <p>Revisadas antes de publicarse en las mejores zonas de España.</p>
+      <a class="btn" href="#reserva">Solicita tu estancia</a>
     </div>
     <div class="ph"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1200&q=85" alt="Habitación ROOMSEDITION" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=1200&q=85'"></div>
   </div>
@@ -185,14 +185,14 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
 <div class="res" id="reserva">
   <div class="wrap">
     <form id="resForm">
-      <h2>Reserva</h2>
+      <h2>Busca tu estancia</h2>
       <div class="f"><span class="lb">Elige fechas</span>
         <div class="dates"><input id="dIn" type="date" aria-label="Entrada"><span>–</span><input id="dOut" type="date" aria-label="Salida"></div></div>
       <div class="f"><span class="lb" id="lA">Adultos</span>
         <div class="step" role="group" aria-labelledby="lA"><button type="button" data-step="a" data-d="-1" aria-label="Menos adultos">−</button><output id="a">1</output><button type="button" data-step="a" data-d="1" aria-label="Más adultos">+</button></div></div>
       <div class="f"><span class="lb" id="lN">Niños</span>
         <div class="step" role="group" aria-labelledby="lN"><button type="button" data-step="n" data-d="-1" aria-label="Menos niños">−</button><output id="n">0</output><button type="button" data-step="n" data-d="1" aria-label="Más niños">+</button></div></div>
-      <button class="check" type="submit">Comprobar disponibilidad</button>
+      <button class="check" type="submit">Filtrar habitaciones</button>
     </form>
   </div>
 </div>
@@ -254,7 +254,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
   const img = x => /^https:\/\//.test(x) ? x : 'https://images.unsplash.com/photo-' + x + '?w=800&q=80';
   const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
   const F = { city: '', type: '', max: 0, date: '', guests: 1 };
-  let ALL = [], LOADED = false;
+  let ALL = [], LOADED = false, FAILED = false;
   const detail = f => f._details || {};
   const priceOf = f => parseInt(String(f.price).replace(/\D/g, ''), 10) || 0;
   const monthly = f => /noche/.test(f.price) ? priceOf(f) * 30 : priceOf(f);
@@ -269,13 +269,14 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
   }
   function paint(list) {
     if (!LOADED) { $('#grid').innerHTML = '<p class="none">Cargando habitaciones…</p>'; return; }
+    if (FAILED) { $('#grid').innerHTML = '<p class="none"><b>No podemos cargar las habitaciones ahora mismo.</b><br>Comprueba tu conexión e inténtalo de nuevo.<br><button type="button" id="retry" style="margin-top:10px;text-decoration:underline">Reintentar</button></p>'; $('#retry').onclick = () => location.reload(); return; }
     if (!ALL.length) { $('#grid').innerHTML = '<p class="none">Todavía no hay habitaciones publicadas. Muy pronto verás aquí las primeras.<br><a href="publicar.html" style="text-decoration:underline">¿Tienes una habitación? Publícala</a></p>'; return; }
     $('#grid').innerHTML = list.length ? list.map(f => `
     <article class="room">
       <a class="ph" href="ficha.html?id=${encodeURIComponent(f.id)}"><img src="${esc(img(f.imgs[0]))}" alt="${esc(f.name)}" loading="lazy"></a>
       <h3>${esc(f.name)}</h3>
       <div class="meta">${esc(f.zone)}, ${esc(f.city)}<i>|</i>${esc(f.price)}</div>
-      <a class="btn" href="ficha.html?id=${encodeURIComponent(f.id)}">Reservar</a>
+      <a class="btn" href="ficha.html?id=${encodeURIComponent(f.id)}">Ver habitación</a>
     </article>`).join('') : '<p class="none">No hay habitaciones con esos filtros. Prueba con otra ciudad o quita algún filtro.</p>';
   }
   function apply() {
@@ -292,7 +293,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
   $('#fMax').addEventListener('input', e => { F.max = Math.max(0, +e.target.value || 0); apply(); });
   $('#fClear').addEventListener('click', () => { Object.assign(F, { city: '', type: '', max: 0, date: '', guests: 1 }); $('#fCity').value = ''; $('#fType').value = ''; $('#fMax').value = ''; $('#dIn').value = ''; apply(); });
   apply();
-  (window.RELive ? window.RELive.rooms() : Promise.resolve([])).catch(() => []).then(list => { ALL = list; LOADED = true; apply(); });
+  (window.RELive ? window.RELive.rooms() : Promise.resolve([])).catch(() => []).then(list => { ALL = list; FAILED = !!(window.RELive && window.RELive.state.lastError); LOADED = true; apply(); });
 })();
 </script>
 <script src="re-radio.js"></script>

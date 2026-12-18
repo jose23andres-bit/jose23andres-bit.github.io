@@ -78,10 +78,24 @@
   API.user = () => session && session.user ? session.user : null;
   API.signIn = async (email, password) => { const d = await raw('/auth/v1/token?grant_type=password', { method: 'POST', anon: true, body: { email, password } }); saveSession(toSession(d)); return API.user(); };
   API.signUp = async (email, password) => {
-    const d = await raw('/auth/v1/signup', { method: 'POST', anon: true, body: { email, password } });
+    const accepted = new Date().toISOString();
+    const d = await raw('/auth/v1/signup', { method: 'POST', anon: true, body: { email, password,
+      data: { accepted_terms_version: '2026-01', accepted_privacy_version: '2026-01', accepted_at: accepted } } });
     const s = toSession(d); if (s) { saveSession(s); return { user: s.user, needsConfirm: false }; }
     return { user: null, needsConfirm: true };
   };
+  API.recover = email => raw('/auth/v1/recover?redirect_to=' + encodeURIComponent(new URL('cuenta.html', location.href).href), {
+    method: 'POST', anon: true, body: { email } });
+  const recoveryHash = new URLSearchParams(location.hash.replace(/^#/, ''));
+  API.recovery = recoveryHash.get('type') === 'recovery' && !!recoveryHash.get('access_token');
+  API.consumeRecovery = async () => {
+    if (!API.recovery) return null;
+    const access_token = recoveryHash.get('access_token'), refresh_token = recoveryHash.get('refresh_token');
+    const u = await raw('/auth/v1/user', { headers: { Authorization: 'Bearer ' + access_token } });
+    saveSession({ access_token, refresh_token, expires_at: Date.now() + (Number(recoveryHash.get('expires_in')) || 3600) * 1000 - 30000, user: u });
+    API.recovery = false; history.replaceState(null, '', location.pathname + location.search); return u;
+  };
+  API.updatePassword = password => req('/auth/v1/user', { method: 'PUT', body: { password } });
   API.signOut = async () => { try { if (session) await raw('/auth/v1/logout', { method: 'POST' }); } catch (e) {} saveSession(null); };
 
   /* ── Datos ── */
@@ -117,6 +131,7 @@
           <form novalidate>
             <label style="display:block;font-size:12px;font-weight:600;color:#3A352E">Correo<input name="email" type="email" autocomplete="email" style="display:block;width:100%;margin:5px 0 12px;padding:11px 13px;border:1px solid #E9E1D4;border-radius:10px;font:inherit"></label>
             <label style="display:block;font-size:12px;font-weight:600;color:#3A352E">Contraseña${mode === 'up' ? ' (mínimo 8 caracteres)' : ''}<input name="password" type="password" autocomplete="${mode === 'in' ? 'current-password' : 'new-password'}" style="display:block;width:100%;margin:5px 0 8px;padding:11px 13px;border:1px solid #E9E1D4;border-radius:10px;font:inherit"></label>
+            ${mode === 'up' ? `<label style="display:flex;gap:8px;align-items:flex-start;margin:2px 0 10px;font-size:12px;color:#3A352E"><input name="terms" type="checkbox" style="margin-top:3px"> <span>Acepto los <a href="habitaciones/legal/terminos-intermediacion.html" target="_blank" rel="noopener" style="color:inherit">términos</a> y la <a href="habitaciones/legal/privacidad.html" target="_blank" rel="noopener" style="color:inherit">privacidad</a>.</span></label>` : `<div style="text-align:right;margin:-2px 0 8px"><button type="button" data-r style="border:0;background:none;text-decoration:underline;cursor:pointer;font:12px inherit;color:#3A352E">He olvidado mi contraseña</button></div>`}
             <p data-e role="alert" style="color:#B03030;font-size:13px;min-height:18px;margin:0 0 6px"></p>
             <button type="submit" style="width:100%;height:48px;border:0;border-radius:10px;background:linear-gradient(180deg,#E3C381,#C9A35A 55%,#B48C45);font:600 15px inherit;color:#16130F;cursor:pointer">${mode === 'in' ? 'Entrar' : 'Crear cuenta'}</button>
           </form>
@@ -124,11 +139,20 @@
         const f = wrap.querySelector('form'), err = wrap.querySelector('[data-e]');
         wrap.querySelector('[data-c]').onclick = () => { wrap.remove(); reject(new Error('CANCELADO')); };
         wrap.querySelector('[data-m]').onclick = () => { mode = mode === 'in' ? 'up' : 'in'; paint(); };
+        const recover = wrap.querySelector('[data-r]');
+        if (recover) recover.onclick = async () => {
+          const email = f.elements.email.value.trim(); err.style.color = '#B03030';
+          if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) { err.textContent = 'Escribe primero tu correo.'; return; }
+          recover.disabled = true;
+          try { await API.recover(email); err.style.color = '#2F7A4F'; err.textContent = 'Te hemos enviado un enlace para crear otra contraseña.'; }
+          catch (x) { err.textContent = friendly(x); recover.disabled = false; }
+        };
         f.addEventListener('submit', async e => {
           e.preventDefault(); err.textContent = '';
           const email = f.elements.email.value.trim(), pw = f.elements.password.value;
           if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) { err.textContent = 'Escribe un correo válido.'; return; }
           if (pw.length < 8) { err.textContent = 'La contraseña debe tener al menos 8 caracteres.'; return; }
+          if (mode === 'up' && !f.elements.terms.checked) { err.textContent = 'Acepta los términos y la política de privacidad.'; return; }
           const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
           try {
             if (mode === 'in') { const u = await API.signIn(email, pw); wrap.remove(); resolve(u); }
