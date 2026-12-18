@@ -7,6 +7,7 @@ Estos archivos **no cambian la web**. Preparan la base de datos para altas autom
 2. Pega el contenido de `01_contact_guard.sql` y pulsa **Run**.
 3. Nueva consulta: pega `02_schema.sql` y pulsa **Run**. Si da un error, copia el mensaje y me lo pasas.
 3b. Nueva consulta: pega `03_listing_details.sql` y pulsa **Run** (datos de la habitación, dirección privada y avisos).
+3c. Nueva consulta: pega `04_empresas.sql` y pulsa **Run** (empresas colaboradoras). Si ya instalaste `install.sql` antes, ejecuta solo este.
 4. Inicia sesión una vez en la web con tu correo y ejecuta (cambia el correo):
    ```sql
    update re_profiles set role = 'admin'
@@ -35,6 +36,21 @@ Estos archivos **no cambian la web**. Preparan la base de datos para altas autom
 4. El propietario confirma el alquiler (`re_confirm_rental`) → nace la comisión y ve el enlace de pago.
 5. Tú marcas el pago como recibido (`re_admin_mark_commission_paid`).
 6. Pro: el propietario lo pide (`re_request_pro`), paga 20 € por tu enlace, y tú lo activas (`re_admin_activate_pro`).
+
+## Empresas colaboradoras (`04_empresas.sql`)
+| Ajuste | Valor | Qué hace |
+|---|---|---|
+| `agency_fee_share_pct` | 25 | % de los honorarios de la empresa en cada operación (se fija en cada empresa al darse de alta; el admin puede cambiarlo por empresa) |
+| `agency_min_fee_pct` | 0 | honorarios mínimos computados, en % del alquiler. Evita declarar 1 €. 0 = sin mínimo |
+| `agency_vat_pct` | 21 | IVA sumado a tu parte |
+| `agency_pay_days` | 7 | días para pagar. Con un pago vencido la empresa no puede confirmar más alquileres |
+| `agency_payment_link` | vacío | enlace de pago para empresas (si está vacío, `payment_link`) |
+| `agency_bank_details` | vacío | IBAN y titular para transferencia |
+
+Flujo: alta en `nexo/empresas.html` (`re_agency_apply`) → apruebas en el panel (`re_admin_set_agency_status`) → publica →
+acepta solicitudes sin límites → confirma declarando sus honorarios (`re_agency_confirm_rental`) → nace tu parte + IVA con fecha límite →
+marca pagado → tú lo marcas cobrado y anotas el nº de factura (`re_admin_set_invoice`). Si una revisión muestra honorarios mayores,
+`re_admin_adjust_commission` recalcula. Suspender pausa todos sus anuncios.
 
 ## Detector de datos de contacto
 - Fuente: `nexo/contact-guard.js`. El SQL se genera con `node supabase/tools/build-guard-sql.js`.
