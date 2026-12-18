@@ -113,6 +113,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stro
   <section class="card" id="card" aria-live="polite"></section>
 </div>
 
+<script src="re-config.js"></script>
+<script src="re-api.js"></script>
 <script src="re-logo.js"></script>
 <script src="contact-guard.js"></script>
 <script src="fichas.js"></script>
@@ -333,13 +335,16 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stro
   }
   function submit() {
     const btn = $('#bNext'); btn.disabled = true; btn.textContent = 'Enviando…';
-    if (window.REApi && window.REApi.ready) {
-      window.REApi.publish(payload(), photos.map(p => p.file), panos.filter(p => p.ok).map(p => p.file)).then(() => finish(false))
-        .catch(x => { btn.disabled = false; btn.textContent = 'Enviar anuncio'; const m = document.querySelector('[data-m="decl.terms"]'); if (m) m.textContent = (x && x.message) || 'No se pudo enviar. Inténtalo de nuevo.'; });
-      return;
-    }
-    try { const l = JSON.parse(localStorage.getItem('re-demo-listings') || '[]'); l.push(Object.assign(payload(), { saved_at: new Date().toISOString() })); localStorage.setItem('re-demo-listings', JSON.stringify(l)); } catch (e) {}
-    finish(true);
+    const reset = msg => { btn.disabled = false; btn.textContent = 'Enviar anuncio'; const m = document.querySelector('[data-m="decl.terms"]'); if (m) m.textContent = msg || ''; };
+    Promise.resolve(window.REApi ? window.REApi.whenReady : false).then(ready => {
+      if (ready) {
+        return window.REApi.publish(payload(), photos.map(p => p.file), panos.filter(p => p.ok).map(p => p.file))
+          .then(() => finish(false))
+          .catch(x => reset(x && x.message === 'CANCELADO' ? '' : window.REApi.friendly(x)));
+      }
+      try { const l = JSON.parse(localStorage.getItem('re-demo-listings') || '[]'); l.push(Object.assign(payload(), { saved_at: new Date().toISOString() })); localStorage.setItem('re-demo-listings', JSON.stringify(l)); } catch (e) {}
+      finish(true);
+    });
   }
 
   window.__reWizard = { S, photos, panos, go: i => { step = i; paint(); }, STEPS };   // para pruebas

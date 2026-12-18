@@ -1,0 +1,160 @@
+/* ═══════════════════════════════════════════════════════════
+   ROOMSEDITION® — Cliente de Supabase (sin librerías, solo fetch)
+   Se activa solo cuando RE_CONFIG tiene url y key Y el SQL del proyecto está
+   instalado (se comprueba con re_is_admin()). Si no, REApi.ready es false y las
+   páginas siguen en modo demostración.
+   La seguridad no depende de este archivo: la dan las políticas RLS del SQL.
+   ═══════════════════════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+  const C = root.RE_CONFIG || {};
+  const base = String(C.url || '').replace(/\/+$/, '');
+  const key = String(C.key || '');
+  const configured = /^https:\/\/[a-z0-9-]+\.supabase\.co$|^https?:\/\/(localhost|[a-z0-9.-]+\.test)(:\d+)?$/i.test(base) && key.length > 20;
+  const SK = 're-session';
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  const API = { configured, ready: false, isUuid: s => UUID.test(String(s || '')) };
+
+  let session = null;
+  try { session = JSON.parse(localStorage.getItem(SK) || 'null'); } catch (e) { session = null; }
+  const saveSession = s => { session = s; try { s ? localStorage.setItem(SK, JSON.stringify(s)) : localStorage.removeItem(SK); } catch (e) {} };
+  const toSession = d => d && d.access_token ? { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: Date.now() + (Number(d.expires_in) || 3600) * 1000 - 30000, user: d.user } : null;
+
+  class ApiError extends Error { constructor(msg, status, code) { super(msg); this.status = status; this.code = code; } }
+  const MSG = {
+    CONTACTO_BLOQUEADO: 'No se pueden incluir datos de contacto (teléfonos, correos, enlaces ni apps de mensajería).',
+    REGISTRO_OBLIGATORIO: 'Las estancias de menos de 30 noches requieren número de registro.',
+    ESTANCIA_NO_VALIDA: 'La estancia máxima no puede ser menor que la mínima.',
+    LOGIN_REQUERIDO: 'Inicia sesión para continuar.', ANUNCIO_NO_DISPONIBLE: 'Este anuncio ya no está disponible.',
+    ANUNCIO_PROPIO: 'No puedes solicitar tu propio anuncio.', FECHAS_NO_VALIDAS: 'Revisa las fechas.',
+    ESTANCIA_MINIMA: 'La estancia es menor que la mínima del anuncio.', FECHAS_OCUPADAS: 'Esas fechas ya están ocupadas.',
+    SOLICITUD_BLOQUEADA_PRO: 'Esta solicitud solo se ve con ROOMSDELUXE Pro.', LIMITE_DE_CONTACTOS: 'Has llegado al límite de contactos de este anuncio.',
+    ENLACE_DE_PAGO_NO_CONFIGURADO: 'Falta configurar el enlace de pago.', NO_AUTORIZADO: 'No tienes permiso para hacer esto.',
+  };
+  function friendly(e) {
+    const raw = String((e && e.message) || e || '');
+    for (const k of Object.keys(MSG)) if (raw.indexOf(k) !== -1) return MSG[k];
+    if (/Invalid login credentials/i.test(raw)) return 'Correo o contraseña incorrectos.';
+    if (/already registered|already been registered/i.test(raw)) return 'Ese correo ya tiene cuenta. Inicia sesión.';
+    if (/Email not confirmed/i.test(raw)) return 'Confirma tu correo (te hemos enviado un enlace) y vuelve a entrar.';
+    if (/Password should be|weak/i.test(raw)) return 'La contraseña es demasiado débil (mínimo 8 caracteres).';
+    if (/rate limit|too many/i.test(raw)) return 'Demasiados intentos. Espera unos minutos.';
+    if (/Failed to fetch|NetworkError|Load failed/i.test(raw)) return 'No hay conexión con el servidor.';
+    return 'No se pudo completar la acción. Inténtalo de nuevo.';
+  }
+  API.friendly = friendly;
+
+  async function raw(path, o) {
+    o = o || {};
+    const headers = Object.assign({ apikey: key, 'Content-Type': 'application/json' }, o.headers || {});
+    if (o.anon || !session) { if (key.indexOf('sb_') !== 0) headers.Authorization = 'Bearer ' + key; }   // las claves sb_publishable_… no son JWT
+    else headers.Authorization = 'Bearer ' + session.access_token;
+    const res = await fetch(base + path, { method: o.method || 'GET', headers, body: o.body == null ? undefined : (o.rawBody ? o.body : JSON.stringify(o.body)) });
+    let data = null; const txt = await res.text(); try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = txt; }
+    if (!res.ok) throw new ApiError((data && (data.message || data.msg || data.error_description || data.error)) || ('HTTP ' + res.status), res.status, data && data.code);
+    return data;
+  }
+  async function req(path, o) {
+    if (session && !(o && o.anon) && Date.now() > session.expires_at && session.refresh_token) await refresh();
+    try { return await raw(path, o); }
+    catch (e) { if (e.status === 401 && session && session.refresh_token && !(o && o._retry)) { await refresh(); return raw(path, Object.assign({}, o, { _retry: true })); } throw e; }
+  }
+  async function refresh() {
+    try { const d = await raw('/auth/v1/token?grant_type=refresh_token', { method: 'POST', anon: true, body: { refresh_token: session.refresh_token } }); saveSession(toSession(d)); }
+    catch (e) { saveSession(null); }
+  }
+
+  /* ── Sesión ── */
+  API.user = () => session && session.user ? session.user : null;
+  API.signIn = async (email, password) => { const d = await raw('/auth/v1/token?grant_type=password', { method: 'POST', anon: true, body: { email, password } }); saveSession(toSession(d)); return API.user(); };
+  API.signUp = async (email, password) => {
+    const d = await raw('/auth/v1/signup', { method: 'POST', anon: true, body: { email, password } });
+    const s = toSession(d); if (s) { saveSession(s); return { user: s.user, needsConfirm: false }; }
+    return { user: null, needsConfirm: true };
+  };
+  API.signOut = async () => { try { if (session) await raw('/auth/v1/logout', { method: 'POST' }); } catch (e) {} saveSession(null); };
+
+  /* ── Datos ── */
+  API.rpc = (fn, args, o) => req('/rest/v1/rpc/' + fn, Object.assign({ method: 'POST', body: args || {} }, o || {}));
+  API.select = (table, query) => req('/rest/v1/' + table + (query ? '?' + query : ''));
+  API.insert = (table, row) => req('/rest/v1/' + table, { method: 'POST', headers: { Prefer: 'return=representation' }, body: row });
+  API.update = (table, query, patch) => req('/rest/v1/' + table + '?' + query, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: patch });
+  const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+  API.upload = async (bucket, path, file) => {
+    if (!EXT[file.type]) throw new Error('Formato de imagen no válido');
+    await req('/storage/v1/object/' + bucket + '/' + path, { method: 'POST', headers: { 'Content-Type': file.type, 'x-upsert': 'false' }, body: file, rawBody: true });
+    return API.publicUrl(bucket, path);
+  };
+  API.publicUrl = (bucket, path) => base + '/storage/v1/object/public/' + bucket + '/' + path;
+  // Solo se muestran imágenes que están en nuestro almacenamiento (evita rastreadores externos)
+  API.safeImg = u => typeof u === 'string' && u.indexOf(base + '/storage/v1/object/public/re-listings/') === 0 ? u : '';
+
+  /* ── Ventana de acceso (correo y contraseña) ── */
+  function ensureLogin(opts) {
+    opts = opts || {};
+    if (API.user()) return Promise.resolve(API.user());
+    return new Promise((resolve, reject) => {
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const wrap = document.createElement('div');
+      wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-labelledby', 'reLoginH');
+      wrap.style.cssText = 'position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:rgba(22,19,15,.6);font:15px/1.5 Inter,system-ui,sans-serif';
+      let mode = opts.mode || 'in';
+      const paint = () => {
+        wrap.innerHTML = `<div style="background:#fff;border-radius:16px;max-width:400px;width:100%;padding:26px;position:relative;color:#16130F">
+          <button type="button" data-c aria-label="Cerrar" style="position:absolute;right:10px;top:10px;width:36px;height:36px;border:0;background:none;font-size:22px;cursor:pointer">×</button>
+          <h2 id="reLoginH" style="font:500 24px Georgia,serif;margin:0 0 4px">${mode === 'in' ? 'Entrar' : 'Crear cuenta'}</h2>
+          <p style="margin:0 0 14px;color:#7A7268;font-size:13.5px">${esc(opts.reason || 'Necesitas una cuenta para continuar.')}</p>
+          <form novalidate>
+            <label style="display:block;font-size:12px;font-weight:600;color:#3A352E">Correo<input name="email" type="email" autocomplete="email" style="display:block;width:100%;margin:5px 0 12px;padding:11px 13px;border:1px solid #E9E1D4;border-radius:10px;font:inherit"></label>
+            <label style="display:block;font-size:12px;font-weight:600;color:#3A352E">Contraseña${mode === 'up' ? ' (mínimo 8 caracteres)' : ''}<input name="password" type="password" autocomplete="${mode === 'in' ? 'current-password' : 'new-password'}" style="display:block;width:100%;margin:5px 0 8px;padding:11px 13px;border:1px solid #E9E1D4;border-radius:10px;font:inherit"></label>
+            <p data-e role="alert" style="color:#B03030;font-size:13px;min-height:18px;margin:0 0 6px"></p>
+            <button type="submit" style="width:100%;height:48px;border:0;border-radius:10px;background:linear-gradient(180deg,#E3C381,#C9A35A 55%,#B48C45);font:600 15px inherit;color:#16130F;cursor:pointer">${mode === 'in' ? 'Entrar' : 'Crear cuenta'}</button>
+          </form>
+          <p style="text-align:center;margin:14px 0 0;font-size:13.5px"><button type="button" data-m style="border:0;background:none;text-decoration:underline;cursor:pointer;font:inherit;color:#16130F">${mode === 'in' ? '¿No tienes cuenta? Crear una' : '¿Ya tienes cuenta? Entrar'}</button></p></div>`;
+        const f = wrap.querySelector('form'), err = wrap.querySelector('[data-e]');
+        wrap.querySelector('[data-c]').onclick = () => { wrap.remove(); reject(new Error('CANCELADO')); };
+        wrap.querySelector('[data-m]').onclick = () => { mode = mode === 'in' ? 'up' : 'in'; paint(); };
+        f.addEventListener('submit', async e => {
+          e.preventDefault(); err.textContent = '';
+          const email = f.elements.email.value.trim(), pw = f.elements.password.value;
+          if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) { err.textContent = 'Escribe un correo válido.'; return; }
+          if (pw.length < 8) { err.textContent = 'La contraseña debe tener al menos 8 caracteres.'; return; }
+          const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+          try {
+            if (mode === 'in') { const u = await API.signIn(email, pw); wrap.remove(); resolve(u); }
+            else { const r = await API.signUp(email, pw); if (r.needsConfirm) { err.style.color = '#2F7A4F'; err.textContent = 'Te hemos enviado un correo. Confírmalo y vuelve a entrar.'; btn.disabled = false; mode = 'in'; setTimeout(paint, 3500); } else { wrap.remove(); resolve(r.user); } }
+          } catch (x) { err.textContent = friendly(x); btn.disabled = false; }
+        });
+      };
+      paint(); document.body.appendChild(wrap);
+      const i = wrap.querySelector('input'); if (i) i.focus();
+    });
+  }
+  API.ensureLogin = ensureLogin;
+
+  /* ── Acciones de la web ── */
+  API.publish = async (p, photos, panos) => {
+    const u = await ensureLogin({ reason: 'Crea tu cuenta para publicar. Es gratis.', mode: 'up' });
+    await API.rpc('re_ensure_profile'); await API.rpc('re_become_owner');
+    const id = (crypto.randomUUID ? crypto.randomUUID() : null); if (!id) throw new Error('Navegador no compatible');
+    const folder = u.id + '/' + id, put = (f, n) => API.upload('re-listings', folder + '/' + n + '.' + EXT[f.type], f);
+    const photoUrls = [], panoUrls = [];
+    for (let i = 0; i < photos.length; i++) photoUrls.push(await put(photos[i], 'p' + i));
+    for (let i = 0; i < panos.length; i++) panoUrls.push(await put(panos[i], 't' + i));
+    const row = Object.assign({}, p); const address = row.address_private; delete row.address_private;
+    await API.insert('re_listings', Object.assign(row, { id, owner_id: u.id, status: 'pending', photos: photoUrls, panoramas: panoUrls }));
+    await API.insert('re_listing_private', { listing_id: id, address });
+    return id;
+  };
+  API.createRequest = async (listingId, from, to, guests, note) => {
+    await ensureLogin({ reason: 'Inicia sesión o crea tu cuenta para enviar la solicitud.', mode: 'up' });
+    return API.rpc('re_create_request', { p_listing: listingId, p_in: from, p_out: to, p_guests: guests, p_note: note || null });
+  };
+  API.report = (listingId, reason, details) => API.rpc('re_report_listing', { p_listing: listingId, p_reason: reason, p_details: details || null });
+
+  /* ── Detección: solo "listo" si el SQL está instalado ── */
+  API.whenReady = configured
+    ? raw('/rest/v1/rpc/re_is_admin', { method: 'POST', anon: true, body: {} }).then(() => { API.ready = true; return true; }, () => false)
+    : Promise.resolve(false);
+  root.REApi = API;
+})(window);
