@@ -40,3 +40,15 @@
 - HTML/CSS/JS sin frameworks ni dependencias. Respetar `prefers-reduced-motion`.
 - Datos de demostración siempre marcados como "ilustrativo" o "demo"; nunca escribirlos en localStorage.
 - Publicación: GitHub Pages desde `gh-pages`. Trabajar en rama y abrir PR.
+
+## Negocio y backend (Supabase) — decidido con el usuario
+- Modelo B: el dinero del alquiler NO pasa por el usuario. El propietario paga SOLO la parte del usuario
+  (comisión) con un enlace de Revolut. Nunca retener dinero de terceros ni hacerlo desde una cuenta personal.
+- Comisión: 50 % del primer alquiler de cada anuncio (ajustable en re_settings). El huésped no ve ninguna comisión.
+- Membresía "ROOMSDELUXE Pro": 20 € por anuncio, ve todas las solicitudes y habla con hasta 10 huéspedes.
+  Sin Pro: ve 3 solicitudes y habla con 1. La comisión nace al CONFIRMAR el alquiler, no al aceptar.
+- Chat entre huésped y propietario tras aceptar. Prohibido compartir datos de contacto (nexo/contact-guard.js,
+  generado a SQL). El usuario (admin) lee todas las conversaciones; los usuarios deben ser avisados.
+- Claves: solo la pública (anon) en el código. NUNCA la service_role. Enlaces de pago solo en re_settings.
+- Antes de cobrar comisiones el usuario debe estar dado de alta en Hacienda (autónomo/sociedad).
+- Esquema en supabase/02_schema.sql. No se pudo probar contra Postgres desde el sandbox (sin red).
