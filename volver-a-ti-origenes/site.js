@@ -9,9 +9,11 @@ function toast(t){var e=$('#toast');if(!e)return;e.textContent=t;e.classList.add
 (function(){var I=$('#intro');if(!I)return;var seen=0;try{seen=sessionStorage.getItem('vt-intro')==='1'}catch(e){}
  if(seen){I.classList.add('gone');return}document.body.style.overflow='hidden';
  var end=function(){if(I.classList.contains('out'))return;try{sessionStorage.setItem('vt-intro','1')}catch(e){}document.body.style.overflow='';I.classList.add('out');setTimeout(function(){I.classList.add('gone')},1100)};
- I.addEventListener('click',end);var rd=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,ok=false;
- if(!rd&&window.VT_startGlobe){try{ok=window.VT_startGlobe(I,end)}catch(e){ok=false}}
- if(!ok){I.classList.add('show');setTimeout(end,4200)}})();
+ I.addEventListener('click',end);var rd=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function fallback(){I.classList.add('show');setTimeout(end,4200)}
+ if(rd||!window.VT_startGlobe){fallback();return}
+ var wait=window.VTPhotos?Promise.race([window.VTPhotos.ready,new Promise(function(r){setTimeout(r,1900)})]):Promise.resolve();
+ wait.then(function(){var ok=false;try{ok=window.VT_startGlobe(I,end)}catch(e){ok=false}if(!ok)fallback()})})();
 /* ---- header, drawer, reveal ---- */
 var H=$('#hdr');function onS(){H.classList.toggle('solid',window.scrollY>40)}onS();window.addEventListener('scroll',onS,{passive:true});
 var dr=$('#drawer');function dro(o){dr.classList.toggle('on',o);dr.setAttribute('aria-hidden',o?'false':'true');document.body.style.overflow=o?'hidden':''}
