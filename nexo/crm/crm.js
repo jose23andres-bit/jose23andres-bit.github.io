@@ -1,3 +1,4 @@
+/* © 2026 ROOMSEDITION®. Todos los derechos reservados. Prohibida su copia, reproducción o uso sin autorización escrita. */
 /* ═══════════════════════════════════════════════════════════
    ROOMSEDITION® — CRM interno (captación manual de propietarios y buscadores)
    Solo para la cuenta de administrador. Los datos se guardan en tu cuenta (Supabase,

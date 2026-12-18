@@ -1,3 +1,4 @@
+/* © 2026 ROOMSEDITION®. Todos los derechos reservados. Prohibida su copia, reproducción o uso sin autorización escrita. */
 /* ═══════════════════════════════════════════════════════════
    ROOMSEDITION® — Detector de datos de contacto (chat, anuncios, notas)
    Fuente única de las reglas. El SQL de Supabase se GENERA a partir de este

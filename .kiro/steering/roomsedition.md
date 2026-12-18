@@ -40,3 +40,10 @@
 - HTML/CSS/JS sin frameworks ni dependencias. Respetar `prefers-reduced-motion`.
 - No mostrar datos inventados. Nunca guardar en el navegador la dirección exacta ni datos personales de otros.
 - Publicación: GitHub Pages desde `gh-pages`. Trabajar en rama y abrir PR.
+
+## Seguridad
+- La protección real está en Supabase: RLS en todas las tablas, `10_seguridad.sql` (fotos sin listado, columnas públicas
+  de anuncios sin owner_id, funciones cerradas para anon salvo re_is_admin, re_is_participant, re_report_listing,
+  re_public_contact, re_public_info y re_partner_apply). Toda función nueva que deba llamar anon necesita su GRANT.
+- Netlify: CSP y demás cabeceras en `nexo/_headers` (si se añade un dominio externo, añadirlo a la CSP). `nexo/robots.txt`.
+- Nunca publicar secretos ni volcados de código (se retiró CHATGPT_EXPORT.md).

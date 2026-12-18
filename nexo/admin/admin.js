@@ -1,3 +1,4 @@
+/* © 2026 ROOMSEDITION®. Todos los derechos reservados. Prohibida su copia, reproducción o uso sin autorización escrita. */
 /* ROOMSEDITION® — Panel de administración (solo role = 'admin' en re_profiles).
    La seguridad real la dan las políticas RLS y las funciones re_admin_* del SQL:
    aunque alguien abra esta página, sin ser administrador no ve ni cambia nada. */

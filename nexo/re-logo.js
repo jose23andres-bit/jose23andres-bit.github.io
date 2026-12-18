@@ -1,3 +1,4 @@
+/* © 2026 ROOMSEDITION®. Todos los derechos reservados. Prohibida su copia, reproducción o uso sin autorización escrita. */
 /* ═══════════════════════════════════════════════════════════
    ROOMSEDITION® — Logo oficial en SVG (no modificar el diseño)
    Uso: <span data-logo="full|horizontal|mark" data-tone="dark|light"></span>

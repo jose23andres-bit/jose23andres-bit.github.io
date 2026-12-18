@@ -1,3 +1,4 @@
+/* © 2026 ROOMSEDITION®. Todos los derechos reservados. Prohibida su copia, reproducción o uso sin autorización escrita. */
 /* ═══════════════════════════════════════════════════════════
    ROOMSEDITION® — Cliente de Supabase (sin librerías, solo fetch)
    Se activa solo cuando RE_CONFIG tiene url y key Y el SQL del proyecto está
@@ -70,6 +71,7 @@
     FOTO_NO_VALIDA: 'Esa imagen no se puede usar. Elige una foto JPG, PNG o WebP.', FOTO_DEMASIADO_GRANDE: 'La foto es demasiado grande (máximo 15 MB).',
     FOTO_DEMASIADO_PEQUENA: 'La foto es demasiado pequeña. Usa una de al menos 64 × 64 píxeles.',
     NOMBRE_NO_VALIDO: 'El nombre solo puede tener letras y espacios (máximo 40).',
+    DEMASIADOS_AVISOS: 'Hemos recibido muchos avisos hoy. Inténtalo de nuevo mañana.',
     PAGOS_VENCIDOS: 'Tienes pagos vencidos con ROOMSEDITION. Págalos para poder confirmar más alquileres.',
     EMPRESA_NO_ACTIVA: 'La cuenta de empresa no está activa.', EMPRESA_YA_REGISTRADA: 'Esta cuenta ya está registrada como empresa.',
     HONORARIOS_NO_VALIDOS: 'Indica un importe de honorarios válido.', CONFIRMACION_DE_EMPRESA: 'Este anuncio es de empresa: confirma indicando tus honorarios.',
