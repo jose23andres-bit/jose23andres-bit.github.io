@@ -1,0 +1,22 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>CRM · Volver a Ti Orígenes</title><link rel="icon" href="../favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1E3D;--gold:#D4AF37;--cream:#F5F1E8;--line:#e3dcc9;--ink:#14213a;--muted:#6b7385;--ok:#2f7d3a;--bad:#b00020}
+*{box-sizing:border-box;margin:0;padding:0}body{font:14px/1.5 Montserrat,system-ui,sans-serif;background:var(--cream);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}header h1{font:700 20px 'Playfair Display',serif}header small{color:var(--gold)}header .sp{flex:1}
+nav.tabs{display:flex;gap:6px;padding:12px 24px;background:#fff;border-bottom:1px solid var(--line);overflow:auto;position:sticky;top:0;z-index:5}nav.tabs button{padding:9px 16px;border-radius:30px;font-weight:600;font-size:13px;border:1px solid var(--line);background:var(--cream);cursor:pointer;white-space:nowrap}nav.tabs button.on{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+main{max-width:1280px;margin:0 auto;padding:22px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}h2{font:700 24px 'Playfair Display',serif;margin-bottom:12px;color:var(--navy)}h3{font:700 17px 'Playfair Display',serif;margin:8px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.kpi b{display:block;font:700 28px 'Playfair Display',serif;color:var(--navy)}.kpi span{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px;border-bottom:2px solid var(--line)}td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}.tw{overflow:auto}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--cream);width:100%}label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin:8px 0 3px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.btn{display:inline-block;background:var(--navy);color:var(--gold);border:0;border-radius:30px;padding:9px 18px;font-weight:700;font-size:12px;letter-spacing:.06em;cursor:pointer}.btn.g{background:var(--gold);color:var(--navy)}.btn.s{padding:6px 12px;font-size:11px}.btn.r{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.best{background:#eaf6ec}.best td:first-child:before{content:"★ ";color:var(--ok)}.tag{display:inline-block;border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700;background:var(--cream);border:1px solid var(--gold)}.tag.no{border-color:#ccc;color:#888}.warn{background:#fff6dc;border:1px solid #ecd27a;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:13px}.ok{color:var(--ok);font-weight:700}
+.ov{position:fixed;inset:0;background:#050d1c99;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.ov.on{display:flex}.md{background:#fff;border-radius:18px;padding:24px;max-width:760px;width:100%;max-height:92vh;overflow:auto}
+#login{max-width:380px;margin:80px auto}
+</style></head><body>
+<header><h1>CRM · Volver a Ti Orígenes</h1><small id="mode"></small><span class="sp"></span><span id="who"></span><button class="btn s g" id="out" style="display:none">Salir</button></header>
+<div id="login" class="card" style="display:none"><h2>Acceso administrador</h2><form id="lf"><label>Correo</label><input type="email" name="e" required><label>Contraseña</label><input type="password" name="p" required><p id="le" style="color:#b00020;min-height:20px;margin-top:8px"></p><button class="btn g" style="width:100%">Entrar</button></form></div>
+<div id="app" style="display:none"><nav class="tabs" id="tabs"></nav><main id="view"></main></div>
+<div class="ov" id="ov"><div class="md" id="md"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="../config.js"></script><script src="crm.js" defer></script></body></html>
