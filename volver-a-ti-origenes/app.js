@@ -1,6 +1,6 @@
 
 (function(){
-var C=window.VT_CONFIG||{},sb=null,user=null,profile=null,cart={};
+var C=window.VT_CONFIG||{},PEND=!!(window.VT_DATA&&window.VT_DATA.pending)&&!C.PRICES_CONFIRMED,sb=null,user=null,profile=null,cart={};
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var eur=function(n){return Number(n).toFixed(2).replace('.',',')+' €'};
@@ -15,8 +15,8 @@ function totals(){var t=0,n=0,g=0,k;for(k in cart){if(!cat[k])continue;t+=cat[k]
 function renderCart(){var k,h='',keys=Object.keys(cart).filter(function(x){return cat[x]});
 if(!keys.length){$('#cart-body').innerHTML='<p>Tu pedido está vacío. Elige un pack del catálogo.</p>';$('#cart-foot').style.display='none';return}
 $('#cart-foot').style.display='block';
-keys.forEach(function(k){h+='<div class="ci"><div><b>'+esc(cat[k].name)+'</b><small>'+cat[k].kg+' kg · '+eur(cat[k].price)+'</small></div><div class="q"><button data-m="'+esc(k)+'">−</button><b>'+cart[k]+'</b><button data-p="'+esc(k)+'">+</button></div><button data-d="'+esc(k)+'" aria-label="Quitar">🗑</button></div>'});
-$('#cart-body').innerHTML=h;var T=totals();$('#c-w').textContent=T.n.toFixed(1)+' kg / '+T.g.toFixed(1)+' kg';$('#c-t').textContent=eur(T.t);
+keys.forEach(function(k){h+='<div class="ci"><div><b>'+esc(cat[k].name)+'</b><small>'+cat[k].kg+' kg · '+(PEND?'precio pendiente':eur(cat[k].price))+'</small></div><div class="q"><button data-m="'+esc(k)+'">−</button><b>'+cart[k]+'</b><button data-p="'+esc(k)+'">+</button></div><button data-d="'+esc(k)+'" aria-label="Quitar">🗑</button></div>'});
+$('#cart-body').innerHTML=h;var T=totals();$('#c-w').textContent=T.n.toFixed(1)+' kg / '+T.g.toFixed(1)+' kg';$('#c-t').textContent=PEND?'Pendiente':eur(T.t);
 $$('#cart-body [data-m]').forEach(function(b){b.onclick=function(){var k=b.dataset.m;cart[k]--;if(cart[k]<1)delete cart[k];save();renderCart()}});
 $$('#cart-body [data-p]').forEach(function(b){b.onclick=function(){var k=b.dataset.p;if(cart[k]<20)cart[k]++;save();renderCart()}});
 $$('#cart-body [data-d]').forEach(function(b){b.onclick=function(){delete cart[b.dataset.d];save();renderCart()}})}
@@ -53,13 +53,13 @@ var pending=false;
 function startCheckout(){closeAll();if(ON&&!user){pending=true;toast('Entra o crea tu cuenta para continuar');open('#ov-auth');return}open('#ov-co')}
 $('#to-checkout').onclick=startCheckout;
 function waLinks(num,T,rec){var L=['*Nuevo pedido '+num+'*'];Object.keys(cart).forEach(function(k){if(cat[k])L.push(cart[k]+' x '+cat[k].name+' ('+cat[k].kg+' kg)')});
- L.push('Total: '+eur(T.t)+' (IVA no incl.)','Peso neto/embalado: '+T.n.toFixed(1)+'/'+T.g.toFixed(1)+' kg','Destinatario: '+rec.name+' · '+rec.phone,'Dirección: '+rec.address+' '+(rec.city||'')+' '+(rec.state||''));
+ L.push(PEND?'Precio: pendiente de confirmar':'Total: '+eur(T.t)+' (IVA no incl.)','Peso neto/embalado: '+T.n.toFixed(1)+'/'+T.g.toFixed(1)+' kg','Destinatario: '+rec.name+' · '+rec.phone,'Dirección: '+rec.address+' '+(rec.city||'')+' '+(rec.state||''));
  if(user)L.push('Cliente: '+user.email);if(rec.message)L.push('Tarjeta: '+rec.message);
  var m=encodeURIComponent(L.join('\n'));return (C.ORDER_PHONES||[]).map(function(p,i){return '<a class="wab'+(i?' alt':'')+'" target="_blank" rel="noopener" href="https://wa.me/'+p.wa+'?text='+m+'">Enviar por WhatsApp a '+esc(p.label)+'</a>'}).join('')}
 $('#f-co').onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),rec={name:f.get('name'),phone:f.get('phone'),cedula:f.get('cedula'),address:f.get('address'),state:f.get('state'),city:f.get('city'),reference:f.get('reference'),message:f.get('message')},er=$('#co-err'),btn=$('#co-go');er.textContent='';
  var items=Object.keys(cart).filter(function(k){return cat[k]}).map(function(k){return{code:k,qty:cart[k]}});if(!items.length){er.textContent='El pedido está vacío.';return}
  btn.disabled=true;btn.textContent='Enviando…';var T=totals();
- function done(num,tot){var T2={t:tot,n:T.n,g:T.g};$('#done-body').innerHTML='<p>Tu número de pedido es <b>'+esc(num)+'</b>. Total: <b>'+eur(tot)+'</b> (IVA no incl.).</p><p class="sm">Para que lo recibamos al instante, envíanos el resumen por WhatsApp. Te confirmaremos el pago y el envío.</p>'+waLinks(num,T2,rec);cart={};save();open('#ov-done');btn.disabled=false;btn.textContent='Confirmar pedido';e.target.reset()}
+ function done(num,tot){var T2={t:tot,n:T.n,g:T.g};$('#done-body').innerHTML='<p>Tu número de pedido es <b>'+esc(num)+'</b>. '+(PEND?'El precio final te lo confirmamos por WhatsApp antes de pagar.':'Total: <b>'+eur(tot)+'</b> (IVA no incl.).')+'</p><p class="sm">Para que lo recibamos al instante, envíanos el resumen por WhatsApp. Te confirmaremos el pago y el envío.</p>'+waLinks(num,T2,rec);cart={};save();open('#ov-done');btn.disabled=false;btn.textContent='Confirmar pedido';e.target.reset()}
  if(!ON){done('VT-'+Date.now().toString(36).toUpperCase(),T.t);return}
  sb.rpc('create_order',{p_items:items,p_recipient:rec}).then(function(r){if(r.error){er.textContent=r.error.message;btn.disabled=false;btn.textContent='Confirmar pedido';return}done(r.data.number,r.data.total)})};
 save();
