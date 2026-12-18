@@ -1,3 +1,4 @@
+/* © 2026 ROOMSEDITION®. Todos los derechos reservados. Prohibida su copia, reproducción o uso sin autorización escrita. */
 /* ═══════════════════════════════════════════════════════════
    ROOMSEDITION® — Anuncios reales (aprobados) desde Supabase
    RELive.rooms()  → lista de fichas de habitaciones aprobadas ([] si no hay conexión)

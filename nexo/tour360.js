@@ -1,3 +1,4 @@
+/* © 2026 ROOMSEDITION®. Todos los derechos reservados. Prohibida su copia, reproducción o uso sin autorización escrita. */
 /* ═══════════════════════════════════════════════════════════
    ROOMSEDITION® — Recorrido 3D (visor de fotos 360° en WebGL, sin librerías)
    Uso:  RETour.mount(elemento, [{ name:'Habitación', src:'https://…/pano.jpg' }, …])

@@ -1,3 +1,4 @@
+/* © 2026 ROOMSEDITION®. Todos los derechos reservados. Prohibida su copia, reproducción o uso sin autorización escrita. */
 /* ═══════════════════════════════════════════════════════════
    ROOMSEDITION® — Cuenta en la cabecera y favoritos (común a todas las páginas)
    · <span data-account></span>  → «Entrar» o, con sesión, iniciales + nombre y un menú
