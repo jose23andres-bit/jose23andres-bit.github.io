@@ -3,7 +3,6 @@
 var API='https://commons.wikimedia.org/w/api.php',TTL=7*864e5,$=function(s,r){return(r||document).querySelector(s)};
 /* Lugares: cats = categorías de Wikimedia Commons, q = búsquedas de respaldo, k = palabras que debe contener el título (solo en búsquedas) */
 var PL={
- roques:{n:'Los Roques',c:'VE',cats:['Los Roques Archipelago','Gran Roque'],q:['Los Roques archipelago','Gran Roque Venezuela'],k:['roques']},
  caracas:{n:'Caracas',c:'VE',cats:['Caracas','Parque Nacional El Ávila'],q:['Caracas skyline','Caracas Avila Waraira Repano'],k:['caracas','avila','waraira']},
  lecheria:{n:'Lechería',c:'VE',cats:['Lechería (Anzoátegui)','Lechería'],q:['Lechería Anzoátegui','Lechería Puerto La Cruz'],k:['lecheria','anzoategui','puerto la cruz']},
  angel:{n:'Salto Ángel',c:'VE',cats:['Angel Falls'],q:['Angel Falls Canaima'],k:['angel','canaima']},
@@ -52,7 +51,7 @@ var used={};
 function pick(key){return load(key).then(function(it){if(!it.length)return null;var f=shuffle(it).filter(function(x){return!used[x.u]});var x=(f.length?f:it)[0];used[x.u]=1;var o={};for(var k in x)o[k]=x[k];o.key=key;o.place=PL[key].n;o.country=PL[key].c;return o})}
 function credit(x){return 'Foto: '+x.a+' · '+x.l+' · Wikimedia Commons'}
 function preload(x){return new Promise(function(res){if(!x)return res();var i=new Image();i.onload=i.onerror=function(){res()};i.src=x.u;setTimeout(res,4000)})}
-var INTRO=['roques','caracas','lecheria','madrid'],sel={};
+var INTRO=['lecheria','caracas','madrid'],sel={};
 var ready=Promise.all(INTRO.map(function(k){return pick(k).then(function(x){sel[k]=x;return preload(x)})}));
 window.VTPhotos={PL:PL,sel:sel,ready:ready,pick:pick,credit:credit,shuffle:shuffle,_parse:parse,_norm:norm};
 /* ---- galería automática ---- */
