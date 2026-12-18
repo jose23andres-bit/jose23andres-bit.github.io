@@ -37,45 +37,43 @@
   }
   function fillPackCards(){
     $$('#grid .card').forEach(function(card){
-      var key=keys[card.dataset.line]||'cesta';
       var box=$('.im',card);
       if(!box||box.dataset.visualReady)return;
       box.dataset.visualReady='1';
-      getPhoto(key).then(function(photo){
-        if(!photo||!photo.u)return;
-        var img=new Image();
-        img.className='pack-photo';
-        img.alt='Imagen ilustrativa de '+(card.dataset.name||'la colección');
-        img.loading='lazy';img.decoding='async';
-        img.onload=function(){
-          box.insertBefore(img,box.firstChild);
-          box.classList.add('has-photo');
-          var note=document.createElement('span');note.className='photo-note';note.textContent='Imagen de referencia';box.appendChild(note);\n          var credit=creditLink(photo);if(credit)box.appendChild(credit);
-        };
-        img.src=photo.u;
-      });
       var code=card.dataset.code,comp=D.comp&&D.comp[code],items=comp&&comp.items;
-      var cb=$('.cb',card);
-      if(cb&&items&&items.length&&!$('.card-preview',cb)){
-        var preview=document.createElement('div');
-        preview.className='card-preview';
-        var label=document.createElement('span');
-        label.className='preview-label';label.textContent='Dentro de esta cesta';
-        preview.appendChild(label);
-        items.slice(0,3).forEach(function(item){
-          var tag=document.createElement('span');
-          tag.className='preview-item';
-          tag.textContent=(item.q>1?item.q+' × ':'')+item.n;
-          preview.appendChild(tag);
+      if(items&&items.length&&!$('.pack-stilllife',box)){
+        var scene=document.createElement('div');
+        scene.className='pack-stilllife';
+        scene.setAttribute('aria-label','Vista ilustrativa de parte del contenido de '+(card.dataset.name||'la cesta'));
+        var intro=document.createElement('div');
+        intro.className='stilllife-heading';
+        var kicker=document.createElement('span');
+        kicker.textContent='PREPARADO PARA COMPARTIR';
+        var weight=document.createElement('b');
+        weight.textContent=card.dataset.kg+' kg netos';
+        intro.appendChild(kicker);intro.appendChild(weight);scene.appendChild(intro);
+        var display=document.createElement('div');
+        display.className='stilllife-products';
+        var palette=['cream','olive','berry','honey','navy','rose'];
+        items.slice(0,5).forEach(function(item,index){
+          var pack=document.createElement('div');
+          pack.className='still-pack '+palette[index%palette.length]+' shape-'+(index%5);
+          var face=document.createElement('span');face.className='pack-face';
+          var brand=document.createElement('span');brand.className='pack-brand';brand.textContent='ORÍGENES';
+          var label=document.createElement('span');label.className='pack-label';label.textContent=item.n;
+          var weightLabel=document.createElement('small');weightLabel.textContent=(item.q>1?item.q+' × ':'')+item.g+' g';
+          face.appendChild(brand);face.appendChild(label);face.appendChild(weightLabel);
+          pack.appendChild(face);display.appendChild(pack);
         });
-        if(items.length>3){
-          var more=document.createElement('span');
-          more.className='preview-more';more.textContent='+'+(items.length-3)+' productos';
-          preview.appendChild(more);
-        }
-        var ship=$('.ship',cb);
-        if(ship)ship.insertAdjacentElement('afterend',preview);
-        else cb.insertBefore(preview,cb.firstChild);
+        scene.appendChild(display);
+        var foot=document.createElement('div');
+        foot.className='stilllife-foot';
+        foot.textContent=items.length+' productos en la composición · Imagen conceptual, no fotografía de producto';
+        scene.appendChild(foot);
+        var oldSvg=$('svg',box);
+        if(oldSvg)oldSvg.setAttribute('aria-hidden','true');
+        box.insertBefore(scene,box.firstChild);
+        box.classList.add('has-stilllife');
       }
     });
   }
