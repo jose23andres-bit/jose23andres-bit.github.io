@@ -3,6 +3,8 @@
 Estos archivos **no cambian la web**. Preparan la base de datos para altas automáticas, chat y comisiones.
 
 ## Instalar (5 minutos)
+> **¿Ya instalaste `install.sql` al principio?** Ejecuta solo `pendiente.sql`: lleva del 04 al 09 en un único archivo y al final muestra una fila con «listo» en cada parte.
+
 1. En Supabase abre **SQL Editor → New query**.
 2. Pega el contenido de `01_contact_guard.sql` y pulsa **Run**.
 3. Nueva consulta: pega `02_schema.sql` y pulsa **Run**. Si da un error, copia el mensaje y me lo pasas.
@@ -12,6 +14,7 @@ Estos archivos **no cambian la web**. Preparan la base de datos para altas autom
 3e. Nueva consulta: pega `06_avisos.sql` y pulsa **Run** (avisos en Mi cuenta y, si lo configuras, por correo).
 3f. Nueva consulta: pega `07_colaboraciones_novedades.sql` y pulsa **Run** (formulario de colaboraciones para hoteles y hostales, y novedades en Mi cuenta). Después pon tu WhatsApp en Panel → Ajustes.
 3g. Nueva consulta: pega `08_crm.sql` y pulsa **Run** (el CRM se guarda en tu cuenta de administrador y solo tú puedes abrirlo).
+3h. Nueva consulta: pega `09_captacion.sql` y pulsa **Run** (incluye el 08; contactos automáticos en el CRM, página para propietarios y «Recomienda y gana»).
 4. Inicia sesión una vez en la web con tu correo y ejecuta (cambia el correo):
    ```sql
    update re_profiles set role = 'admin'
