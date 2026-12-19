@@ -24,7 +24,7 @@ $$('.add').forEach(function(b){b.onclick=function(){var k=b.dataset.code;cart[k]
 $('#b-cart').onclick=function(){renderCart();open('#ov-cart')};
 // ---- Supabase ----
 var ON=!!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY&&window.supabase);
-if(ON){sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY)}else{$('#auth-on').style.display='none';$('#auth-off').style.display='block'}
+if(ON){sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);window.VT_SB=sb}else{$('#auth-on').style.display='none';$('#auth-off').style.display='block'}
 function setUser(u){user=u;profile=null;$('#b-acc span').textContent=u?'Mi cuenta':'Entrar';
  if(u&&sb)sb.from('profiles').select('*').eq('id',u.id).single().then(function(r){profile=r.data})}
 if(ON){sb.auth.getSession().then(function(r){setUser(r.data.session&&r.data.session.user)});sb.auth.onAuthStateChange(function(_e,s){setUser(s&&s.user)})}

@@ -87,13 +87,27 @@ $('#b-send').onclick=function(){var btn=this,c=calc();if(c.net<=0)return;var bn=
  if(window.VT_client)VT_client({name:bn,sex:bx,dir:'es-ve'});btn.disabled=true;btn.dataset.busy='1';setTimeout(function(){
  var TR=window.VT_TRAT||{},L=['*Pack personalizado ('+target+' kg)*','Envío: De España a Venezuela','Cliente: '+bn+' ('+(TR[bx]||'')+')'];Object.keys(sel).forEach(function(k){L.push(sel[k]+' x '+D.products[k].n+' ('+D.products[k].g*sel[k]+' g)')});
  L.push('Peso neto: '+kgf(c.net),'Peso embalado: '+kgf(c.gross),'Peso a cobrar (volumétrico incl.): '+c.bill+' kg',(PEND?'Precio: pendiente de confirmar':'Precio orientativo: '+eur(c.price)+' (IVA no incl.)'),'Quiero confirmar disponibilidad y precio final.');
- $('#b-wa').innerHTML=window.VT_waBtn?window.VT_waBtn(L.join('\n'),'es-ve',bx,{label:'Enviar mi cesta por WhatsApp'}):'';btn.disabled=false;delete btn.dataset.busy;toast('Tu selección está lista para enviar')},450)};
+ vtRecord('cesta',{name:bn,sex:bx,dir:'es-ve',tipo:'Cesta personalizada de '+target+' kg',det:L.join('\n'),items:Object.keys(sel).map(function(k){return{code:k,qty:sel[k]}})}).then(function(res){
+  if(res&&res.reference)L.push('Referencia: '+res.reference);
+  $('#b-wa').innerHTML=(window.VT_waBtn?window.VT_waBtn(L.join('\n'),'es-ve',bx,{label:'Enviar mi cesta por WhatsApp'}):'')+refHtml(res);btn.disabled=false;delete btn.dataset.busy;toast('Tu selección está lista para enviar')})},450)};
 if(PEND){$$('#bp .pp-p').forEach(function(e){e.textContent=PT})}
 renderB();
 /* ---- barra inferior móvil ---- */
 var bn=$('#bnav');if(bn){var sc=$$('section[id],#inicio');window.addEventListener('scroll',function(){var y=window.scrollY+200,cur='inicio';sc.forEach(function(s){if(s.offsetTop<=y)cur=s.id});$$('#bnav [data-s]').forEach(function(a){a.classList.toggle('cur',a.dataset.s==cur)})},{passive:true});$('#bn-cart').onclick=function(){$('#b-cart').click()}}
-document.getElementById('tf').onsubmit=function(e){e.preventDefault();var n=document.getElementById('tn').value.trim();if(!n){toast('Escribe tu número de pedido');document.getElementById('tn').focus();return}
- if(window.VT_openWA)VT_openWA({msg:'Hola, quiero consultar el seguimiento de mi pedido: '+n,ask:false})};
+var TRK={recibido:'Recibido',pendiente_confirmacion:'Pendiente de confirmar',presupuestado:'Presupuesto enviado',aceptado:'Aceptado',pagado:'Pago recibido',preparando:'En preparación',listo_recogida:'Listo para recogida',enviado:'Enviado',en_transito:'En tránsito',incidencia:'Con incidencia: te escribimos',entregado:'Entregado',cancelado:'Cancelado',reembolsado:'Reembolsado'};
+if(window.VT_SB&&document.getElementById('tn4w'))document.getElementById('tn4w').hidden=false;
+document.getElementById('tf').onsubmit=function(e){e.preventDefault();var n=document.getElementById('tn').value.trim(),o=document.getElementById('tf-wa'),d4=(document.getElementById('tn4')||{value:''}).value.replace(/\D/g,'');if(!n){toast('Escribe tu número de pedido');document.getElementById('tn').focus();return}
+ var ask=function(){if(window.VT_openWA)VT_openWA({msg:'Hola, quiero consultar el seguimiento de mi pedido: '+n,ask:false,kind:'seguimiento'})};
+ if(!window.VT_SB||d4.length<4){ask();return}
+ o.innerHTML='<p class="wn">Consultando…</p>';
+ window.VT_SB.rpc('vt_track_order',{p_number:n,p_phone_last4:d4}).then(function(r){var x=r&&r.data;
+  if(!x||!x.found){o.innerHTML='<p class="wn">No encontramos un pedido con esos datos. Revisa el número y los 4 últimos dígitos del teléfono del destinatario.</p><button class="btn btn-gold sm" type="button" id="tf-ask">Preguntar por WhatsApp</button>'}
+  else{o.innerHTML='<p class="wn"><b>'+esc(x.number)+'</b>: '+esc(TRK[x.status]||x.status)+(x.carrier?' · '+esc(x.carrier):'')+(x.tracking?' · seguimiento '+esc(x.tracking):'')+(x.updated_at?' · actualizado el '+new Date(x.updated_at).toLocaleDateString('es-ES'):'')+'</p><button class="btn btn-gold sm" type="button" id="tf-ask">Preguntar por WhatsApp</button>'}
+  var b=document.getElementById('tf-ask');if(b)b.onclick=ask},function(){ask()})};
+/* ---- registro en el CRM: solo si Supabase está conectado; si falla, WhatsApp sigue funcionando ---- */
+function vtRecord(kind,data){if(!window.VT_SB)return Promise.resolve(null);
+ return Promise.race([window.VT_SB.rpc('vt_web_request',{p_kind:kind,p_data:data}).then(function(r){return r&&!r.error?r.data:null},function(){return null}),new Promise(function(r){setTimeout(function(){r(null)},5000)})])}
+var refHtml=function(res){return res&&res.reference?'<p class="wto">Solicitud registrada con la referencia <b>'+esc(res.reference)+'</b>.</p>':''};
 /* ---- «Escríbenos por WhatsApp»: el nombre y el tipo de envío deciden a quién llega ---- */
 (function(){var ov=$('#ov-wa');if(!ov)return;var dirW=$('#wa-dirw'),dirS=$('#wa-dir'),nm=$('#wa-name'),sx=$('#wa-sex'),sxW=$('#wa-sexw'),msgW=$('#wa-msgw'),msg=$('#wa-msg'),go=$('#wa-go'),to=$('#wa-to'),cur={msg:'',dir:null};
  if(window.VT_sexAuto)VT_sexAuto(nm,sx,sxW);
@@ -103,24 +117,29 @@ document.getElementById('tf').onsubmit=function(e){e.preventDefault();var n=docu
   var p=VT_route(d,s),TR=window.VT_TRAT||{},L=[cur.msg,'Soy '+n+(s?' ('+TR[s]+')':'')+'.','Envío: '+(d==='ve-es'?'De Venezuela a España':'De España a Venezuela')],x=msg.value.trim();if(x)L.push(x);
   go.href='https://wa.me/'+String(p.wa||'').replace(/\D/g,'')+'?text='+encodeURIComponent(L.join('\n'));to.textContent='Te atiende '+(p.name||'')}
  [dirS,nm,sx,msg].forEach(function(el){el.addEventListener('input',upd);el.addEventListener('change',upd)});
- go.addEventListener('click',function(e){if(go.classList.contains('off')){e.preventDefault();(nm.value.trim().length<2?nm:sx).focus();return}var n=nm.value.trim();if(window.VT_client)VT_client({name:n,sex:sx.value||VT_sexOf(n),dir:cur.dir||dirS.value})});
+ go.addEventListener('click',function(e){if(go.classList.contains('off')){e.preventDefault();(nm.value.trim().length<2?nm:sx).focus();return}var n=nm.value.trim(),s=sx.value||VT_sexOf(n),d=cur.dir||dirS.value;if(window.VT_client)VT_client({name:n,sex:s,dir:d});
+  vtRecord(cur.kind||'contacto',{name:n,sex:s,dir:d,msg:cur.msg,detalle:msg.value.trim()})});
  $('#f-wa').addEventListener('submit',function(e){e.preventDefault()});
- window.VT_openWA=function(o){o=o||{};cur={msg:o.msg||'Hola, quiero información sobre Volver a Ti · Orígenes.',dir:o.dir||null};dirW.hidden=!!o.dir;msgW.hidden=o.ask===false;msg.value='';
+ window.VT_openWA=function(o){o=o||{};cur={msg:o.msg||'Hola, quiero información sobre Volver a Ti · Orígenes.',dir:o.dir||null,kind:o.kind||'contacto'};dirW.hidden=!!o.dir;msgW.hidden=o.ask===false;msg.value='';
   if(!o.dir){var c=window.VT_client?VT_client():{};if(c.dir)dirS.value=c.dir}ov.classList.add('on');upd();setTimeout(function(){if(!nm.value)nm.focus()},80)};
  $$('[data-wa-open]').forEach(function(b){b.addEventListener('click',function(){VT_openWA({})})});
 })();
 /* ---- colaboraciones y presupuestos de eventos: preparan el mensaje para el equipo ---- */
-function vform(id,build){var f=document.getElementById(id);if(!f)return;var out=f.querySelector('.fwa');
+function vform(id,build,kind,payload){var f=document.getElementById(id);if(!f)return;var out=f.querySelector('.fwa');
  f.addEventListener('submit',function(e){e.preventDefault();var bad=null;$$('[required]',f).forEach(function(i){var v=String(i.value||'').trim();i.classList.toggle('bad',!v);if(!v&&!bad)bad=i});
   if(bad){bad.focus();toast('Completa los campos marcados');return}
   var g=function(n){var el=f.elements[n];return el?String(el.value||'').trim():''};
   var dir=g('pais')==='Venezuela'?'ve-es':'es-ve',sx=g('sex')||(window.VT_sexOf?VT_sexOf(g('per')||g('nom')):'');if(window.VT_client)VT_client({sex:sx});
-  out.innerHTML=window.VT_waBtn?window.VT_waBtn(build(g),dir,sx,{label:'Enviar por WhatsApp'}):'';
-  out.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})})}
+  var btn=f.querySelector('button[type=submit]');if(btn){if(btn.disabled)return;btn.disabled=true}
+  vtRecord(kind,Object.assign(payload(g),{sex:sx,dir:dir,website:g('website')})).then(function(res){var m=build(g)+(res&&res.reference?'\nReferencia: '+res.reference:'');
+   out.innerHTML=(window.VT_waBtn?window.VT_waBtn(m,dir,sx,{label:'Enviar por WhatsApp'}):'')+refHtml(res);if(btn)btn.disabled=false;
+   out.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})})})}
 if(window.VT_sexAuto){VT_sexAuto(document.getElementById('cf-per'),document.getElementById('cf-sex'),document.getElementById('cf-sexw'));VT_sexAuto(document.getElementById('ef-nom'),document.getElementById('ef-sex'),document.getElementById('ef-sexw'))}
 var trat=function(x){return x&&x!=='x'?' ('+(window.VT_TRAT||{})[x]+')':''};
 vform('cf',function(g){var L=['Hola, quiero colaborar con Volver a Ti · Orígenes.','Empresa o marca: '+g('emp'),'Contacto: '+g('per')+trat(g('sex')),'Teléfono: '+g('tel')];if(g('mail'))L.push('Email: '+g('mail'));
- L.push('País: '+g('pais'),'Producto: '+g('prod'),'Cesta en la que encaja: '+g('cesta'),'Tipo de colaboración: '+g('tipo'));if(g('cond'))L.push('Condiciones: '+g('cond'));return L.join('\n')});
+ L.push('País: '+g('pais'),'Producto: '+g('prod'),'Cesta en la que encaja: '+g('cesta'),'Tipo de colaboración: '+g('tipo'));if(g('cond'))L.push('Condiciones: '+g('cond'));return L.join('\n')},
+ 'colaboracion',function(g){return{name:g('per'),phone:g('tel'),email:g('mail'),company:g('emp'),products:g('prod'),cesta:g('cesta'),pais:g('pais'),tipo:g('tipo'),cond:g('cond')}});
 vform('ef',function(g){var L=['Hola, quiero un presupuesto de cestas para: '+g('tipo'),'País del evento: '+g('pais'),'Nombre: '+g('nom')+trat(g('sex')),'Teléfono: '+g('tel')];if(g('fecha'))L.push('Fecha aproximada: '+g('fecha'));if(g('num'))L.push('Número de cestas: '+g('num'));
- if(g('lugar'))L.push('Lugar de entrega: '+g('lugar'));if(g('ppto'))L.push('Presupuesto orientativo por cesta: '+g('ppto'));if(g('det'))L.push('Detalles: '+g('det'));return L.join('\n')});
+ if(g('lugar'))L.push('Lugar de entrega: '+g('lugar'));if(g('ppto'))L.push('Presupuesto orientativo por cesta: '+g('ppto'));if(g('det'))L.push('Detalles: '+g('det'));return L.join('\n')},
+ 'presupuesto',function(g){return{name:g('nom'),phone:g('tel'),tipo:g('tipo'),num:g('num'),fecha:g('fecha'),lugar:g('lugar'),ppto:g('ppto'),det:g('det'),pais:g('pais')}});
 })();
