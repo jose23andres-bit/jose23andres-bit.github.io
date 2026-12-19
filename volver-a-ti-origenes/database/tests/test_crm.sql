@@ -1,0 +1,200 @@
+\set ON_ERROR_STOP 1
+\pset tuples_only on
+\pset format unaligned
+create schema if not exists t;
+grant usage on schema t to anon, authenticated;
+create table if not exists t.results(id serial, name text, ok boolean, info text);
+grant all on t.results to anon, authenticated; grant usage on sequence t.results_id_seq to anon, authenticated;
+create or replace function t.ok(p_name text, p_ok boolean, p_info text default null) returns void language sql as $$ insert into t.results(name,ok,info) values (p_name, coalesce(p_ok,false), p_info) $$;
+create or replace function t.err(p_name text, p_sql text, p_like text) returns void language plpgsql as $$
+begin
+  begin execute p_sql; insert into t.results(name,ok,info) values (p_name,false,'no falló');
+  exception when others then insert into t.results(name,ok,info) values (p_name, sqlerrm ilike p_like, sqlerrm); end;
+end $$;
+create or replace function t.as_user(p_email text) returns void language plpgsql as $$
+begin perform set_config('request.jwt.claims', json_build_object('sub',(select id from auth.users where email=p_email),'role','authenticated')::text, false); end $$;
+create or replace function t.uid(p_email text) returns uuid language sql security definer as $$ select id from auth.users where email=p_email $$;
+grant execute on all functions in schema t to anon, authenticated;
+
+-- usuarios de prueba (el disparador crea su perfil de cliente)
+insert into auth.users(email, raw_user_meta_data) values
+ ('ceo@t','{"full_name":"Dayana"}'),('jose@t','{}'),('miguel@t','{}'),('logi@t','{}'),('fin@t','{}'),('cli@t','{}'),('cli2@t','{}'),('adm@t','{}');
+update public.profiles set role='owner', is_admin=true where email='ceo@t';
+update public.profiles set role='ambassador' where email in ('jose@t','miguel@t');
+update public.profiles set role='logistics' where email='logi@t';
+update public.profiles set role='finance' where email='fin@t';
+update public.profiles set role='admin' where email='adm@t';
+update public.team_members set profile_id=(select id from public.profiles where email='ceo@t') where id='dayana';
+update public.team_members set profile_id=(select id from public.profiles where email='jose@t') where id='jose';
+update public.team_members set profile_id=(select id from public.profiles where email='miguel@t') where id='miguel';
+-- catálogo: precio confirmado de prueba en un pack
+update public.lots set sale_price = 50, price_confirmed = true where code = 'NAV-03';
+update public.products set unit_cost = 1 where code in (select p.code from public.lot_items li join public.products p on p.id=li.product_id join public.lots l on l.id=li.lot_id where l.code='NAV-03');
+select t.ok('seed: 20 packs', (select count(*) from public.lots)=20);
+select t.ok('seed: composición de todos los packs', (select count(distinct lot_id) from public.lot_items)=20);
+select t.ok('seed: 35 productos', (select count(*) from public.products)=35, (select count(*)::text from public.products));
+select t.ok('seed: tarifas públicas sin confirmar', (select count(*) from public.carrier_rates where rate_status='publica' and confirmed_at is null)=2);
+
+-- ───── cliente: pedidos desde la web con reparto automático
+select t.as_user('cli@t'); set role authenticated;
+select t.ok('cliente: create_order chico es-ve → José Andrés',
+  (public.create_order('[{"code":"NAV-03","qty":2},{"code":"arroz","qty":1}]','{"name":"Luis Pérez","phone":"+58 414 1234567","address":"Av. Principal 123, Lechería","city":"Lechería","state":"Anzoátegui","buyer":"Carlos","sex":"m","dir":"es-ve","cedula":"V-123"}')->>'assigned_member')='jose');
+select t.ok('cliente: chica es-ve → Dayana',
+  (public.create_order('[{"code":"ALI-05","qty":1}]','{"name":"Ana Ruiz","phone":"+58 412 7654321","address":"Calle 5, Caracas centro","buyer":"Laura","sex":"f","dir":"es-ve"}')->>'assigned_member')='dayana');
+select t.ok('cliente: ve-es → Miguel',
+  (public.create_order('[{"code":"ALI-05","qty":1}]','{"name":"Rosa Gil","phone":"+34 600 111 222","address":"Calle Mayor 1, Madrid","buyer":"Laura","sex":"f","dir":"ve-es"}')->>'assigned_member')='miguel');
+select t.ok('cliente: solo ve sus pedidos', (select count(*) from public.orders)=3);
+select t.ok('cliente: ve sus líneas', (select count(*) from public.order_items)=4);
+select t.ok('cliente: no ve costes internos', (select count(*) from public.order_item_costs)=0);
+select t.ok('cliente: no ve fichas de clientes', (select count(*) from public.customers)=0);
+select t.ok('cliente: no ve auditoría', (select count(*) from public.audit_log)=0);
+select t.ok('cliente: no ve bandeja', (select count(*) from public.web_requests)=0);
+select t.err('cliente: no puede hacerse admin', $$update public.profiles set role='owner', is_admin=true where id=auth.uid()$$, '%');
+select t.ok('cliente: sigue siendo cliente', (select role from public.profiles where id=auth.uid())='customer');
+select t.ok('cliente: precio pendiente si hay productos sin precio', (select bool_and(not price_confirmed) from public.orders));
+reset role;
+select t.ok('pedido: pesos calculados', (select kg_net from public.orders where client_name='Carlos') = 6 + 1);
+select t.ok('pedido: coste congelado del pack', (select c.unit_cost from public.order_item_costs c join public.order_items oi on oi.id=c.order_item_id where oi.code='NAV-03') is not null);
+select t.ok('pedido: actividad creada', (select count(*) from public.activities where activity_type='system')=3);
+select t.ok('pedido: notificación a José', (select count(*) from public.notifications n join public.profiles p on p.id=n.user_id where p.email='jose@t')=1);
+select t.ok('pedido: dirección guardada al cliente', (select count(*) from public.customer_addresses)>=1);
+
+-- ───── anónimo: formularios públicos
+reset role; select set_config('request.jwt.claims','{"role":"anon"}',false); set role anon;
+select t.ok('anon: presupuesto boda España, chica → Dayana', (public.vt_web_request('presupuesto','{"name":"María","sex":"f","phone":"600","tipo":"Boda","num":"40","pais":"España","fecha":"20 de junio"}')->>'assigned_member')='dayana');
+select t.ok('anon: presupuesto en Venezuela → Miguel', (public.vt_web_request('presupuesto','{"name":"Pedro","sex":"m","phone":"0414","tipo":"Empresa","pais":"Venezuela"}')->>'assigned_member')='miguel');
+select t.ok('anon: colaboración chico España → José', (public.vt_web_request('colaboracion','{"name":"Jorge","sex":"m","company":"Turrones SL","products":"Turrón","pais":"España"}')->>'assigned_member')='jose');
+select t.ok('anon: referencia de presupuesto', (public.vt_web_request('cesta','{"name":"Laura","sex":"f","det":"3 kg"}')->>'reference') like 'PR-%');
+select t.ok('anon: contacto', (public.vt_web_request('contacto','{"name":"Carlos","sex":"m","dir":"ve-es"}')->>'assigned_member')='miguel');
+select t.ok('anon: trampa anti-bots', (public.vt_web_request('contacto','{"name":"Bot","website":"x"}')->>'reference') like 'WR-%');
+select t.err('anon: tipo no válido', $$select public.vt_web_request('hack','{}')$$, '%SOLICITUD_NO_VALIDA%');
+select t.ok('anon: no ve pedidos', (select count(*) from public.orders)=0);
+select t.ok('anon: ve packs publicados', (select count(*) from public.lots)=20);
+select t.ok('anon: ve productos publicados', (select count(*) from (select code, name from public.products) x)=34);
+select t.err('anon: no ve costes de producto', $$select unit_cost from public.products$$, '%permission denied%');
+select t.err('anon: no ve stock', $$select stock_quantity from public.products$$, '%permission denied%');
+select t.err('anon: no llama funciones internas', $$select public.vt_convert_quote(gen_random_uuid())$$, '%permission denied%');
+select t.ok('anon: seguimiento con datos erróneos', (public.vt_track_order('VT-000000-AAAAAA', '0000')->>'found')='false');
+reset role;
+select t.ok('seguimiento: datos correctos', (select public.vt_track_order(number, '4567')->>'status' from public.orders where client_name='Carlos')='recibido');
+do $$ declare i int; n text := (select number from public.orders where client_name='Laura' and direction='es-ve'); begin
+  for i in 1..9 loop begin perform public.vt_track_order(n, '9999'); exception when others then
+    perform t.ok('seguimiento: límite de intentos', sqlerrm like 'DEMASIADAS%', sqlerrm); return; end; end loop;
+  perform t.ok('seguimiento: límite de intentos', false, 'sin límite'); end $$;
+
+-- ───── José (embajador): solo lo suyo
+select t.as_user('jose@t'); set role authenticated;
+select t.ok('José: ve solo sus pedidos', (select count(*) from public.orders)=1 and (select bool_and(assigned_member='jose') from public.orders));
+select t.ok('José: ve el cliente de su pedido', (select count(*) from public.customers)=1);
+select t.ok('José: ve sus colaboraciones', (select count(*) from public.collaboration_leads)=1);
+select t.ok('José: no ve presupuestos ajenos', (select count(*) from public.quotes)=0);
+with u as (update public.orders set status='pendiente_confirmacion' returning 1) select t.ok('José: cambia el estado de su pedido', (select count(*) from u)=1);
+with u as (update public.orders set status='cancelado' where assigned_member<>'jose' returning 1) select t.ok('José: no toca pedidos de otros', (select count(*) from u)=0);
+select t.err('José: no se reasigna pedidos de otros', $$insert into public.orders(recipient_name, assigned_member) values ('x','dayana')$$, '%row-level security%');
+select t.ok('José: no ve gastos', (select count(*) from public.expenses)=0);
+select t.ok('José: no ve auditoría', (select count(*) from public.audit_log)=0);
+select t.ok('José: ve el catálogo', (select count(*) from public.products)=35);
+select t.ok('José: ve su bandeja', (select count(*) from public.web_requests where assigned_member<>'jose')=0 and (select count(*) from public.web_requests)>=2);
+select t.ok('José: permisos', (public.vt_my_access()->>'role')='ambassador' and (public.vt_my_access()->>'member')='jose');
+with u as (update public.role_permissions set can_read=true where role='ambassador' and module='dashboard' returning 1) select t.ok('José: no cambia permisos', (select count(*) from u)=0);
+select t.ok('José: matriz intacta', (select count(*) from public.role_permissions where role='ambassador' and module='finance')=0);
+reset role;
+
+-- ───── logística
+select t.as_user('logi@t'); set role authenticated;
+select t.ok('Logística: ve todos los pedidos', (select count(*) from public.orders)=3);
+select t.ok('Logística: no ve cobros', (select count(*) from public.payments)=0);
+select t.ok('Logística: no ve costes', (select count(*) from public.order_item_costs)=0);
+select t.ok('Logística: no ve presupuestos', (select count(*) from public.quotes)=0);
+select t.ok('Logística: comparador ordena por coste', (select string_agg(carrier || ':' || cost, ' | ' order by cost) from public.vt_shipping_quote(3.5, 0, 'es-ve'))='Envíos Tricolor:48.00 | Liberty Express:73.46',
+  (select string_agg(carrier || ':' || cost || ':' || confirmed, ' | ' order by cost) from public.vt_shipping_quote(3.5, 0, 'es-ve')));
+select t.ok('Logística: volumétrico cuenta', (select cost from public.vt_shipping_quote(2, 60000, 'es-ve') where carrier='Envíos Tricolor')=120);
+select t.ok('Logística: asigna envío', public.vt_assign_shipment((select id from public.orders where client_name='Carlos'), (select r.id from public.carrier_rates r join public.carriers c on c.id=r.carrier_id where c.name='Envíos Tricolor'), 7.6, 0, 'TRK-1') is not null);
+reset role;
+update public.carrier_rates set first_kg = 99, extra_kg = 99 where carrier_id = (select id from public.carriers where name='Envíos Tricolor');
+select t.ok('Tarifas: el histórico no cambia', (select cost from public.shipments limit 1)=96 and (select (rate_snapshot->>'first_kg')::numeric from public.shipments limit 1)=12);
+
+-- ───── finanzas
+select t.as_user('fin@t'); set role authenticated;
+insert into public.payments(order_id, amount, method, status, paid_at) values ((select id from public.orders where client_name='Carlos'), 40, 'transferencia', 'completed', now());
+select t.ok('Finanzas: cobro parcial', (select payment_status from public.orders where client_name='Carlos')='partial');
+select t.ok('Finanzas: ve rentabilidad', (select count(*) from public.vt_order_finance)=3);
+with u as (update public.orders set status='cancelado' returning 1) select t.ok('Finanzas: no edita pedidos', (select count(*) from u)=0);
+reset role;
+
+-- ───── CEO: presupuesto → pedido, stock y auditoría
+select t.as_user('ceo@t'); set role authenticated;
+select t.ok('CEO: ve todo', (select count(*) from public.orders)=3 and (select count(*) from public.quotes)=3);
+update public.quotes set status='accepted', total=500, subtotal=500 where contact_name='María';
+insert into public.quote_items(quote_id, lot_id, description, quantity, unit_price, unit_cost) select q.id, l.id, 'Cesta Navidad Mini', 40, 12.5, 7 from public.quotes q, public.lots l where q.contact_name='María' and l.code='NAV-03';
+select t.ok('CEO: convierte presupuesto', public.vt_convert_quote((select id from public.quotes where contact_name='María')) is not null);
+select t.ok('CEO: conversión idempotente', public.vt_convert_quote((select id from public.quotes where contact_name='María')) = (select converted_order_id from public.quotes where contact_name='María'));
+select t.ok('CEO: una sola orden por presupuesto', (select count(*) from public.orders where quote_id is not null)=1);
+select t.ok('CEO: cliente creado desde presupuesto', (select count(*) from public.customers where source='presupuesto')=1);
+select t.ok('CEO: coste del presupuesto conservado', (select c.unit_cost from public.order_item_costs c join public.order_items oi on oi.id=c.order_item_id join public.orders o on o.id=oi.order_id where o.quote_id is not null)=7);
+select t.err('CEO: no convierte presupuesto sin aceptar', $$select public.vt_convert_quote((select id from public.quotes where contact_name='Pedro'))$$, '%PRESUPUESTO_NO_ACEPTADO%');
+insert into public.stock_movements(product_id, movement_type, quantity, reason) select id, 'initial', 100, 'Inventario inicial' from public.products where code='arroz';
+select t.ok('Stock: entrada inicial', (select on_hand from public.vt_stock where code='arroz')=100);
+select t.ok('Stock: reserva', public.vt_stock_reserve((select id from public.orders where client_name='Carlos')) > 0);
+select t.ok('Stock: reserva una sola vez', public.vt_stock_reserve((select id from public.orders where client_name='Carlos')) = 0);
+select t.ok('Stock: disponible descuenta reserva', (select available from public.vt_stock where code='arroz')=99);
+select t.ok('Stock: salida al enviar', public.vt_stock_consume((select id from public.orders where client_name='Carlos')) > 0);
+select t.ok('Stock: descuenta y libera', (select on_hand from public.vt_stock where code='arroz')=99 and (select reserved from public.vt_stock where code='arroz')=0);
+select t.ok('Stock: salida una sola vez', public.vt_stock_consume((select id from public.orders where client_name='Carlos')) = 0 and (select on_hand from public.vt_stock where code='arroz')=99);
+select t.err('Stock: movimientos inmutables', $$delete from public.stock_movements$$, '%MOVIMIENTO_INMUTABLE%');
+select t.ok('Auditoría: registra cambios', (select count(*) from public.audit_log where table_name='orders' and action='update')>0);
+select t.ok('Auditoría: guarda quién lo hizo', (select count(*) from public.audit_log where actor_id=t.uid('jose@t'))>0);
+select t.err('Auditoría: no se borra', $$delete from public.audit_log$$, '%');
+select t.ok('Auditoría: sigue intacta', (select count(*) from public.audit_log)>10);
+update public.profiles set role='operations' where email='cli2@t';
+select t.ok('CEO: asigna roles', (select role from public.profiles where email='cli2@t')='operations');
+select t.err('CEO: debe quedar un propietario', $$update public.profiles set role='admin' where email='ceo@t'$$, '%ULTIMO_PROPIETARIO%');
+reset role;
+select t.as_user('adm@t'); set role authenticated;
+select t.err('Admin: no crea propietarios', $$update public.profiles set role='owner' where email='cli2@t'$$, '%solo el propietario%');
+reset role;
+
+
+-- ───── compras, stock automático, incidencias y documentos
+select t.as_user('ceo@t'); set role authenticated;
+insert into public.suppliers(name, status) values ('Distribuciones Prueba', 'activo');
+insert into public.purchase_orders(supplier_id) select id from public.suppliers where name='Distribuciones Prueba';
+insert into public.purchase_order_items(purchase_order_id, product_id, qty_ordered, unit_cost) select po.id, p.id, 10, 2.5 from public.purchase_orders po, public.products p where p.code='aceite';
+select t.ok('Compras: número OC', (select number from public.purchase_orders limit 1) like 'OC-%');
+select t.ok('Compras: total calculado', (select total from public.purchase_orders limit 1)=25);
+select t.ok('Compras: recepción parcial', public.vt_receive_purchase((select id from public.purchase_orders limit 1), (select jsonb_build_array(jsonb_build_object('product_id', id, 'qty', 4)) from public.products where code='aceite'), 'r1')='parcial');
+select t.ok('Compras: misma recepción no duplica', public.vt_receive_purchase((select id from public.purchase_orders limit 1), (select jsonb_build_array(jsonb_build_object('product_id', id, 'qty', 4)) from public.products where code='aceite'), 'r1')='parcial');
+select t.ok('Compras: stock tras recepción', (select on_hand from public.vt_stock where code='aceite')=4);
+select t.ok('Compras: recepción completa', public.vt_receive_purchase((select id from public.purchase_orders limit 1), (select jsonb_build_array(jsonb_build_object('product_id', id, 'qty', 6)) from public.products where code='aceite'), 'r2')='recibida');
+select t.ok('Compras: stock final', (select on_hand from public.vt_stock where code='aceite')=10);
+update public.business_settings set value = '{"auto_stock":true}' where key='inventory';
+update public.orders set status='preparando' where client_name='Laura' and direction='es-ve';
+select t.ok('Auto: reserva al preparar', (select count(*) from public.stock_movements m join public.orders o on o.id=m.order_id where o.client_name='Laura' and o.direction='es-ve' and m.movement_type='reservation')>0);
+update public.orders set status='enviado' where client_name='Laura' and direction='es-ve';
+select t.ok('Auto: salida al enviar', (select count(*) from public.stock_movements m join public.orders o on o.id=m.order_id where o.client_name='Laura' and o.direction='es-ve' and m.movement_type='sale')>0);
+select t.ok('Auto: fecha de envío', (select shipped_at is not null from public.orders where client_name='Laura' and direction='es-ve'));
+reset role;
+select t.as_user('jose@t'); set role authenticated;
+insert into public.incidents(order_id, title, category) select id, 'Retraso en aduana', 'aduana' from public.orders where assigned_member='jose';
+select t.ok('Incidencia: número y responsable', (select number like 'IN-%' and assigned_member='jose' from public.incidents limit 1));
+insert into public.documents(title, storage_path, mime_type, size_bytes, order_id) select 'Factura', 'pedidos/' || id || '/factura.pdf', 'application/pdf', 1000, id from public.orders where assigned_member='jose';
+select t.ok('Documento: José ve el suyo', (select count(*) from public.documents)=1);
+select t.ok('Notificaciones: José ve las suyas', (select count(*) from public.notifications)>=2 and (select bool_and(user_id=auth.uid()) from public.notifications));
+reset role;
+select t.as_user('miguel@t'); set role authenticated;
+select t.ok('Documento: Miguel no ve el de José', (select count(*) from public.documents)=0);
+select t.ok('Incidencia: Miguel no ve la de José', (select count(*) from public.incidents)=0);
+select t.ok('Notificaciones: Miguel no ve las de José', (select count(*) from public.notifications where user_id<>auth.uid())=0);
+reset role;
+
+-- ───── RGPD
+select t.as_user('ceo@t'); set role authenticated;
+select public.vt_anonymize_customer((select customer_id from public.orders where client_name='Carlos'));
+reset role;
+select t.ok('RGPD: pedido anonimizado', (select count(*) from public.orders where recipient_name='Luis Pérez')=0);
+select t.ok('RGPD: auditoría redactada', (select count(*) from public.audit_log where new_data::text like '%Luis Pérez%' or old_data::text like '%Luis Pérez%')=0);
+select t.ok('RGPD: importes conservados', (select sum(total) from public.orders) > 0);
+
+reset role;
+select (case when ok then 'PASS ' else 'FAIL ' end) || name || coalesce('  ['||info||']','') from t.results order by id;
+select 'TOTAL ' || count(*) filter (where ok) || '/' || count(*) from t.results;

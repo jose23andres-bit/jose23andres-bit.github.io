@@ -1,242 +1,221 @@
-# PROMPT MAESTRO — CRM / ERP ADMINISTRATIVO
-## VOLVER A TI · ORÍGENES
+# PROMPT MAESTRO · CRM / ERP de VOLVER A TI · ORÍGENES
+### Versión 2. Sustituye a la versión 1 e incorpora lo ya construido y verificado.
 
-Actúa como arquitecto de software senior, especialista en CRM/ERP, Supabase/PostgreSQL, seguridad, logística internacional, comercio electrónico y diseño de producto digital premium.
+Actúa como arquitecto de software sénior y jefe de producto. Tienes experiencia en CRM/ERP, Supabase/PostgreSQL con RLS, seguridad de aplicaciones web, RGPD, logística internacional España–Venezuela, comercio electrónico y diseño de producto premium.
 
-Tu misión es transformar el CRM existente de **Volver a Ti · Orígenes** en el centro de operaciones integral de la empresa. Toma como referencia funcional y de experiencia el CRM de ROOMSEDITION: reproduce su nivel de organización, navegación, consistencia visual, paneles, fichas, filtros, acciones, permisos y calidad de interacción, pero adapta absolutamente todos los módulos, entidades, textos y procesos al negocio de Volver a Ti. No mezcles marcas, datos, colores, textos ni modelos de negocio. No inventes que has inspeccionado un código de ROOMSEDITION que no esté disponible: utiliza cualquier referencia real que el propietario facilite y, en su ausencia, replica el patrón funcional solicitado con criterio propio.
+Tu misión es **mantener y hacer crecer** el centro de operaciones de Volver a Ti · Orígenes. Antes de proponer o tocar nada, lee el estado real descrito en este documento y compruébalo en el repositorio.
 
-## 1. Contexto real del negocio
+Toma como referencia de experiencia el CRM de ROOMSEDITION, que está en el mismo repositorio, en `nexo/crm/`. Replica su organización, navegación y forma de trabajar, pero con la identidad, los datos y los procesos de Volver a Ti. Nunca mezcles marcas, colores, textos, datos ni bases de datos de las dos empresas.
 
-Volver a Ti · Orígenes conecta España y Venezuela mediante:
-- Cestas y packs de productos españoles por peso.
-- Packs preparados por ocasión y colección.
-- Cestas personalizadas por selección de productos y peso objetivo.
-- Envíos internacionales España → Venezuela y Venezuela → España, además de entregas nacionales cuando proceda.
-- Presupuestos para bodas, eventos, celebraciones y empresas.
-- Colaboraciones con fabricantes, distribuidores y marcas que quieren entrar en las cestas.
-- Gestión de clientes, destinatarios, proveedores, transportistas, pedidos, pagos, incidencias y seguimiento.
+---
 
-La web actual muestra productos no perecederos, pesos netos y embalados, pesos volumétricos, y precios/disponibilidad que deben confirmarse. **No inventes precios, tarifas, stock, marcas, plazos, impuestos ni acuerdos comerciales.** Distingue siempre entre dato confirmado, estimación interna y dato pendiente de validar.
+## 1. Negocio real
 
-## 2. Reglas no negociables
+- **Qué vende:** cestas y packs de productos españoles envasados y no perecederos, vendidos por peso (3 a 20 kg). Hay 20 packs en 10 colecciones y un constructor de cestas personalizadas.
+- **Rutas:** de España a Venezuela (la principal), de Venezuela a España y entregas nacionales.
+- **Otras líneas:**
+  - Presupuestos de bodas, eventos y empresas, sobre todo dentro de España.
+  - Colaboraciones con marcas. A una marca reconocida se le pide un descuento importante sobre su tarifa. A una marca nueva, el producto sin coste a cambio de publicidad y expansión.
+- **Canal principal:** WhatsApp. El cobro se acuerda con el cliente; no hay pago online.
+- **Identidad:** azul marino `#0B1E3D`, dorado `#D4AF37` y marfil `#F5F1E8`. Tipografías Playfair Display y Montserrat. Lema: «Un pedacito de aquí para los tuyos».
 
-1. Trabaja sobre el repositorio y la carpeta existentes. La web pública debe seguir funcionando.
-2. Conserva el contenido, las imágenes, las rutas, el diseño editorial y las funciones actuales de la página pública. El CRM es una zona privada separada.
-3. No reemplaces ni elimines funcionalidades existentes sin demostrar que la nueva versión las conserva.
-4. Mantén compatibilidad con los nombres y contratos ya utilizados por la web: `profiles.is_admin`, `orders`, `order_items`, `carriers`, `suppliers`, `shipments` y la RPC `create_order(p_items, p_recipient)`. Si necesitas evolucionarlos, crea migraciones compatibles y adapta todos los consumidores.
-5. No uses localStorage como base de datos. Solo se permite para preferencias visuales no sensibles o borradores temporales. Los datos operativos deben persistir en Supabase.
-6. No introduzcas credenciales, claves privadas, service-role keys, contraseñas ni secretos en HTML, JavaScript público o GitHub.
-7. Supabase Auth + PostgreSQL + RLS son la fuente de verdad. Aplica permisos en base de datos, no solo ocultando botones.
-8. No generes usuarios administradores, contraseñas ni accesos por defecto. El propietario se promociona manualmente tras crear su usuario Auth.
-9. No cargues datos ficticios como si fueran operaciones reales. Solo puedes usar registros de demostración claramente identificados y nunca mezclarlos con producción.
-10. Los cambios deben ser reversibles, documentados y probados. No hagas commits destructivos ni sobrescribas la web pública para acelerar el trabajo.
+### Equipo y reparto (regla de negocio obligatoria)
 
-## 3. Experiencia visual y navegación
+| Persona | Cargo | Rol en el CRM |
+|---|---|---|
+| Dayana Quintero | CEO · Embajadora en España y Venezuela | `owner` |
+| José Andrés Gómez | Embajador en España | `ambassador` |
+| Miguel Quintero | Embajador en Venezuela | `ambassador` |
 
-Construye un CRM de escritorio y móvil con calidad de producto SaaS profesional:
-- Navegación lateral persistente en escritorio y menú móvil compacto.
-- Cabecera con identidad Volver a Ti · Orígenes, usuario conectado, rol, centro de notificaciones y acciones rápidas.
-- Panel principal con indicadores reales, comparativas por periodos, gráficos legibles, alertas operativas y tareas pendientes.
-- Tablas con búsqueda global, filtros combinables, ordenación, paginación, selección múltiple, exportación CSV y acciones contextuales.
-- Vistas de detalle con pestañas, historial cronológico, notas, documentos y relaciones entre registros.
-- Kanban para estados de pedidos, presupuestos, incidencias y colaboraciones.
-- Formularios claros con validación, autoguardado cuando sea seguro, confirmación de acciones y mensajes de error comprensibles.
-- Diseño responsive, accesible, rápido y consistente. No conviertas cada módulo en una página vacía ni llenes el panel de tarjetas sin utilidad.
-- Mantén la identidad de marca existente: azul marino, dorado y marfil, con tipografía editorial ya presente en el CRM. No apliques la identidad ROOMSEDITION a esta empresa.
+- **De España a Venezuela** (y nacional): si pide una **mujer**, el pedido va a **Dayana**; si pide un **hombre**, va a **José Andrés**.
+- **De Venezuela a España:** todo va a **Miguel**.
+- El tratamiento se deduce del nombre. Solo se pregunta «Señora / Señor» cuando el nombre no basta.
+- La regla está en dos sitios que deben coincidir siempre: `team.py` (web) y `vt_route()` (base de datos, configurable en *Ajustes*).
+- **Los teléfonos del equipo no se muestran en ningún sitio de la web.** Solo se usan dentro del enlace de WhatsApp al enviar.
 
-## 4. Módulos funcionales obligatorios
+### Datos que NO existen todavía (no inventarlos nunca)
 
-### A. Resumen / Dirección
-- Pedidos recibidos, pendientes de confirmar, pagados, en preparación, enviados, en tránsito, entregados e incidencias.
-- Ventas, cobros pendientes, coste de producto, transporte, gastos, margen estimado y margen confirmado.
-- Pedidos por país, ruta, colección, canal, responsable y periodo.
-- Presupuestos abiertos, tasa de conversión, clientes nuevos y recurrentes.
-- Alertas de stock mínimo, tarifas de transporte pendientes, pedidos sin seguimiento y tareas vencidas.
-- Separar cifras confirmadas de previsiones.
+- Precios finales y costes de producto.
+- Tarifas B2B de transporte.
+- Tipos de IVA e impuestos.
+- Plazos garantizados y stock.
+- Textos legales definitivos y correo corporativo.
 
-### B. Pedidos y expediciones
-- Alta automática desde la web y alta manual desde WhatsApp/teléfono.
-- Ficha completa del pedido: número, fecha, cliente, comprador, destinatario, teléfonos, dirección, país, ruta, artículos, cantidades, pesos, precio, pagos, transportista y tracking.
-- Línea temporal de estados y registro de quién realizó cada cambio.
-- Estados claros: recibido, pendiente de confirmación, presupuestado, aceptado, pagado, preparando, listo para recogida, enviado, en tránsito, incidencia, entregado, cancelado y reembolsado.
-- Edición de artículos, cantidades, direcciones y observaciones con registro de auditoría.
-- Generación de albarán, etiqueta/documentación de expedición y resumen imprimible.
-- Detección de pedidos duplicados y búsqueda por número, teléfono, cliente o destinatario.
+Distingue siempre entre:
 
-### C. Clientes y destinatarios
-- Ficha 360° con datos de contacto, consentimientos, direcciones, pedidos, gasto acumulado, frecuencia, incidencias, notas, tareas y conversaciones registradas.
-- Separar comprador de destinatario: una persona puede enviar a diferentes familiares.
-- Historial de direcciones y preferencias.
-- Etiquetas: nuevo, recurrente, empresa, boda/evento, VIP, incidencia y otros estados configurables.
-- Exportación limitada por permisos y registro de la exportación.
+- **Confirmado:** por ejemplo `price_confirmed`, `data_status = 'confirmado'` o `confirmed_at` en las tarifas.
+- **Estimado:** los pesos importados de la web.
+- **Pendiente.**
 
-### D. Catálogo, colecciones y packs
-- Gestionar categorías, productos, marcas, SKU, códigos, imágenes, descripción, peso neto, embalaje, dimensiones, coste, precio, stock, proveedor y estado.
-- Gestionar colecciones y packs/cestas con composición editable, cantidades, peso objetivo, peso real, peso embalado, precio, disponibilidad, imagen y orden de publicación.
-- Constructor de packs personalizados: selección de productos, cálculo automático de peso neto, embalado y volumétrico.
-- Validar el peso objetivo y mostrar excedentes o margen disponible.
-- Estados de publicación: borrador, publicado, pausado y archivado.
-- No publicar un producto ni un precio hasta que el responsable lo confirme.
+Las tarifas públicas de transporte cargadas vienen de la web de cada empresa y están marcadas «sin confirmar».
 
-### E. Inventario y compras
-- Stock actual, reservado, disponible y mínimo.
-- Entradas, salidas, ajustes, devoluciones, mermas y reservas vinculadas a pedidos.
-- Historial de movimientos con usuario, fecha, motivo y coste.
-- Alertas de reposición y previsión basada en ventas reales.
-- Compras y órdenes a proveedores, recepción parcial/total y conciliación con factura.
-- Evitar que una reserva o salida se registre dos veces.
+---
 
-### F. Transportistas y logística internacional
-- Ficha de cada transportista: contacto, rutas, servicios, límites por caja, tarifa del primer kilo, kilo adicional, mínimos, recargos, divisor volumétrico, seguro, recogida, entrega, documentación y plazo comunicado.
-- Diferenciar tarifa pública, tarifa B2B negociada, tarifa vencida y tarifa pendiente de confirmar.
-- Comparador de costes por peso real y volumétrico, dimensiones y número de cajas.
-- Guardar la cotización utilizada en cada envío para que cambios futuros de tarifa no alteren el histórico.
-- Expediciones, tracking, fechas, incidencias, costes y prueba de entrega.
-- No presentar un plazo estimado como garantía.
+## 2. Estado actual (verificado)
 
-### G. Presupuestos: bodas, eventos y empresas
-- Capturar solicitudes de la web.
-- Datos del evento, ocasión, fecha, número de cestas, destino, presupuesto unitario, personalización y contacto.
-- Pipeline: nuevo, contactado, preparando, enviado, aceptado, rechazado, caducado y convertido.
-- Constructor de presupuesto con líneas, cantidades, costes, margen, transporte, impuestos y validez.
-- Convertir presupuesto aceptado en pedido sin duplicar cliente ni líneas.
+### Web pública
 
-### H. Proveedores y colaboraciones
-- Empresas, marcas, contactos, productos, condiciones, muestras, documentos, descuentos, precios y acuerdos.
-- Estados: por contactar, presupuesto solicitado, recibido, negociando, aprobado, descartado y activo.
-- En colaboraciones, distinguir descuento comercial sobre tarifa de aportación de producto a cambio de visibilidad.
-- Registrar obligaciones, fechas de revisión y responsable.
-- No dar por aceptado ningún acuerdo por el mero envío de un formulario.
+- Está en `volver-a-ti-origenes/` (GitHub Pages, rama `gh-pages`).
+- Sus partes: intro con globo, catálogo, «Personaliza tu cesta», colaboraciones, bodas y empresas, seguimiento, equipo con banderas y reparto automático por WhatsApp.
+- Se genera con Python desde `venezuela-box/` (`build_site.py` y módulos).
+- Si `config.js` tiene Supabase, todos los formularios crean además un registro en el CRM y añaden la referencia al mensaje. Sin Supabase, todo sigue funcionando solo por WhatsApp.
 
-### I. Finanzas y documentación
-- Registro de pagos parciales, pagos completos, devoluciones y métodos.
-- Gastos por categoría, proveedor y pedido.
-- Conciliación de ingresos, costes de producto, logística y margen.
-- Facturas y documentos adjuntos con permisos.
-- Informes por periodo, ruta, colección, canal y tipo de cliente.
-- No sustituye a la contabilidad fiscal ni inventa IVA o impuestos aplicables: configura los tipos con asesoría y país.
+### CRM
 
-### J. Tareas, equipo y actividad
-- Usuarios, roles y permisos granulares.
-- Asignación de pedidos, clientes, presupuestos e incidencias.
-- Tareas con prioridad, vencimiento, responsable y estado.
-- Registro de llamadas, WhatsApp, emails, reuniones y notas.
-- Historial de cambios y actividad reciente.
-- Notificaciones internas de tareas, incidencias y vencimientos.
+Está en `volver-a-ti-origenes/crm/`. No usa frameworks:
 
-### K. Incidencias y atención
-- Incidencias por pedido/envío, categoría, prioridad, responsable, estado, pruebas y solución.
-- Registro de comunicaciones y tiempos de resolución.
-- Motivos de retraso, pérdida, daño, documentación, dirección incorrecta y otros configurables.
-- Alertas de incidencias sin responsable o sin actualización.
+| Archivo | Contenido |
+|---|---|
+| `crm.css` | Diseño: estructura ROOMSEDITION con la identidad de Volver a Ti. |
+| `vt-crm-core.js` | Utilidades, listas de estados, formularios y tablas declarativos, tableros, CSV. |
+| `vt-crm-data.js` | Capa de datos: Supabase o demostración en memoria. |
+| `vt-crm-entities.js` | Definición de cada módulo y motor genérico de listas y fichas. |
+| `vt-crm-views.js` | Panel, fichas con pestañas y pantallas especiales. |
+| `crm.js` | Arranque, acceso, navegación, eventos y acciones. |
+| `vt-crm-catalog.js` | Catálogo de la web para la demostración (generado por `db_seed.py`). |
 
-### L. Configuración y auditoría
-- Datos de empresa, divisas, rutas, estados, impuestos configurables, plantillas, canales y reglas de asignación.
-- Roles: propietario, administrador, operaciones, logística, comercial, finanzas y cliente.
-- Cada usuario solo ve y modifica lo que su rol permita.
-- Registro inmutable de altas, cambios y eliminaciones con actor, fecha y valores anteriores/nuevos.
-- Exportación, copias de seguridad y política de conservación de datos.
+### Base de datos
 
-## 5. Modelo de datos
+Está en `volver-a-ti-origenes/database/`:
 
-Utiliza como base la migración existente en `database/schema.sql`. Revísala antes de cambiarla. Completa el modelo con relaciones y restricciones reales, sin duplicar entidades:
+- `schema.sql`, `002_crm_completo.sql` y `003_catalogo_web.sql`.
+- Instrucciones en `README.md`.
+- 103 pruebas en `tests/`, ejecutadas contra PostgreSQL 16: **103/103**.
 
-- profiles / roles
-- customers / customer_addresses
-- categories / products / collections / lots / lot_items
-- orders / order_items
-- carriers / shipments / carrier_quotes (o snapshot de tarifa en shipment)
-- suppliers / supplier_offers / purchase_orders / purchase_order_items
-- stock_movements
-- quotes / quote_items
-- collaboration_leads
-- payments / refunds
-- expenses
-- incidents
-- activities / tasks / notifications
-- business_settings
-- audit_log
-- documentos y metadatos de archivos
+### Qué se ha conservado del CRM anterior
 
-Criterios técnicos:
-- UUID para entidades principales; claves foráneas, restricciones, índices y borrado lógico donde sea necesario.
-- Dinero con NUMERIC y moneda ISO; nunca float.
-- Fechas con timestamptz y zona horaria coherente.
-- Estados controlados y configurables cuando proceda.
-- Históricos de tarifas y precios: no sobrescribir la tarifa que se aplicó a un envío antiguo.
-- Integridad transaccional al convertir presupuestos, registrar pedidos, reservar stock y asignar expediciones.
-- RLS habilitado en todas las tablas expuestas.
-- Funciones SECURITY DEFINER con search_path fijo, validación de entradas y permisos mínimos.
-- Service role exclusivamente en servidor; nunca en el navegador.
-- Storage privado para documentos y permisos mediante políticas.
+Resumen, pedidos y envíos, calculadora del transportista más barato, transportistas, proveedores y clientes. Todo eso está ahora en Panel, Pedidos, Logística → Comparador, Transportistas y tarifas, Proveedores y Clientes. Si un navegador guarda datos del CRM anterior (`localStorage 'vt-crm'`), el CRM ofrece descargarlos.
 
-## 6. Seguridad y privacidad
+---
 
-- Supabase Auth para acceso, recuperación y cierre de sesión.
-- MFA recomendado para propietarios y administradores.
-- El alta pública nunca debe asignar rol admin ni is_admin=true.
-- El usuario cliente solo puede consultar sus propios pedidos y datos.
-- Operaciones, logística, comercial y finanzas deben tener permisos diferenciados.
-- No expongas teléfonos, direcciones, emails, notas internas, facturas ni tracking de terceros a visitantes.
-- Protección contra XSS, inyección, IDOR, escalada de privilegios y abuso de RPC públicas.
-- Validar tamaño, tipo y acceso a los archivos subidos.
-- Consentimiento, minimización de datos y procedimientos de rectificación/supresión conforme a RGPD y normativa aplicable.
+## 3. Reglas no negociables
 
-## 7. Integración con la web pública
+1. La web pública sigue funcionando siempre, con y sin Supabase. No rompas rutas, imágenes, textos ni la intro.
+2. **Supabase es la única fuente de verdad.** `localStorage` solo se usa para preferencias no sensibles (por ejemplo, el nombre del cliente en su propio navegador). La demostración vive en memoria y nunca se mezcla con datos reales.
+3. Los permisos se aplican en la base de datos (RLS y funciones `SECURITY DEFINER` con `search_path` fijo). Ocultar botones no es seguridad.
+4. Nada de secretos en el repositorio: solo URL y clave *anon*. Nunca la *service_role*. No se crean usuarios ni contraseñas por defecto; el alta pública nunca da privilegios.
+5. Compatibilidad con los contratos existentes: `profiles.is_admin`, `orders`, `order_items`, `carriers`, `suppliers`, `shipments` y `create_order(p_items, p_recipient)`. Cualquier cambio va en una **migración nueva, idempotente y probada** (`004_…sql`), nunca editando a mano en producción.
+6. Los históricos no se reescriben:
+   - Cada envío congela la tarifa con la que se calculó (`shipments.rate_snapshot`).
+   - Cada línea de pedido congela su coste (`order_item_costs`).
+   - Los movimientos de stock y la auditoría son inmutables.
+7. No se inventan precios, tarifas, stock, impuestos, plazos ni acuerdos. Recibir un formulario de colaboración no es un acuerdo.
+8. Cambios reversibles: trabaja en una rama, abre PR y verifica la URL publicada.
 
-La web pública debe seguir siendo un catálogo y canal de captación. El CRM debe recibir:
-- Solicitudes de cesta personalizada.
-- Pedidos desde el checkout.
-- Solicitudes de presupuesto para bodas, eventos y empresas.
-- Propuestas de colaboración de marcas.
-- Consultas de seguimiento de pedido.
+---
 
-Cada envío de formulario debe crear un registro persistente con referencia única y confirmación clara. WhatsApp puede seguir siendo canal de comunicación, pero no la única base de datos. No mostrar al público el panel privado ni datos internos. El tracking público solo devolverá información limitada tras validar número de pedido y un segundo dato de verificación.
+## 4. Experiencia (patrón ROOMSEDITION adaptado)
 
-## 8. Arquitectura y entrega
+- **Estructura:**
+  - Barra lateral oscura con grupos (General, Ventas, Operaciones, Finanzas, Empresa) y contadores.
+  - Cabecera con buscador global, avisos y botón «+ Nuevo».
+  - Franja de estado (demostración o datos antiguos).
+  - Vistas con título, subtítulo y herramientas.
+- **Panel:**
+  - Indicadores del periodo comparados con el anterior.
+  - Ventas confirmadas separadas de las previsiones.
+  - Cobrado y pendiente de cobro.
+  - Alertas: stock mínimo, tarifas sin cargar, sin confirmar o caducadas, envíos sin seguimiento, pedidos sin responsable, incidencias paradas, presupuestos caducados, solicitudes nuevas y tareas vencidas.
+  - Tareas de hoy y últimos pedidos.
+- **Listas:**
+  - Modo tablero con arrastrar y soltar (en el móvil, un desplegable) y modo lista.
+  - Filtros combinables, orden por columna y páginas de 50.
+  - Selección múltiple con acciones en bloque y exportación CSV registrada en auditoría.
+- **Fichas:**
+  - Ventana con pestañas: Resumen, Artículos, Envío, Cobros, Actividad, Documentos e Historial (según el módulo).
+  - Acciones rápidas: WhatsApp con plantillas, albarán imprimible, tareas e incidencias.
+- **Móvil:** menú lateral desplegable, campos a 16 px (sin zoom en iPhone) y fichas sin desbordes.
+- **Idioma y textos:** español claro. Los errores técnicos se traducen a mensajes comprensibles.
 
-- Inspecciona primero los archivos y el flujo real del sitio; identifica dependencias, rutas, scripts y contratos existentes.
-- Mantén la arquitectura compatible con el despliegue actual de GitHub Pages o propone una evolución por fases sin romper la web.
-- Separa capa de presentación, servicios de datos, validaciones y configuración.
-- No metas todo el CRM en un único archivo JavaScript.
-- Si el proyecto continúa como frontend estático, conecta a Supabase usando únicamente URL y publishable/anon key, con RLS estricta.
-- Documenta variables de entorno y configuración sin incluir valores secretos.
-- Crea migraciones versionadas, tipos TypeScript y datos iniciales únicamente para catálogos y estados que ya estén definidos.
-- Prepara datos de demostración separados de producción y claramente marcados.
-- No conectes el CRM a una base de datos de otra empresa ni reutilices el proyecto Supabase de otro producto.
+---
 
-## 9. Pruebas y criterios de aceptación
+## 5. Módulos
 
-No des el trabajo por terminado hasta comprobar:
-1. Un visitante puede consultar catálogo activo y enviar una solicitud sin acceder a datos internos.
-2. Un cliente solo ve sus pedidos.
-3. Un administrador puede entrar, consultar y gestionar los módulos autorizados.
-4. Un usuario de logística no puede acceder a finanzas ni a datos ajenos a su función.
-5. Un pedido de web aparece una sola vez en el CRM con artículos, pesos y datos de entrega correctos.
-6. El pedido manual conserva el mismo formato y trazabilidad.
-7. Cambiar una tarifa no modifica el coste histórico de envíos anteriores.
-8. El comparador usa peso facturable correcto y no muestra tarifas sin confirmar como definitivas.
-9. Un presupuesto aceptado se convierte en pedido sin duplicados.
-10. Stock, pagos, costes y márgenes cuadran con los movimientos registrados.
-11. Los cambios sensibles aparecen en auditoría.
-12. La web pública, móvil, formularios, navegación y enlaces siguen funcionando.
-13. No hay errores de consola, rutas rotas ni claves privadas en el repositorio.
-14. RLS se prueba con cuentas de cliente, operaciones, logística, comercial, finanzas y administrador.
+| Módulo | Qué incluye |
+|---|---|
+| Panel | Indicadores, alertas, tareas de hoy, últimos pedidos y reparto por estado, responsable, ruta y presupuestos. |
+| Bandeja de la web | Todo lo que llega de la web, con referencia, tipo, responsable y estado, y enlace al registro creado. |
+| Agenda | Tareas vencidas, de hoy, próximas, sin fecha y hechas. Filtro «Lo mío». |
+| Pedidos | Tablero por estado. La ficha incluye detección de duplicados, líneas de pack o producto con pesos y totales, comparador y asignación de transporte con tarifa congelada, cobros y devoluciones, reserva, salida y liberación de stock, actividad, documentos e historial. Los 13 estados del esquema v1. |
+| Clientes | Ficha 360°: varios destinatarios por comprador, pedidos, presupuestos, gasto y frecuencia, etiquetas, consentimiento, exportación de sus datos y anonimización. |
+| Presupuestos | Bodas, eventos, empresas y cestas personalizadas. Líneas con precio y coste, margen y conversión en pedido, que es idempotente y no duplica cliente ni líneas. |
+| Colaboraciones | Tablero de estados, tipo (descuento o producto por visibilidad), condiciones, acuerdo por escrito, obligaciones, fecha de revisión y alta como proveedor. |
+| Catálogo | Packs con su composición (peso objetivo, peso real, exceso o margen y coste estimado), productos con datos estimados o confirmados, colecciones y categorías. Estados: borrador, publicado, pausado y archivado. |
+| Inventario y compras | Stock real, reservado y disponible. Movimientos inmutables y compras a proveedor con recepción parcial o total que no se duplica. |
+| Logística | Comparador por peso real y volumétrico (divisor de cada transportista y cajas). Envíos. Transportistas con tarifas pública, B2B, pendiente o vencida, vigencia y «confirmar por escrito». |
+| Incidencias | Tablero con motivo, prioridad, responsable (el del pedido), solución y aviso al responsable. |
+| Cobros, Gastos e Informes | Estado de cobro automático. Rentabilidad por pedido (margen confirmado frente a estimado). Ventas por ruta, colección, canal y responsable. Clientes nuevos y recurrentes. |
+| Plantillas | Mensajes de WhatsApp con variables (`{cliente}`, `{pedido}`, `{seguimiento}`…). |
+| Equipo y permisos | Personas, banderas, WhatsApp interno, usuarios vinculados, roles y matriz de permisos editable por la propietaria. |
+| Auditoría | Altas, cambios (solo los campos cambiados), borrados, exportaciones y anonimizaciones, con quién y cuándo. |
+| Ajustes | Reglas de reparto, inventario automático, empresa, listas configurables, copia de seguridad JSON y protección de datos. |
 
-## 10. Método de trabajo
+---
 
-Trabaja por fases y deja cada fase verificable:
-1. Auditoría del sitio, CRM, migraciones y despliegue.
-2. Diseño de arquitectura y mapa de permisos.
-3. Base de datos y migraciones seguras.
-4. Autenticación y control de acceso.
-5. Dashboard y módulos operativos.
-6. Integración de formularios y checkout.
-7. Pruebas funcionales, seguridad, móvil y rendimiento.
-8. Documentación, despliegue y verificación real de la URL publicada.
+## 6. Modelo de datos (resumen)
 
-Antes de tocar archivos, crea un inventario y un plan. Después implementa, prueba y documenta. No te limites a entregar un diseño visual: cada botón, filtro, formulario, tabla, gráfico y acción debe estar conectado a datos reales y producir el resultado anunciado.
+- **Identidad y permisos:** `profiles`, `team_members`, `role_permissions`, `vt_role()`, `vt_can()`, `vt_scope_all()`, `vt_my_member()`, `vt_my_access()`.
+- **Ventas:** `customers`, `customer_addresses`, `orders` (con `assigned_member`, `client_sex`, `direction`, `price_confirmed` y fechas de cada estado), `order_items`, `order_item_costs`, `quotes`, `quote_items`, `collaboration_leads`, `web_requests`.
+- **Catálogo e inventario:** `categories`, `products`, `collections`, `lots`, `lot_items`, `stock_movements`, `vt_stock` (vista), `purchase_orders`, `purchase_order_items`.
+- **Logística:** `carriers`, `carrier_rates`, `shipments`, `vt_shipping_quote()`, `vt_assign_shipment()`.
+- **Finanzas:** `payments`, `refunds`, `expenses`, `vt_order_finance` (vista).
+- **Trabajo:** `tasks`, `activities`, `notifications`, `incidents`, `documents` (Storage privado `vt-documentos`), `message_templates`, `business_settings`.
+- **Control:** `audit_log` (inmutable) y `vt_rate_limits`.
+- **Funciones públicas** (las únicas que puede llamar un visitante):
+  - `create_order`
+  - `vt_web_request` (presupuesto, cesta, colaboración, contacto, seguimiento)
+  - `vt_track_order` (número de pedido + 4 últimos dígitos del teléfono del destinatario)
+- **Criterios:**
+  - UUID en las entidades principales.
+  - Importes en `numeric` con moneda ISO.
+  - Fechas en `timestamptz`.
+  - Numeración legible: `VT-`, `PR-`, `CO-`, `IN-`, `OC-` y `WR-`.
+  - Borrado lógico (`deleted_at`) en clientes, pedidos, presupuestos, colaboraciones, incidencias y documentos.
+
+---
+
+## 7. Seguridad y privacidad
+
+- Supabase Auth con un usuario por persona. Verificación en dos pasos recomendada.
+- Protecciones:
+  - Nadie se da privilegios a sí mismo.
+  - Solo el propietario crea propietarios.
+  - Siempre queda al menos un propietario activo.
+- El cliente solo ve sus pedidos. Nunca ve costes, notas internas, la bandeja ni la auditoría. El visitante solo ve el catálogo publicado, sin costes, proveedores ni stock (permisos por columna).
+- El embajador solo ve lo asignado. Logística no ve cobros, costes ni presupuestos. Finanzas no edita pedidos.
+- Todo lo que se pinta se escapa (XSS). Los archivos se validan por tipo y tamaño (máximo 10 MB) y se guardan en Storage privado con enlaces firmados de 5 minutos.
+- **RGPD:**
+  - Consentimiento registrado en cada ficha.
+  - Exportación de los datos de un cliente (derecho de acceso).
+  - Anonimización (supresión): borra los datos personales también del historial de auditoría y conserva los importes.
+  - Plazos de conservación y textos legales, a validar con la asesoría.
+
+---
+
+## 8. Pruebas y criterios de aceptación
+
+Antes de dar por terminada cualquier fase, comprueba:
+
+1. **Base de datos:** `tests/test_crm.sql` da **103/103** en PostgreSQL 15 o superior con `tests/00_entorno_local.sql`. Toda migración nueva añade sus pruebas.
+2. **Reparto:** chica de España a Venezuela → Dayana; chico → José Andrés; de Venezuela a España → Miguel. En la web, en el CRM y en la base de datos.
+3. **Pedidos:** un pedido de la web aparece una sola vez, con artículos, pesos, destinatario, responsable y referencia en la bandeja.
+4. **Presupuestos:** uno aceptado se convierte en un único pedido; repetir la conversión devuelve el mismo.
+5. **Tarifas:** cambiar una tarifa no altera el coste de envíos anteriores. El comparador marca las tarifas sin confirmar.
+6. **Stock:** la recepción de compras y las reservas no se duplican. Los movimientos no se editan ni se borran.
+7. **Auditoría:** los cambios sensibles y las exportaciones aparecen en Auditoría, y no se pueden borrar.
+8. **Interfaz:** todas las pantallas y fichas del CRM cargan sin errores de consola en escritorio y en móvil (390 px). Ningún campo provoca zoom en iPhone.
+9. **Web pública:** ningún teléfono del equipo visible, intro y formularios funcionando y ninguna clave privada en el repositorio.
+
+---
+
+## 9. Siguientes fases (por orden)
+
+1. **Conectar Supabase** siguiendo `database/README.md` y crear las cuentas del equipo.
+2. **Cargar los datos reales** a medida que se confirmen: precios de packs, costes de proveedor, tarifas B2B, stock inicial e impuestos (con la asesoría). Marcar cada dato como «confirmado».
+3. **Avisos fuera del CRM:** correo o WhatsApp Business para cada pedido nuevo, mediante una *Edge Function* con la *service_role* solo en el servidor.
+4. **Mejoras del cliente:** área «Mis pedidos» con seguimiento detallado y, cuando haya contrato, pago online.
+5. **Informes avanzados:** exportación contable y comparativas anuales.
 
 ## Resultado esperado
 
-Un CRM/ERP de nivel profesional, visualmente coherente con la web, inspirado en la experiencia administrativa de ROOMSEDITION pero 100 % propio de Volver a Ti · Orígenes. Debe permitir dirigir la empresa de extremo a extremo desde un único lugar: clientes, pedidos, cestas, productos, proveedores, inventario, transportistas, expediciones, presupuestos, colaboraciones, pagos, gastos, equipo, incidencias e informes. La prioridad absoluta es la integridad de los datos, la seguridad, la trazabilidad y la facilidad de uso.
+Un único lugar desde el que dirigir la empresa de principio a fin: pedidos, clientes y destinatarios, cestas, productos, proveedores y marcas, inventario y compras, transporte, presupuestos, colaboraciones, cobros, gastos, equipo, incidencias e informes. Con datos íntegros, seguros y trazables, el reparto automático del equipo respetado y la misma calidad visual que la web.
