@@ -3,7 +3,7 @@
 Estos archivos **no cambian la web**. Preparan la base de datos para altas automáticas, chat y comisiones.
 
 ## Instalar (5 minutos)
-> **¿Ya instalaste `install.sql` al principio?** Ejecuta solo `pendiente.sql`: lleva del 04 al 10 en un único archivo y al final muestra una fila con «listo» en cada parte.
+> **¿Ya instalaste `install.sql` al principio?** Ejecuta solo `pendiente.sql`: lleva del 04 al 11 en un único archivo y al final muestra una fila con «listo» en cada parte.
 
 1. En Supabase abre **SQL Editor → New query**.
 2. Pega el contenido de `01_contact_guard.sql` y pulsa **Run**.
@@ -16,6 +16,7 @@ Estos archivos **no cambian la web**. Preparan la base de datos para altas autom
 3g. Nueva consulta: pega `08_crm.sql` y pulsa **Run** (el CRM se guarda en tu cuenta de administrador y solo tú puedes abrirlo).
 3h. Nueva consulta: pega `09_captacion.sql` y pulsa **Run** (incluye el 08; contactos automáticos en el CRM, página para propietarios y «Recomienda y gana»).
 3i. Nueva consulta: pega `10_seguridad.sql` y pulsa **Run** (nadie puede listar las fotos, ver quién es el propietario de un anuncio ni llamar a funciones internas sin cuenta).
+3j. Nueva consulta: pega `11_eventos_cobro.sql` y pulsa **Run** (las solicitudes de eventos te llegan primero a ti; tu cobro de cada evento es privado. El 50 % queda solo para habitaciones).
 4. Inicia sesión una vez en la web con tu correo y ejecuta (cambia el correo):
    ```sql
    update re_profiles set role = 'admin'
