@@ -230,5 +230,32 @@ select t.ok('004: índices en claves foráneas', not exists (
   select 1 from pg_constraint c where c.contype = 'f' and c.connamespace = 'public'::regnamespace and array_length(c.conkey,1) = 1
   and not exists (select 1 from pg_index i where i.indrelid = c.conrelid and i.indkey[0] = c.conkey[1])));
 reset role;
+-- ───── 005: perfil con foto (nombre, teléfono y foto propios; carpeta privada en el bucket)
+select t.as_user('jose@t'); set role authenticated;
+select t.ok('005: el equipo cambia su nombre y teléfono',
+  (public.vt_update_my_profile('José Andrés Gómez', '+34 600 000 000', null)->>'full_name') = 'José Andrés Gómez');
+select t.ok('005: null no cambia nada', (public.vt_update_my_profile(null, null, null)->>'phone') = '+34 600 000 000');
+select t.ok('005: guarda una foto de su carpeta',
+  (public.vt_update_my_profile(null, null, 'https://x.supabase.co/storage/v1/object/public/vt-avatares/' || auth.uid() || '/a1.jpg')->>'avatar_url') like '%/vt-avatares/' || auth.uid() || '/a1.jpg');
+select t.err('005: no acepta la foto de otra persona',
+  format($$select public.vt_update_my_profile(null, null, 'https://x.supabase.co/storage/v1/object/public/vt-avatares/%s/a.jpg')$$, t.uid('ceo@t')), '%DATOS_NO_VALIDOS%');
+select t.err('005: no acepta un teléfono no válido', $$select public.vt_update_my_profile(null, 'llámame', null)$$, '%DATOS_NO_VALIDOS%');
+select t.ok('005: el rol no cambia', (select role from public.profiles where id = auth.uid()) = 'ambassador');
+select t.ok('005: vacío quita la foto', (public.vt_update_my_profile(null, null, '')->>'avatar_url') is null);
+with x as (insert into storage.objects(bucket_id, name) values ('vt-avatares', auth.uid() || '/b.jpg') returning 1) select t.ok('005: sube a su carpeta', (select count(*) = 1 from x));
+select t.err('005: no sube a la carpeta de otra persona', format($$insert into storage.objects(bucket_id, name) values ('vt-avatares', '%s/b.jpg')$$, t.uid('ceo@t')), '%row-level security%');
+reset role; select set_config('request.jwt.claims', '', false);
+insert into storage.objects(bucket_id, name, owner) values ('vt-avatares', t.uid('ceo@t') || '/c.jpg', t.uid('ceo@t'));
+select t.as_user('jose@t'); set role authenticated;
+select t.ok('005: no ve ni lista las fotos de los demás', (select count(*) from storage.objects where bucket_id = 'vt-avatares') = 1);
+with x as (delete from storage.objects where bucket_id = 'vt-avatares' and name like t.uid('ceo@t') || '/%' returning 1) select t.ok('005: no borra fotos ajenas', (select count(*) = 0 from x));
+with x as (delete from storage.objects where bucket_id = 'vt-avatares' returning 1) select t.ok('005: borra las suyas', (select count(*) = 1 from x));
+select t.as_user('cli@t');
+select t.ok('005: un cliente también edita su perfil', (public.vt_update_my_profile('Cliente Uno', null, null)->>'role') = 'customer');
+reset role; select set_config('request.jwt.claims', '', false);
+select t.err('005: anon no puede editar perfiles', $$set local role anon; select public.vt_update_my_profile('x', null, null)$$, '%permission denied%');
+reset role;
+select t.ok('005: bucket público con límite de 2 MB', (select public and file_size_limit = 2097152 from storage.buckets where id = 'vt-avatares'));
+select t.err('005: la tabla rechaza fotos fuera de la carpeta del perfil', format($$update public.profiles set avatar_url = 'https://x.supabase.co/storage/v1/object/public/vt-avatares/%s/a.jpg' where email = 'jose@t'$$, t.uid('ceo@t')), '%profiles_avatar_url_check%');
 select (case when ok then 'PASS ' else 'FAIL ' end) || name || coalesce('  ['||info||']','') from t.results order by id;
 select 'TOTAL ' || count(*) filter (where ok) || '/' || count(*) from t.results;

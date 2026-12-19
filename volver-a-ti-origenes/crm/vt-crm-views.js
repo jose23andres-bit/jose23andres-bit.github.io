@@ -268,11 +268,11 @@
     await D.need('team_members', 'role_permissions', 'profiles');
     const admin = ['owner', 'admin'].includes((D.access || {}).role), owner = (D.access || {}).role === 'owner';
     const team = T('team_members').slice().sort((a, b) => a.sort_order - b.sort_order).map(m => { const p = byId('profiles', m.profile_id);
-      return `<div class="panel"><h2><span>${(m.flags || []).map(f => VT.FLAG[f]).join(' ')} ${esc(m.full_name)}</span>${m.active ? '<span class="pill ok">Activo</span>' : '<span class="pill">Inactivo</span>'}</h2><p style="color:var(--muted)">${esc(m.role_title)}</p>
+      return `<div class="panel"><h2><span class="tmh">${window.VT_Avatar.html(p ? Object.assign({}, p, { full_name: m.full_name }) : { full_name: m.full_name }, 44)}<span>${(m.flags || []).map(f => VT.FLAG[f]).join(' ')} ${esc(m.full_name)}</span></span>${m.active ? '<span class="pill ok">Activo</span>' : '<span class="pill">Inactivo</span>'}</h2><p style="color:var(--muted)">${esc(m.role_title)}</p>
         <div class="kv" style="grid-template-columns:1fr"><div><small>Usuario del CRM</small><b>${esc(p ? p.email : 'Sin vincular')}</b></div><div><small>WhatsApp de pedidos</small><b>${m.whatsapp ? '+' + esc(m.whatsapp) : '—'}</b></div></div>
         ${can('team', 'write') ? `<div class="acts"><button class="btn sm line" type="button" data-act="editmember" data-id="${esc(m.id)}">Editar</button></div>` : ''}</div>`; }).join('');
     const users = admin ? `<div class="panel" style="margin-top:16px"><h2>Usuarios con acceso</h2><p style="color:var(--muted);margin-bottom:10px">Cada persona entra con su propio correo. Para dar acceso: créala en Supabase (Authentication → Users) y asígnale aquí un rol.</p>${VT.tableHtml({ id: 'users', rows: T('profiles').filter(p => p.role !== 'customer' || p.is_admin), sort: { k: 'email', dir: 'asc' },
-      cols: [{ k: 'email', l: 'Correo', f: r => `<b>${esc(r.email || '—')}</b>` }, { k: 'full_name', l: 'Nombre' }, { k: 'role', l: 'Rol', f: r => (owner || r.role !== 'owner') && r.id !== (D.user || {}).id ? `<select class="f" data-act-change="setrole" data-id="${esc(r.id)}">${VT.optHtml(L.roles.filter(x => owner || x[0] !== 'owner'), r.role)}</select>` : esc(lab('roles', r.role)) },
+      cols: [{ k: 'email', l: 'Correo', f: r => `<span class="uav">${window.VT_Avatar.html(r, 28)}<b>${esc(r.email || '—')}</b></span>` }, { k: 'full_name', l: 'Nombre' }, { k: 'role', l: 'Rol', f: r => (owner || r.role !== 'owner') && r.id !== (D.user || {}).id ? `<select class="f" data-act-change="setrole" data-id="${esc(r.id)}">${VT.optHtml(L.roles.filter(x => owner || x[0] !== 'owner'), r.role)}</select>` : esc(lab('roles', r.role)) },
         { k: 'member', l: 'Persona del equipo', f: r => { const m = T('team_members').find(x => x.profile_id === r.id); return m ? memHtml(m.id) : '—'; } }, { k: 'active', l: 'Activo', f: r => r.active ? 'Sí' : 'No' }], empty: 'Solo estás tú.' })}
       <div class="acts"><label class="fld" style="min-width:260px">Dar acceso a un usuario ya creado (correo)<input id="grantEmail" type="email" placeholder="correo@empresa.com"></label><label class="fld">Rol<select id="grantRole">${VT.optHtml(L.roles.filter(x => x[0] !== 'customer' && (owner || x[0] !== 'owner')), 'ambassador')}</select></label><button class="btn" type="button" data-act="grant" style="align-self:end">Dar acceso</button></div></div>` : '';
     const mods = L.modules, roles = L.roles.filter(r => r[0] !== 'customer');
@@ -280,6 +280,41 @@
     const matrix = `<div class="panel" style="margin-top:16px"><h2>Permisos por rol</h2><p style="color:var(--muted);margin-bottom:10px">L = leer · E = crear y editar · B = borrar · «Asignado» = solo lo que tiene asignado su persona del equipo. ${owner ? 'Como propietaria puedes cambiarlos.' : 'Solo la propietaria puede cambiarlos.'} La base de datos aplica estos permisos aunque alguien manipule la página.</p>
       <div class="tablewrap"><table class="matrix"><thead><tr><th>Módulo</th>${roles.map(r => `<th>${esc(r[1])}</th>`).join('')}</tr></thead><tbody>${mods.map(([m, n]) => `<tr><td>${esc(n)}</td>${roles.map(([r]) => { const p = perm(r, m); return `<td style="white-space:nowrap">${['can_read', 'can_write', 'can_delete'].map((a, i) => `<label title="${['Leer', 'Editar', 'Borrar'][i]}"><input type="checkbox" data-perm="${r}:${m}:${a}"${p[a] ? ' checked' : ''}${owner && r !== 'owner' ? '' : ' disabled'}>${'LEB'[i]}</label>`).join(' ')}${p.scope === 'assigned' ? '<br><small class="pill">Asignado</small>' : ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div></div>`;
     return head('Equipo y permisos', 'Quién atiende cada pedido y qué puede hacer cada rol', '') + `<div class="grid3" style="margin-top:0">${team}</div>` + users + matrix;
+  };
+
+  /* ════════════ Mi perfil ════════════ */
+  V.perfil = async function () {
+    await D.need('team_members');
+    const A = window.VT_Avatar, me = D.me || { email: (D.user || {}).email }, a = D.access || {}, m = VT.member(a.member), demo = D.mode === 'demo';
+    const cam = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+    const since = me.created_at ? 'Desde ' + fmtD(me.created_at) : '';
+    return head('Mi perfil', 'Tu foto, tus datos y tu contraseña', '<a class="btn line" href="../index.html">Ver la web</a>') + `
+      <div class="pfgrid">
+        <div class="panel pfcard">
+          <button class="pfav" type="button" id="myAv" data-act="avchange" aria-label="Cambiar la foto de perfil" title="Cambiar la foto. También puedes soltar una imagen aquí.">${A.html(me, 132)}<span class="cam">${cam}</span></button>
+          <h2>${esc(me.full_name || 'Sin nombre')}</h2>
+          <p class="pfmail">${esc(me.email || '')}</p>
+          <div class="pfpills">${pill('roles', a.role)}${m ? `<span class="pill">${(m.flags || []).map(f => VT.FLAG[f]).join('')} ${esc(m.full_name)}</span>` : ''}</div>
+          <div class="acts"><button class="btn sm" type="button" data-act="avchange">${me.avatar_url ? 'Cambiar foto' : 'Añadir foto'}</button>${me.avatar_url ? '<button class="btn sm line" type="button" data-act="avremove">Quitar foto</button>' : ''}</div>
+          <p class="pfhint">JPG, PNG o WEBP. Puedes encuadrarla antes de guardar. ${demo ? '<b>Demostración:</b> la foto no se guarda.' : 'Se ve en el CRM y en tu cuenta de la web.'}</p>
+          ${since ? `<p class="pfhint">${esc(since)}</p>` : ''}
+        </div>
+        <div class="pfcol">
+          <div class="panel"><h2>Datos personales</h2>
+            <form data-form="myprofile" novalidate><div class="fg">
+              <label class="fld">Nombre y apellidos<input name="full_name" maxlength="120" autocomplete="name" value="${esc(me.full_name || '')}"></label>
+              <label class="fld">Teléfono <i>(con prefijo)</i><input name="phone" type="tel" maxlength="25" autocomplete="tel" placeholder="+34 600 000 000" value="${esc(me.phone || '')}"></label>
+              <label class="fld full">Correo <i>(es tu usuario; no se cambia aquí)</i><input value="${esc(me.email || '')}" readonly></label>
+            </div><p class="err" role="alert"></p><div class="acts"><button class="btn" type="submit">Guardar cambios</button></div></form></div>
+          ${m ? `<div class="panel" style="margin-top:16px"><h2>Tu ficha en el equipo</h2><div class="kv" style="grid-template-columns:1fr 1fr"><div><small>Cargo</small><b>${esc(m.role_title || '—')}</b></div><div><small>WhatsApp de pedidos</small><b>${m.whatsapp ? '+' + esc(m.whatsapp) : '—'}</b></div></div>
+            <p class="pfhint" style="text-align:left">${can('team', 'write') ? 'El cargo y el WhatsApp se cambian en <a href="#/equipo" style="text-decoration:underline">Equipo y permisos</a>.' : 'El cargo y el WhatsApp los cambia la propietaria en «Equipo y permisos».'}</p></div>` : ''}
+          ${demo ? '' : `<div class="panel" style="margin-top:16px"><h2>Contraseña</h2>
+            <form data-form="mypass" novalidate><div class="fg">
+              <label class="fld">Contraseña nueva <i>(mínimo 8)</i><input type="password" name="password" autocomplete="new-password" minlength="8"></label>
+              <label class="fld">Repítela<input type="password" name="password2" autocomplete="new-password" minlength="8"></label>
+            </div><p class="err" role="alert"></p><div class="acts"><button class="btn line" type="submit">Cambiar contraseña</button></div></form></div>`}
+        </div>
+      </div>`;
   };
 
   /* ════════════ Auditoría ════════════ */

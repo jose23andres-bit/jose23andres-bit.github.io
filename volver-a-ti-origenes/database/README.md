@@ -23,8 +23,9 @@ El plan gratuito pausa el proyecto tras unos 7 días sin actividad: se reactiva 
 | `002_crm_completo.sql` | El CRM completo: roles y permisos por módulo, equipo y reparto automático, auditoría inmutable, inventario con reservas, compras, tarifas con histórico, comparador de transporte, incidencias, documentos privados, avisos, plantillas, bandeja de la web y RGPD. Se puede ejecutar varias veces. |
 | `003_catalogo_web.sql` | El catálogo que ya muestra la web: 10 colecciones, 6 categorías, 35 productos, 20 packs con su composición y 5 transportistas. **Sin precios ni costes.** Los pesos quedan como «estimado». |
 | `004_supabase_activacion.sql` | Endurecimiento para Supabase (permisos explícitos, funciones con `search_path` fijo, índices en todas las claves foráneas, políticas sin duplicados) y **activación del primer propietario con un código de un solo uso**. |
+| `005_perfil_fotos.sql` | **Perfil con foto**: columna `profiles.avatar_url`, función `vt_update_my_profile` (cada persona cambia solo su nombre, teléfono y foto) y bucket público `vt-avatares`, donde cada usuario solo sube, ve y borra su propia carpeta. Sin `DROP` ni `DELETE`: se puede aplicar desde Kiro. |
 | `rgpd_supresion.sql` | La función de supresión RGPD de un cliente. Ya va dentro de `002`; este archivo solo hace falta en el proyecto instalado desde Kiro (ver abajo). Se puede ejecutar varias veces. |
-| `tests/` | 121 pruebas automáticas de la base de datos (permisos por rol, reparto, stock, tarifas, RGPD, activación…). |
+| `tests/` | 138 pruebas automáticas de la base de datos (permisos por rol, reparto, stock, tarifas, RGPD, activación…). |
 
 ## Puesta en marcha (unos 15 minutos)
 
@@ -34,6 +35,7 @@ El plan gratuito pausa el proyecto tras unos 7 días sin actividad: se reactiva 
    2. `002_crm_completo.sql`
    3. `003_catalogo_web.sql`
    4. `004_supabase_activacion.sql`
+   5. `005_perfil_fotos.sql`
 3. **Crea el código de activación** en *SQL Editor* (cambia `TU-CODIGO` por un código aleatorio largo; solo se guarda su huella):
    ```sql
    insert into public.vt_bootstrap(id, code_hash, expires_at) values (1, public.vt_code_hash('TU-CODIGO'), now() + interval '14 days')
@@ -113,8 +115,8 @@ Necesitas PostgreSQL 15 o superior en local:
 
 ```bash
 psql -f tests/00_entorno_local.sql          # imita los roles y esquemas de Supabase
-psql -f schema.sql -f 002_crm_completo.sql -f 003_catalogo_web.sql -f 004_supabase_activacion.sql
-psql -f tests/test_crm.sql                  # debe terminar en «TOTAL 121/121»
+psql -f schema.sql -f 002_crm_completo.sql -f 003_catalogo_web.sql -f 004_supabase_activacion.sql -f 005_perfil_fotos.sql
+psql -f tests/test_crm.sql                  # debe terminar en «TOTAL 138/138»
 ```
 
 No ejecutes las pruebas en el proyecto real: crean usuarios ficticios.
