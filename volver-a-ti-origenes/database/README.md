@@ -26,6 +26,7 @@ El plan gratuito pausa el proyecto tras unos 7 días sin actividad: se reactiva 
 | `005_perfil_fotos.sql` | **Perfil con foto**: columna `profiles.avatar_url`, función `vt_update_my_profile` (cada persona cambia solo su nombre, teléfono y foto) y bucket público `vt-avatares`, donde cada usuario solo sube, ve y borra su propia carpeta. Sin `DROP` ni `DELETE`: se puede aplicar desde Kiro. |
 | `006_carlos_quintero.sql` | El embajador en Venezuela es **Carlos Quintero**. Su identificador interno sigue siendo `miguel` (reparto y registros asignados). |
 | `007_presupuestos_por_validar.sql` | Los presupuestos que llegan desde la web (cesta personalizada y «Pide tu presupuesto») entran **«Por validar»**. El equipo los valida, los rechaza o los borra (se archivan con `deleted_at` y se pueden recuperar). Sin `DELETE` ni cambios de permisos. |
+| `008_condiciones_firmadas.sql` | **Condiciones del pedido firmadas**: el carrito y la cesta personalizada exigen correo y la casilla de condiciones; se guardan la versión, la fecha del servidor y la firma (`terms_*` en `orders` y `quotes`). La supresión RGPD borra también la firma. Añade las plantillas «Foto y peso antes del envío» y «Número de envío y peso». Sin `DELETE` ni cambios de permisos. |
 | `rgpd_supresion.sql` | La función de supresión RGPD de un cliente. Ya va dentro de `002`; este archivo solo hace falta en el proyecto instalado desde Kiro (ver abajo). Se puede ejecutar varias veces. |
 | `tests/` | 139 pruebas automáticas de la base de datos (permisos por rol, reparto, stock, tarifas, RGPD, activación…). |
 
@@ -40,6 +41,7 @@ El plan gratuito pausa el proyecto tras unos 7 días sin actividad: se reactiva 
    5. `005_perfil_fotos.sql`
    6. `006_carlos_quintero.sql`
    7. `007_presupuestos_por_validar.sql`
+   8. `008_condiciones_firmadas.sql`
 3. **Crea el código de activación** en *SQL Editor* (cambia `TU-CODIGO` por un código aleatorio largo; solo se guarda su huella):
    ```sql
    insert into public.vt_bootstrap(id, code_hash, expires_at) values (1, public.vt_code_hash('TU-CODIGO'), now() + interval '14 days')
@@ -119,7 +121,7 @@ Necesitas PostgreSQL 15 o superior en local:
 
 ```bash
 psql -f tests/00_entorno_local.sql          # imita los roles y esquemas de Supabase
-psql -f schema.sql -f 002_crm_completo.sql -f 003_catalogo_web.sql -f 004_supabase_activacion.sql -f 005_perfil_fotos.sql -f 006_carlos_quintero.sql -f 007_presupuestos_por_validar.sql
+psql -f schema.sql -f 002_crm_completo.sql -f 003_catalogo_web.sql -f 004_supabase_activacion.sql -f 005_perfil_fotos.sql -f 006_carlos_quintero.sql -f 007_presupuestos_por_validar.sql -f 008_condiciones_firmadas.sql
 psql -f tests/test_crm.sql                  # debe terminar en «TOTAL 139/139»
 ```
 

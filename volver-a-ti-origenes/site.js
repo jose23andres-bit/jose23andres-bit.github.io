@@ -84,12 +84,25 @@ if(window.VT_sexAuto)VT_sexAuto($('#b-name'),$('#b-sex'),$('#b-sexw'));
 $('#b-send').onclick=function(){var btn=this,c=calc();if(c.net<=0)return;var bn=$('#b-name').value.trim(),bx=$('#b-sex').value||(window.VT_sexOf?VT_sexOf(bn):'');
  $('#b-name').classList.toggle('bad',!bn);if(!bn){toast('Escribe tu nombre');$('#b-name').focus();return}
  if(!bx){$('#b-sexw').hidden=false;$('#b-sex').classList.add('bad');toast('Indica el tratamiento (Señora o Señor)');$('#b-sex').focus();return}$('#b-sex').classList.remove('bad');
- if(window.VT_client)VT_client({name:bn,sex:bx,dir:'es-ve'});btn.disabled=true;btn.dataset.busy='1';setTimeout(function(){
+ var bm=$('#b-email'),be=bm?bm.value.trim().toLowerCase():'',bt=$('#b-terms'),TV=(window.VT_COND&&VT_COND.version)||'C1-2026-12';
+ if(bm){var okm=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(be);bm.classList.toggle('bad',!okm);if(!okm){toast('Escribe tu correo electrónico: ahí va la copia de tu cesta');bm.focus();return}}
+ if(bt){bt.closest('.terms').classList.toggle('bad',!bt.checked);if(!bt.checked){toast('Acepta las condiciones del pedido y del envío');bt.focus();return}}
+ if(window.VT_client)VT_client({name:bn,sex:bx,dir:'es-ve',email:be});btn.disabled=true;btn.dataset.busy='1';setTimeout(function(){
  var TR=window.VT_TRAT||{},L=['*Pack personalizado ('+target+' kg)*','Envío: De España a Venezuela','Cliente: '+bn+' ('+(TR[bx]||'')+')'];Object.keys(sel).forEach(function(k){L.push(sel[k]+' x '+D.products[k].n+' ('+D.products[k].g*sel[k]+' g)')});
  L.push('Peso neto: '+kgf(c.net),'Peso embalado: '+kgf(c.gross),'Peso a cobrar (volumétrico incl.): '+c.bill+' kg',(PEND?'Precio: pendiente de confirmar':'Precio orientativo: '+eur(c.price)+' (IVA no incl.)'),'Quiero confirmar disponibilidad y precio final.');
- vtRecord('cesta',{name:bn,sex:bx,dir:'es-ve',tipo:'Cesta personalizada de '+target+' kg',det:L.join('\n'),items:Object.keys(sel).map(function(k){return{code:k,qty:sel[k]}})}).then(function(res){
+ if(be)L.push('Correo: '+be);if(bt)L.push('Condiciones aceptadas: versión '+TV);
+ vtRecord('cesta',{name:bn,sex:bx,dir:'es-ve',email:be,terms_version:bt?TV:'',terms_accepted:!!(bt&&bt.checked),tipo:'Cesta personalizada de '+target+' kg',det:L.join('\n'),items:Object.keys(sel).map(function(k){return{code:k,qty:sel[k]}})}).then(function(res){
   if(res&&res.reference)L.push('Referencia: '+res.reference);
-  $('#b-wa').innerHTML=(window.VT_waBtn?window.VT_waBtn(L.join('\n'),'es-ve',bx,{label:'Enviar mi cesta por WhatsApp'}):'')+refHtml(res);btn.disabled=false;delete btn.dataset.busy;toast('Tu selección está lista para enviar')})},450)};
+  $('#b-wa').innerHTML=(window.VT_waBtn?window.VT_waBtn(L.join('\n'),'es-ve',bx,{label:'Enviar mi cesta por WhatsApp'}):'')+refHtml(res);
+  if(bt&&window.VT_COND){var ref=(res&&res.reference)||('CESTA-'+new Date().toISOString().slice(0,10)),cont=Object.keys(sel).map(function(k){return sel[k]+' × '+D.products[k].n+' ('+D.products[k].g*sel[k]+' g)'}),
+   pb=document.createElement('button');pb.type='button';pb.className='pdf-b';pb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Descargar mi copia firmada (PDF)';
+   pb.onclick=function(){pb.disabled=true;VT_COND.descargar({ref:ref,tipo:'Cesta personalizada de '+target+' kg',fecha:(res&&res.terms_accepted_at)||new Date().toISOString(),firma:bn,email:be,envio:'De España a Venezuela',contenido:cont,
+    pesos:{neto:kgf(c.net),embalado:kgf(c.gross)},precio:PEND?'Pendiente de confirmar (te lo confirmamos antes de pagar)':eur(c.price)+' (orientativo, IVA no incluido)',version:TV,logo:'img/marca/logo-corazon-256.png'}).catch(function(){toast('No se pudo crear el PDF. Inténtalo de nuevo.')}).then(function(){pb.disabled=false})};
+   var pn=document.createElement('p');pn.className='pdf-n';pn.textContent='Guárdala: es tu copia de la cesta y de las condiciones que has aceptado.';$('#b-wa').appendChild(pb);$('#b-wa').appendChild(pn)}
+  btn.disabled=false;delete btn.dataset.busy;toast('Tu selección está lista para enviar')})},450)};
+(function(){var em=$('#b-email');if(em&&!em.value){var c=window.VT_client?VT_client():{};if(c.email)em.value=c.email}})();
+/* al marcar la casilla desaparece el aviso en rojo (cesta y pedido) */
+['b-terms','co-terms'].forEach(function(id){var t=document.getElementById(id);if(t)t.addEventListener('change',function(){if(!t.checked)return;t.closest('.terms').classList.remove('bad');var er=document.getElementById('co-err');if(id==='co-terms'&&er&&/condiciones/.test(er.textContent))er.textContent=''})});
 if(PEND){$$('#bp .pp-p').forEach(function(e){e.textContent=PT})}
 renderB();
 /* ---- barra inferior móvil ---- */
@@ -142,4 +155,13 @@ vform('cf',function(g){var L=['Hola, quiero colaborar con Volver a Ti · Orígen
 vform('ef',function(g){var L=['Hola, quiero un presupuesto de cestas para: '+g('tipo'),'País del evento: '+g('pais'),'Nombre: '+g('nom')+trat(g('sex')),'Teléfono: '+g('tel')];if(g('fecha'))L.push('Fecha aproximada: '+g('fecha'));if(g('num'))L.push('Número de cestas: '+g('num'));
  if(g('lugar'))L.push('Lugar de entrega: '+g('lugar'));if(g('ppto'))L.push('Presupuesto orientativo por cesta: '+g('ppto'));if(g('det'))L.push('Detalles: '+g('det'));return L.join('\n')},
  'presupuesto',function(g){return{name:g('nom'),phone:g('tel'),tipo:g('tipo'),num:g('num'),fecha:g('fecha'),lugar:g('lugar'),ppto:g('ppto'),det:g('det'),pais:g('pais')}});
+})();
+
+/* ---- condiciones del pedido y del envío: ventana propia, encima del formulario ---- */
+(function(){var ov=document.getElementById('ov-cond');if(!ov)return;var body=document.getElementById('cond-body'),back=null;
+ function show(){if(window.VT_COND)body.innerHTML=VT_COND.html();back=document.activeElement;ov.classList.add('on');ov.setAttribute('aria-hidden','false');var x=ov.querySelector('[data-cond-x]');if(x)x.focus()}
+ function hide(){ov.classList.remove('on');ov.setAttribute('aria-hidden','true');if(back&&back.focus)try{back.focus()}catch(e){}}
+ document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;if(t.closest('[data-cond]')){e.preventDefault();show();return}if(t.closest('[data-cond-x]')||t===ov){hide()}});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on')){e.stopPropagation();hide()}},true);
+ if(location.hash==='#condiciones')setTimeout(show,300);
 })();

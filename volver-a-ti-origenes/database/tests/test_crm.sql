@@ -38,11 +38,11 @@ select t.ok('seed: tarifas públicas sin confirmar', (select count(*) from publi
 -- ───── cliente: pedidos desde la web con reparto automático
 select t.as_user('cli@t'); set role authenticated;
 select t.ok('cliente: create_order chico es-ve → José Andrés',
-  (public.create_order('[{"code":"NAV-03","qty":2},{"code":"arroz","qty":1}]','{"name":"Luis Pérez","phone":"+58 414 1234567","address":"Av. Principal 123, Lechería","city":"Lechería","state":"Anzoátegui","buyer":"Carlos","sex":"m","dir":"es-ve","cedula":"V-123"}')->>'assigned_member')='jose');
+  (public.create_order('[{"code":"NAV-03","qty":2},{"code":"arroz","qty":1}]','{"name":"Luis Pérez","phone":"+58 414 1234567","address":"Av. Principal 123, Lechería","city":"Lechería","state":"Anzoátegui","buyer":"Carlos","sex":"m","dir":"es-ve","cedula":"V-123","email":"cliente@ejemplo.es","terms_version":"C1-2026-12","terms_accepted":true}')->>'assigned_member')='jose');
 select t.ok('cliente: chica es-ve → Dayana',
-  (public.create_order('[{"code":"ALI-05","qty":1}]','{"name":"Ana Ruiz","phone":"+58 412 7654321","address":"Calle 5, Caracas centro","buyer":"Laura","sex":"f","dir":"es-ve"}')->>'assigned_member')='dayana');
+  (public.create_order('[{"code":"ALI-05","qty":1}]','{"name":"Ana Ruiz","phone":"+58 412 7654321","address":"Calle 5, Caracas centro","buyer":"Laura","sex":"f","dir":"es-ve","email":"cliente@ejemplo.es","terms_version":"C1-2026-12","terms_accepted":true}')->>'assigned_member')='dayana');
 select t.ok('cliente: ve-es → Carlos',
-  (public.create_order('[{"code":"ALI-05","qty":1}]','{"name":"Rosa Gil","phone":"+34 600 111 222","address":"Calle Mayor 1, Madrid","buyer":"Laura","sex":"f","dir":"ve-es"}')->>'assigned_member')='miguel');
+  (public.create_order('[{"code":"ALI-05","qty":1}]','{"name":"Rosa Gil","phone":"+34 600 111 222","address":"Calle Mayor 1, Madrid","buyer":"Laura","sex":"f","dir":"ve-es","email":"cliente@ejemplo.es","terms_version":"C1-2026-12","terms_accepted":true}')->>'assigned_member')='miguel');
 select t.ok('cliente: solo ve sus pedidos', (select count(*) from public.orders)=3);
 select t.ok('cliente: ve sus líneas', (select count(*) from public.order_items)=4);
 select t.ok('cliente: no ve costes internos', (select count(*) from public.order_item_costs)=0);
@@ -64,7 +64,7 @@ reset role; select set_config('request.jwt.claims','{"role":"anon"}',false); set
 select t.ok('anon: presupuesto boda España, chica → Dayana', (public.vt_web_request('presupuesto','{"name":"María","sex":"f","phone":"600","tipo":"Boda","num":"40","pais":"España","fecha":"20 de junio"}')->>'assigned_member')='dayana');
 select t.ok('anon: presupuesto en Venezuela → Carlos', (public.vt_web_request('presupuesto','{"name":"Pedro","sex":"m","phone":"0414","tipo":"Empresa","pais":"Venezuela"}')->>'assigned_member')='miguel');
 select t.ok('anon: colaboración chico España → José', (public.vt_web_request('colaboracion','{"name":"Jorge","sex":"m","company":"Turrones SL","products":"Turrón","pais":"España"}')->>'assigned_member')='jose');
-select t.ok('anon: referencia de presupuesto', (public.vt_web_request('cesta','{"name":"Laura","sex":"f","det":"3 kg"}')->>'reference') like 'PR-%');
+select t.ok('anon: referencia de presupuesto', (public.vt_web_request('cesta','{"name":"Laura","sex":"f","det":"3 kg","email":"laura@ejemplo.es","terms_version":"C1-2026-12","terms_accepted":true}')->>'reference') like 'PR-%');
 select t.ok('anon: contacto', (public.vt_web_request('contacto','{"name":"Carlos","sex":"m","dir":"ve-es"}')->>'assigned_member')='miguel');
 select t.ok('anon: trampa anti-bots', (public.vt_web_request('contacto','{"name":"Bot","website":"x"}')->>'reference') like 'WR-%');
 select t.err('anon: tipo no válido', $$select public.vt_web_request('hack','{}')$$, '%SOLICITUD_NO_VALIDA%');
@@ -260,7 +260,7 @@ select t.ok('005: bucket público con límite de 2 MB', (select public and file_
 select t.err('005: la tabla rechaza fotos fuera de la carpeta del perfil', format($$update public.profiles set avatar_url = 'https://x.supabase.co/storage/v1/object/public/vt-avatares/%s/a.jpg' where email = 'jose@t'$$, t.uid('ceo@t')), '%profiles_avatar_url_check%');
 -- ───── 007: los presupuestos de la web entran «Por validar»
 reset role; select set_config('request.jwt.claims', '', false);
-create table t.r007 as select public.vt_web_request('cesta','{"name":"Rosa","sex":"m","det":"2 kg","items":[{"code":"NAV-03","qty":1}]}') as c,
+create table t.r007 as select public.vt_web_request('cesta','{"name":"Rosa","sex":"m","det":"2 kg","items":[{"code":"NAV-03","qty":1}],"email":"rosa@ejemplo.es","terms_version":"C1-2026-12","terms_accepted":true}') as c,
   public.vt_web_request('presupuesto','{"name":"Inés","sex":"f","tipo":"Boda","num":"30","pais":"España"}') as p,
   public.vt_web_request('colaboracion','{"name":"Luis","sex":"m","company":"Conservas SL","products":"Atún","pais":"España"}') as l;
 grant select on t.r007 to authenticated;
@@ -278,5 +278,19 @@ with x as (update public.quotes set status = 'rejected' where quote_number = (se
 with x as (update public.quotes set deleted_at = now() where quote_number = (select c->>'reference' from t.r007) returning 1) select t.ok('007: borrar la archiva', (select count(*) = 1 from x));
 reset role; select set_config('request.jwt.claims', '', false);
 select t.ok('007: lo borrado sigue en la base y se puede recuperar', (select count(*) from public.quotes where quote_number = (select c->>'reference' from t.r007) and deleted_at is not null) = 1);
+-- ───── 008: condiciones del pedido aceptadas (firma) y correo para la copia
+reset role; select set_config('request.jwt.claims', '', false);
+select t.err('008: pedido sin aceptar las condiciones', $$select public.create_order('[{"code":"ALI-05","qty":1}]','{"name":"Ana Ruiz","phone":"+58 412 7654321","address":"Calle 5, Caracas centro","buyer":"Laura","sex":"f","dir":"es-ve","email":"a@ejemplo.es"}')$$, '%CONDICIONES_NO_ACEPTADAS%');
+select t.err('008: pedido sin correo', $$select public.create_order('[{"code":"ALI-05","qty":1}]','{"name":"Ana Ruiz","phone":"+58 412 7654321","address":"Calle 5, Caracas centro","buyer":"Laura","sex":"f","dir":"es-ve","terms_version":"C1-2026-12","terms_accepted":true}')$$, '%CORREO_NO_VALIDO%');
+select t.err('008: cesta sin aceptar las condiciones', $$select public.vt_web_request('cesta','{"name":"Pepe","sex":"m","det":"1 kg","email":"p@ejemplo.es"}')$$, '%CONDICIONES_NO_ACEPTADAS%');
+select t.err('008: cesta sin correo', $$select public.vt_web_request('cesta','{"name":"Pepe","sex":"m","det":"1 kg","terms_version":"C1-2026-12","terms_accepted":true}')$$, '%CORREO_NO_VALIDO%');
+select t.ok('008: el presupuesto de boda no pide condiciones', (public.vt_web_request('presupuesto','{"name":"Marta","sex":"f","tipo":"Boda","pais":"España"}')->>'reference') like 'PR-%');
+create table t.r008 as select public.create_order('[{"code":"ALI-05","qty":1}]','{"name":"Ana Ruiz","phone":"+58 412 7654321","address":"Calle 5, Caracas centro","buyer":"Marta Gil","sex":"f","dir":"es-ve","email":"Marta@Ejemplo.es","terms_version":"C1-2026-12","terms_accepted":true}') as o;
+select t.ok('008: el pedido guarda la versión, la fecha y la firma', (select terms_version = 'C1-2026-12' and terms_accepted_at is not null and terms_signature = 'Marta Gil' and client_email = 'marta@ejemplo.es' from public.orders where number = (select o->>'number' from t.r008)));
+select t.ok('008: create_order devuelve la fecha de aceptación', (select (o->>'terms_accepted_at') is not null from t.r008));
+select t.ok('008: la cesta guarda la firma', (select terms_signature = 'Rosa' and terms_version = 'C1-2026-12' from public.quotes where quote_number = (select c->>'reference' from t.r007)));
+update public.orders set client_name = 'Anonimizado' where number = (select o->>'number' from t.r008);
+select t.ok('008: la supresión RGPD borra la firma', (select terms_signature = 'Anonimizado' from public.orders where number = (select o->>'number' from t.r008)));
+select t.ok('008: plantillas de foto y número de envío', (select count(*) from public.message_templates where name in ('Foto y peso antes del envío','Número de envío y peso')) = 2);
 select (case when ok then 'PASS ' else 'FAIL ' end) || name || coalesce('  ['||info||']','') from t.results order by id;
 select 'TOTAL ' || count(*) filter (where ok) || '/' || count(*) from t.results;

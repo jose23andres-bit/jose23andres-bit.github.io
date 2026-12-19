@@ -299,6 +299,27 @@
     toggleclosed: () => { ui.closed = !ui.closed; render(); },
     delete: async el => { const e = ENT[el.dataset.kind], lb = e.delLabel || (e.soft ? 'Archivar' : 'Eliminar'); if (!await VT.confirmBox(`¿${lb} este ${e.one}?`, lb, true)) return;
       try { const was = byId(e.table, el.dataset.id); if (e.soft) await D.update(e.table, el.dataset.id, { deleted_at: VT.nowISO() }); else await D.remove(e.table, e.table === 'carriers' || e.table === 'suppliers' ? Number(el.dataset.id) : el.dataset.id); if (e.table === 'quotes') await VT.quoteInbox(was, 'descartado'); Modal.close(true); toast(e.delLabel ? 'Borrado' : e.soft ? 'Archivado' : 'Eliminado'); render(); } catch (x) { toast(D.friendly(x)); } },
+    // Copia en PDF de las condiciones que aceptó el cliente en la web (se rehace con los datos guardados).
+    termspdf: async el => {
+      if (!window.VT_COND) return toast('Falta el generador de PDF. Recarga la página.');
+      const k = el.dataset.kind, r = byId(k, el.dataset.id); if (!r) return;
+      const clean = x => String(x || '').replace(/ · ejemplo$/, '');
+      let d;
+      if (k === 'orders') {
+        await D.need('order_items');
+        const it = T('order_items').filter(i => i.order_id === r.id);
+        d = { ref: r.number, tipo: 'Pedido de la web', fecha: r.terms_accepted_at, firma: clean(r.terms_signature || r.client_name), email: r.client_email, telefono: r.client_phone, envio: VT.lab('dirs', r.direction),
+          destinatario: { nombre: r.recipient_name, telefono: r.recipient_phone, documento: r.recipient_document, direccion: r.address, ciudad: r.city, estado: r.state, referencia: r.reference },
+          contenido: it.map(i => i.qty + ' × ' + (i.lot_name || i.code)), pesos: { neto: VT.kg(r.kg_net), embalado: VT.kg(r.kg_gross) },
+          precio: r.price_confirmed ? VT.money(r.total, r.currency) : 'Pendiente de confirmar', version: r.terms_version };
+      } else {
+        const ls = String(r.notes || '').split('\n'), pick = re => (ls.find(x => re.test(x)) || '').replace(re, '').trim();
+        d = { ref: r.quote_number, tipo: r.title || 'Cesta personalizada', fecha: r.terms_accepted_at, firma: clean(r.terms_signature || r.contact_name), email: r.contact_email, telefono: r.contact_phone, envio: VT.lab('dirs', r.direction),
+          contenido: ls.filter(x => /^\d+ x /.test(x)), pesos: { neto: pick(/^Peso neto:\s*/), embalado: pick(/^Peso embalado:\s*/) }, precio: 'Pendiente de confirmar', version: r.terms_version };
+      }
+      d.logo = '../img/marca/logo-corazon-256.png';
+      try { await VT_COND.descargar(d); } catch (x) { toast('No se pudo crear el PDF: ' + (x.message || x)); }
+    },
     // Presupuestos de la web: validar, rechazar, borrar (archiva con deleted_at) y recuperar.
     qvalidate: async el => { const q = byId('quotes', el.dataset.id); if (!q) return;
       try { await D.update('quotes', q.id, { status: 'new' }); await VT.quoteInbox(q, 'en_curso'); toast('Presupuesto validado: pasa a «Nuevo»'); await VT.refreshRecord(); render(); } catch (x) { toast(D.friendly(x)); } },
