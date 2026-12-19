@@ -10,7 +10,7 @@ Mientras Supabase no esté conectado, el CRM ofrece una **demostración** con da
 |---|---|
 | Proyecto | `volver-a-ti-origenes` · referencia `ivisfwvxomizzhmnomwk` |
 | Región | UE (París, `eu-west-3`) · plan gratuito |
-| Estado | Base de datos instalada y verificada (005_perfil_fotos.sql aplicado el 19-12-2026) (misma huella que las pruebas locales). `007_presupuestos_por_validar.sql` se aplicó el 19-12-2026 y se comprobó en la base real dentro de una transacción que se deshace; sus pruebas están en `tests/test_crm.sql`, pendientes de pasar en local. La web y el CRM ya están conectados en `config.js`. |
+| Estado | Base de datos instalada y verificada (005_perfil_fotos.sql aplicado el 19-12-2026) (misma huella que las pruebas locales). `007_presupuestos_por_validar.sql` y `008_condiciones_firmadas.sql` se aplicaron el 19-12-2026 y se comprobaron en la base real dentro de transacciones que se deshacen; sus pruebas están en `tests/test_crm.sql`, pendientes de pasar en local. La web y el CRM ya están conectados en `config.js`. |
 | Falta | 1) Crear la cuenta de la propietaria y activar el CRM con el código de activación. 2) Poner la dirección de la web en *Authentication → URL Configuration*. 3) Opcional: pegar `rgpd_supresion.sql` en el *SQL Editor*. |
 
 El plan gratuito pausa el proyecto tras unos 7 días sin actividad: se reactiva desde el panel de Supabase.
