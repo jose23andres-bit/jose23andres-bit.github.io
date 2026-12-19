@@ -53,7 +53,13 @@
       <path d="M20 0v40" stroke="#D4AF37" stroke-width="1.2"/>${fig}</g></svg>`;
   }
   // Icono de cuenta (sin sesión): figura blanca sobre las dos banderas
-  function icon(size) { const s = size || 40; return `<span class="vt-av flag" style="width:${s}px;height:${s}px">${flags(true)}</span>`; }
+  function icon(size) {
+    const s = size || 40, i = 'vti' + (++fid);
+    const stars = [[8.6, 20.4], [11.2, 17.6], [14.6, 15.8], [18.3, 15], [21.7, 15], [25.4, 15.8], [28.8, 17.6], [31.4, 20.4]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".9" fill="#fff"/>`).join('');
+    return `<span class="vt-av flag" style="width:${s}px;height:${s}px"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><clipPath id="${i}"><circle cx="20" cy="20" r="20"/></clipPath></defs><g clip-path="url(#${i})">
+      <rect width="40" height="13.4" fill="#FFCC00"/><rect y="13.3" width="40" height="13.4" fill="#00247D"/><rect y="26.6" width="40" height="13.4" fill="#CF142B"/>${stars}
+      <g fill="#fff" stroke="#0B1E3D" stroke-width="1" stroke-opacity=".45"><circle cx="20" cy="24.2" r="4.8"/><path d="M10.2 41c.9-6.6 4.8-10.4 9.8-10.4s8.9 3.8 9.8 10.4z"/></g></g></svg></span>`;
+  }
   function html(p, size, cls) {
     p = p || {}; const s = size || 40, u = safeUrl(p.avatar_url);
     const st = `width:${s}px;height:${s}px;font-size:${Math.round(s * 0.4)}px`;
