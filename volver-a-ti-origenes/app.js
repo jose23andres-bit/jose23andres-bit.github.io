@@ -30,7 +30,7 @@ function setUser(u){user=u;profile=null;$('#b-acc span').textContent=u?'Mi cuent
 if(ON){sb.auth.getSession().then(function(r){setUser(r.data.session&&r.data.session.user)});sb.auth.onAuthStateChange(function(_e,s){setUser(s&&s.user)})}
 var mode='in';$$('[data-tab]').forEach(function(b){b.onclick=function(){mode=b.dataset.tab;$$('[data-tab]').forEach(function(x){x.classList.toggle('on',x===b)});$('#up-f').style.display=mode=='up'?'block':'none';$('#auth-go').textContent=mode=='up'?'Crear cuenta':'Entrar';$('#auth-err').textContent=''}});
 $('#f-auth').onsubmit=function(e){e.preventDefault();if(!ON)return;var f=new FormData(e.target),em=f.get('email'),pw=f.get('pass'),er=$('#auth-err');er.textContent='';
- var p=mode=='up'?sb.auth.signUp({email:em,password:pw,options:{data:{full_name:f.get('name')||'',phone:f.get('phone')||''}}}):sb.auth.signInWithPassword({email:em,password:pw});
+ var p=mode=='up'?sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.href.split('#')[0],data:{full_name:f.get('name')||'',phone:f.get('phone')||''}}}):sb.auth.signInWithPassword({email:em,password:pw});
  p.then(function(r){if(r.error){er.textContent=r.error.message;return}
   if(mode=='up'&&!r.data.session){er.style.color='#2a6b2a';er.textContent='Cuenta creada. Revisa tu correo para confirmarla y luego entra.';return}
   closeAll();toast('Sesión iniciada');if(pending){pending=false;startCheckout()}})};
@@ -50,7 +50,7 @@ function showAccount(){open('#ov-acc');$('#acc-who').textContent=(profile&&profi
    $$('#adm-list [data-os]').forEach(function(s){s.onchange=function(){sb.from('orders').update({status:s.value}).eq('id',s.dataset.os).then(function(x){toast(x.error?'Error: '+x.error.message:'Estado actualizado')})}})})})}
 // ---- Checkout ----
 var pending=false;
-function startCheckout(){closeAll();if(ON&&!user){pending=true;toast('Entra o crea tu cuenta para continuar');open('#ov-auth');return}open('#ov-co')}
+function startCheckout(){closeAll();open('#ov-co')}  // sin cuenta: la cuenta es opcional (create_order admite pedidos de invitado)
 $('#to-checkout').onclick=startCheckout;
 function coDir(){var d=$('#co-dir'),ve=d&&d.value==='ve-es';if(!d)return;$('#co-h').textContent=ve?'Entrega en España':'Entrega en Venezuela';$('#co-ced').style.display=ve?'none':'';$('#co-st').textContent=ve?'Provincia':'Estado'}
 function coFill(){var c=window.VT_client?VT_client():{};if($('#co-buyer')&&c.name)$('#co-buyer').value=c.name;if($('#co-sex')&&c.sex)$('#co-sex').value=c.sex;if($('#co-dir')&&c.dir)$('#co-dir').value=c.dir;coDir()}
@@ -65,6 +65,10 @@ $('#f-co').onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),
  btn.disabled=true;btn.textContent='Enviando…';var T=totals();
  function done(num,tot){var T2={t:tot,n:T.n,g:T.g};$('#done-body').innerHTML='<p>Tu número de pedido es <b>'+esc(num)+'</b>. '+(PEND?'El precio final te lo confirmamos por WhatsApp antes de pagar.':'Total: <b>'+eur(tot)+'</b> (IVA no incl.).')+'</p><p class="sm">Para que lo recibamos al instante, envíanos el resumen por WhatsApp. Te confirmaremos el pago y el envío.</p>'+waLinks(num,T2,rec);cart={};save();open('#ov-done');btn.disabled=false;btn.textContent='Enviar solicitud';e.target.reset();coFill()}
  if(!ON){done('VT-'+Date.now().toString(36).toUpperCase(),T.t);return}
- sb.rpc('create_order',{p_items:items,p_recipient:rec}).then(function(r){if(r.error){er.textContent=r.error.message;btn.disabled=false;btn.textContent='Enviar solicitud';return}done(r.data.number,r.data.total)})};
+ // Con base de datos: se registra el pedido. Si la red falla o tarda, el pedido sigue por WhatsApp (nunca se pierde).
+ var fin=false,to=setTimeout(local,12000);function local(){if(fin)return;fin=true;done('VT-'+Date.now().toString(36).toUpperCase(),T.t)}
+ sb.rpc('create_order',{p_items:items,p_recipient:rec}).then(function(r){if(fin)return;clearTimeout(to);
+  if(r.error){var m=String(r.error.message||'');if(/^(DATOS_DESTINATARIO|DATOS_NO_VALIDOS|NO_DISPONIBLE|PEDIDO_NO_VALIDO)\b/.test(m)){fin=true;m=m.replace(/^[A-Z_]+:\s*/,'');er.textContent=m.charAt(0).toUpperCase()+m.slice(1);btn.disabled=false;btn.textContent='Enviar solicitud';return}local();return}
+  fin=true;done(r.data.number,r.data.total)},function(){clearTimeout(to);local()})};
 save();
 })();

@@ -2,8 +2,8 @@
 // La "anon key" de Supabase es pública por diseño (la seguridad la dan las reglas RLS del schema.sql).
 // NUNCA pegues aquí la "service_role key".
 window.VT_CONFIG = {
-  SUPABASE_URL: "",        // p.ej. https://abcd1234.supabase.co
-  SUPABASE_ANON_KEY: "",   // Project Settings > API > anon public
+  SUPABASE_URL: "https://ivisfwvxomizzhmnomwk.supabase.co",  // proyecto volver-a-ti-origenes (UE, París)
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml2aXNmd3Z4b21penpobW5vbXdrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2Njc4MjUsImV4cCI6MjExMzI0MzgyNX0.VdBGbKN9H72tZiykQLC0mTlElnY8nPfWPyewZv2oK0M",  // clave pública «anon» (solo lectura del catálogo + RPC públicas; la protección la dan las reglas RLS)
   PHOTOS: {},               // fotos reales opcionales: { "NAV-05": "img/NAV-05.jpg" }
   ORDER_PHONES: [          // equipo (flags: "es" España, "ve" Venezuela)
     { id: "dayana", name: "Dayana Quintero",   short: "Dayana",      role: "CEO · Embajadora en España y Venezuela", flags: ["es","ve"], label: "+34 611 375 030", wa: "34611375030" },

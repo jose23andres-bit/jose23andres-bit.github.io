@@ -3,9 +3,14 @@
 ## Estructura
 - **Web pública:** `volver-a-ti-origenes/`. Se genera desde `venezuela-box/` (`build_site.py`, `site_js.py`, `site_css.py`, `team.py`…). No edites a mano el HTML publicado.
 - **CRM:** `volver-a-ti-origenes/crm/`, sin frameworks. Usa Supabase si `config.js` tiene URL y clave anon; si no, muestra una demostración en memoria que no guarda nada.
-- **Base de datos:** `volver-a-ti-origenes/database/`. Se ejecuta en orden `schema.sql` → `002_crm_completo.sql` → `003_catalogo_web.sql`.
-  - Los cambios nuevos van en `004_…sql`: idempotente y con pruebas en `tests/`.
-  - `tests/test_crm.sql` debe dar 103/103 o más.
+- **Base de datos:** `volver-a-ti-origenes/database/`. Se ejecuta en orden `schema.sql` → `002_crm_completo.sql` → `003_catalogo_web.sql` → `004_supabase_activacion.sql`.
+  - Los cambios nuevos van en `005_…sql`: idempotente y con pruebas en `tests/`.
+  - `tests/test_crm.sql` debe dar 121/121 o más.
+- **Supabase (producción):** proyecto `volver-a-ti-origenes`, referencia `ivisfwvxomizzhmnomwk`, región `eu-west-3`, plan gratuito. `config.js` lleva la URL y la clave *anon* (pública por diseño); nunca la *service_role*.
+  - Instalado desde Kiro con el SQL sin borrados que genera `venezuela-box/db_bundle.py`: la macro `vt_module_policies` no existe (sus políticas están creadas una a una).
+  - El servidor MCP de Supabase rechaza en Kiro Web el SQL que empieza por `DELETE`, `DROP` o `TRUNCATE`, también dentro de funciones, y los `execute` con esas palabras. Ese SQL lo pega el usuario en el *SQL Editor* (por ejemplo `rgpd_supresion.sql`). No intentes esquivar la comprobación.
+  - Comprueba cada cambio con la huella del esquema contra una instalación local probada.
+  - El primer propietario se activa en el CRM con un código de un solo uso (`vt_bootstrap`, solo la huella SHA-256). El código no se guarda nunca en el repositorio.
 - **Especificación del CRM:** `volver-a-ti-origenes/PROMPT_MAESTRO_CRM.md`.
 
 ## Reglas del negocio (no cambiar si el usuario no lo pide)
@@ -18,6 +23,7 @@
   - De Venezuela a España: todo → Miguel.
   - El criterio es el mismo en `team.py` y en `vt_route()`.
 - Los teléfonos del equipo no se muestran en la web. Solo van dentro del enlace de WhatsApp.
+- El pedido del carrito no exige cuenta. Si la base de datos falla, el pedido sigue por WhatsApp.
 - **Sin música.** La intro del globo (Lechería → Caracas → Madrid) mantiene su esencia.
 - No se inventan precios, tarifas, stock, IVA ni plazos. Los precios sin confirmar se muestran como «Pendiente».
 - **Identidad visual:** colores `#0B1E3D`, `#D4AF37` y `#F5F1E8`; tipografías Playfair Display y Montserrat. Nada de emojis, dibujos ni personas.

@@ -4,6 +4,17 @@ El CRM (`/volver-a-ti-origenes/crm/`) guarda todo en **Supabase** (PostgreSQL + 
 
 Mientras Supabase no esté conectado, el CRM ofrece una **demostración** con datos de ejemplo que no se guardan en ningún sitio.
 
+## Proyecto conectado
+
+| | |
+|---|---|
+| Proyecto | `volver-a-ti-origenes` · referencia `ivisfwvxomizzhmnomwk` |
+| Región | UE (París, `eu-west-3`) · plan gratuito |
+| Estado | Base de datos instalada y verificada (misma huella que las pruebas locales). La web y el CRM ya están conectados en `config.js`. |
+| Falta | 1) Crear la cuenta de la propietaria y activar el CRM con el código de activación. 2) Poner la dirección de la web en *Authentication → URL Configuration*. 3) Opcional: pegar `rgpd_supresion.sql` en el *SQL Editor*. |
+
+El plan gratuito pausa el proyecto tras unos 7 días sin actividad: se reactiva desde el panel de Supabase.
+
 ## Qué hay en esta carpeta
 
 | Archivo | Qué hace |
@@ -11,7 +22,9 @@ Mientras Supabase no esté conectado, el CRM ofrece una **demostración** con da
 | `schema.sql` | Esquema base (v1): perfiles, clientes, catálogo, pedidos, transportistas, proveedores, presupuestos, colaboraciones, cobros, gastos, stock, tareas y auditoría. |
 | `002_crm_completo.sql` | El CRM completo: roles y permisos por módulo, equipo y reparto automático, auditoría inmutable, inventario con reservas, compras, tarifas con histórico, comparador de transporte, incidencias, documentos privados, avisos, plantillas, bandeja de la web y RGPD. Se puede ejecutar varias veces. |
 | `003_catalogo_web.sql` | El catálogo que ya muestra la web: 10 colecciones, 6 categorías, 35 productos, 20 packs con su composición y 5 transportistas. **Sin precios ni costes.** Los pesos quedan como «estimado». |
-| `tests/` | 103 pruebas automáticas de la base de datos (permisos por rol, reparto, stock, tarifas, RGPD…). |
+| `004_supabase_activacion.sql` | Endurecimiento para Supabase (permisos explícitos, funciones con `search_path` fijo, índices en todas las claves foráneas, políticas sin duplicados) y **activación del primer propietario con un código de un solo uso**. |
+| `rgpd_supresion.sql` | La función de supresión RGPD de un cliente. Ya va dentro de `002`; este archivo solo hace falta en el proyecto instalado desde Kiro (ver abajo). Se puede ejecutar varias veces. |
+| `tests/` | 121 pruebas automáticas de la base de datos (permisos por rol, reparto, stock, tarifas, RGPD, activación…). |
 
 ## Puesta en marcha (unos 15 minutos)
 
@@ -20,12 +33,15 @@ Mientras Supabase no esté conectado, el CRM ofrece una **demostración** con da
    1. `schema.sql`
    2. `002_crm_completo.sql`
    3. `003_catalogo_web.sql`
-3. **Crea tu usuario**: *Authentication → Users → Add user* con tu correo real y una contraseña larga.
-4. **Hazte propietaria del CRM** en *SQL Editor*, cambiando el correo:
+   4. `004_supabase_activacion.sql`
+3. **Crea el código de activación** en *SQL Editor* (cambia `TU-CODIGO` por un código aleatorio largo; solo se guarda su huella):
    ```sql
-   update public.profiles set role = 'owner', is_admin = true, full_name = 'Dayana Quintero' where email = 'TU_CORREO';
-   update public.team_members set profile_id = (select id from public.profiles where email = 'TU_CORREO') where id = 'dayana';
+   insert into public.vt_bootstrap(id, code_hash, expires_at) values (1, public.vt_code_hash('TU-CODIGO'), now() + interval '14 days')
+   on conflict (id) do update set code_hash = excluded.code_hash, expires_at = excluded.expires_at, used_at = null, used_by = null;
    ```
+4. **Crea tu usuario y activa el CRM**: *Authentication → Users → Add user → Create new user*, con tu correo real, una contraseña larga y **Auto Confirm User** marcado. Entra en el CRM con ese correo: te pedirá el código de activación y quién eres del equipo. Al activarlo, tu cuenta queda como propietaria y el código queda marcado como usado (no sirve una segunda vez).
+   - También puedes usar «Crear cuenta» en el CRM, pero el correo de confirmación del servicio gratuito de Supabase tiene límites de envío.
+   - Alternativa sin código, en *SQL Editor*: `update public.profiles set role = 'owner', is_admin = true where email = 'TU_CORREO';`
 5. **Conecta la web y el CRM**: en *Project Settings → API* copia la *Project URL* y la clave **anon / publishable** en `config.js`:
    ```js
    SUPABASE_URL: "https://xxxx.supabase.co",
@@ -33,10 +49,18 @@ Mientras Supabase no esté conectado, el CRM ofrece una **demostración** con da
    ```
    La clave *anon* es pública por diseño. **Nunca** pegues la clave *service_role* en ningún archivo de la web.
 6. **Da acceso al equipo**: crea en *Authentication → Users* las cuentas de José Andrés y Miguel. Después, en el CRM, ve a **Equipo y permisos → Dar acceso** y asígnales el rol «Embajador/a». En «Editar», vincula cada persona del equipo con su usuario y escribe su WhatsApp de pedidos.
-7. **Recomendado**:
+7. **Direcciones de los enlaces de correo** (*Authentication → URL Configuration*): pon como *Site URL* `https://jose23andres-bit.github.io/volver-a-ti-origenes/` y añade en *Redirect URLs* `https://jose23andres-bit.github.io/volver-a-ti-origenes/**`. Sin esto, los enlaces de confirmación y de nueva contraseña llevan a `localhost`.
+8. **Recomendado**:
    - Activa la verificación en dos pasos (*Authentication → Providers / MFA*) para las cuentas del equipo.
    - Activa las copias automáticas del proyecto.
-   - En *Authentication → URL Configuration*, pon como *Site URL* la dirección de la web.
+   - Si los clientes van a crear cuenta en la web, configura un servidor de correo propio (*Authentication → Emails → SMTP*): el servicio gratuito de Supabase limita mucho los envíos.
+
+### Instalación desde Kiro (la de este proyecto)
+
+El servidor MCP de Supabase pide confirmación para el SQL que considera destructivo (sentencias que empiezan por `DELETE`, `DROP` o `TRUNCATE`, también dentro de funciones), y Kiro Web no puede mostrar esa confirmación: la migración se rechaza. Por eso este proyecto se instaló con el mismo SQL en un orden sin borrados, verificado con las 121 pruebas y con una huella del esquema idéntica a la instalación por pasos. Solo hay dos diferencias:
+
+- La macro `vt_module_policies` no existe: sus políticas se crearon una a una (son las mismas).
+- La función de supresión RGPD (`vt_anonymize_customer`) contiene un `DELETE` real (borra las direcciones del cliente), así que hay que crearla a mano: abre *SQL Editor → New query*, pega `rgpd_supresion.sql` entero y pulsa *Run*. Hasta entonces, el botón de anonimizar del CRM da error.
 
 ## Roles
 
@@ -66,7 +90,7 @@ Cada persona recibe un aviso en el CRM cuando le llega algo.
 
 Todo llega a la **Bandeja de la web** con una referencia, y el mensaje de WhatsApp incluye esa referencia:
 
-- **Pedidos del carrito:** función `create_order`. Acepta packs y productos y calcula pesos.
+- **Pedidos del carrito:** función `create_order`, sin necesidad de cuenta. Acepta packs y productos y calcula pesos. Si la conexión falla o tarda más de 12 segundos, el pedido sigue por WhatsApp con un número provisional, así nunca se pierde.
 - **Presupuestos de bodas, eventos y empresas:** referencia `PR-…`.
 - **Cestas personalizadas:** también son presupuestos `PR-…`.
 - **Propuestas de colaboración:** referencia `CO-…`.
@@ -89,8 +113,8 @@ Necesitas PostgreSQL 15 o superior en local:
 
 ```bash
 psql -f tests/00_entorno_local.sql          # imita los roles y esquemas de Supabase
-psql -f schema.sql -f 002_crm_completo.sql -f 003_catalogo_web.sql
-psql -f tests/test_crm.sql                  # debe terminar en «TOTAL 103/103»
+psql -f schema.sql -f 002_crm_completo.sql -f 003_catalogo_web.sql -f 004_supabase_activacion.sql
+psql -f tests/test_crm.sql                  # debe terminar en «TOTAL 121/121»
 ```
 
 No ejecutes las pruebas en el proyecto real: crean usuarios ficticios.
