@@ -254,7 +254,7 @@
   };
   VT.fillTpl = (body, ctx) => String(body || '').replace(/\{(\w+)\}/g, (m, k) => ctx[k] != null && ctx[k] !== '' ? ctx[k] : m);
   VT.orderCtx = o => ({ cliente: (o.client_name || '').replace(/ · ejemplo$/, ''), pedido: o.number, estado: lab('orderStatus', o.status).toLowerCase(), destinatario: o.recipient_name, responsable: VT.memberName(o.assigned_member),
-    transportista: o.carrier_name || '', seguimiento: o.tracking || '', importe: o.price_confirmed ? money(o.total, o.currency) : '', detalle: o.items_text || '' });
+    transportista: o.carrier_name || '', seguimiento: o.tracking || '', importe: o.price_confirmed ? money(o.total, o.currency) : '', detalle: o.items_text || '', peso: kg(o.kg_gross), correo: o.client_email || '' });
   VT.waComposer = function (ctx, phones, module, logTo) {
     const tpls = T('message_templates').filter(t => t.active && (t.module === module || t.module === 'general'));
     const first = tpls[0] ? VT.fillTpl(tpls[0].body, ctx) : '';
@@ -438,7 +438,7 @@
       const rej = w && !pend && !r.deleted_at && !['rejected', 'converted'].includes(r.status) ? `<button class="btn sm line" type="button" data-act="qreject" data-id="${id}">Rechazar</button>` : '';
       const del = d && !pend && !r.deleted_at && r.status !== 'converted' ? `<button class="btn sm bad" type="button" data-act="qdelete" data-id="${id}">Borrar</button>` : '';
       extra = (r.deleted_at ? `<div class="warnbox"><b>Presupuesto borrado</b> el ${fmtDT(r.deleted_at)}. No aparece en las listas.${d ? ` <button class="btn sm line" type="button" data-act="qrestore" data-id="${id}">Recuperar</button>` : ''}</div>` : '') +
-        (pend && !r.deleted_at ? VT.quoteReviewHtml(r) : '') +
+        (pend && !r.deleted_at ? VT.quoteReviewHtml(r) : '') + VT.termsHtml('quotes', r) +
         `<div class="quick">${conv}<button class="btn sm line" type="button" data-act="waquote" data-id="${id}">WhatsApp</button><button class="btn sm line" type="button" data-act="newtask" data-ref="related_quote_id" data-id="${id}">+ Tarea</button>${rej}${del}</div>`;
     }
     if (kind === 'leads') extra = `<div class="quick"><button class="btn sm line" type="button" data-act="walead" data-id="${esc(r.id)}">WhatsApp</button>${['approved', 'active'].includes(r.status) && !r.supplier_id && can('partners', 'write') ? `<button class="btn sm" type="button" data-act="lead2sup" data-id="${esc(r.id)}">Crear proveedor con estos datos</button>` : ''}${r.supplier_id ? `<button class="btn sm line" type="button" data-open="suppliers:${esc(r.supplier_id)}">Ver proveedor</button>` : ''}</div>` +
@@ -458,7 +458,7 @@
         ${can('inventory', 'write') ? `<button class="btn sm line" type="button" data-act="stock" data-fn="vt_stock_reserve" data-id="${esc(o.id)}">Reservar stock</button><button class="btn sm line" type="button" data-act="stock" data-fn="vt_stock_consume" data-id="${esc(o.id)}">Registrar salida</button><button class="btn sm line" type="button" data-act="stock" data-fn="vt_stock_release" data-id="${esc(o.id)}">Liberar reserva</button>` : ''}</div>`;
       const kv = `<div class="kv"><div><small>Peso neto / embalado</small><b>${kg(o.kg_net)} / ${kg(o.kg_gross)}</b></div><div><small>Kg a cobrar</small><b>${kg(o.kg_billable)}</b></div><div><small>Transportista</small><b>${esc(o.carrier_name || '—')}</b></div><div><small>Total</small><b>${o.price_confirmed ? money(o.total, o.currency) : 'Pendiente'}</b></div></div>`;
       return (dup.length ? `<div class="warnbox">Posible duplicado: ${dup.map(x => `<a data-open="orders:${esc(x.id)}" style="text-decoration:underline">${esc(x.number)}</a>`).join(', ')} tiene el mismo teléfono de destinatario en días cercanos.</div>` : '') +
-        (o.customer_message ? `<div class="infobox"><b>Tarjeta:</b> ${esc(o.customer_message)}</div>` : '') + quick + kv + VT.entityForm('orders', o);
+        (o.customer_message ? `<div class="infobox"><b>Tarjeta:</b> ${esc(o.customer_message)}</div>` : '') + VT.termsHtml('orders', o) + quick + kv + VT.entityForm('orders', o);
     }
     if (cur === 'lineas') {
       const items = T('order_items').filter(i => i.order_id === o.id), w = can('orders', 'write');
@@ -510,6 +510,13 @@
     return '';
   }
 
+  /* ── Condiciones del pedido aceptadas en la web (firma) ── */
+  VT.termsHtml = function (kind, r) {
+    const mail = kind === 'orders' ? r.client_email : r.contact_email, who = r.terms_signature || (kind === 'orders' ? r.client_name : r.contact_name);
+    if (r.terms_accepted_at) return `<div class="infobox vt-terms"><b>Condiciones aceptadas</b> · versión ${esc(r.terms_version || '—')} · ${fmtDT(r.terms_accepted_at)} · firma: ${esc(plain(who) || '—')}${mail ? ' · ' + esc(mail) : ''}
+      <button class="btn sm line" type="button" data-act="termspdf" data-kind="${kind}" data-id="${esc(r.id)}">PDF firmado</button></div>`;
+    return r.source === 'web' && (kind === 'orders' || r.request_type === 'custom_basket') ? '<div class="infobox">Sin condiciones aceptadas: llegó antes de que la web las pidiera.</div>' : '';
+  };
   /* ── Presupuesto de la web «Por validar»: señales para comprobar que es auténtico ── */
   const plain = x => String(x || '').replace(/ · ejemplo$/, '').trim();
   const fold = x => VT.norm(plain(x));
