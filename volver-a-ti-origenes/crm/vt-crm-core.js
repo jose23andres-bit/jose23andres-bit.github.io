@@ -86,7 +86,7 @@
     es: '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#C60B1E"/><rect y="5" width="30" height="10" fill="#FFC400"/></svg>',
     ve: '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#CF142B"/><rect width="30" height="13.34" fill="#00247D"/><rect width="30" height="6.67" fill="#FFCC00"/><g fill="#fff"><circle cx="9.5" cy="12.4" r=".7"/><circle cx="10.9" cy="10.8" r=".7"/><circle cx="12.9" cy="9.7" r=".7"/><circle cx="15" cy="9.3" r=".7"/><circle cx="17.1" cy="9.7" r=".7"/><circle cx="19.1" cy="10.8" r=".7"/><circle cx="20.5" cy="12.4" r=".7"/></g></svg>'
   };
-  const SYMBOL = '<svg viewBox="0 0 64 56" aria-hidden="true"><defs><clipPath id="vth"><path d="M32 52S4 36 4 18C4 9 11 3 19 3c6 0 10 3 13 8 3-5 7-8 13-8 8 0 15 6 15 15 0 18-28 34-28 34z"/></clipPath></defs><g clip-path="url(#vth)"><rect width="32" height="56" fill="#C60B1E"/><rect y="14" width="32" height="26" fill="#FFC400"/><rect x="32" width="32" height="19" fill="#FFCC00"/><rect x="32" y="19" width="32" height="18" fill="#00247D"/><rect x="32" y="37" width="32" height="19" fill="#CF142B"/></g><path d="M32 52S4 36 4 18C4 9 11 3 19 3c6 0 10 3 13 8 3-5 7-8 13-8 8 0 15 6 15 15 0 18-28 34-28 34z" fill="none" stroke="#D4AF37" stroke-width="2.2"/></svg>';
+  const SYMBOL = '<picture><source type="image/webp" srcset="../img/marca/logo-corazon-128.webp 128w, ../img/marca/logo-corazon-256.webp 256w" sizes="64px"><img src="../img/marca/logo-corazon-256.png" width="256" height="256" alt="" decoding="async"></picture>';
 
   /* ── Avisos ── */
   let tt = 0;

@@ -30,12 +30,8 @@
   const GENERIC = { hello: 'Te damos la bienvenida', role: 'Equipo de Volver a Ti · Orígenes', line: 'España y Venezuela, más cerca cada día.', mode: 'both',
     es: ['madrid', 'alhambra', 'sevilla'], ve: ['angel', 'roraima', 'caracas'], len: 9000 };
 
-  // Las 8 estrellas en la misma posición que el logo de la web
-  const STARS = [[99.1, 111.5], [105, 102.3], [114, 95.5], [125.1, 91.9], [136.9, 91.9], [148, 95.5], [157, 102.3], [162.9, 111.5]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.3"/>`).join('');
-  const HEART = 'M100 170 C20 112 0 62 38 30 C66 7 95 24 100 50 C105 24 134 7 162 30 C200 62 180 112 100 170 Z';
-  const heartSvg = () => `<svg class="vti-heart" viewBox="0 0 200 190" aria-hidden="true"><defs><clipPath id="vtiH"><path d="${HEART}"/></clipPath><linearGradient id="vtiG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E08A"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#9C7A18"/></linearGradient></defs>
-    <g clip-path="url(#vtiH)"><rect width="100" height="190" fill="#C8102E"/><rect y="62" width="100" height="62" fill="#F4C300"/><rect x="100" width="110" height="76" fill="#F4C300"/><rect x="100" y="76" width="110" height="40" fill="#1A3FA8"/><rect x="100" y="116" width="110" height="74" fill="#C8102E"/>
-    <g fill="#fff">${STARS}</g></g><path d="M100 50 V168" stroke="url(#vtiG)" stroke-width="2.4"/><path class="vti-hl" d="${HEART}" fill="none" stroke="url(#vtiG)" stroke-width="4.5"/></svg>`;
+  // El logo de la empresa, tal cual (img/marca)
+  const heartSvg = () => `<picture><source type="image/webp" srcset="../img/marca/logo-corazon-256.webp 256w, ../img/marca/logo-corazon-640.webp 640w" sizes="(max-width:500px) 38vw, 190px"><img class="vti-heart" src="../img/marca/logo-corazon-256.png" width="256" height="256" alt="" decoding="async"></picture>`;
 
   const CSS = `
 .vti{position:fixed;inset:0;z-index:2000;background:#050d1c;color:#F5F1E8;overflow:hidden;font-family:Montserrat,system-ui,sans-serif;opacity:1;transition:opacity .9s ease,transform .9s ease}
@@ -71,8 +67,6 @@
 .vti.s3 .vti-heart{opacity:1;transform:scale(1);filter:drop-shadow(0 0 38px rgba(212,175,55,.55))}
 .vti.s3 .vti-heart{animation:vtiBeat 1.6s 1.3s ease-in-out 2}
 @keyframes vtiBeat{0%,100%{transform:scale(1)}18%{transform:scale(1.07)}32%{transform:scale(.99)}46%{transform:scale(1.05)}}
-.vti-hl{stroke-dasharray:640;stroke-dashoffset:640}
-.vti.s3 .vti-hl{transition:stroke-dashoffset 2.2s .2s ease;stroke-dashoffset:0}
 .vti-hi{margin-top:26px;font-size:12px;letter-spacing:.38em;text-transform:uppercase;color:#D4AF37;opacity:0;transition:opacity .9s .2s}
 .vti.s4 .vti-hi{opacity:1}
 .vti-name{margin-top:10px;font:600 clamp(34px,6.4vw,76px)/1.05 "Playfair Display",Georgia,serif;letter-spacing:.01em}

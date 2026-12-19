@@ -30,6 +30,10 @@
 - **Sin música.** La intro del globo (Lechería → Caracas → Madrid) mantiene su esencia.
 - No se inventan precios, tarifas, stock, IVA ni plazos. Los precios sin confirmar se muestran como «Pendiente».
 - **Identidad visual:** colores `#0B1E3D`, `#D4AF37` y `#F5F1E8`; tipografías Playfair Display y Montserrat. Nada de emojis, dibujos ni personas.
+- **Logo y cabecera:** son imágenes del cliente y se usan tal cual. No se redibujan ni se retocan.
+  - Originales en `img/marca/` (`EABCC5BD-….png` el logo, `1408067C-….png` la cabecera). Solo se les quitó el fondo azul que los rodea.
+  - El logo sale en la cabecera del ordenador, la portada, la intro del globo, el pie, la pestaña y todo el CRM (`logo-corazon-*`).
+  - En el móvil la cabecera es la imagen `cabecera-*`, con los botones de cuenta, carrito y menú encima en sus mismas posiciones. La foto de la cuenta y el número del carrito se pintan sobre la imagen.
 - **Móvil:** campos con letra de 16 px (sin zoom automático en iPhone).
 
 ## Publicación
