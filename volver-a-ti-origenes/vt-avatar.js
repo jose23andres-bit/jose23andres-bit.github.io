@@ -12,6 +12,9 @@
   const CSS = `.vt-av{display:inline-grid;place-items:center;border-radius:50%;overflow:hidden;flex:none;background:linear-gradient(135deg,#0B1E3D,#23385c);color:#D4AF37;
   font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1;border:1.5px solid #D4AF37;box-sizing:border-box;user-select:none}
 .vt-av img{width:100%;height:100%;object-fit:cover;display:block}
+.vt-av.flag{position:relative;background:#0B1E3D}
+.vt-av.flag svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vt-av.flag .vt-in{position:relative;font-weight:700;font-style:normal;color:#fff;letter-spacing:.02em;text-shadow:0 1px 3px rgba(11,30,61,.9)}
 .vt-crop{position:fixed;inset:0;z-index:1000;background:rgba(5,13,28,.72);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Montserrat,system-ui,sans-serif}
 .vt-crop-box{background:#fff;color:#0B1E3D;border-radius:20px;width:100%;max-width:400px;padding:22px 22px 18px;box-shadow:0 30px 80px rgba(0,0,0,.45);text-align:center}
 .vt-crop-box h3{font:600 22px/1.2 "Playfair Display",Georgia,serif;margin:0 0 4px}
@@ -37,11 +40,25 @@
     if (w.length) return (w[0].charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : '')).toUpperCase();
     return String(email || '?').charAt(0).toUpperCase();
   }
+  /* Fondo con las dos banderas: España a la izquierda, Venezuela a la derecha, separadas por una línea dorada */
+  let fid = 0;
+  function flags(person) {
+    const i = 'vtf' + (++fid);
+    const stars = [[23.2, 22.6], [24.6, 20.4], [26.6, 19], [29, 18.5], [31.4, 19], [33.4, 20.4], [34.8, 22.6]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".75" fill="#fff"/>`).join('');
+    const fig = person ? `<g fill="#fff" stroke="#0B1E3D" stroke-width="1.3" stroke-opacity=".55"><circle cx="20" cy="15.5" r="6"/><path d="M8.5 34c1.2-6.6 5.8-10 11.5-10s10.3 3.4 11.5 10z"/></g>`
+      : '<rect width="40" height="40" fill="#0B1E3D" opacity=".5"/>';
+    return `<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><clipPath id="${i}"><circle cx="20" cy="20" r="20"/></clipPath></defs><g clip-path="url(#${i})">
+      <rect width="20" height="40" fill="#C60B1E"/><rect y="10" width="20" height="20" fill="#FFC400"/>
+      <rect x="20" width="20" height="13.34" fill="#FFCC00"/><rect x="20" y="13.33" width="20" height="13.34" fill="#00247D"/><rect x="20" y="26.66" width="20" height="13.34" fill="#CF142B"/>${stars}
+      <path d="M20 0v40" stroke="#D4AF37" stroke-width="1.2"/>${fig}</g></svg>`;
+  }
+  // Icono de cuenta (sin sesión): figura blanca sobre las dos banderas
+  function icon(size) { const s = size || 40; return `<span class="vt-av flag" style="width:${s}px;height:${s}px">${flags(true)}</span>`; }
   function html(p, size, cls) {
     p = p || {}; const s = size || 40, u = safeUrl(p.avatar_url);
     const st = `width:${s}px;height:${s}px;font-size:${Math.round(s * 0.4)}px`;
     return u ? `<span class="vt-av ${esc(cls || '')}" style="${st}"><img src="${esc(u)}" alt="" decoding="async" referrerpolicy="no-referrer"></span>`
-      : `<span class="vt-av ${esc(cls || '')}" style="${st}" aria-hidden="true">${esc(initials(p.full_name, p.email))}</span>`;
+      : `<span class="vt-av flag ${esc(cls || '')}" style="${st}" aria-hidden="true">${flags(false)}<span class="vt-in">${esc(initials(p.full_name, p.email))}</span></span>`;
   }
 
   /* ── Elegir archivo ── */
@@ -183,5 +200,5 @@
     return m || 'No se ha podido guardar.';
   }
 
-  window.VT_Avatar = { BUCKET, html, initials, pick, edit, upload, cleanup, save, change, clear, bindDrop, friendly, safeUrl };
+  window.VT_Avatar = { BUCKET, html, icon, initials, pick, edit, upload, cleanup, save, change, clear, bindDrop, friendly, safeUrl };
 })();
