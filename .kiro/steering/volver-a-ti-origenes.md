@@ -28,6 +28,8 @@
 - Los teléfonos del equipo no se muestran en la web. Solo van dentro del enlace de WhatsApp.
 - El pedido del carrito no exige cuenta. Si la base de datos falla, el pedido sigue por WhatsApp.
 - **Sin música.** La intro del globo (Lechería → Caracas → Madrid) mantiene su esencia.
+  - Guion actual (`intro-globe.js`, ~14 s): amanecer visto desde el espacio → bajada a Lechería → Caracas → cruce del Atlántico de la noche al amanecer → amanece en Madrid → plano final con los dos países unidos y el logo.
+  - Para revisarla, `index.html#vt=<segundos>` congela la intro en ese instante. En móviles lentos pasa sola a un modo ligero.
 - No se inventan precios, tarifas, stock, IVA ni plazos. Los precios sin confirmar se muestran como «Pendiente».
 - **Identidad visual:** colores `#0B1E3D`, `#D4AF37` y `#F5F1E8`; tipografías Playfair Display y Montserrat. Nada de emojis, dibujos ni personas.
 - **Logo y cabecera:** son imágenes del cliente y se usan tal cual. No se redibujan ni se retocan.
