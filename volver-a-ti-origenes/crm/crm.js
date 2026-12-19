@@ -35,7 +35,23 @@
   }
   function paintNav() {
     const c = counts(), cur = route().k;
+    paintTabbar(c);
     $('#nav').innerHTML = ROUTES.map(([g, items]) => { const vis = items.filter(r => D.can(r[2], 'read')); return vis.length ? `<div class="grp">${esc(g)}</div>` + vis.map(([k, n, , ic]) => `<a href="#/${k}" class="${cur === k ? 'on' : ''}">${ic}${esc(n)}${c[k] ? `<span class="n${['agenda', 'bandeja', 'incidencias'].includes(k) ? ' hot' : ''}">${c[k]}</span>` : ''}</a>`).join('') : ''; }).join('');
+  }
+  /* ── Móvil: menú lateral con fondo y barra inferior de accesos ── */
+  function sideOpen(on) {
+    $('#side').classList.toggle('open', on); document.body.classList.toggle('side-on', on);
+    const b = $('#burger'); if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  VT.sideOpen = sideOpen;
+  const TABS = [['panel', 'Panel'], ['pedidos', 'Pedidos'], ['clientes', 'Clientes'], ['agenda', 'Agenda']];
+  function paintTabbar(c) {
+    const bar = $('#tabbar'); if (!bar) return;
+    const cur = route().k, ok = allowed().map(r => r[0]), icon = k => (FLAT.find(r => r[0] === k) || [])[3] || '';
+    const tabs = TABS.filter(([k]) => ok.includes(k)).slice(0, 4);
+    const onMore = !tabs.some(([k]) => k === cur);
+    bar.innerHTML = tabs.map(([k, n]) => `<a href="#/${k}" class="${cur === k ? 'on' : ''}"${cur === k ? ' aria-current="page"' : ''}>${icon(k)}<span>${esc(n)}</span>${c[k] ? `<i>${c[k] > 9 ? '9+' : c[k]}</i>` : ''}</a>`).join('') +
+      `<button type="button" data-tab-more class="${onMore ? 'on' : ''}" aria-label="Más secciones">${I('<path d="M4 7h16M4 12h16M4 17h16"/>')}<span>Más</span></button>`;
   }
   function paintWho() {
     const a = D.access || {}, m = VT.member(a.member), me = D.me || { email: a.email || (D.user || {}).email }, A = window.VT_Avatar;
@@ -357,8 +373,8 @@
     if (!t.closest('.newwrap')) $('#newMenu') && ($('#newMenu').hidden = true);
     if (!t.closest('.bellw')) $('#notMenu') && ($('#notMenu').hidden = true);
     if (t.closest('[data-close]')) { Modal.close(); return; }
-    if (t.closest('#burger')) { $('#side').classList.toggle('open'); return; }
-    if (t.closest('#nav a')) $('#side').classList.remove('open');
+    if (t.closest('#burger') || t.closest('[data-tab-more]')) { sideOpen(!$('#side').classList.contains('open')); return; }
+    if (t.closest('#nav a') || t.closest('#shade') || t.closest('#sidex') || t.closest('#who a')) sideOpen(false);
     if (t.closest('#newBtn')) { const m = $('#newMenu'); m.hidden = !m.hidden; $('#newBtn').setAttribute('aria-expanded', String(!m.hidden)); return; }
     if (t.closest('#bell')) { const m = $('#notMenu'); m.hidden = !m.hidden; if (!m.hidden) { const mine = T('notifications').filter(n => !n.user_id || n.user_id === (D.user || {}).id).slice(0, 15);
       m.innerHTML = (mine.length ? `<button type="button" data-act="readall" style="text-align:right;color:var(--muted);font-size:12px">Marcar todo como leído</button>` + mine.map(n => `<a class="nt${n.read_at ? '' : ' unread'}" href="javascript:void 0" data-act="notif" data-id="${esc(n.id)}"><b>${esc(n.title)}</b><small>${esc(n.body || '')}</small><small>${VT.fmtDT(n.created_at)}</small></a>`).join('') : '<p class="empty">Sin avisos.</p>'); } return; }
@@ -407,10 +423,10 @@
   document.addEventListener('dragover', ev => { const col = ev.target.closest && ev.target.closest('.col'); if (!col || !drag) return; ev.preventDefault(); $$('.col.over').forEach(x => x !== col && x.classList.remove('over')); col.classList.add('over'); });
   document.addEventListener('dragleave', ev => { const col = ev.target.closest && ev.target.closest('.col'); if (col && !col.contains(ev.relatedTarget)) col.classList.remove('over'); });
   document.addEventListener('drop', ev => { const col = ev.target.closest && ev.target.closest('.col'); $$('.col.over').forEach(x => x.classList.remove('over')); if (!col || !drag) return; ev.preventDefault(); const d = drag; drag = null; if (col.dataset.kind === d.kind) moveStage(d.kind, d.id, col.dataset.stage); });
-  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && $('#modal').classList.contains('open')) Modal.close(); });
+  document.addEventListener('keydown', ev => { if (ev.key !== 'Escape') return; if ($('#modal').classList.contains('open')) Modal.close(); else if ($('#side').classList.contains('open')) sideOpen(false); });
   let qt = 0;
   document.addEventListener('input', ev => { if (ev.target.id !== 'q') return; clearTimeout(qt); qt = setTimeout(() => { ui.q = ev.target.value; Object.keys(ui.page).forEach(k => { ui.page[k] = 1; }); const r = route().k; if (ui.q && !LISTROUTES.includes(r)) { location.hash = '#/buscar'; } else render(); }, 220); });
-  window.addEventListener('hashchange', () => { if (!$('#app').hidden) { Modal.close(true); render(); } });
+  window.addEventListener('hashchange', () => { sideOpen(false); if (!$('#app').hidden) { Modal.close(true); render(); window.scrollTo(0, 0); } });
   $('#modal').addEventListener('click', ev => { if (ev.target.id === 'modal') Modal.close(true); });
   boot();
 })();
