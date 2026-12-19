@@ -68,11 +68,13 @@ select t.ok('anon: referencia de presupuesto', (public.vt_web_request('cesta','{
 select t.ok('anon: contacto', (public.vt_web_request('contacto','{"name":"Carlos","sex":"m","dir":"ve-es"}')->>'assigned_member')='miguel');
 select t.ok('anon: trampa anti-bots', (public.vt_web_request('contacto','{"name":"Bot","website":"x"}')->>'reference') like 'WR-%');
 select t.err('anon: tipo no válido', $$select public.vt_web_request('hack','{}')$$, '%SOLICITUD_NO_VALIDA%');
-select t.ok('anon: no ve pedidos', (select count(*) from public.orders)=0);
+select t.err('anon: no ve pedidos', $$select count(*) from public.orders$$, '%permission denied%');
 select t.ok('anon: ve packs publicados', (select count(*) from public.lots)=20);
 select t.ok('anon: ve productos publicados', (select count(*) from (select code, name from public.products) x)=34);
 select t.err('anon: no ve costes de producto', $$select unit_cost from public.products$$, '%permission denied%');
 select t.err('anon: no ve stock', $$select stock_quantity from public.products$$, '%permission denied%');
+select t.err('anon: no usa las funciones internas de permisos', $$select public.vt_can('orders','read')$$, '%permission denied%');
+select t.err('anon: no consulta el reparto interno', $$select public.vt_route('es-ve','f')$$, '%permission denied%');
 select t.err('anon: no llama funciones internas', $$select public.vt_convert_quote(gen_random_uuid())$$, '%permission denied%');
 select t.ok('anon: seguimiento con datos erróneos', (public.vt_track_order('VT-000000-AAAAAA', '0000')->>'found')='false');
 reset role;
@@ -141,7 +143,9 @@ select t.ok('Stock: disponible descuenta reserva', (select available from public
 select t.ok('Stock: salida al enviar', public.vt_stock_consume((select id from public.orders where client_name='Carlos')) > 0);
 select t.ok('Stock: descuenta y libera', (select on_hand from public.vt_stock where code='arroz')=99 and (select reserved from public.vt_stock where code='arroz')=0);
 select t.ok('Stock: salida una sola vez', public.vt_stock_consume((select id from public.orders where client_name='Carlos')) = 0 and (select on_hand from public.vt_stock where code='arroz')=99);
-select t.err('Stock: movimientos inmutables', $$delete from public.stock_movements$$, '%MOVIMIENTO_INMUTABLE%');
+with d as (delete from public.stock_movements returning 1) select t.ok('Stock: movimientos inmutables', (select count(*) from d) = 0);
+with u as (update public.stock_movements set quantity = 1 returning 1) select t.ok('Stock: tampoco se editan', (select count(*) from u) = 0);
+select t.ok('Stock: siguen intactos', (select count(*) from public.stock_movements) > 0);
 select t.ok('Auditoría: registra cambios', (select count(*) from public.audit_log where table_name='orders' and action='update')>0);
 select t.ok('Auditoría: guarda quién lo hizo', (select count(*) from public.audit_log where actor_id=t.uid('jose@t'))>0);
 select t.err('Auditoría: no se borra', $$delete from public.audit_log$$, '%');
@@ -195,6 +199,36 @@ select t.ok('RGPD: pedido anonimizado', (select count(*) from public.orders wher
 select t.ok('RGPD: auditoría redactada', (select count(*) from public.audit_log where new_data::text like '%Luis Pérez%' or old_data::text like '%Luis Pérez%')=0);
 select t.ok('RGPD: importes conservados', (select sum(total) from public.orders) > 0);
 
+
+-- ───── 004: activación del primer propietario, permisos explícitos y disparadores
+reset role;
+select t.ok('004: sin código no hay activación', public.vt_claim_available() = false);
+insert into auth.users(email) values ('nuevo@t');
+select t.as_user('nuevo@t'); set role authenticated;
+select t.err('004: con propietario no se activa', $$select public.vt_claim_owner('X', null)$$, '%YA_ACTIVADO%');
+reset role; select set_config('request.jwt.claims', '', false);
+update public.profiles set role = 'admin' where email = 'ceo@t';
+insert into public.vt_bootstrap(id, code_hash, expires_at) values (1, public.vt_code_hash('ABCD-1234-EFGH'), now() + interval '1 day');
+select t.as_user('nuevo@t'); set role authenticated;
+select t.ok('004: activación disponible', public.vt_claim_available() = true);
+select t.err('004: código incorrecto', $$select public.vt_claim_owner('ABCD-0000-EFGH', 'jose')$$, '%CODIGO_NO_VALIDO%');
+select t.err('004: cliente no lee la tabla del código', $$select * from public.vt_bootstrap$$, '%permission denied%');
+select t.ok('004: código correcto (sin guiones ni mayúsculas)', (public.vt_claim_owner('abcd1234efgh', 'jose')->>'role') = 'owner');
+select t.ok('004: queda vinculado a José', (select profile_id from public.team_members where id = 'jose') = auth.uid());
+select t.ok('004: el código se consume', public.vt_claim_available() = false);
+select t.err('004: no se puede repetir', $$select public.vt_claim_owner('abcd1234efgh', null)$$, '%YA_ACTIVADO%');
+reset role; select set_config('request.jwt.claims', '', false);
+select t.ok('004: activación auditada', exists (select 1 from public.audit_log where action = 'claim_owner'));
+select t.ok('004: el código queda marcado como usado (no se borra)', (select used_at is not null and used_by is not null from public.vt_bootstrap where id = 1));
+update public.profiles set role = 'owner' where email = 'ceo@t';
+select t.err('004: anon sin acceso a tablas internas', $$set local role anon; select count(*) from public.customers$$, '%permission denied%');
+reset role;
+create role tester nologin; grant usage on schema auth to tester; grant insert on auth.users to tester;
+set role tester; insert into auth.users(email) values ('trigger@t'); reset role;
+select t.ok('004: el alta crea el perfil sin permisos de ejecución', exists (select 1 from public.profiles where email = 'trigger@t' and role = 'customer'));
+select t.ok('004: índices en claves foráneas', not exists (
+  select 1 from pg_constraint c where c.contype = 'f' and c.connamespace = 'public'::regnamespace and array_length(c.conkey,1) = 1
+  and not exists (select 1 from pg_index i where i.indrelid = c.conrelid and i.indkey[0] = c.conkey[1])));
 reset role;
 select (case when ok then 'PASS ' else 'FAIL ' end) || name || coalesce('  ['||info||']','') from t.results order by id;
 select 'TOTAL ' || count(*) filter (where ok) || '/' || count(*) from t.results;

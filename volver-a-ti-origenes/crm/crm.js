@@ -85,25 +85,40 @@
     Modal.close(true);
     if (!D.configured) {
       return gate(`<h1>Conecta la base de datos</h1><p>El CRM guarda los datos en Supabase, protegidos con permisos por rol. Todavía no está conectado.</p>
-        <ol><li>Crea un proyecto en supabase.com (región UE).</li><li>Ejecuta en su «SQL Editor», en orden: <b>schema.sql</b>, <b>002_crm_completo.sql</b> y <b>003_catalogo_web.sql</b>.</li>
-        <li>Crea tu usuario en «Authentication» y hazte propietaria (instrucción al final de 002).</li><li>Pega la URL y la clave <b>anon</b> en <b>config.js</b>.</li></ol>
+        <ol><li>Crea un proyecto en supabase.com (región UE).</li><li>Ejecuta en su «SQL Editor», en orden: <b>schema.sql</b>, <b>002_crm_completo.sql</b>, <b>003_catalogo_web.sql</b> y <b>004_supabase_activacion.sql</b>.</li>
+        <li>Crea el código de activación y tu usuario (pasos 3 y 4 de la guía).</li><li>Pega la URL y la clave <b>anon</b> en <b>config.js</b> y entra aquí con tu cuenta.</li></ol>
         <div class="acts"><a class="btn" href="../database/README.md" target="_blank" rel="noopener">Ver la guía completa</a>${demoBtn}</div>`);
     }
     gate('<h1>CRM</h1><p>Conectando…</p>');
     let ok = false; try { ok = await D.init(); } catch (e) { ok = false; }
     if (!ok) return gate(`<h1>CRM</h1><p>No podemos conectar con la base de datos ahora mismo.</p><div class="acts"><button class="btn" type="button" onclick="location.reload()">Reintentar</button>${demoBtn}</div>`);
-    if (!D.user) return loginGate();
+    if (!D.user) return loginGate(D.linkError ? 'El enlace del correo ha caducado o ya se usó. Pide uno nuevo.' : '');
+    if (D.recovering) { D.recovering = false; return newPassGate(); }
     try { await D.loadAccess(); } catch (e) { return gate(`<h1>CRM</h1><p>${esc(D.friendly(e))}</p><p>Si acabas de instalar la base de datos, comprueba que ejecutaste <b>002_crm_completo.sql</b>.</p><div class="acts"><button class="btn line" type="button" data-act="logout">Entrar con otra cuenta</button></div>`); }
     const role = (D.access || {}).role;
+    if (role === 'customer') { let free = false; try { free = (await D.rpc('vt_claim_available')) === true; } catch (e) { free = false; } if (free) return claimGate(); }
     if (!role || role === 'customer' || role === 'inactive') return gate(`<h1>Sin permiso</h1><p>Tu cuenta (${esc((D.user || {}).email || '')}) no tiene acceso al CRM. Pide a la propietaria que te asigne un rol en «Equipo y permisos».</p><div class="acts"><a class="btn line" href="../index.html">Ir a la web</a><button class="btn line" type="button" data-act="logout">Entrar con otra cuenta</button></div>`);
-    D.sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT') { D.user = null; boot(); } });
+    if (!D.authHooked) { D.authHooked = true; D.sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT') { D.user = null; boot(); } }); }
     start();
   }
   function loginGate(msg) {
     gate(`<h1>Acceso del equipo</h1><p>Entra con tu correo y tu contraseña de Volver a Ti.</p>${msg ? `<div class="okbox">${esc(msg)}</div>` : ''}
       <form data-form="login" novalidate><label class="fld">Correo<input type="email" name="email" autocomplete="username" required></label><label class="fld">Contraseña<input type="password" name="password" autocomplete="current-password" required></label>
-      <p class="err" role="alert"></p><div class="acts"><button class="btn" type="submit">Entrar</button><button class="btn line" type="button" data-act="forgot">He olvidado mi contraseña</button></div></form>
+      <p class="err" role="alert"></p><div class="acts"><button class="btn" type="submit">Entrar</button><button class="btn line" type="button" data-act="forgot">He olvidado mi contraseña</button><button class="btn line" type="button" data-act="signup">Crear cuenta</button></div></form>
       <p style="margin-top:14px;font-size:12.5px">Recomendado: activa la verificación en dos pasos en tu cuenta de Supabase.</p>`);
+  }
+  // Primera entrada: la cuenta se hace propietaria con el código de activación (de un solo uso).
+  function claimGate() {
+    const team = ((window.VT_CONFIG || {}).ORDER_PHONES || []).map(m => `<option value="${esc(m.id)}">${esc(m.name)} · ${esc(m.role || '')}</option>`).join('');
+    gate(`<h1>Activar el CRM</h1><p>Es la primera entrada. Con el código de activación, tu cuenta (<b>${esc((D.user || {}).email || '')}</b>) será la propietaria del CRM y podrá dar acceso al resto del equipo.</p>
+      <form data-form="claim" novalidate><label class="fld">Código de activación<input name="code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" required></label>
+      <label class="fld">¿Quién eres del equipo?<select name="member" required><option value="">Elige…</option>${team}</select></label>
+      <p class="err" role="alert"></p><div class="acts"><button class="btn" type="submit">Activar</button><button class="btn line" type="button" data-act="logout">Entrar con otra cuenta</button></div></form>`);
+  }
+  function newPassGate() {
+    gate(`<h1>Nueva contraseña</h1><p>Escribe la contraseña nueva para <b>${esc((D.user || {}).email || '')}</b>.</p>
+      <form data-form="newpass" novalidate><label class="fld">Contraseña nueva <i>(mínimo 8)</i><input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+      <p class="err" role="alert"></p><div class="acts"><button class="btn" type="submit">Guardar y entrar</button></div></form>`);
   }
   async function start() {
     $('#gate').hidden = true; $('#app').hidden = false;
@@ -124,6 +139,24 @@
         if (!email || !pass) { err.textContent = 'Escribe tu correo y tu contraseña.'; return; }
         try { await D.signIn(email, pass); boot(); } catch (e) { err.textContent = D.friendly(e); }
         return;
+      }
+      if (kind === 'signup') {
+        const email = f.elements.email.value.trim(), pass = f.elements.password.value;
+        if (!email || pass.length < 8) { err.textContent = 'Escribe tu correo y una contraseña de al menos 8 caracteres.'; return; }
+        const r = await D.signUp(email, pass);
+        if (r && r.session) { boot(); return; }
+        loginGate('Cuenta creada. Abre el correo de confirmación que te hemos enviado y después entra aquí.'); return;
+      }
+      if (kind === 'claim') {
+        const code = f.elements.code.value.trim(), member = f.elements.member.value;
+        if (!code || !member) { err.textContent = 'Escribe el código y elige quién eres.'; return; }
+        await D.rpc('vt_claim_owner', { p_code: code, p_member: member });
+        toast('CRM activado: ya eres la cuenta propietaria'); boot(); return;
+      }
+      if (kind === 'newpass') {
+        const pass = f.elements.password.value;
+        if (pass.length < 8) { err.textContent = 'Mínimo 8 caracteres.'; return; }
+        await D.setPassword(pass); toast('Contraseña guardada'); boot(); return;
       }
       if (ENT[kind]) {
         const row = await VT.saveEntity(kind, f);
@@ -201,6 +234,9 @@
     logout: async () => { await D.signOut(); D.mode = 'none'; location.hash = ''; boot(); },
     forgot: () => gate(`<h1>Nueva contraseña</h1><p>Te enviaremos un enlace a tu correo.</p><form data-form="reset" novalidate><label class="fld">Correo<input type="email" name="email" required></label><p class="err"></p><div class="acts"><button class="btn" type="submit">Enviar enlace</button><button class="btn line" type="button" data-act="backlogin">Volver</button></div></form>`),
     backlogin: () => loginGate(),
+    signup: () => gate(`<h1>Crear cuenta</h1><p>Para el equipo de Volver a Ti. Al entrar, la propietaria te dará acceso (o, la primera vez, activarás el CRM con el código).</p>
+      <form data-form="signup" novalidate><label class="fld">Correo<input type="email" name="email" autocomplete="username" required></label><label class="fld">Contraseña <i>(mínimo 8)</i><input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+      <p class="err" role="alert"></p><div class="acts"><button class="btn" type="submit">Crear cuenta</button><button class="btn line" type="button" data-act="backlogin">Volver</button></div></form>`),
     csv: el => exportRows(el.dataset.kind, VT.filtered(el.dataset.kind)),
     bulkcsv: el => { const k = el.dataset.kind, s = ui.sel[k]; exportRows(k, VT.filtered(k).filter(r => s.has(r.id))); },
     selnone: el => { ui.sel[el.dataset.kind] = new Set(); render(); },

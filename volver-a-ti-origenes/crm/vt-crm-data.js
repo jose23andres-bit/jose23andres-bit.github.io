@@ -19,6 +19,10 @@
   D.friendly = function (e) {
     const m = String((e && (e.message || e.error_description || e.msg)) || e || '');
     if (/Invalid login credentials/i.test(m)) return 'Correo o contraseña incorrectos.';
+    if (/User already registered/i.test(m)) return 'Ese correo ya tiene cuenta. Entra con él o recupera la contraseña.';
+    if (/Password should be|weak password/i.test(m)) return 'La contraseña es demasiado corta o sencilla (mínimo 8 caracteres).';
+    if (/rate limit|too many requests|429/i.test(m)) return 'Demasiados intentos seguidos. Espera unos minutos.';
+    if (/same.*password|different from the old/i.test(m)) return 'La contraseña nueva debe ser distinta de la anterior.';
     if (/Email not confirmed/i.test(m)) return 'Confirma tu correo antes de entrar (revisa tu bandeja).';
     if (/JWT|401|expired/i.test(m)) return 'Tu sesión ha caducado. Vuelve a entrar.';
     if (/row-level security|NO_AUTORIZADO|permission denied|multiple \(or no\) rows|0 rows/i.test(m)) return 'No tienes permiso para hacer esto con tu rol.';
@@ -27,7 +31,7 @@
     if (/violates check constraint/i.test(m)) return 'Algún valor no es válido. Revisa el formulario.';
     if (/violates not-null/i.test(m)) return 'Falta un dato obligatorio.';
     if (/Failed to fetch|NetworkError|network/i.test(m)) return 'Sin conexión con la base de datos. Revisa tu internet y vuelve a intentarlo.';
-    const k = m.match(/^([A-Z_]{4,}):\s*(.+)$/); if (k) return k[2];
+    const k = m.match(/^([A-Z_]{4,}):\s*(.+)$/); if (k) return k[2].charAt(0).toUpperCase() + k[2].slice(1);
     return m || 'Ha ocurrido un error.';
   };
 
@@ -35,6 +39,9 @@
   D.init = async function () {
     if (!D.configured) return false;
     if (!window.supabase || !window.supabase.createClient) return false;
+    // Enlaces de correo: se leen antes de que Supabase limpie la dirección.
+    D.recovering = /(^|[#&])type=recovery(&|$)/.test(location.hash);
+    D.linkError = /(^|[#&])error_code=/.test(location.hash);
     D.sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
     const { data } = await D.sb.auth.getSession();
     D.user = data && data.session ? data.session.user : null;
@@ -42,6 +49,11 @@
     return true;
   };
   D.signIn = async (email, password) => { const { data, error } = await D.sb.auth.signInWithPassword({ email, password }); if (error) throw error; D.user = data.user; return data.user; };
+  D.signUp = async (email, password) => {
+    const { data, error } = await D.sb.auth.signUp({ email, password, options: { emailRedirectTo: location.href.split('#')[0] } });
+    if (error) throw error; if (data.session) D.user = data.user; return data;
+  };
+  D.setPassword = async password => { const { error } = await D.sb.auth.updateUser({ password }); if (error) throw error; };
   D.signOut = async () => { if (D.mode === 'cloud' && D.sb) await D.sb.auth.signOut(); D.user = null; D.access = null; D.t = {}; D.loaded = {}; };
   D.resetPassword = async email => { const { error } = await D.sb.auth.resetPasswordForEmail(email, { redirectTo: location.href.split('#')[0] }); if (error) throw error; };
   D.loadAccess = async () => { D.access = await D.rpc('vt_my_access'); return D.access; };

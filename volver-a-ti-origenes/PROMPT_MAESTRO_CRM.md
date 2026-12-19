@@ -59,6 +59,7 @@ Las tarifas públicas de transporte cargadas vienen de la web de cada empresa y 
 - Sus partes: intro con globo, catálogo, «Personaliza tu cesta», colaboraciones, bodas y empresas, seguimiento, equipo con banderas y reparto automático por WhatsApp.
 - Se genera con Python desde `venezuela-box/` (`build_site.py` y módulos).
 - Si `config.js` tiene Supabase, todos los formularios crean además un registro en el CRM y añaden la referencia al mensaje. Sin Supabase, todo sigue funcionando solo por WhatsApp.
+- El pedido del carrito no exige cuenta. Si la base de datos falla o tarda más de 12 segundos, el pedido sigue por WhatsApp con un número provisional.
 
 ### CRM
 
@@ -78,9 +79,16 @@ Está en `volver-a-ti-origenes/crm/`. No usa frameworks:
 
 Está en `volver-a-ti-origenes/database/`:
 
-- `schema.sql`, `002_crm_completo.sql` y `003_catalogo_web.sql`.
+- `schema.sql`, `002_crm_completo.sql`, `003_catalogo_web.sql` y `004_supabase_activacion.sql` (permisos explícitos, índices y activación del primer propietario con un código de un solo uso).
+- `rgpd_supresion.sql`: la función de supresión RGPD, aparte, para el proyecto instalado desde Kiro.
 - Instrucciones en `README.md`.
-- 103 pruebas en `tests/`, ejecutadas contra PostgreSQL 16: **103/103**.
+- 121 pruebas en `tests/`, ejecutadas contra PostgreSQL 16: **121/121**.
+
+### Proyecto en Supabase
+
+- Proyecto `volver-a-ti-origenes`, referencia `ivisfwvxomizzhmnomwk`, región UE (`eu-west-3`), plan gratuito.
+- Instalado y verificado con una huella del esquema idéntica a la de las pruebas locales. `config.js` ya tiene la URL y la clave *anon*.
+- El servidor MCP de Supabase rechaza desde Kiro Web el SQL que empieza por `DELETE`, `DROP` o `TRUNCATE` (también dentro de funciones). Ese SQL se ejecuta a mano en el *SQL Editor*.
 
 ### Qué se ha conservado del CRM anterior
 
@@ -196,7 +204,7 @@ Resumen, pedidos y envíos, calculadora del transportista más barato, transport
 
 Antes de dar por terminada cualquier fase, comprueba:
 
-1. **Base de datos:** `tests/test_crm.sql` da **103/103** en PostgreSQL 15 o superior con `tests/00_entorno_local.sql`. Toda migración nueva añade sus pruebas.
+1. **Base de datos:** `tests/test_crm.sql` da **121/121** en PostgreSQL 15 o superior con `tests/00_entorno_local.sql`. Toda migración nueva añade sus pruebas.
 2. **Reparto:** chica de España a Venezuela → Dayana; chico → José Andrés; de Venezuela a España → Miguel. En la web, en el CRM y en la base de datos.
 3. **Pedidos:** un pedido de la web aparece una sola vez, con artículos, pesos, destinatario, responsable y referencia en la bandeja.
 4. **Presupuestos:** uno aceptado se convierte en un único pedido; repetir la conversión devuelve el mismo.
@@ -210,7 +218,7 @@ Antes de dar por terminada cualquier fase, comprueba:
 
 ## 9. Siguientes fases (por orden)
 
-1. **Conectar Supabase** siguiendo `database/README.md` y crear las cuentas del equipo.
+1. **Activar el CRM** (Supabase ya está conectado): crear la cuenta de la propietaria, entrar con el código de activación, poner la dirección de la web en *Authentication → URL Configuration* y dar acceso al equipo desde **Equipo y permisos**.
 2. **Cargar los datos reales** a medida que se confirmen: precios de packs, costes de proveedor, tarifas B2B, stock inicial e impuestos (con la asesoría). Marcar cada dato como «confirmado».
 3. **Avisos fuera del CRM:** correo o WhatsApp Business para cada pedido nuevo, mediante una *Edge Function* con la *service_role* solo en el servidor.
 4. **Mejoras del cliente:** área «Mis pedidos» con seguimiento detallado y, cuando haya contrato, pago online.
