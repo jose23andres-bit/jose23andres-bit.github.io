@@ -32,11 +32,15 @@
   - Para revisarla, `index.html#vt=<segundos>` congela la intro en ese instante. En móviles lentos pasa sola a un modo ligero.
 - No se inventan precios, tarifas, stock, IVA ni plazos. Los precios sin confirmar se muestran como «Pendiente».
 - **Identidad visual:** colores `#0B1E3D`, `#D4AF37` y `#F5F1E8`; tipografías Playfair Display y Montserrat. Nada de emojis, dibujos ni personas.
+  - **Rediseño V13** (bloque CSS «V13» al final del último `<style>` de `index.html`, solo estilos): azul marino uniforme en toda la página (`--pn:#030E22`, `--pn2:#071631`, `--pn3:#0B1D3B`), dorado champagne para lo importante (`--ch:#D4B87E`, `--ch2:#E4CFA2`) y blanco cálido para el texto (`--wh:#F3EEE4`). Bordes finos (`--pl`, `--pl2`), esquinas de 8–12 px (`--rr:10px`), sin degradados ni brillos. Los modales (`.md`) siguen claros para que los formularios se lean bien. `theme-color` es `#030E22`.
+  - En las fichas de colección la foto va arriba y el texto debajo, sobre azul. El bloque granate decorativo del aviso de Navidad está oculto (`.banner .a`).
 - **Logo y cabecera:** son imágenes del cliente y se usan tal cual. No se redibujan ni se retocan.
   - Originales en `img/marca/` (`EABCC5BD-….png` el logo, `1408067C-….png` la cabecera). Solo se les quitó el fondo azul que los rodea.
   - El logo sale en la cabecera del ordenador, la portada, la intro del globo, el pie, la pestaña y todo el CRM (`logo-corazon-*`).
-  - En el móvil la cabecera es la imagen `cabecera-*`, con los botones de cuenta, carrito y menú encima en sus mismas posiciones. La foto de la cuenta y el número del carrito se pintan sobre la imagen.
-  - La barra inferior del móvil también es imagen del cliente (`7BA4AADC-….png` → `barra-*`, sin el fondo blanco). Los botones Inicio, Catálogo, Crear, Mis pedidos y WhatsApp son transparentes y van encima de los dibujados.
+  - **Móvil, desde V13:** la cabecera y la barra inferior se dibujan con CSS (rectangulares, borde dorado fino, mismo azul). La cabecera usa el archivo original `logo-corazon-256` y el rótulo `svg.brand-premium`, sin retocarlos. La barra mide 56 px y marca la sección activa con una línea champagne arriba.
+  - Con `?estilo=imagen` en la dirección (clase `html.vt-img`) vuelven las imágenes del cliente: la cabecera `cabecera-*` con los botones de cuenta, carrito y menú encima, y la barra `barra-*` (de `7BA4AADC-….png`, sin el fondo blanco) con los botones transparentes encima de los dibujados. Si el cliente prefiere las imágenes, basta con invertir el selector `html:not(.vt-img)` del bloque V13.
+- **Intro de la web:** mientras se descargan los scripts del globo, `#intro` espera en negro (`.intro:not(.show)`). El logo solo aparece en el plano final, cuando el globo añade `.show`.
+- **Pantalla del móvil:** `vt-pantalla.js` pide a la pantalla que no se apague ni se atenúe (Screen Wake Lock) en móviles y tabletas. En iPhone hace falta un primer toque. Se suelta tras 2 minutos sin tocar ni desplazar, y al cambiar de pestaña.
 - **Móvil:** campos con letra de 16 px (sin zoom automático en iPhone).
 
 ## Publicación
