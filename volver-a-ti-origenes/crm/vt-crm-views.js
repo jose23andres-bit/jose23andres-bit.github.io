@@ -61,12 +61,13 @@
     const noMem = O.filter(o => isOpen(o) && !o.assigned_member); if (noMem.length) alerts.push(['bad', `${noMem.length} pedido(s) sin responsable`, '#/pedidos']);
     const stale = incOpen.filter(i => (Date.now() - new Date(i.updated_at || i.created_at)) > 3 * 864e5); if (stale.length) alerts.push(['warn', `${stale.length} incidencia(s) sin actualizar en 3 días`, '#/incidencias']);
     const qOld = live(T('quotes')).filter(q => q.valid_until && q.valid_until < t && ['new', 'contacted', 'preparing', 'sent'].includes(q.status)); if (qOld.length) alerts.push(['warn', `${qOld.length} presupuesto(s) caducados sin cerrar`, '#/presupuestos']);
+    const qVal = live(T('quotes')).filter(x => x.status === 'por_validar'); if (qVal.length) alerts.push(['gold', `${qVal.length} presupuesto(s) de la web por validar`, '#/presupuestos']);
     const inbox = T('web_requests').filter(w => w.status === 'nuevo'); if (inbox.length) alerts.push(['gold', `${inbox.length} solicitud(es) nuevas en la bandeja`, '#/bandeja']);
     if (tasks.length) alerts.push(['warn', `${tasks.length} tarea(s) para hoy o vencidas`, '#/agenda']);
     const byStatus = L.orderStatus.filter(([k]) => !['cancelado', 'reembolsado'].includes(k)).map(([k, n]) => [esc(n), O.filter(o => o.status === k).length]);
     const byMem = T('team_members').filter(m => m.active).map(m => [memHtml(m.id), inP.filter(o => o.assigned_member === m.id).length]);
     const byDir = L.dirs.map(([k, n]) => [esc(n), inP.filter(o => o.direction === k).length]);
-    const q = live(T('quotes')), qIn = q.filter(x => inR(x.created_at, s, e)), qWon = qIn.filter(x => ['accepted', 'converted'].includes(x.status)).length;
+    const q = live(T('quotes')), qIn = q.filter(x => x.status !== 'por_validar' && inR(x.created_at, s, e)), qWon = qIn.filter(x => ['accepted', 'converted'].includes(x.status)).length;
     const recent = O.slice().sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).slice(0, 6);
     const who = D.access && D.access.member && !D.scopeAll('orders') ? 'Tus pedidos y solicitudes asignados' : 'Resumen de la empresa';
     return head('Panel', who, periodSel()) + `
@@ -86,8 +87,9 @@
         <div class="panel"><h2>Pedidos por estado</h2>${bars(byStatus)}</div>
         <div class="panel"><h2>Por responsable <small style="font:500 12px var(--sans);color:var(--muted)">en el periodo</small></h2>${bars(byMem)}<h2 style="margin-top:16px">Por ruta</h2>${bars(byDir)}</div>
         <div class="panel"><h2>Presupuestos</h2><div class="kv" style="grid-template-columns:1fr 1fr"><div><small>Recibidos en el periodo</small><b>${qIn.length}</b></div><div><small>Conversión</small><b>${qIn.length ? num(qWon / qIn.length * 100) + ' %' : '—'}</b></div>
-          <div><small>Abiertos</small><b>${q.filter(x => ['new', 'contacted', 'preparing', 'sent'].includes(x.status)).length}</b></div><div><small>Aceptados</small><b>${q.filter(x => x.status === 'accepted').length}</b></div></div>
-          <p class="empty" style="text-align:left;padding:10px 0 0">Ventas confirmadas = pedidos con el precio final cerrado con el cliente. Lo demás es previsión.</p></div>
+          <div><small>Abiertos</small><b>${q.filter(x => ['new', 'contacted', 'preparing', 'sent'].includes(x.status)).length}</b></div><div><small>Aceptados</small><b>${q.filter(x => x.status === 'accepted').length}</b></div>
+          <div><small>Por validar</small><b>${q.filter(x => x.status === 'por_validar').length}</b></div></div>
+          <p class="empty" style="text-align:left;padding:10px 0 0">Los presupuestos de la web cuentan cuando se validan. Ventas confirmadas = pedidos con el precio final cerrado con el cliente. Lo demás es previsión.</p></div>
       </div>`;
   };
 
@@ -133,6 +135,7 @@
     VT.Modal.open(`<h2>${esc(w.reference)} · ${esc(lab('webKind', w.kind))}</h2><div class="sub">${pill('webStatus', w.status)} ${memHtml(w.assigned_member)} · ${fmtDT(w.created_at)}</div>
       <div class="kv"><div><small>Nombre</small><b>${esc(w.name || '—')}</b></div><div><small>Teléfono</small><b>${esc(w.phone || '—')}</b></div><div><small>Correo</small><b>${esc(w.email || '—')}</b></div><div><small>Envío</small><b>${esc(lab('dirs', w.direction))}</b></div></div>
       <div class="sec"><h3>Lo que envió</h3><div class="diff">${esc(Object.entries(w.payload || {}).map(([k, v]) => k + ': ' + (typeof v === 'object' ? JSON.stringify(v) : v)).join('\n') || '—')}</div></div>
+      ${w.related_table === 'quotes' ? '<div class="infobox">El presupuesto se valida, se rechaza o se borra desde su ficha. Si aquí lo marcas como descartado, el presupuesto también se rechaza.</div>' : ''}
       <div class="acts">${rel}${wa ? `<a class="btn sm line" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}${can('orders', 'write') ? L.webStatus.filter(s => s[0] !== w.status).map(([k, n]) => `<button class="btn sm line" type="button" data-act="inboxstatus" data-id="${esc(w.id)}" data-v="${k}">Marcar ${esc(n.toLowerCase())}</button>`).join('') : ''}</div>`);
   };
 
@@ -429,7 +432,15 @@
     if (kind === 'purchases' && cur === 'lineas') return poLines(r);
     if (kind === 'carriers' && cur === 'tarifas') return carrierRates(r);
     let extra = '';
-    if (kind === 'quotes') { const conv = r.converted_order_id ? `<button class="btn sm" type="button" data-open="orders:${esc(r.converted_order_id)}">Abrir el pedido creado</button>` : (r.status === 'accepted' && can('orders', 'write') ? '<button class="btn sm" type="button" data-act="convert" data-id="' + esc(r.id) + '">Convertir en pedido</button>' : '<small style="color:var(--muted)">Para convertirlo en pedido, márcalo como «Aceptado».</small>'); extra = `<div class="quick">${conv}<button class="btn sm line" type="button" data-act="waquote" data-id="${esc(r.id)}">WhatsApp</button><button class="btn sm line" type="button" data-act="newtask" data-ref="related_quote_id" data-id="${esc(r.id)}">+ Tarea</button></div>`; }
+    if (kind === 'quotes') {
+      const id = esc(r.id), w = can('quotes', 'write'), d = can('quotes', 'delete'), pend = r.status === 'por_validar';
+      const conv = r.converted_order_id ? `<button class="btn sm" type="button" data-open="orders:${esc(r.converted_order_id)}">Abrir el pedido creado</button>` : pend ? '' : (r.status === 'accepted' && can('orders', 'write') ? '<button class="btn sm" type="button" data-act="convert" data-id="' + id + '">Convertir en pedido</button>' : '<small style="color:var(--muted)">Para convertirlo en pedido, márcalo como «Aceptado».</small>');
+      const rej = w && !pend && !r.deleted_at && !['rejected', 'converted'].includes(r.status) ? `<button class="btn sm line" type="button" data-act="qreject" data-id="${id}">Rechazar</button>` : '';
+      const del = d && !pend && !r.deleted_at && r.status !== 'converted' ? `<button class="btn sm bad" type="button" data-act="qdelete" data-id="${id}">Borrar</button>` : '';
+      extra = (r.deleted_at ? `<div class="warnbox"><b>Presupuesto borrado</b> el ${fmtDT(r.deleted_at)}. No aparece en las listas.${d ? ` <button class="btn sm line" type="button" data-act="qrestore" data-id="${id}">Recuperar</button>` : ''}</div>` : '') +
+        (pend && !r.deleted_at ? VT.quoteReviewHtml(r) : '') +
+        `<div class="quick">${conv}<button class="btn sm line" type="button" data-act="waquote" data-id="${id}">WhatsApp</button><button class="btn sm line" type="button" data-act="newtask" data-ref="related_quote_id" data-id="${id}">+ Tarea</button>${rej}${del}</div>`;
+    }
     if (kind === 'leads') extra = `<div class="quick"><button class="btn sm line" type="button" data-act="walead" data-id="${esc(r.id)}">WhatsApp</button>${['approved', 'active'].includes(r.status) && !r.supplier_id && can('partners', 'write') ? `<button class="btn sm" type="button" data-act="lead2sup" data-id="${esc(r.id)}">Crear proveedor con estos datos</button>` : ''}${r.supplier_id ? `<button class="btn sm line" type="button" data-open="suppliers:${esc(r.supplier_id)}">Ver proveedor</button>` : ''}</div>` +
       (r.status === 'approved' || r.status === 'active' ? '' : '<div class="infobox">Recibir el formulario no es un acuerdo. Marca «Aprobada» cuando las condiciones estén aceptadas por escrito.</div>');
     if (kind === 'lots' && !r.price_confirmed) extra = '<div class="warnbox">Precio pendiente: la web no lo muestra hasta que lo confirmes.</div>';
@@ -498,6 +509,51 @@
         <p class="empty" style="text-align:left;padding:10px 0">Anonimizar borra nombre, teléfonos, direcciones y mensajes de este cliente y de sus pedidos, también del historial de auditoría. Los importes se conservan para la contabilidad. No se puede deshacer.</p>`; }
     return '';
   }
+
+  /* ── Presupuesto de la web «Por validar»: señales para comprobar que es auténtico ── */
+  const plain = x => String(x || '').replace(/ · ejemplo$/, '').trim();
+  const fold = x => VT.norm(plain(x));
+  function nameSignal(n) {
+    const x = fold(n), letters = x.replace(/[^a-zñ]/g, '');
+    if (!letters.length) return ['bad', 'Sin nombre'];
+    const shown = `«${esc(plain(n))}»`;
+    if (/\d/.test(x) || letters.length < 2 || !/[aeiouy]/.test(letters) || /(.)\1{3,}/.test(letters) || /[bcdfghjklmnñpqrstvwxz]{5,}/.test(letters) ||
+      ['qwer', 'wert', 'asdf', 'sdfg', 'dfgh', 'fghj', 'ghjk', 'hjkl', 'zxcv', 'xcvb', 'cvbn', 'vbnm', 'qwerty'].some(k => letters.includes(k))) return ['bad', `El nombre ${shown} parece escrito al azar`];
+    if (/\b(prueba|test|testing|demo|asd|xxx)\b/.test(x)) return ['warn', `El nombre ${shown} parece una prueba`];
+    return ['ok', `Nombre: ${shown}`];
+  }
+  function phoneSignal(p) {
+    const dg = String(p || '').replace(/\D/g, '');
+    if (!dg) return ['warn', 'Sin teléfono: solo podrás comprobarlo con el WhatsApp que te envíe'];
+    if (dg.length < 8) return ['bad', `El teléfono ${esc(p)} está incompleto`];
+    if (/(\d)\1{6,}/.test(dg) || /(0123456|1234567|2345678|3456789|9876543)/.test(dg)) return ['bad', `El teléfono ${esc(p)} parece inventado`];
+    return ['ok', `Teléfono: ${esc(p)}`];
+  }
+  VT.quoteSignals = function (q) {
+    const out = [['info', `Comprueba que te ha llegado su WhatsApp con la referencia <b>${esc(q.quote_number || '')}</b>. Es la mejor prueba de que es real.`]];
+    out.push(nameSignal(q.contact_name), phoneSignal(q.contact_phone));
+    if (q.request_type === 'custom_basket') {
+      const it = Array.isArray(q.payload && q.payload.items) ? q.payload.items : [], u = it.reduce((a, i) => a + (Number(i.qty) || 0), 0);
+      out.push(it.length ? ['ok', `Contenido: ${it.length} producto${it.length === 1 ? '' : 's'} (${u} unidad${u === 1 ? '' : 'es'})`] : ['warn', 'La cesta no trae productos']);
+    } else {
+      const det = [q.quantity > 1 ? q.quantity + ' cestas' : '', q.event_date_text, q.delivery_city].filter(Boolean);
+      out.push(det.length ? ['ok', 'Datos del evento: ' + esc(det.join(' · '))] : ['warn', 'No indica número de cestas, fecha ni lugar']);
+    }
+    const t0 = new Date(q.created_at).getTime(), nm = fold(q.contact_name), dg = String(q.contact_phone || '').replace(/\D/g, '');
+    const twins = live(T('quotes')).filter(x => x.id !== q.id && Math.abs(new Date(x.created_at).getTime() - t0) < 864e5 &&
+      ((nm && fold(x.contact_name) === nm) || (dg.length >= 6 && String(x.contact_phone || '').replace(/\D/g, '') === dg)));
+    if (twins.length) out.push(['warn', `Hay ${twins.length} solicitud${twins.length === 1 ? '' : 'es'} parecida${twins.length === 1 ? '' : 's'} en 24 horas: ${twins.map(x => esc(x.quote_number)).join(', ')}`]);
+    const tm = q.created_by && T('team_members').find(m => m.profile_id && m.profile_id === q.created_by);
+    if (tm) out.push(['warn', `Se envió con la sesión de ${esc(tm.full_name)} abierta en la web: puede ser una prueba del equipo`]);
+    return out;
+  };
+  VT.quoteReviewHtml = function (q) {
+    const id = esc(q.id), w = can('quotes', 'write'), d = can('quotes', 'delete');
+    return `<div class="vq"><div class="vq-h"><b>Por validar</b><span>Llegó desde la web el ${fmtDT(q.created_at)}. Antes de darlo por bueno, comprueba que es auténtico.</span></div>
+      <ul class="vq-l">${VT.quoteSignals(q).map(([t, x]) => `<li class="${t}">${x}</li>`).join('')}</ul>
+      ${w || d ? `<div class="acts">${w ? `<button class="btn sm" type="button" data-act="qvalidate" data-id="${id}">Es auténtico: validar</button><button class="btn sm line" type="button" data-act="qreject" data-id="${id}">Rechazar</button>` : ''}${d ? `<button class="btn sm bad" type="button" data-act="qdelete" data-id="${id}">Borrar</button>` : ''}</div>` : ''}
+      <p class="vq-p"><b>Validar</b> lo pasa a «Nuevo» y sigue el proceso normal. <b>Rechazar</b> lo cierra, por ejemplo si es real pero no se puede atender. <b>Borrar</b> lo quita de las listas: úsalo para pruebas y solicitudes falsas.</p></div>`;
+  };
 
   /* ── Presupuesto: líneas, coste y margen ── */
   async function quoteLines(q) {

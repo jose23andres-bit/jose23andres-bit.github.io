@@ -33,7 +33,7 @@
     priority: [['baja', 'Baja'], ['normal', 'Normal'], ['alta', 'Alta'], ['urgente', 'Urgente']],
     taskPriority: [['low', 'Baja'], ['normal', 'Normal'], ['high', 'Alta'], ['urgent', 'Urgente']],
     taskStatus: [['open', 'Pendiente'], ['in_progress', 'En curso'], ['done', 'Hecha'], ['cancelled', 'Cancelada']],
-    quoteStatus: [['new', 'Nuevo'], ['contacted', 'Contactado'], ['preparing', 'Preparando'], ['sent', 'Enviado'], ['accepted', 'Aceptado'],
+    quoteStatus: [['por_validar', 'Por validar'], ['new', 'Nuevo'], ['contacted', 'Contactado'], ['preparing', 'Preparando'], ['sent', 'Enviado'], ['accepted', 'Aceptado'],
       ['rejected', 'Rechazado'], ['expired', 'Caducado'], ['converted', 'Convertido en pedido']],
     quoteType: [['custom_basket', 'Cesta personalizada'], ['wedding', 'Boda'], ['event', 'Evento'], ['corporate', 'Empresa'], ['other', 'Otra ocasión']],
     collabStatus: [['new', 'Por contactar'], ['reviewing', 'En revisión'], ['sample_requested', 'Muestra solicitada'], ['negotiating', 'Negociando'],
@@ -72,7 +72,7 @@
     recibido: 'gold', pendiente_confirmacion: 'warn', presupuestado: 'blue', aceptado: 'blue', pagado: 'ok', preparando: 'blue', listo_recogida: 'blue',
     enviado: 'blue', en_transito: 'blue', incidencia: 'bad', entregado: 'ok', cancelado: '', reembolsado: '',
     pending: 'warn', partial: 'warn', paid: 'ok', refunded: '', failed: 'bad', completed: 'ok', partially_refunded: '',
-    new: 'gold', contacted: 'blue', preparing: 'blue', sent: 'blue', accepted: 'ok', rejected: '', expired: '', converted: 'ok',
+    por_validar: 'warn', new: 'gold', contacted: 'blue', preparing: 'blue', sent: 'blue', accepted: 'ok', rejected: '', expired: '', converted: 'ok',
     reviewing: 'blue', sample_requested: 'blue', negotiating: 'warn', approved: 'ok', active: 'ok',
     abierta: 'bad', en_curso: 'warn', esperando: 'warn', resuelta: 'ok', cerrada: '',
     publica: 'warn', b2b: 'ok', pendiente: 'warn', vencida: 'bad', draft: '', published: 'ok', paused: 'warn', archived: '',
@@ -192,9 +192,11 @@
   }
 
   /* ── Tableros (arrastrar en escritorio, desplegable en móvil) ── */
+  // Estados que ofrece el desplegable de cada tarjeta: o.moves (si existe) más el estado actual.
+  const moveOpts = (o, v) => !o.moves ? o.stages : o.moves.some(m => m[0] === v) ? o.moves : o.moves.concat(o.stages.filter(st => st[0] === v));
   function boardHtml(o) {
-    // o: {kind, stages:[[k,n]], rows, field, card(row)}
-    return `<div class="board">${o.stages.map(([k, n]) => { const cs = o.rows.filter(r => r[o.field] === k); return `<section class="col" data-stage="${esc(k)}" data-kind="${esc(o.kind)}"><h3><span>${esc(n)}</span><span>${cs.length}</span></h3>${cs.map(r => `<article class="kc" draggable="true" data-kind="${esc(o.kind)}" data-id="${esc(r.id)}" data-open="${esc(o.kind)}:${esc(r.id)}">${o.card(r)}<select class="mv" data-mv="${esc(o.kind)}:${esc(r.id)}" aria-label="Cambiar estado" data-stop>${optHtml(o.stages, r[o.field])}</select></article>`).join('')}</section>`; }).join('')}</div>`;
+    // o: {kind, stages:[[k,n]], rows, field, card(row), moves?:[[k,n]]}
+    return `<div class="board">${o.stages.map(([k, n]) => { const cs = o.rows.filter(r => r[o.field] === k); return `<section class="col" data-stage="${esc(k)}" data-kind="${esc(o.kind)}"><h3><span>${esc(n)}</span><span>${cs.length}</span></h3>${cs.map(r => `<article class="kc" draggable="true" data-kind="${esc(o.kind)}" data-id="${esc(r.id)}" data-open="${esc(o.kind)}:${esc(r.id)}">${o.card(r)}<select class="mv" data-mv="${esc(o.kind)}:${esc(r.id)}" aria-label="Cambiar estado" data-stop>${optHtml(moveOpts(o, r[o.field]), r[o.field])}</select></article>`).join('')}</section>`; }).join('')}</div>`;
   }
 
   /* ── CSV ── */

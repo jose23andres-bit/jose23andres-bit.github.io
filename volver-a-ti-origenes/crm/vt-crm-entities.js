@@ -62,9 +62,9 @@
       fields: [{ k: 'label', l: 'Etiqueta', ph: 'Casa de mamá' }, { k: 'relationship', l: 'Relación', ph: 'madre, hermano…' }, { k: 'recipient_name', l: 'Destinatario', req: true },
         { k: 'phone', l: 'Teléfono', t: 'tel' }, { k: 'document_id', l: 'Cédula / documento' }, { k: 'country', l: 'País', req: true }, { k: 'state', l: 'Estado / provincia' },
         { k: 'city', l: 'Ciudad' }, { k: 'postal_code', l: 'Código postal' }, { k: 'reference', l: 'Punto de referencia' }, { k: 'address_line', l: 'Dirección', t: 'textarea' }, { k: 'is_default', l: 'Dirección principal', t: 'check' }] },
-    quotes: { table: 'quotes', module: 'quotes', route: 'presupuestos', title: 'Presupuestos', one: 'presupuesto', soft: true,
+    quotes: { table: 'quotes', module: 'quotes', route: 'presupuestos', title: 'Presupuestos', one: 'presupuesto', soft: true, delLabel: 'Borrar',
       label: r => (r.quote_number || 'Presupuesto') + ' · ' + (r.contact_name || ''), search: r => [r.quote_number, r.contact_name, r.contact_phone, r.title, r.delivery_city, r.notes],
-      stages: { field: 'status', list: 'quoteStatus', hideClosed: ['rejected', 'expired', 'converted'] },
+      stages: { field: 'status', list: 'quoteStatus', hideClosed: ['rejected', 'expired', 'converted'], moves: ['por_validar', 'new', 'contacted', 'preparing', 'sent', 'accepted', 'rejected', 'expired'] },
       filters: [['request_type', 'Tipo', () => L.quoteType], ['assigned_member', 'Responsable', memOpts]],
       cols: [{ k: 'quote_number', l: 'Referencia', f: r => `<b>${esc(r.quote_number)}</b>` }, { k: 'created_at', l: 'Fecha', f: r => fmtD(r.created_at) }, { k: 'request_type', l: 'Tipo', f: r => esc(lab('quoteType', r.request_type)) },
         { k: 'contact_name', l: 'Contacto', f: r => esc(r.contact_name || '—') }, { k: 'assigned_member', l: 'Responsable', f: r => memHtml(r.assigned_member) }, { k: 'quantity', l: 'Cestas', num: true },
@@ -228,7 +228,7 @@
   };
   VT.listBody = function (kind, rows) {
     const e = ENT[kind], mode = e.stages ? (ui.mode[kind] || 'list') : 'list', sel = ui.sel[kind] = ui.sel[kind] || new Set();
-    if (mode === 'board') { const stages = L[e.stages.list].filter(([k]) => ui.closed || !(e.stages.hideClosed || []).includes(k)); return VT.boardHtml({ kind, stages, rows, field: e.stages.field, card: e.card }); }
+    if (mode === 'board') { const stages = L[e.stages.list].filter(([k]) => ui.closed || !(e.stages.hideClosed || []).includes(k)); const moves = e.stages.moves ? L[e.stages.list].filter(([k]) => e.stages.moves.includes(k)) : null; return VT.boardHtml({ kind, stages, rows, field: e.stages.field, card: e.card, moves }); }
     const bulk = sel.size ? `<div class="bulk"><b>${sel.size} seleccionados</b>${e.stages && D.can(e.module, 'write') ? `<select data-bulk="${kind}:status" aria-label="Cambiar estado"><option value="">Cambiar estado…</option>${VT.optHtml(L[e.stages.list])}</select>` : ''}${e.fields.some(x => x.k === 'assigned_member') && D.can(e.module, 'write') ? `<select data-bulk="${kind}:assigned_member" aria-label="Asignar"><option value="">Asignar a…</option>${VT.optHtml(memOpts())}</select>` : ''}<button class="btn sm line" style="color:#fff;border-color:#ffffff55" type="button" data-act="bulkcsv" data-kind="${kind}">Exportar selección</button>${D.can(e.module, 'delete') ? `<button class="btn sm bad" style="color:#fff;border-color:#ffffff66" type="button" data-act="bulkdel" data-kind="${kind}">Eliminar</button>` : ''}<button class="btn sm line" style="color:#fff;border-color:#ffffff55" type="button" data-act="selnone" data-kind="${kind}">Quitar selección</button></div>` : '';
     return bulk + VT.tableHtml({ id: kind, cols: e.cols, rows, sort: ui.sort[kind] || { k: e.cols[1] && e.cols[1].k === 'created_at' ? 'created_at' : e.cols[0].k, dir: e.cols[1] && e.cols[1].k === 'created_at' ? 'desc' : 'asc' }, page: ui.page[kind], selectable: true, sel, open: r => kind + ':' + r.id, empty: 'No hay ' + e.title.toLowerCase() + ' con estos filtros.' });
   };
@@ -252,7 +252,7 @@
     const fields = e.fields.map(f => canW ? f : Object.assign({}, f, { ro: true }));
     return `<form data-form="${kind}" data-id="${esc(isNew ? '' : r.id)}" novalidate>${VT.fieldsHtml(fields, r, opts.cls || '')}<p class="err" role="alert"></p>
       <div class="acts">${canW ? `<button class="btn" type="submit">${isNew ? 'Crear' : 'Guardar cambios'}</button>` : '<span class="pill">Solo lectura con tu rol</span>'}<button class="btn line" type="button" data-close>${isNew ? 'Cancelar' : 'Cerrar'}</button>
-      ${!isNew && D.can(e.module, 'delete') ? `<button class="btn bad sp" type="button" data-act="delete" data-kind="${kind}" data-id="${esc(r.id)}">${e.soft ? 'Archivar' : 'Eliminar'}</button>` : ''}</div></form>`;
+      ${!isNew && D.can(e.module, 'delete') ? `<button class="btn bad sp" type="button" data-act="delete" data-kind="${kind}" data-id="${esc(r.id)}">${e.delLabel || (e.soft ? 'Archivar' : 'Eliminar')}</button>` : ''}</div></form>`;
   };
   VT.saveEntity = async function (kind, form) {
     const e = ENT[kind], id = form.dataset.id, { data, errors } = VT.readFields(form, e.fields);

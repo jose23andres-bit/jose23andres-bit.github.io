@@ -30,7 +30,7 @@
     if (D.loaded.web_requests) c.bandeja = T('web_requests').filter(w => w.status === 'nuevo').length;
     if (D.loaded.tasks) c.agenda = T('tasks').filter(x => x.status !== 'done' && x.status !== 'cancelled' && x.due_at && x.due_at.slice(0, 10) <= t).length;
     if (D.loaded.incidents) c.incidencias = live(T('incidents')).filter(i => !['resuelta', 'cerrada'].includes(i.status)).length;
-    if (D.loaded.quotes) c.presupuestos = live(T('quotes')).filter(q => q.status === 'new').length;
+    if (D.loaded.quotes) c.presupuestos = live(T('quotes')).filter(q => q.status === 'new' || q.status === 'por_validar').length;
     return c;
   }
   function paintNav() {
@@ -264,6 +264,14 @@
     const patch = { subtotal: sub, total: VT.round2(sub + Number(o.shipping_amount || 0) + Number(o.tax_amount || 0) - Number(o.discount_amount || 0)), kg_net: its.reduce((s, i) => s + i.qty * (i.unit_net_weight_g || 0), 0) / 1000, kg_gross: its.reduce((s, i) => s + i.qty * (i.unit_packed_weight_g || 0), 0) / 1000, items_text: its.map(i => i.qty + '× ' + (i.lot_name || i.code)).join(', ') || null };
     await D.update('orders', id, patch);
   }
+  // La solicitud de la bandeja enlazada a un presupuesto sigue su estado. Si no se puede (permisos, red), no bloquea.
+  VT.quoteInbox = async function (q, status) {
+    if (!q || !status) return;
+    try { await D.need('web_requests'); } catch (x) { return; }
+    for (const w of T('web_requests').filter(x => x.related_table === 'quotes' && String(x.related_id) === String(q.id) && x.status !== status)) {
+      try { await D.update('web_requests', w.id, { status, handled_by: D.user.id, handled_at: VT.nowISO() }); } catch (x) { /* la bandeja es secundaria */ }
+    }
+  };
   const ACT = VT.ACT = {
     demo: () => { D.startDemo(); start(); },
     avchange: async (el, file) => {
@@ -286,15 +294,28 @@
     csv: el => exportRows(el.dataset.kind, VT.filtered(el.dataset.kind)),
     bulkcsv: el => { const k = el.dataset.kind, s = ui.sel[k]; exportRows(k, VT.filtered(k).filter(r => s.has(r.id))); },
     selnone: el => { ui.sel[el.dataset.kind] = new Set(); render(); },
-    bulkdel: async el => { const k = el.dataset.kind, e = ENT[k], s = [...ui.sel[k]]; if (!await VT.confirmBox(`¿${e.soft ? 'Archivar' : 'Eliminar'} ${s.length} registros?`, e.soft ? 'Archivar' : 'Eliminar', true)) return;
-      for (const id of s) { try { if (e.soft) await D.update(e.table, id, { deleted_at: VT.nowISO() }); else await D.remove(e.table, id); } catch (x) { toast(D.friendly(x)); break; } } ui.sel[k] = new Set(); render(); },
+    bulkdel: async el => { const k = el.dataset.kind, e = ENT[k], s = [...ui.sel[k]], lb = e.delLabel || (e.soft ? 'Archivar' : 'Eliminar'); if (!await VT.confirmBox(`¿${lb} ${s.length} registros?`, lb, true)) return;
+      for (const id of s) { try { const was = byId(e.table, id); if (e.soft) await D.update(e.table, id, { deleted_at: VT.nowISO() }); else await D.remove(e.table, id); if (e.table === 'quotes') await VT.quoteInbox(was, 'descartado'); } catch (x) { toast(D.friendly(x)); break; } } ui.sel[k] = new Set(); render(); },
     toggleclosed: () => { ui.closed = !ui.closed; render(); },
-    delete: async el => { const e = ENT[el.dataset.kind]; if (!await VT.confirmBox(`¿${e.soft ? 'Archivar' : 'Eliminar'} este ${e.one}?`, e.soft ? 'Archivar' : 'Eliminar', true)) return;
-      try { if (e.soft) await D.update(e.table, el.dataset.id, { deleted_at: VT.nowISO() }); else await D.remove(e.table, e.table === 'carriers' || e.table === 'suppliers' ? Number(el.dataset.id) : el.dataset.id); Modal.close(true); toast(e.soft ? 'Archivado' : 'Eliminado'); render(); } catch (x) { toast(D.friendly(x)); } },
+    delete: async el => { const e = ENT[el.dataset.kind], lb = e.delLabel || (e.soft ? 'Archivar' : 'Eliminar'); if (!await VT.confirmBox(`¿${lb} este ${e.one}?`, lb, true)) return;
+      try { const was = byId(e.table, el.dataset.id); if (e.soft) await D.update(e.table, el.dataset.id, { deleted_at: VT.nowISO() }); else await D.remove(e.table, e.table === 'carriers' || e.table === 'suppliers' ? Number(el.dataset.id) : el.dataset.id); if (e.table === 'quotes') await VT.quoteInbox(was, 'descartado'); Modal.close(true); toast(e.delLabel ? 'Borrado' : e.soft ? 'Archivado' : 'Eliminado'); render(); } catch (x) { toast(D.friendly(x)); } },
+    // Presupuestos de la web: validar, rechazar, borrar (archiva con deleted_at) y recuperar.
+    qvalidate: async el => { const q = byId('quotes', el.dataset.id); if (!q) return;
+      try { await D.update('quotes', q.id, { status: 'new' }); await VT.quoteInbox(q, 'en_curso'); toast('Presupuesto validado: pasa a «Nuevo»'); await VT.refreshRecord(); render(); } catch (x) { toast(D.friendly(x)); } },
+    qreject: async el => { const q = byId('quotes', el.dataset.id); if (!q || !await VT.confirmBox(`¿Rechazar el presupuesto ${q.quote_number || ''}? Pasa a «Rechazado» y deja de contar como abierto.`, 'Rechazar', true)) return;
+      try { await D.update('quotes', q.id, { status: 'rejected' }); await VT.quoteInbox(q, 'descartado'); toast('Presupuesto rechazado'); await VT.refreshRecord(); render(); } catch (x) { toast(D.friendly(x)); } },
+    qdelete: async el => { const q = byId('quotes', el.dataset.id); if (!q || !await VT.confirmBox(`¿Borrar el presupuesto ${q.quote_number || ''}? Desaparece de las listas del CRM. Si te equivocas, se recupera desde la bandeja.`, 'Borrar', true)) return;
+      try { await D.update('quotes', q.id, { deleted_at: VT.nowISO() }); await VT.quoteInbox(q, 'descartado'); Modal.close(true); toast('Presupuesto borrado'); render(); } catch (x) { toast(D.friendly(x)); } },
+    qrestore: async el => { try { const q = await D.update('quotes', el.dataset.id, { deleted_at: null }); await VT.quoteInbox(q, q.status === 'por_validar' ? 'nuevo' : ['rejected', 'expired'].includes(q.status) ? 'descartado' : q.status === 'converted' ? 'cerrado' : 'en_curso'); toast('Presupuesto recuperado'); await VT.refreshRecord(); render(); } catch (x) { toast(D.friendly(x)); } },
     taskdone: async el => { await D.update('tasks', el.dataset.id, { status: 'done' }); toast('Tarea hecha'); render(); },
     taskundo: async el => { await D.update('tasks', el.dataset.id, { status: 'open' }); render(); },
     agendamine: el => { ui.filters.agenda = el.dataset.v; render(); },
-    inboxstatus: async el => { await D.update('web_requests', el.dataset.id, { status: el.dataset.v, handled_by: D.user.id, handled_at: VT.nowISO() }); Modal.close(true); toast('Solicitud actualizada'); render(); },
+    inboxstatus: async el => { const w = byId('web_requests', el.dataset.id), v = el.dataset.v; let more = '';
+      try { await D.update('web_requests', el.dataset.id, { status: v, handled_by: D.user.id, handled_at: VT.nowISO() }); } catch (x) { toast(D.friendly(x)); return; }
+      if (w && w.related_table === 'quotes' && w.related_id) { try { await D.need('quotes'); const q = byId('quotes', w.related_id);
+        if (q && !q.deleted_at && v === 'descartado' && ['por_validar', 'new'].includes(q.status)) { await D.update('quotes', q.id, { status: 'rejected' }); more = ' y presupuesto rechazado'; }
+        else if (q && !q.deleted_at && v === 'en_curso' && q.status === 'por_validar') { await D.update('quotes', q.id, { status: 'new' }); more = ' y presupuesto validado'; } } catch (x) { more = ' (el presupuesto no se pudo cambiar: ' + D.friendly(x) + ')'; } }
+      Modal.close(true); toast('Solicitud actualizada' + more); render(); },
     waorder: el => { const o = byId('orders', el.dataset.id); VT.waComposer(VT.orderCtx(o), [['cliente', o.client_phone], ['destinatario', o.recipient_phone]], 'orders', { order_id: o.id, customer_id: o.customer_id }); },
     waquote: el => { const q = byId('quotes', el.dataset.id); VT.waComposer({ cliente: (q.contact_name || '').replace(/ · ejemplo$/, ''), referencia: q.quote_number, validez: VT.fmtD(q.valid_until), importe: money(q.total, q.currency), responsable: VT.memberName(q.assigned_member) }, [['contacto', q.contact_phone]], 'quotes', { quote_id: q.id, customer_id: q.customer_id }); },
     walead: el => { const l = byId('collaboration_leads', el.dataset.id); VT.waComposer({ cliente: (l.contact_name || '').replace(/ · ejemplo$/, ''), producto: l.products, referencia: l.reference, responsable: VT.memberName(l.assigned_member) }, [['contacto', l.phone]], 'partners', { lead_id: l.id }); },
@@ -415,7 +436,9 @@
     const r = byId(e.table, id); if (!r || r[e.stages.field] === v) return;
     if (kind === 'orders' && v === 'cancelado' && !await VT.confirmBox('¿Cancelar este pedido?', 'Cancelar pedido', true)) { render(); return; }
     if (kind === 'quotes' && v === 'converted') { toast('Usa «Convertir en pedido» en la ficha del presupuesto.'); render(); return; }
-    try { await D.update(e.table, id, { [e.stages.field]: v }); toast(lab(e.stages.list, v)); } catch (x) { toast(D.friendly(x)); }
+    if (kind === 'quotes' && v === 'rejected' && !await VT.confirmBox(`¿Rechazar el presupuesto ${r.quote_number || ''}?`, 'Rechazar', true)) { render(); return; }
+    const was = r[e.stages.field];
+    try { await D.update(e.table, id, { [e.stages.field]: v }); toast(lab(e.stages.list, v)); if (kind === 'quotes') await VT.quoteInbox(r, v === 'rejected' ? 'descartado' : was === 'por_validar' ? 'en_curso' : null); } catch (x) { toast(D.friendly(x)); }
     render();
   }
   let drag = null;
