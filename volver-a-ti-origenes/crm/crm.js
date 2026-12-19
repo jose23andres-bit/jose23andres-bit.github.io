@@ -130,6 +130,7 @@
     $('#gate').hidden = true; $('#app').hidden = false;
     await D.need('team_members', 'business_settings', 'role_permissions');
     paintWho(); paintBanner(); newMenu();
+    if (VT.Intro) VT.Intro.maybe();
     D.need('orders', 'web_requests', 'tasks', 'incidents', 'quotes').then(paintNav).catch(() => {});
     render();
   }
@@ -255,6 +256,7 @@
       catch (x) { toast(window.VT_Avatar.friendly(x)); }
       finally { const c = $('#myAv'); if (c) c.classList.remove('busy'); }
     },
+    introplay: () => { if (VT.Intro) VT.Intro.play((D.access || {}).member); },
     avremove: async () => {
       if (!await VT.confirmBox('¿Quitar tu foto de perfil?', 'Quitar', true)) return;
       try { await D.clearAvatar(); toast('Foto quitada'); paintWho(); render(); } catch (x) { toast(window.VT_Avatar.friendly(x)); }
