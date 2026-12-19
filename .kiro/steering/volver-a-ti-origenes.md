@@ -7,6 +7,7 @@
   - Los cambios nuevos van en `007_…sql`: idempotente y con pruebas en `tests/`.
   - `tests/test_crm.sql` debe dar 139/139 o más.
 - **Perfil y fotos:** `vt-avatar.js` (raíz de la web) lo usan la web («Mi cuenta») y el CRM («Mi perfil»). Recorta la foto a 512 px JPEG y la sube a `vt-avatares/<uid>/`. El equipo ve el botón «CRM» en la web; la sesión es la misma en los dos.
+- **Intro del CRM:** `crm/vt-crm-intro.js`, una por persona (Dayana: España y Venezuela con sus flores; José Andrés: España; Carlos: Venezuela). Fotos de Wikimedia Commons vía `vt-photos.js`, con autoría. Una vez por sesión, `?intro=1` la fuerza; se desactiva en «Mi perfil». Sin música.
 - **Generador:** los scripts de `venezuela-box/` no están en el repositorio; los últimos cambios se hicieron directamente en los archivos publicados.
 - **Supabase (producción):** proyecto `volver-a-ti-origenes`, referencia `ivisfwvxomizzhmnomwk`, región `eu-west-3`, plan gratuito. `config.js` lleva la URL y la clave *anon* (pública por diseño); nunca la *service_role*.
   - Instalado desde Kiro con el SQL sin borrados que genera `venezuela-box/db_bundle.py`: la macro `vt_module_policies` no existe (sus políticas están creadas una a una).

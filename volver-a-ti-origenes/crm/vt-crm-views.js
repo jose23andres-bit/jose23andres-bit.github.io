@@ -308,6 +308,8 @@
             </div><p class="err" role="alert"></p><div class="acts"><button class="btn" type="submit">Guardar cambios</button></div></form></div>
           ${m ? `<div class="panel" style="margin-top:16px"><h2>Tu ficha en el equipo</h2><div class="kv" style="grid-template-columns:1fr 1fr"><div><small>Cargo</small><b>${esc(m.role_title || '—')}</b></div><div><small>WhatsApp de pedidos</small><b>${m.whatsapp ? '+' + esc(m.whatsapp) : '—'}</b></div></div>
             <p class="pfhint" style="text-align:left">${can('team', 'write') ? 'El cargo y el WhatsApp se cambian en <a href="#/equipo" style="text-decoration:underline">Equipo y permisos</a>.' : 'El cargo y el WhatsApp los cambia la propietaria en «Equipo y permisos».'}</p></div>` : ''}
+          <div class="panel" style="margin-top:16px"><h2>Tu intro de bienvenida</h2><p class="pfhint" style="text-align:left;margin:0 0 12px">Al entrar al CRM te recibe una intro hecha para ti, con fotos reales de ${a.member === 'jose' ? 'España' : a.member === 'miguel' ? 'Venezuela' : 'España y Venezuela'}. Se ve una vez por sesión.</p>
+            <div class="acts" style="align-items:center"><button class="btn sm" type="button" data-act="introplay">Ver mi intro</button><label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" id="introOn"${VT.Intro && VT.Intro.isOn() ? ' checked' : ''}> Mostrarla al entrar</label></div></div>
           ${demo ? '' : `<div class="panel" style="margin-top:16px"><h2>Contraseña</h2>
             <form data-form="mypass" novalidate><div class="fg">
               <label class="fld">Contraseña nueva <i>(mínimo 8)</i><input type="password" name="password" autocomplete="new-password" minlength="8"></label>
