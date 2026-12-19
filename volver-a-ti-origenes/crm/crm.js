@@ -21,7 +21,7 @@
   const FLAT = ROUTES.flatMap(g => g[1]);
   const LISTROUTES = ['pedidos', 'clientes', 'presupuestos', 'colaboraciones', 'proveedores', 'incidencias', 'gastos', 'catalogo', 'cobros', 'bandeja', 'auditoria', 'inventario', 'logistica'];
   const allowed = () => FLAT.filter(r => D.can(r[2], 'read'));
-  function route() { const h = (location.hash || '').replace(/^#\/?/, '').split('?')[0].split('/'); const ok = allowed(); const k = h[0] === 'buscar' ? 'buscar' : ok.some(r => r[0] === h[0]) ? h[0] : (ok[0] || ['panel'])[0]; return { k, id: h[1] || null }; }
+  function route() { const h = (location.hash || '').replace(/^#\/?/, '').split('?')[0].split('/'); const ok = allowed(); const k = h[0] === 'buscar' || h[0] === 'perfil' ? h[0] : ok.some(r => r[0] === h[0]) ? h[0] : (ok[0] || ['panel'])[0]; return { k, id: h[1] || null }; }
 
   /* ── Navegación lateral ── */
   function counts() {
@@ -38,10 +38,14 @@
     $('#nav').innerHTML = ROUTES.map(([g, items]) => { const vis = items.filter(r => D.can(r[2], 'read')); return vis.length ? `<div class="grp">${esc(g)}</div>` + vis.map(([k, n, , ic]) => `<a href="#/${k}" class="${cur === k ? 'on' : ''}">${ic}${esc(n)}${c[k] ? `<span class="n${['agenda', 'bandeja', 'incidencias'].includes(k) ? ' hot' : ''}">${c[k]}</span>` : ''}</a>`).join('') : ''; }).join('');
   }
   function paintWho() {
-    const a = D.access || {}, m = VT.member(a.member);
-    $('#who').innerHTML = `<div class="sync ${D.mode === 'demo' ? 'demo' : ''}">${D.mode === 'demo' ? 'Demostración · no se guarda nada' : 'Conectado · datos en Supabase'}</div><b>${esc(a.email || (D.user || {}).email || '')}</b><span>${esc(lab('roles', a.role))}${m ? ' · ' + (m.flags || []).map(f => VT.FLAG[f]).join('') + ' ' + esc(m.full_name) : ''}</span>
-      <div class="links"><a href="../index.html">Ver la web</a><button type="button" data-act="logout">${D.mode === 'demo' ? 'Salir de la demo' : 'Cerrar sesión'}</button></div>`;
+    const a = D.access || {}, m = VT.member(a.member), me = D.me || { email: a.email || (D.user || {}).email }, A = window.VT_Avatar;
+    const name = me.full_name || (m && m.full_name) || a.email || (D.user || {}).email || '';
+    $('#who').innerHTML = `<div class="sync ${D.mode === 'demo' ? 'demo' : ''}">${D.mode === 'demo' ? 'Demostración · no se guarda nada' : 'Conectado · datos en Supabase'}</div>
+      <a class="whome" href="#/perfil" title="Mi perfil">${A.html(Object.assign({}, me, { full_name: name }), 38)}<span><b>${esc(name)}</b><span>${esc(lab('roles', a.role))}${m ? ' · ' + (m.flags || []).map(f => VT.FLAG[f]).join('') : ''}</span></span></a>
+      <div class="links"><a href="#/perfil">Mi perfil</a><a href="../index.html">Ver la web</a><button type="button" data-act="logout">${D.mode === 'demo' ? 'Salir de la demo' : 'Cerrar sesión'}</button></div>`;
+    const t = $('#me'); if (t) { t.innerHTML = A.html(Object.assign({}, me, { full_name: name }), 38); t.setAttribute('aria-label', 'Mi perfil · ' + name); t.classList.toggle('on', route().k === 'perfil'); }
   }
+  VT.paintWho = paintWho;
   function paintBanner() {
     let h = '';
     if (D.mode === 'demo') h = '<span><b>Demostración</b> con datos de ejemplo: nada de lo que hagas se guarda. Para usar el CRM de verdad conecta la base de datos (guía en <a href="../database/README.md" target="_blank" rel="noopener" style="text-decoration:underline">database/README.md</a>).</span><button class="btn sm" type="button" data-act="logout">Salir de la demo</button>';
@@ -73,6 +77,8 @@
       $('#view').innerHTML = html;
     } catch (e) { console.error(e); $('#view').innerHTML = `<div class="panel"><h2>No se ha podido cargar</h2><p>${esc(D.friendly(e))}</p><div class="acts"><button class="btn" type="button" onclick="location.reload()">Reintentar</button></div></div>`; }
     paintNav(); paintBell();
+    const me = $('#me'); if (me) me.classList.toggle('on', r.k === 'perfil');
+    if (r.k === 'perfil') window.VT_Avatar.bindDrop($('#myAv'), f => ACT.avchange(null, f));
     if (r.id && !$('#modal').classList.contains('open')) { const map = { pedidos: 'orders', clientes: 'customers', presupuestos: 'quotes', colaboraciones: 'leads', incidencias: 'incidents', proveedores: 'suppliers', bandeja: 'inbox' }; if (map[r.k]) VT.openRecord(map[r.k], r.id); }
   }
   VT.render = render;
@@ -85,7 +91,7 @@
     Modal.close(true);
     if (!D.configured) {
       return gate(`<h1>Conecta la base de datos</h1><p>El CRM guarda los datos en Supabase, protegidos con permisos por rol. Todavía no está conectado.</p>
-        <ol><li>Crea un proyecto en supabase.com (región UE).</li><li>Ejecuta en su «SQL Editor», en orden: <b>schema.sql</b>, <b>002_crm_completo.sql</b>, <b>003_catalogo_web.sql</b> y <b>004_supabase_activacion.sql</b>.</li>
+        <ol><li>Crea un proyecto en supabase.com (región UE).</li><li>Ejecuta en su «SQL Editor», en orden: <b>schema.sql</b>, <b>002_crm_completo.sql</b>, <b>003_catalogo_web.sql</b>, <b>004_supabase_activacion.sql</b> y <b>005_perfil_fotos.sql</b>.</li>
         <li>Crea el código de activación y tu usuario (pasos 3 y 4 de la guía).</li><li>Pega la URL y la clave <b>anon</b> en <b>config.js</b> y entra aquí con tu cuenta.</li></ol>
         <div class="acts"><a class="btn" href="../database/README.md" target="_blank" rel="noopener">Ver la guía completa</a>${demoBtn}</div>`);
     }
@@ -205,6 +211,18 @@
         await D.update('team_members', f.dataset.id, { full_name: f.elements.full_name.value.trim(), role_title: f.elements.role_title.value.trim(), flags, whatsapp: wa || null, profile_id: f.elements.profile_id.value || null, active: f.elements.active.checked });
         Modal.close(true); toast('Persona del equipo guardada'); render(); return;
       }
+      if (kind === 'myprofile') {
+        const full_name = f.elements.full_name.value.trim(), phone = f.elements.phone.value.trim();
+        if (phone && !/^\+?[0-9][0-9 ().-]{5,24}$/.test(phone)) { err.textContent = 'Escribe el teléfono con prefijo, por ejemplo +34 600 000 000.'; return; }
+        try { await D.saveMe({ full_name, phone }); } catch (e) { err.textContent = window.VT_Avatar.friendly(e); return; }
+        toast(D.mode === 'demo' ? 'Guardado solo en esta demostración' : 'Perfil guardado'); paintWho(); render(); return;
+      }
+      if (kind === 'mypass') {
+        const a = f.elements.password.value, b = f.elements.password2.value;
+        if (a.length < 8) { err.textContent = 'Mínimo 8 caracteres.'; return; }
+        if (a !== b) { err.textContent = 'Las dos contraseñas no coinciden.'; return; }
+        await D.setPassword(a); f.reset(); toast('Contraseña cambiada'); return;
+      }
       if (kind === 'reset') { await D.resetPassword(f.elements.email.value.trim()); loginGate('Si el correo existe, te hemos enviado un enlace para crear una contraseña nueva.'); return; }
     } catch (e) { console.error(e); if (err) err.textContent = D.friendly(e); else toast(D.friendly(e)); }
   });
@@ -231,6 +249,16 @@
   }
   const ACT = VT.ACT = {
     demo: () => { D.startDemo(); start(); },
+    avchange: async (el, file) => {
+      const b = $('#myAv'); if (b) b.classList.add('busy');
+      try { const p = await D.changeAvatar(file instanceof Blob ? file : null); if (p) { toast(D.mode === 'demo' ? 'Foto cambiada (solo en esta demostración)' : 'Foto de perfil actualizada'); paintWho(); render(); } }
+      catch (x) { toast(window.VT_Avatar.friendly(x)); }
+      finally { const c = $('#myAv'); if (c) c.classList.remove('busy'); }
+    },
+    avremove: async () => {
+      if (!await VT.confirmBox('¿Quitar tu foto de perfil?', 'Quitar', true)) return;
+      try { await D.clearAvatar(); toast('Foto quitada'); paintWho(); render(); } catch (x) { toast(window.VT_Avatar.friendly(x)); }
+    },
     logout: async () => { await D.signOut(); D.mode = 'none'; location.hash = ''; boot(); },
     forgot: () => gate(`<h1>Nueva contraseña</h1><p>Te enviaremos un enlace a tu correo.</p><form data-form="reset" novalidate><label class="fld">Correo<input type="email" name="email" required></label><p class="err"></p><div class="acts"><button class="btn" type="submit">Enviar enlace</button><button class="btn line" type="button" data-act="backlogin">Volver</button></div></form>`),
     backlogin: () => loginGate(),

@@ -230,6 +230,33 @@ td.ck,th.ck{width:36px;padding-right:0}
 @media (max-width:1024px),(pointer:coarse){input,select,textarea{font-size:16px!important}}
 @media(hover:none){.kc .mv{display:block}.kc{cursor:default}}
 @media(prefers-reduced-motion:reduce){.side,.toast{transition:none}}
+/* ── Mi perfil y fotos del equipo ── */
+.me{display:block;width:40px;height:40px;border-radius:50%;flex:none;transition:transform .15s}
+.me:hover{transform:scale(1.06)}
+.me.on .vt-av{box-shadow:0 0 0 3px rgba(212,175,55,.35)}
+.whome{display:flex;align-items:center;gap:10px;border-radius:12px;padding:6px;margin:0 -6px}
+.whome:hover{background:rgba(255,255,255,.07)}
+.whome>span{min-width:0;display:flex;flex-direction:column;gap:2px}
+.whome>span>span{font-size:11.5px}
+.tmh{display:flex;align-items:center;gap:10px;min-width:0}
+.uav{display:inline-flex;align-items:center;gap:8px}
+.pfgrid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}
+.pfcard{text-align:center;padding:26px 22px;position:sticky;top:84px}
+.pfcard h2{justify-content:center;margin:14px 0 2px;font-size:22px}
+.pfcard .acts{justify-content:center;margin-top:14px}
+.pfav{position:relative;width:132px;height:132px;border-radius:50%;margin:0 auto;display:block;transition:transform .2s}
+.pfav:hover{transform:scale(1.03)}
+.pfav .vt-av{border-width:2px;box-shadow:0 14px 34px rgba(11,30,61,.18)}
+.pfav .cam{position:absolute;right:4px;bottom:6px;width:38px;height:38px;border-radius:50%;background:var(--grad);color:var(--ink);display:grid;place-items:center;border:3px solid var(--white)}
+.pfav .cam svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.pfav.drop{outline:3px dashed var(--gold);outline-offset:5px}
+.pfav.busy{opacity:.5;pointer-events:none}
+.pfmail{color:var(--muted);overflow-wrap:anywhere}
+.pfpills{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.pfpills .flag{width:16px;height:11px;vertical-align:-1px;margin-right:2px}
+.pfhint{font-size:12px;color:var(--muted);margin-top:10px}
+@media(max-width:900px){.pfgrid{grid-template-columns:1fr}.pfcard{position:static}}
+@media(prefers-reduced-motion:reduce){.me,.pfav{transition:none}}
 /* Impresión: albarán y resúmenes */
 .print{display:none}
 @media print{

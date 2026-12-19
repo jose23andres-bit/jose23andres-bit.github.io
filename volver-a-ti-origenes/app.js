@@ -25,8 +25,38 @@ $('#b-cart').onclick=function(){renderCart();open('#ov-cart')};
 // ---- Supabase ----
 var ON=!!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY&&window.supabase);
 if(ON){sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);window.VT_SB=sb}else{$('#auth-on').style.display='none';$('#auth-off').style.display='block'}
-function setUser(u){user=u;profile=null;$('#b-acc span').textContent=u?'Mi cuenta':'Entrar';
- if(u&&sb)sb.from('profiles').select('*').eq('id',u.id).single().then(function(r){profile=r.data})}
+// ---- Perfil: foto, nombre y teléfono (vt-avatar.js) y acceso al CRM para el equipo ----
+var AV=window.VT_Avatar,ACC_ICON=$('#b-acc').innerHTML;
+var isStaff=function(p){return !!(p&&p.active!==false&&(p.is_admin||(p.role&&p.role!=='customer')))};
+function paintAccBtn(){var b=$('#b-acc');if(!b)return;
+ if(user&&profile&&AV){b.innerHTML=AV.html(profile,44)+'<span style="display:none">Mi cuenta</span>';b.classList.add('has-av')}else{b.innerHTML=ACC_ICON;b.classList.remove('has-av')}
+ b.setAttribute('aria-label',user?'Mi cuenta'+(profile&&profile.full_name?' de '+profile.full_name:''):'Entrar');
+ var c=$('#b-crm');if(user&&isStaff(profile)){if(!c){c=document.createElement('a');c.id='b-crm';c.className='crm-b';c.href='crm/#/panel';c.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>CRM';c.title='Abrir el CRM del equipo';b.parentNode.insertBefore(c,b)}}else if(c)c.remove()}
+function paintProfile(){if(!user)return;var p=profile||{email:user.email};
+ $('#pf-img').innerHTML=AV?AV.html(p,96):'';$('#pf-name').textContent=p.full_name||'Mi cuenta';$('#acc-who').textContent=user.email||'';
+ $('#pf-rm').hidden=!(p.avatar_url);$('#pf-ch').textContent=p.avatar_url?'Cambiar foto':'Añadir foto';
+ var f=$('#f-pf');f.full_name.value=p.full_name||'';f.phone.value=p.phone||'';$('#pf-go').disabled=true;$('#pf-err').textContent='';
+ var A=$('#acc-crm');if(isStaff(p)){A.hidden=false;A.innerHTML='<div><b>CRM del equipo</b><small>Tu sesión ya está iniciada: entras directamente a pedidos, clientes y avisos.</small></div><a href="crm/#/panel">Abrir el CRM</a>'}else{A.hidden=true;A.innerHTML=''}}
+function setProfile(p){if(p)profile=Object.assign({},profile||{},p);paintAccBtn();if($('#ov-acc').classList.contains('on'))paintProfile();
+ if(profile&&profile.full_name&&$('#co-buyer')&&!$('#co-buyer').value){$('#co-buyer').value=profile.full_name;$('#co-buyer').dispatchEvent(new Event('input'))}}
+function setUser(u){var same=u&&user&&u.id===user.id;user=u;if(!same)profile=null;paintAccBtn();
+ if(u&&sb&&!same)sb.from('profiles').select('*').eq('id',u.id).single().then(function(r){if(user&&user.id===u.id)setProfile(r.data||{email:u.email})})}
+function pfBusy(on){$('#pf-av').classList.toggle('busy',!!on);$('#pf-ch').disabled=!!on;$('#pf-rm').disabled=!!on}
+function pfErr(e){var m=AV?AV.friendly(e):String(e&&e.message||e);$('#pf-err').style.color='';$('#pf-err').textContent=m;toast(m)}
+function changePhoto(file){if(!ON||!user||!AV)return;pfBusy(true);$('#pf-err').textContent='';
+ AV.change(sb,user.id,file).then(function(p){pfBusy(false);if(p){setProfile(p);toast('Foto de perfil actualizada')}},function(e){pfBusy(false);pfErr(e)})}
+$('#pf-av').onclick=function(){changePhoto()};$('#pf-ch').onclick=function(){changePhoto()};
+if(AV)AV.bindDrop($('#pf-av'),function(f){changePhoto(f)});
+$('#pf-rm').onclick=function(){if(!user||!confirm('¿Quitar tu foto de perfil?'))return;pfBusy(true);
+ AV.clear(sb,user.id).then(function(p){pfBusy(false);setProfile(Object.assign({avatar_url:null},p));toast('Foto quitada')},function(e){pfBusy(false);pfErr(e)})};
+$('#f-pf').addEventListener('input',function(){$('#pf-go').disabled=false;$('#pf-err').textContent=''});
+$('#f-pf').onsubmit=function(e){e.preventDefault();if(!user)return;var f=e.target,btn=$('#pf-go'),fn=f.full_name.value.trim(),ph=f.phone.value.trim();
+ if(ph&&!/^\+?[0-9][0-9 ().-]{5,24}$/.test(ph)){$('#pf-err').textContent='Escribe el teléfono con prefijo, por ejemplo +34 600 000 000.';return}
+ btn.disabled=true;btn.textContent='Guardando…';
+ var done=function(p){btn.textContent='Guardar cambios';setProfile(p);toast('Perfil guardado')},fail=function(x){btn.disabled=false;btn.textContent='Guardar cambios';pfErr(x)};
+ // Sin 005_perfil_fotos.sql, los clientes aún pueden guardar su nombre y teléfono directamente.
+ AV.save(sb,{full_name:fn,phone:ph}).then(done,function(x){if(/vt_update_my_profile|PGRST202|Could not find/i.test(String(x&&x.message))&&!isStaff(profile))
+  sb.from('profiles').update({full_name:fn||null,phone:ph||null}).eq('id',user.id).select().single().then(function(r){if(r.error)fail(r.error);else done(r.data)});else fail(x)})};
 if(ON){sb.auth.getSession().then(function(r){setUser(r.data.session&&r.data.session.user)});sb.auth.onAuthStateChange(function(_e,s){setUser(s&&s.user)})}
 var mode='in';$$('[data-tab]').forEach(function(b){b.onclick=function(){mode=b.dataset.tab;$$('[data-tab]').forEach(function(x){x.classList.toggle('on',x===b)});$('#up-f').style.display=mode=='up'?'block':'none';$('#auth-go').textContent=mode=='up'?'Crear cuenta':'Entrar';$('#auth-err').textContent=''}});
 $('#f-auth').onsubmit=function(e){e.preventDefault();if(!ON)return;var f=new FormData(e.target),em=f.get('email'),pw=f.get('pass'),er=$('#auth-err');er.textContent='';
@@ -42,12 +72,10 @@ var ST={recibido:'Recibido',pagado:'Pagado',preparando:'Preparando',enviado:'Env
 function ordHtml(o,adm){var it=(o.order_items||[]).map(function(i){return esc(i.qty)+'× '+esc(i.lot_name)}).join(', ');
  var s=adm?'<select data-os="'+esc(o.id)+'">'+Object.keys(ST).map(function(k){return '<option value="'+k+'"'+(k==o.status?' selected':'')+'>'+ST[k]+'</option>'}).join('')+'</select>':'<span class="st-b">'+esc(ST[o.status]||o.status)+'</span>';
  return '<div class="ord"><div class="h"><b>'+esc(o.number)+'</b>'+s+'</div><div class="sm">'+new Date(o.created_at).toLocaleDateString('es-ES')+' · '+eur(o.total)+' · '+Number(o.kg_net).toFixed(1)+' kg</div><div class="sm">'+it+'</div><div class="sm">Para: '+esc(o.recipient_name)+(adm?' · '+esc(o.recipient_phone)+' · '+esc(o.address)+' '+esc(o.city||'')+' '+esc(o.state||''):'')+'</div></div>'}
-function showAccount(){open('#ov-acc');$('#acc-who').textContent=(profile&&profile.full_name?profile.full_name+' · ':'')+user.email;
- sb.from('orders').select('*,order_items(*)').eq('user_id',user.id).order('created_at',{ascending:false}).then(function(r){$('#acc-orders').innerHTML=(r.data&&r.data.length)?r.data.map(function(o){return ordHtml(o,false)}).join(''):'<p class="sm">Todavía no tienes pedidos.</p>'});
- var A=$('#acc-admin');A.style.display='none';
- sb.from('profiles').select('is_admin').eq('id',user.id).single().then(function(p){if(!p.data||!p.data.is_admin)return;A.style.display='block';A.innerHTML='<h3 style="font-size:20px">Panel de administración</h3><div id="adm-list">Cargando…</div>';
-  sb.from('orders').select('*,order_items(*)').order('created_at',{ascending:false}).limit(100).then(function(r){$('#adm-list').innerHTML=(r.data||[]).map(function(o){return ordHtml(o,true)}).join('')||'<p class="sm">Sin pedidos.</p>';
-   $$('#adm-list [data-os]').forEach(function(s){s.onchange=function(){sb.from('orders').update({status:s.value}).eq('id',s.dataset.os).then(function(x){toast(x.error?'Error: '+x.error.message:'Estado actualizado')})}})})})}
+// La gestión de pedidos del equipo vive en el CRM (crm/): aquí cada persona ve su perfil y sus propios pedidos.
+function showAccount(){open('#ov-acc');paintProfile();$('#acc-orders').innerHTML='<p class="sm">Cargando…</p>';
+ sb.from('profiles').select('*').eq('id',user.id).single().then(function(r){if(r.data)setProfile(r.data)});
+ sb.from('orders').select('*,order_items(*)').eq('user_id',user.id).order('created_at',{ascending:false}).then(function(r){$('#acc-orders').innerHTML=(r.data&&r.data.length)?r.data.map(function(o){return ordHtml(o,false)}).join(''):'<p class="sm">Todavía no tienes pedidos.</p>'})}
 // ---- Checkout ----
 var pending=false;
 function startCheckout(){closeAll();open('#ov-co')}  // sin cuenta: la cuenta es opcional (create_order admite pedidos de invitado)

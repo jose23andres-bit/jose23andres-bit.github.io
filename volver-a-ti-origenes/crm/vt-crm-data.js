@@ -54,9 +54,36 @@
     if (error) throw error; if (data.session) D.user = data.user; return data;
   };
   D.setPassword = async password => { const { error } = await D.sb.auth.updateUser({ password }); if (error) throw error; };
-  D.signOut = async () => { if (D.mode === 'cloud' && D.sb) await D.sb.auth.signOut(); D.user = null; D.access = null; D.t = {}; D.loaded = {}; };
+  D.signOut = async () => { if (D.mode === 'cloud' && D.sb) await D.sb.auth.signOut(); D.user = null; D.access = null; D.me = null; D.t = {}; D.loaded = {}; };
   D.resetPassword = async email => { const { error } = await D.sb.auth.resetPasswordForEmail(email, { redirectTo: location.href.split('#')[0] }); if (error) throw error; };
-  D.loadAccess = async () => { D.access = await D.rpc('vt_my_access'); return D.access; };
+  D.loadAccess = async () => { D.access = await D.rpc('vt_my_access'); await D.loadMe(); return D.access; };
+
+  /* ── Mi perfil (nombre, teléfono y foto) ── */
+  D.loadMe = async function () {
+    if (D.mode === 'demo') return D.me;
+    const { data } = await D.sb.from('profiles').select('*').eq('id', D.user.id).maybeSingle();
+    D.me = Object.assign({ id: D.user.id, email: D.user.email }, data || {});
+    return D.me;
+  };
+  function mePut(p) {
+    D.me = Object.assign({}, D.me || {}, p || {});
+    if (D.loaded.profiles) { const i = D.t.profiles.findIndex(x => x.id === D.me.id); if (i >= 0) D.t.profiles[i] = Object.assign({}, D.t.profiles[i], p); }
+    if (D.access && p && 'full_name' in p) D.access.name = p.full_name;
+    return D.me;
+  }
+  D.saveMe = async function (patch) {
+    if (D.mode === 'demo') { const p = {}; ['full_name', 'phone', 'avatar_url'].forEach(k => { if (patch[k] != null) p[k] = patch[k] === '' ? null : patch[k]; }); return mePut(p); }
+    return mePut(await window.VT_Avatar.save(D.sb, patch));
+  };
+  D.changeAvatar = async function (file) {
+    const A = window.VT_Avatar;
+    if (D.mode === 'demo') { const f = file || await A.pick(); if (!f) return null; const b = await A.edit(f); if (!b) return null; return mePut({ avatar_url: URL.createObjectURL(b) }); }
+    const p = await A.change(D.sb, D.user.id, file); return p ? mePut(p) : null;
+  };
+  D.clearAvatar = async function () {
+    if (D.mode === 'demo') return mePut({ avatar_url: null });
+    return mePut(Object.assign({ avatar_url: null }, await window.VT_Avatar.clear(D.sb, D.user.id)));
+  };
 
   async function fetchAll(table) {
     const out = []; const step = 1000; let from = 0;
@@ -300,7 +327,8 @@
     ALL_TABLES.forEach(t => { D.t[t] = []; D.loaded[t] = true; });
     const T = D.t, now = VT.nowISO();
     D.user = { id: 'demo-ceo', email: 'demo@volveratiorigenes.local' };
-    T.profiles = [{ id: 'demo-ceo', email: 'demo@volveratiorigenes.local', full_name: 'Usuario de demostración', role: 'owner', is_admin: true, active: true, created_at: now }];
+    T.profiles = [{ id: 'demo-ceo', email: 'demo@volveratiorigenes.local', full_name: 'Usuario de demostración', phone: null, avatar_url: null, role: 'owner', is_admin: true, active: true, created_at: now }];
+    D.me = Object.assign({}, T.profiles[0]);
     T.team_members = [
       { id: 'dayana', full_name: 'Dayana Quintero', role_title: 'CEO · Embajadora en España y Venezuela', flags: ['es', 've'], whatsapp: null, profile_id: 'demo-ceo', active: true, sort_order: 10 },
       { id: 'jose', full_name: 'José Andrés Gómez', role_title: 'Embajador en España', flags: ['es'], whatsapp: null, profile_id: null, active: true, sort_order: 20 },

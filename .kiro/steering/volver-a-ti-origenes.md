@@ -3,9 +3,11 @@
 ## Estructura
 - **Web pública:** `volver-a-ti-origenes/`. Se genera desde `venezuela-box/` (`build_site.py`, `site_js.py`, `site_css.py`, `team.py`…). No edites a mano el HTML publicado.
 - **CRM:** `volver-a-ti-origenes/crm/`, sin frameworks. Usa Supabase si `config.js` tiene URL y clave anon; si no, muestra una demostración en memoria que no guarda nada.
-- **Base de datos:** `volver-a-ti-origenes/database/`. Se ejecuta en orden `schema.sql` → `002_crm_completo.sql` → `003_catalogo_web.sql` → `004_supabase_activacion.sql`.
-  - Los cambios nuevos van en `005_…sql`: idempotente y con pruebas en `tests/`.
-  - `tests/test_crm.sql` debe dar 121/121 o más.
+- **Base de datos:** `volver-a-ti-origenes/database/`. Se ejecuta en orden `schema.sql` → `002_crm_completo.sql` → `003_catalogo_web.sql` → `004_supabase_activacion.sql` → `005_perfil_fotos.sql`.
+  - Los cambios nuevos van en `006_…sql`: idempotente y con pruebas en `tests/`.
+  - `tests/test_crm.sql` debe dar 139/139 o más.
+- **Perfil y fotos:** `vt-avatar.js` (raíz de la web) lo usan la web («Mi cuenta») y el CRM («Mi perfil»). Recorta la foto a 512 px JPEG y la sube a `vt-avatares/<uid>/`. El equipo ve el botón «CRM» en la web; la sesión es la misma en los dos.
+- **Generador:** los scripts de `venezuela-box/` no están en el repositorio; los últimos cambios se hicieron directamente en los archivos publicados.
 - **Supabase (producción):** proyecto `volver-a-ti-origenes`, referencia `ivisfwvxomizzhmnomwk`, región `eu-west-3`, plan gratuito. `config.js` lleva la URL y la clave *anon* (pública por diseño); nunca la *service_role*.
   - Instalado desde Kiro con el SQL sin borrados que genera `venezuela-box/db_bundle.py`: la macro `vt_module_policies` no existe (sus políticas están creadas una a una).
   - El servidor MCP de Supabase rechaza en Kiro Web el SQL que empieza por `DELETE`, `DROP` o `TRUNCATE`, también dentro de funciones, y los `execute` con esas palabras. Ese SQL lo pega el usuario en el *SQL Editor* (por ejemplo `rgpd_supresion.sql`). No intentes esquivar la comprobación.
