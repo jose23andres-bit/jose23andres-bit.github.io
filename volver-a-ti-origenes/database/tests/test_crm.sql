@@ -258,5 +258,25 @@ select t.err('005: anon no puede editar perfiles', $$set local role anon; select
 reset role;
 select t.ok('005: bucket público con límite de 2 MB', (select public and file_size_limit = 2097152 from storage.buckets where id = 'vt-avatares'));
 select t.err('005: la tabla rechaza fotos fuera de la carpeta del perfil', format($$update public.profiles set avatar_url = 'https://x.supabase.co/storage/v1/object/public/vt-avatares/%s/a.jpg' where email = 'jose@t'$$, t.uid('ceo@t')), '%profiles_avatar_url_check%');
+-- ───── 007: los presupuestos de la web entran «Por validar»
+reset role; select set_config('request.jwt.claims', '', false);
+create table t.r007 as select public.vt_web_request('cesta','{"name":"Rosa","sex":"m","det":"2 kg","items":[{"code":"NAV-03","qty":1}]}') as c,
+  public.vt_web_request('presupuesto','{"name":"Inés","sex":"f","tipo":"Boda","num":"30","pais":"España"}') as p,
+  public.vt_web_request('colaboracion','{"name":"Luis","sex":"m","company":"Conservas SL","products":"Atún","pais":"España"}') as l;
+grant select on t.r007 to authenticated;
+select t.ok('007: la cesta de la web entra por validar', (select status from public.quotes where quote_number = (select c->>'reference' from t.r007)) = 'por_validar');
+select t.ok('007: el presupuesto de la web entra por validar', (select status from public.quotes where quote_number = (select p->>'reference' from t.r007)) = 'por_validar');
+select t.ok('007: la colaboración sigue entrando como nueva', (select status from public.collaboration_leads where reference = (select l->>'reference' from t.r007)) = 'new');
+select t.ok('007: la bandeja la marca como nueva', (select status from public.web_requests where reference = (select c->>'reference' from t.r007)) = 'nuevo');
+select t.ok('007: el aviso pide comprobarla', exists (select 1 from public.notifications where title = 'Presupuesto por validar ' || (select c->>'reference' from t.r007)));
+select t.err('007: no admite estados inventados', $$update public.quotes set status = 'inventado' where quote_number = (select c->>'reference' from t.r007)$$, '%quotes_status_check%');
+select t.as_user('jose@t'); set role authenticated;
+with x as (update public.quotes set status = 'new' where quote_number = (select c->>'reference' from t.r007) returning 1) select t.ok('007: el responsable la valida', (select count(*) = 1 from x));
+with x as (update public.quotes set status = 'rejected' where quote_number = (select p->>'reference' from t.r007) returning 1) select t.ok('007: no rechaza las de otra persona', (select count(*) = 0 from x));
+select t.as_user('ceo@t');
+with x as (update public.quotes set status = 'rejected' where quote_number = (select p->>'reference' from t.r007) returning 1) select t.ok('007: dirección la rechaza', (select count(*) = 1 from x));
+with x as (update public.quotes set deleted_at = now() where quote_number = (select c->>'reference' from t.r007) returning 1) select t.ok('007: borrar la archiva', (select count(*) = 1 from x));
+reset role; select set_config('request.jwt.claims', '', false);
+select t.ok('007: lo borrado sigue en la base y se puede recuperar', (select count(*) from public.quotes where quote_number = (select c->>'reference' from t.r007) and deleted_at is not null) = 1);
 select (case when ok then 'PASS ' else 'FAIL ' end) || name || coalesce('  ['||info||']','') from t.results order by id;
 select 'TOTAL ' || count(*) filter (where ok) || '/' || count(*) from t.results;

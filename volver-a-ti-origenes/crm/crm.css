@@ -330,6 +330,22 @@ td.ck,th.ck{width:36px;padding-right:0}
 @media(prefers-reduced-motion:reduce){.modal.open .box{animation:none}.shade{transition:none}}
 /* Impresión: albarán y resúmenes */
 .print{display:none}
+/* Presupuesto de la web «Por validar» */
+.vq{background:#FFF7E3;border:1px solid #EDCF8B;border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.vq-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:10px}
+.vq-h b{font:600 18px var(--serif);color:var(--ink)}
+.vq-h span{font-size:13px;color:var(--ink2)}
+.vq-l{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:7px}
+.vq-l li{position:relative;padding-left:22px;font-size:13px;line-height:1.45;color:var(--ink2)}
+.vq-l li:before{content:"";position:absolute;left:4px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.vq-l li.ok:before{background:var(--ok)}
+.vq-l li.warn:before{background:#D9A520}
+.vq-l li.bad{color:var(--bad)}
+.vq-l li.bad:before{background:var(--bad)}
+.vq-l li.info:before{background:var(--gold);box-shadow:0 0 0 3px #F6E7B5}
+.vq .acts{margin:12px 0 8px}
+.vq-p{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
+
 @media print{
   body{background:#fff}
   .app,.modal,.toast,#gate{display:none!important}
