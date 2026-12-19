@@ -93,7 +93,7 @@ $('#b-send').onclick=function(){var btn=this,c=calc();if(c.net<=0)return;var bn=
 if(PEND){$$('#bp .pp-p').forEach(function(e){e.textContent=PT})}
 renderB();
 /* ---- barra inferior móvil ---- */
-var bn=$('#bnav');if(bn){var sc=$$('section[id],#inicio');window.addEventListener('scroll',function(){var y=window.scrollY+200,cur='inicio';sc.forEach(function(s){if(s.offsetTop<=y)cur=s.id});$$('#bnav [data-s]').forEach(function(a){a.classList.toggle('cur',a.dataset.s==cur)})},{passive:true});$('#bn-cart').onclick=function(){$('#b-cart').click()}}
+var bn=$('#bnav');if(bn){var sc=$$('section[id],#inicio');window.addEventListener('scroll',function(){var y=window.scrollY+200,cur='inicio';sc.forEach(function(s){if(s.offsetTop<=y)cur=s.id});$$('#bnav [data-s]').forEach(function(a){a.classList.toggle('cur',a.dataset.s==cur)})},{passive:true});var bo=$('#bn-orders'),bc=$('#bn-cart');if(bo)bo.onclick=function(){$('#b-acc').click()};if(bc)bc.onclick=function(){$('#b-cart').click()}}
 var TRK={recibido:'Recibido',pendiente_confirmacion:'Pendiente de confirmar',presupuestado:'Presupuesto enviado',aceptado:'Aceptado',pagado:'Pago recibido',preparando:'En preparación',listo_recogida:'Listo para recogida',enviado:'Enviado',en_transito:'En tránsito',incidencia:'Con incidencia: te escribimos',entregado:'Entregado',cancelado:'Cancelado',reembolsado:'Reembolsado'};
 if(window.VT_SB&&document.getElementById('tn4w'))document.getElementById('tn4w').hidden=false;
 document.getElementById('tf').onsubmit=function(e){e.preventDefault();var n=document.getElementById('tn').value.trim(),o=document.getElementById('tf-wa'),d4=(document.getElementById('tn4')||{value:''}).value.replace(/\D/g,'');if(!n){toast('Escribe tu número de pedido');document.getElementById('tn').focus();return}
