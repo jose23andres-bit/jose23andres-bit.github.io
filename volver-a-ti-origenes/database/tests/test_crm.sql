@@ -242,13 +242,14 @@ select t.err('005: no acepta la foto de otra persona',
 select t.err('005: no acepta un teléfono no válido', $$select public.vt_update_my_profile(null, 'llámame', null)$$, '%DATOS_NO_VALIDOS%');
 select t.ok('005: el rol no cambia', (select role from public.profiles where id = auth.uid()) = 'ambassador');
 select t.ok('005: vacío quita la foto', (public.vt_update_my_profile(null, null, '')->>'avatar_url') is null);
-with x as (insert into storage.objects(bucket_id, name) values ('vt-avatares', auth.uid() || '/b.jpg') returning 1) select t.ok('005: sube a su carpeta', (select count(*) = 1 from x));
-select t.err('005: no sube a la carpeta de otra persona', format($$insert into storage.objects(bucket_id, name) values ('vt-avatares', '%s/b.jpg')$$, t.uid('ceo@t')), '%row-level security%');
+with x as (insert into storage.objects(bucket_id, name) values ('vt-avatares', auth.uid() || '/avatar-1700000000001.jpg') returning 1) select t.ok('005: sube a su carpeta', (select count(*) = 1 from x));
+select t.err('005: no sube a la carpeta de otra persona', format($$insert into storage.objects(bucket_id, name) values ('vt-avatares', '%s/avatar-1700000000001.jpg')$$, t.uid('ceo@t')), '%row-level security%');
 reset role; select set_config('request.jwt.claims', '', false);
-insert into storage.objects(bucket_id, name, owner) values ('vt-avatares', t.uid('ceo@t') || '/c.jpg', t.uid('ceo@t'));
+insert into storage.objects(bucket_id, name, owner) values ('vt-avatares', t.uid('ceo@t') || '/avatar-1700000000002.jpg', t.uid('ceo@t'));
 select t.as_user('jose@t'); set role authenticated;
 select t.ok('005: no ve ni lista las fotos de los demás', (select count(*) from storage.objects where bucket_id = 'vt-avatares') = 1);
 with x as (delete from storage.objects where bucket_id = 'vt-avatares' and name like t.uid('ceo@t') || '/%' returning 1) select t.ok('005: no borra fotos ajenas', (select count(*) = 0 from x));
+select t.err('005: solo nombres avatar-<ms>.jpg', $$insert into storage.objects(bucket_id, name) values ('vt-avatares', auth.uid() || '/x.php')$$, '%row-level security%');
 with x as (delete from storage.objects where bucket_id = 'vt-avatares' returning 1) select t.ok('005: borra las suyas', (select count(*) = 1 from x));
 select t.as_user('cli@t');
 select t.ok('005: un cliente también edita su perfil', (public.vt_update_my_profile('Cliente Uno', null, null)->>'role') = 'customer');

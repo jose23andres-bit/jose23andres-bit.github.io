@@ -10,7 +10,7 @@ Mientras Supabase no esté conectado, el CRM ofrece una **demostración** con da
 |---|---|
 | Proyecto | `volver-a-ti-origenes` · referencia `ivisfwvxomizzhmnomwk` |
 | Región | UE (París, `eu-west-3`) · plan gratuito |
-| Estado | Base de datos instalada y verificada (misma huella que las pruebas locales). La web y el CRM ya están conectados en `config.js`. |
+| Estado | Base de datos instalada y verificada (005_perfil_fotos.sql aplicado el 19-12-2026) (misma huella que las pruebas locales). La web y el CRM ya están conectados en `config.js`. |
 | Falta | 1) Crear la cuenta de la propietaria y activar el CRM con el código de activación. 2) Poner la dirección de la web en *Authentication → URL Configuration*. 3) Opcional: pegar `rgpd_supresion.sql` en el *SQL Editor*. |
 
 El plan gratuito pausa el proyecto tras unos 7 días sin actividad: se reactiva desde el panel de Supabase.
@@ -25,7 +25,7 @@ El plan gratuito pausa el proyecto tras unos 7 días sin actividad: se reactiva 
 | `004_supabase_activacion.sql` | Endurecimiento para Supabase (permisos explícitos, funciones con `search_path` fijo, índices en todas las claves foráneas, políticas sin duplicados) y **activación del primer propietario con un código de un solo uso**. |
 | `005_perfil_fotos.sql` | **Perfil con foto**: columna `profiles.avatar_url`, función `vt_update_my_profile` (cada persona cambia solo su nombre, teléfono y foto) y bucket público `vt-avatares`, donde cada usuario solo sube, ve y borra su propia carpeta. Sin `DROP` ni `DELETE`: se puede aplicar desde Kiro. |
 | `rgpd_supresion.sql` | La función de supresión RGPD de un cliente. Ya va dentro de `002`; este archivo solo hace falta en el proyecto instalado desde Kiro (ver abajo). Se puede ejecutar varias veces. |
-| `tests/` | 138 pruebas automáticas de la base de datos (permisos por rol, reparto, stock, tarifas, RGPD, activación…). |
+| `tests/` | 139 pruebas automáticas de la base de datos (permisos por rol, reparto, stock, tarifas, RGPD, activación…). |
 
 ## Puesta en marcha (unos 15 minutos)
 
@@ -116,7 +116,7 @@ Necesitas PostgreSQL 15 o superior en local:
 ```bash
 psql -f tests/00_entorno_local.sql          # imita los roles y esquemas de Supabase
 psql -f schema.sql -f 002_crm_completo.sql -f 003_catalogo_web.sql -f 004_supabase_activacion.sql -f 005_perfil_fotos.sql
-psql -f tests/test_crm.sql                  # debe terminar en «TOTAL 138/138»
+psql -f tests/test_crm.sql                  # debe terminar en «TOTAL 139/139»
 ```
 
 No ejecutes las pruebas en el proyecto real: crean usuarios ficticios.

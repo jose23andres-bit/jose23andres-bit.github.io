@@ -6,7 +6,7 @@
 --   1. profiles.avatar_url: dirección pública de la foto de perfil.
 --   2. vt_update_my_profile(): cada persona (cliente o equipo) cambia SOLO su nombre, teléfono y foto.
 --      No toca rol, is_admin ni active (eso sigue protegido por vt_guard_profile).
---   3. Bucket público «vt-avatares»: cada usuario sube, ve y borra únicamente su carpeta «<uid>/».
+--   3. Bucket público «vt-avatares» (solo JPEG, nombres «<uid>/avatar-<ms>.jpg»): cada usuario sube, ve y borra únicamente su carpeta.
 --      Las fotos se leen por su dirección pública; nadie puede listar las carpetas de los demás.
 
 -- ───────────── 1. Columna de la foto ─────────────
@@ -56,19 +56,19 @@ grant execute on function public.vt_update_my_profile(text, text, text) to authe
 do $$ begin
   if to_regclass('storage.buckets') is not null then
     insert into storage.buckets(id, name, public, file_size_limit, allowed_mime_types)
-    values ('vt-avatares', 'vt-avatares', true, 2097152, array['image/jpeg', 'image/png', 'image/webp'])
+    values ('vt-avatares', 'vt-avatares', true, 2097152, array['image/jpeg'])
     on conflict (id) do update set public = true, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
 
-    if not exists (select 1 from pg_policies where schemaname = 'storage' and tablename = 'objects' and policyname = 'vt_avatar_own_read') then
-      execute $p$create policy vt_avatar_own_read on storage.objects for select to authenticated
+    if not exists (select 1 from pg_policies where schemaname = 'storage' and tablename = 'objects' and policyname = 'vt_avatar_read') then
+      execute $p$create policy vt_avatar_read on storage.objects for select to authenticated
         using (bucket_id = 'vt-avatares' and (storage.foldername(name))[1] = (select auth.uid())::text)$p$;
     end if;
-    if not exists (select 1 from pg_policies where schemaname = 'storage' and tablename = 'objects' and policyname = 'vt_avatar_own_insert') then
-      execute $p$create policy vt_avatar_own_insert on storage.objects for insert to authenticated
-        with check (bucket_id = 'vt-avatares' and (storage.foldername(name))[1] = (select auth.uid())::text and array_length(storage.foldername(name), 1) = 1)$p$;
+    if not exists (select 1 from pg_policies where schemaname = 'storage' and tablename = 'objects' and policyname = 'vt_avatar_insert') then
+      execute $p$create policy vt_avatar_insert on storage.objects for insert to authenticated
+        with check (bucket_id = 'vt-avatares' and (storage.foldername(name))[1] = (select auth.uid())::text and name ~ '^[0-9a-f-]{36}/avatar-[0-9]{10,16}\.jpg$')$p$;
     end if;
-    if not exists (select 1 from pg_policies where schemaname = 'storage' and tablename = 'objects' and policyname = 'vt_avatar_own_remove') then
-      execute $p$create policy vt_avatar_own_remove on storage.objects for delete to authenticated
+    if not exists (select 1 from pg_policies where schemaname = 'storage' and tablename = 'objects' and policyname = 'vt_avatar_remove') then
+      execute $p$create policy vt_avatar_remove on storage.objects for delete to authenticated
         using (bucket_id = 'vt-avatares' and (storage.foldername(name))[1] = (select auth.uid())::text)$p$;
     end if;
   end if;

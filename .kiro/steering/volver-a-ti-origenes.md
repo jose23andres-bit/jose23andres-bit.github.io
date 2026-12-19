@@ -5,7 +5,7 @@
 - **CRM:** `volver-a-ti-origenes/crm/`, sin frameworks. Usa Supabase si `config.js` tiene URL y clave anon; si no, muestra una demostración en memoria que no guarda nada.
 - **Base de datos:** `volver-a-ti-origenes/database/`. Se ejecuta en orden `schema.sql` → `002_crm_completo.sql` → `003_catalogo_web.sql` → `004_supabase_activacion.sql` → `005_perfil_fotos.sql`.
   - Los cambios nuevos van en `006_…sql`: idempotente y con pruebas en `tests/`.
-  - `tests/test_crm.sql` debe dar 138/138 o más.
+  - `tests/test_crm.sql` debe dar 139/139 o más.
 - **Perfil y fotos:** `vt-avatar.js` (raíz de la web) lo usan la web («Mi cuenta») y el CRM («Mi perfil»). Recorta la foto a 512 px JPEG y la sube a `vt-avatares/<uid>/`. El equipo ve el botón «CRM» en la web; la sesión es la misma en los dos.
 - **Generador:** los scripts de `venezuela-box/` no están en el repositorio; los últimos cambios se hicieron directamente en los archivos publicados.
 - **Supabase (producción):** proyecto `volver-a-ti-origenes`, referencia `ivisfwvxomizzhmnomwk`, región `eu-west-3`, plan gratuito. `config.js` lleva la URL y la clave *anon* (pública por diseño); nunca la *service_role*.

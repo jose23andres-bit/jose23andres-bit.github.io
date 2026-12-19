@@ -136,7 +136,7 @@
   /* ── Supabase ── */
   const pathOf = (url, uid) => { const m = String(url || '').split('?')[0].match(new RegExp('/' + BUCKET + '/(' + uid + '/[^/]+)$')); return m ? m[1] : null; };
   async function upload(sb, uid, blob) {
-    const path = uid + '/' + Date.now().toString(36) + '.jpg';
+    const path = uid + '/avatar-' + Date.now() + '.jpg';
     const { error } = await sb.storage.from(BUCKET).upload(path, blob, { contentType: 'image/jpeg', cacheControl: '31536000', upsert: false });
     if (error) throw error;
     return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
