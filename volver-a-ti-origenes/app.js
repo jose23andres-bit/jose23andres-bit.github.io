@@ -10,7 +10,7 @@ function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');setTim
 function open(id){$$('.ov').forEach(function(o){o.classList.remove('on')});$(id).classList.add('on')}
 function closeAll(){$$('.ov').forEach(function(o){o.classList.remove('on')})}
 $$('[data-close]').forEach(function(b){b.onclick=closeAll});$$('.ov').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o)closeAll()})});
-function save(){try{localStorage.setItem('vt-cart',JSON.stringify(cart))}catch(e){}$('#cart-n').textContent=Object.keys(cart).reduce(function(a,k){return a+cart[k]},0)}
+function save(){try{localStorage.setItem('vt-cart',JSON.stringify(cart))}catch(e){}var n=Object.keys(cart).reduce(function(a,k){return a+cart[k]},0),e=$('#cart-n');e.textContent=n;e.setAttribute('data-n',n)}
 function totals(){var t=0,n=0,g=0,k;for(k in cart){if(!cat[k])continue;t+=cat[k].price*cart[k];n+=cat[k].kg*cart[k];g+=cat[k].gross*cart[k]}return{t:t,n:n,g:g}}
 function renderCart(){var k,h='',keys=Object.keys(cart).filter(function(x){return cat[x]});
 if(!keys.length){$('#cart-body').innerHTML='<p>Tu selección está vacía. Elige una cesta del catálogo.</p>';$('#cart-foot').style.display='none';return}
