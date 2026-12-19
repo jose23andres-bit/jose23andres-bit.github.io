@@ -47,3 +47,9 @@
   re_public_contact, re_public_info y re_partner_apply). Toda función nueva que deba llamar anon necesita su GRANT.
 - Netlify: CSP y demás cabeceras en `nexo/_headers` (si se añade un dominio externo, añadirlo a la CSP). `nexo/robots.txt`.
 - Nunca publicar secretos ni volcados de código (se retiró CHATGPT_EXPORT.md).
+
+## Cobro de eventos (regla del negocio)
+- La comisión automática del 50 % del primer alquiler y ROOMSDELUXE Pro son SOLO para habitaciones.
+- Espacios para eventos: cada solicitud nace en estado `review` y la ve primero el administrador (Panel → Eventos).
+  Él la pasa al espacio o la rechaza, y anota su cobro privado por evento en `re_event_deals` (solo admin).
+  Nunca mostrar ese cobro al anunciante ni al solicitante, ni prometer un porcentaje en las páginas de eventos (SQL 11).

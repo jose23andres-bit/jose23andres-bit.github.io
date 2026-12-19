@@ -170,7 +170,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
   const fd = d => d ? new Date(String(d).length > 10 ? d : d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
   const ft = d => d ? new Date(d).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
   const link = u => /^https:\/\//.test(String(u || '')) ? String(u) : '';
-  const REQ = { pending: ['Esperando respuesta', ''], accepted: ['Aceptada: ya puedes chatear', 'gold'], confirmed: ['Alquiler confirmado', 'ok'], declined: ['No aceptada', 'bad'], cancelled: ['Cancelada', 'bad'] };
+  const REQ = { review: ['En revisión por ROOMSEDITION', 'gold'], pending: ['Esperando respuesta', ''], accepted: ['Aceptada: ya puedes chatear', 'gold'], confirmed: ['Alquiler confirmado', 'ok'], declined: ['No aceptada', 'bad'], cancelled: ['Cancelada', 'bad'] };
   const pill = (st) => { const [t, c] = REQ[st] || [st, '']; return `<span class="pill ${c}">${esc(t)}</span>`; };
   const ui = { tab: 'inicio', chat: null, poll: null, unread: 0, npoll: null };
   let uid = null;
@@ -327,7 +327,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
 
     // Consejos
     const T1 = owner
-      ? [['Responde pronto.', 'Quien busca suele quedarse con el primer anunciante que le contesta.'], ['Fotos con luz natural.', 'Haz las fotos de día, con las cortinas abiertas y la cama hecha.'], ['ROOMSDELUXE Pro.', 'Con Pro ves todas las solicitudes y hablas con más candidatos.']]
+      ? [['Responde pronto.', 'Quien busca suele quedarse con el primer anunciante que le contesta.'], ['Fotos con luz natural.', 'Haz las fotos de día, con las cortinas abiertas y la cama hecha.'], ...(L.some(l => l.kind === 'room') ? [['ROOMSDELUXE Pro.', 'Con Pro ves todas las solicitudes y hablas con más candidatos.']] : [['Fotos del espacio montado.', 'Enseña el espacio preparado para un evento: mesas, luz y ambiente.']])]
       : [['Preséntate bien.', 'En tu solicitud cuenta quién eres, a qué te dedicas y qué buscas: los anunciantes aceptan antes a quien se presenta.'], ['Guarda favoritos.', 'Compara con calma y vuelve cuando quieras.'], ['Habla por el chat.', 'Por tu seguridad, nunca pagues ni compartas datos fuera de la plataforma.']];
     h += `<div class="card tips"><h2>Consejos</h2>${T1.map(([a, b]) => `<p><b>${a}</b> ${b}</p>`).join('')}</div>`;
     h += `<div class="card collab"><div><h2>¿Tienes un hotel o un hostal?</h2><p>Colabora con ROOMSEDITION y te ayudamos a publicar tus habitaciones.</p></div><a class="btn sm" href="colaboraciones.html">Colaborar</a></div>`;
@@ -346,13 +346,14 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
 
   /* ── Mis anuncios (como propietario) ── */
   async function tAnuncios() {
-    const LQ = 'owner_id=eq.' + uid + '&order=created_at.desc&limit=100&select=id,title,city,zone,status,price_cents,price_unit,created_at';
+    const LQ = 'owner_id=eq.' + uid + '&order=created_at.desc&limit=100&select=id,title,city,zone,status,price_cents,price_unit,created_at,kind';
     const CQ = 'owner_id=eq.' + uid + '&order=created_at.desc&limit=100&select=id,request_id,pct,amount_cents,status,pay_link,reference';
     const [ls, coms, ag] = await Promise.all([
       sel2('re_listings', LQ + ',agency_id', LQ),
       sel2('re_commissions', CQ + ',kind,fee_declared_cents,base_cents,vat_pct,vat_cents,due_at,bank_details,invoice_number', CQ),
       A.rpc('re_agency_status').then(r => (Array.isArray(r) ? r[0] : r) || null).catch(() => null)]);
     ui.agencyListings = new Set(ls.filter(l => l.agency_id).map(l => l.id));
+    ui.eventListings = new Set(ls.filter(l => l.kind === 'event').map(l => l.id));
     const ST = { pending: ['En revisión', ''], approved: ['Publicado', 'ok'], rejected: ['Rechazado', 'bad'], paused: ['Pausado', ''] };
     let html = '';
     if (ag) {
@@ -365,7 +366,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
       ? `${c.pct}% de tus honorarios (${eur(c.base_cents)})${c.vat_cents ? ' + IVA ' + c.vat_pct + '% (' + eur(c.vat_cents) + ')' : ''}${c.due_at ? ' · vence el ' + fd(c.due_at) : ''}${c.bank_details ? '<br>Transferencia: ' + esc(c.bank_details) : ''}`
       : `${c.pct}% del primer alquiler`;
     if (due.length) html += `<div class="card"><h2>Pagos pendientes</h2><p class="sub" style="margin:2px 0 8px">La parte de ROOMSEDITION de tus alquileres confirmados.</p>${due.map(c => `<div class="row"><div class="l"><b>${eur(total(c))}</b><small>${desc(c)}${c.reference ? ' · avisaste con la referencia ' + esc(c.reference) : ''}</small></div><div class="acts">${link(c.pay_link) ? `<a class="btn sm" href="${esc(link(c.pay_link))}" target="_blank" rel="noopener noreferrer">Pagar ${eur(total(c))}</a>` : ''}<form data-pay="${esc(c.id)}" class="acts"><input name="ref" maxlength="80" placeholder="Referencia del pago" aria-label="Referencia del pago" style="border:1px solid var(--line);border-radius:8px;padding:7px 10px"><button class="btn sm line" type="submit">Ya he pagado</button></form></div></div>`).join('')}</div>`;
-    html += ls.length ? ls.map(l => { const [t, c] = ST[l.status] || [l.status, '']; return `<div class="card" data-l="${esc(l.id)}"><div class="row" style="border:0;padding:0"><div class="l"><h2>${esc(l.title)}</h2><small>${esc([l.zone, l.city].filter(Boolean).join(', '))} · ${eur(l.price_cents)}${l.price_unit === 'night' ? ' /noche' : l.price_unit === 'event' ? ' /evento' : ' /mes'}</small></div><span class="pill ${c}">${t}</span></div>${l.status === 'approved' ? `<div class="acts" style="margin-top:12px"><button class="btn sm" type="button" data-open="${esc(l.id)}">Solicitudes y membresía</button><a class="btn sm line" href="ficha.html?id=${esc(l.id)}">Ver anuncio</a></div><div data-body="${esc(l.id)}"></div>` : ''}</div>`; }).join('')
+    html += ls.length ? ls.map(l => { const [t, c] = ST[l.status] || [l.status, '']; return `<div class="card" data-l="${esc(l.id)}"><div class="row" style="border:0;padding:0"><div class="l"><h2>${esc(l.title)}</h2><small>${esc([l.zone, l.city].filter(Boolean).join(', '))} · ${eur(l.price_cents)}${l.price_unit === 'night' ? ' /noche' : l.price_unit === 'event' ? ' /evento' : ' /mes'}</small></div><span class="pill ${c}">${t}</span></div>${l.status === 'approved' ? `<div class="acts" style="margin-top:12px"><button class="btn sm" type="button" data-open="${esc(l.id)}">${l.kind === 'event' ? 'Solicitudes' : 'Solicitudes y membresía'}</button><a class="btn sm line" href="ficha.html?id=${esc(l.id)}">Ver anuncio</a></div><div data-body="${esc(l.id)}"></div>` : ''}</div>`; }).join('')
       : '<div class="card empty">Aún no has publicado nada. <a href="propietarios.html" style="text-decoration:underline">Publicar una habitación</a> · <a href="publicar-espacio.html" style="text-decoration:underline">Publicar un espacio para eventos</a></div>';
     T().innerHTML = html;
   }
@@ -375,8 +376,9 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
     const [st, reqs, pro] = await Promise.all([A.rpc('re_my_listing_status', { p_listing: id }), A.rpc('re_owner_requests', { p_listing: id }), A.select('re_pro', 'listing_id=eq.' + id + '&select=id,status,reference,pay_link')]);
     const s = (Array.isArray(st) ? st[0] : st) || {}, p = (pro && pro[0]) || null, locked = reqs.filter(r => r.locked).length;
     let h = '';
-    const isAg = ui.agencyListings && ui.agencyListings.has(id);
-    if (isAg) h += `<div class="note">Anuncio de empresa: ves todas las solicitudes y puedes hablar con todos los candidatos. Al confirmar un alquiler, indica tus honorarios de esa operación.</div>`;
+    const isAg = ui.agencyListings && ui.agencyListings.has(id), isEv = ui.eventListings && ui.eventListings.has(id);
+    if (isEv) h += `<div class="note">Espacio para eventos: el equipo de ROOMSEDITION revisa cada solicitud antes de enviártela y acuerda contigo las condiciones de cada evento. Aquí ves las que ya te ha pasado.</div>`;
+    else if (isAg) h += `<div class="note">Anuncio de empresa: ves todas las solicitudes y puedes hablar con todos los candidatos. Al confirmar un alquiler, indica tus honorarios de esa operación.</div>`;
     else if (s.is_pro) h += `<div class="note"><b>ROOMSDELUXE Pro activo.</b> Contactos usados: ${s.contacts_used} de ${s.contacts_limit}.</div>`;
     else {
       h += `<div class="note"><b>Sin membresía:</b> ves ${s.visible_limit} solicitudes y puedes hablar con ${s.contacts_limit} candidato (${s.contacts_used} usados). Con <b>ROOMSDELUXE Pro</b> (${eur(s.pro_price_cents)} por anuncio) ves todas y puedes hablar con más.`;
@@ -449,6 +451,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
     if ((el = t.closest('[data-open]'))) { run(() => openListing(el.dataset.open), '[data-eb="' + el.dataset.open + '"]'); return; }
     if ((el = t.closest('[data-pro]'))) { const id = el.dataset.pro; run(async () => { await A.rpc('re_request_pro', { p_listing: id }); await openListing(id); }, '[data-eb="' + id + '"]'); return; }
     if ((el = t.closest('[data-resp]'))) { const [rid, ok] = el.dataset.resp.split(':'), lid = el.closest('[data-l]').dataset.l; run(async () => { await A.rpc('re_respond_request', { p_request: rid, p_accept: ok === '1' }); await openListing(lid); }, '[data-eb="' + lid + '"]'); return; }
+    if ((el = t.closest('[data-conf]')) && ui.eventListings && ui.eventListings.has(el.closest('[data-l]').dataset.l)) { const rid = el.dataset.conf, lid = el.closest('[data-l]').dataset.l; if (!confirm('¿Confirmas la reserva de tu espacio para esta persona?')) return; run(async () => { await A.rpc('re_confirm_rental', { p_request: rid }); ui.tab = 'anuncios'; shell(); }, '[data-eb="' + lid + '"]'); return; }
     if ((el = t.closest('[data-conf]')) && ui.agencyListings && ui.agencyListings.has(el.closest('[data-l]').dataset.l)) {
       const rid = el.dataset.conf, row = el.closest('.row');
       if (!row.nextElementSibling || !row.nextElementSibling.matches('[data-fee]')) row.insertAdjacentHTML('afterend', `<form class="acts" data-fee="${esc(rid)}" style="padding:0 0 12px"><label class="fld" style="flex:1;min-width:220px">Tus honorarios en esta operación (€, sin IVA)<input name="fee" type="number" min="1" step="0.01" inputmode="decimal" required></label><button class="btn sm" type="submit">Confirmar alquiler</button></form>`);

@@ -330,7 +330,7 @@ footer .fl{width:200px}
         if (window.REGuard.check($('#rNote').value)) { err.textContent = 'No se pueden compartir datos de contacto. Cuando el anunciante te acepte, podréis hablar en el chat de ROOMSEDITION.'; return; }
         const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true;
         window.REApi.createRequest(f.id, d, d, g, $('#rNote').value).then(() => {
-          e.target.outerHTML = '<p class="ok-note">Solicitud enviada. Te avisaremos cuando el anunciante responda. Puedes seguirla en <a href="cuenta.html" style="text-decoration:underline">Mi cuenta</a>.</p>';
+          e.target.outerHTML = '<p class="ok-note">Solicitud enviada. El equipo de ROOMSEDITION la revisa y se la pasa al espacio; te avisaremos cuando te respondan. Puedes seguirla en <a href="cuenta.html" style="text-decoration:underline">Mi cuenta</a>.</p>';
         }).catch(x => { btn.disabled = false; err.textContent = x && x.message === 'CANCELADO' ? '' : window.REApi.friendly(x); });
       });
     }
