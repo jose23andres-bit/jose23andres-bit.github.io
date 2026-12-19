@@ -3,8 +3,8 @@
 ## Estructura
 - **Web pública:** `volver-a-ti-origenes/`. Se genera desde `venezuela-box/` (`build_site.py`, `site_js.py`, `site_css.py`, `team.py`…). No edites a mano el HTML publicado.
 - **CRM:** `volver-a-ti-origenes/crm/`, sin frameworks. Usa Supabase si `config.js` tiene URL y clave anon; si no, muestra una demostración en memoria que no guarda nada.
-- **Base de datos:** `volver-a-ti-origenes/database/`. Se ejecuta en orden `schema.sql` → `002_crm_completo.sql` → `003_catalogo_web.sql` → `004_supabase_activacion.sql` → `005_perfil_fotos.sql`.
-  - Los cambios nuevos van en `006_…sql`: idempotente y con pruebas en `tests/`.
+- **Base de datos:** `volver-a-ti-origenes/database/`. Se ejecuta en orden `schema.sql` → `002_crm_completo.sql` → `003_catalogo_web.sql` → `004_supabase_activacion.sql` → `005_perfil_fotos.sql` → `006_carlos_quintero.sql`.
+  - Los cambios nuevos van en `007_…sql`: idempotente y con pruebas en `tests/`.
   - `tests/test_crm.sql` debe dar 139/139 o más.
 - **Perfil y fotos:** `vt-avatar.js` (raíz de la web) lo usan la web («Mi cuenta») y el CRM («Mi perfil»). Recorta la foto a 512 px JPEG y la sube a `vt-avatares/<uid>/`. El equipo ve el botón «CRM» en la web; la sesión es la misma en los dos.
 - **Generador:** los scripts de `venezuela-box/` no están en el repositorio; los últimos cambios se hicieron directamente en los archivos publicados.
@@ -19,10 +19,10 @@
 - **Equipo:**
   - Dayana Quintero: CEO · Embajadora en España y Venezuela, con las dos banderas. Escribir «CEO», nunca «fundadora».
   - José Andrés Gómez: Embajador en España.
-  - Miguel Quintero: Embajador en Venezuela.
+  - Carlos Quintero: Embajador en Venezuela (nunca «Miguel»). Su id interno es `miguel`: no cambiarlo.
 - **Reparto de pedidos:**
   - De España a Venezuela: si pide una mujer → Dayana; si pide un hombre → José Andrés.
-  - De Venezuela a España: todo → Miguel.
+  - De Venezuela a España: todo → Carlos.
   - El criterio es el mismo en `team.py` y en `vt_route()`.
 - Los teléfonos del equipo no se muestran en la web. Solo van dentro del enlace de WhatsApp.
 - El pedido del carrito no exige cuenta. Si la base de datos falla, el pedido sigue por WhatsApp.

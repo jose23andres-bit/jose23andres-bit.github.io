@@ -332,7 +332,7 @@
     T.team_members = [
       { id: 'dayana', full_name: 'Dayana Quintero', role_title: 'CEO · Embajadora en España y Venezuela', flags: ['es', 've'], whatsapp: null, profile_id: 'demo-ceo', active: true, sort_order: 10 },
       { id: 'jose', full_name: 'José Andrés Gómez', role_title: 'Embajador en España', flags: ['es'], whatsapp: null, profile_id: null, active: true, sort_order: 20 },
-      { id: 'miguel', full_name: 'Miguel Quintero', role_title: 'Embajador en Venezuela', flags: ['ve'], whatsapp: null, profile_id: null, active: true, sort_order: 30 }];
+      { id: 'miguel', full_name: 'Carlos Quintero', role_title: 'Embajador en Venezuela', flags: ['ve'], whatsapp: null, profile_id: null, active: true, sort_order: 30 }];
     T.role_permissions = permRows();
     T.business_settings = [
       { key: 'company', value: { name: 'Volver a Ti · Orígenes', tagline: 'Un pedacito de aquí para los tuyos', email: 'próximamente', default_currency: 'EUR', currencies: ['EUR', 'USD'], timezone: 'Europe/Madrid' } },

@@ -33,7 +33,7 @@
         { k: 'client_name', l: 'Cliente (quien hace el pedido)', req: true }, { k: 'client_sex', l: 'Tratamiento', t: 'select', opts: L.sex, hint: 'Decide el reparto de España a Venezuela' },
         { k: 'client_phone', l: 'Teléfono del cliente', t: 'tel' }, { k: 'client_email', l: 'Correo del cliente', t: 'email' },
         { k: 'direction', l: 'Tipo de envío', t: 'select', opts: L.dirs, req: true }, { k: 'channel', l: 'Canal', t: 'select', opts: () => list('channels') },
-        { k: 'assigned_member', l: 'Responsable', t: 'member', opts: memOpts, blank: 'Automático según las reglas', hint: 'España → Venezuela: chica → Dayana, chico → José Andrés. Venezuela → España: Miguel.' },
+        { k: 'assigned_member', l: 'Responsable', t: 'member', opts: memOpts, blank: 'Automático según las reglas', hint: 'España → Venezuela: chica → Dayana, chico → José Andrés. Venezuela → España: Carlos.' },
         { k: 'customer_id', l: 'Ficha de cliente', t: 'ref', opts: refOpts('customers', c => c.full_name + (c.phone ? ' · ' + c.phone : '')), blank: 'Sin vincular' },
         { k: 'recipient_name', l: 'Destinatario', req: true }, { k: 'recipient_phone', l: 'Teléfono del destinatario', t: 'tel' },
         { k: 'recipient_document', l: 'Cédula / documento', opt: true }, { k: 'country', l: 'País de entrega' }, { k: 'state', l: 'Estado / provincia' }, { k: 'city', l: 'Ciudad' },

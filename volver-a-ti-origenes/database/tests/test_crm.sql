@@ -41,7 +41,7 @@ select t.ok('cliente: create_order chico es-ve → José Andrés',
   (public.create_order('[{"code":"NAV-03","qty":2},{"code":"arroz","qty":1}]','{"name":"Luis Pérez","phone":"+58 414 1234567","address":"Av. Principal 123, Lechería","city":"Lechería","state":"Anzoátegui","buyer":"Carlos","sex":"m","dir":"es-ve","cedula":"V-123"}')->>'assigned_member')='jose');
 select t.ok('cliente: chica es-ve → Dayana',
   (public.create_order('[{"code":"ALI-05","qty":1}]','{"name":"Ana Ruiz","phone":"+58 412 7654321","address":"Calle 5, Caracas centro","buyer":"Laura","sex":"f","dir":"es-ve"}')->>'assigned_member')='dayana');
-select t.ok('cliente: ve-es → Miguel',
+select t.ok('cliente: ve-es → Carlos',
   (public.create_order('[{"code":"ALI-05","qty":1}]','{"name":"Rosa Gil","phone":"+34 600 111 222","address":"Calle Mayor 1, Madrid","buyer":"Laura","sex":"f","dir":"ve-es"}')->>'assigned_member')='miguel');
 select t.ok('cliente: solo ve sus pedidos', (select count(*) from public.orders)=3);
 select t.ok('cliente: ve sus líneas', (select count(*) from public.order_items)=4);
@@ -62,7 +62,7 @@ select t.ok('pedido: dirección guardada al cliente', (select count(*) from publ
 -- ───── anónimo: formularios públicos
 reset role; select set_config('request.jwt.claims','{"role":"anon"}',false); set role anon;
 select t.ok('anon: presupuesto boda España, chica → Dayana', (public.vt_web_request('presupuesto','{"name":"María","sex":"f","phone":"600","tipo":"Boda","num":"40","pais":"España","fecha":"20 de junio"}')->>'assigned_member')='dayana');
-select t.ok('anon: presupuesto en Venezuela → Miguel', (public.vt_web_request('presupuesto','{"name":"Pedro","sex":"m","phone":"0414","tipo":"Empresa","pais":"Venezuela"}')->>'assigned_member')='miguel');
+select t.ok('anon: presupuesto en Venezuela → Carlos', (public.vt_web_request('presupuesto','{"name":"Pedro","sex":"m","phone":"0414","tipo":"Empresa","pais":"Venezuela"}')->>'assigned_member')='miguel');
 select t.ok('anon: colaboración chico España → José', (public.vt_web_request('colaboracion','{"name":"Jorge","sex":"m","company":"Turrones SL","products":"Turrón","pais":"España"}')->>'assigned_member')='jose');
 select t.ok('anon: referencia de presupuesto', (public.vt_web_request('cesta','{"name":"Laura","sex":"f","det":"3 kg"}')->>'reference') like 'PR-%');
 select t.ok('anon: contacto', (public.vt_web_request('contacto','{"name":"Carlos","sex":"m","dir":"ve-es"}')->>'assigned_member')='miguel');
@@ -186,9 +186,9 @@ select t.ok('Documento: José ve el suyo', (select count(*) from public.document
 select t.ok('Notificaciones: José ve las suyas', (select count(*) from public.notifications)>=2 and (select bool_and(user_id=auth.uid()) from public.notifications));
 reset role;
 select t.as_user('miguel@t'); set role authenticated;
-select t.ok('Documento: Miguel no ve el de José', (select count(*) from public.documents)=0);
-select t.ok('Incidencia: Miguel no ve la de José', (select count(*) from public.incidents)=0);
-select t.ok('Notificaciones: Miguel no ve las de José', (select count(*) from public.notifications where user_id<>auth.uid())=0);
+select t.ok('Documento: Carlos no ve el de José', (select count(*) from public.documents)=0);
+select t.ok('Incidencia: Carlos no ve la de José', (select count(*) from public.incidents)=0);
+select t.ok('Notificaciones: Carlos no ve las de José', (select count(*) from public.notifications where user_id<>auth.uid())=0);
 reset role;
 
 -- ───── RGPD

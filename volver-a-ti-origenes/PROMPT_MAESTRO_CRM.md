@@ -25,10 +25,10 @@ Toma como referencia de experiencia el CRM de ROOMSEDITION, que está en el mism
 |---|---|---|
 | Dayana Quintero | CEO · Embajadora en España y Venezuela | `owner` |
 | José Andrés Gómez | Embajador en España | `ambassador` |
-| Miguel Quintero | Embajador en Venezuela | `ambassador` |
+| Carlos Quintero | Embajador en Venezuela | `ambassador` |
 
 - **De España a Venezuela** (y nacional): si pide una **mujer**, el pedido va a **Dayana**; si pide un **hombre**, va a **José Andrés**.
-- **De Venezuela a España:** todo va a **Miguel**.
+- **De Venezuela a España:** todo va a **Carlos**.
 - El tratamiento se deduce del nombre. Solo se pregunta «Señora / Señor» cuando el nombre no basta.
 - La regla está en dos sitios que deben coincidir siempre: `team.py` (web) y `vt_route()` (base de datos, configurable en *Ajustes*).
 - **Los teléfonos del equipo no se muestran en ningún sitio de la web.** Solo se usan dentro del enlace de WhatsApp al enviar.
@@ -205,7 +205,7 @@ Resumen, pedidos y envíos, calculadora del transportista más barato, transport
 Antes de dar por terminada cualquier fase, comprueba:
 
 1. **Base de datos:** `tests/test_crm.sql` da **121/121** en PostgreSQL 15 o superior con `tests/00_entorno_local.sql`. Toda migración nueva añade sus pruebas.
-2. **Reparto:** chica de España a Venezuela → Dayana; chico → José Andrés; de Venezuela a España → Miguel. En la web, en el CRM y en la base de datos.
+2. **Reparto:** chica de España a Venezuela → Dayana; chico → José Andrés; de Venezuela a España → Carlos. En la web, en el CRM y en la base de datos.
 3. **Pedidos:** un pedido de la web aparece una sola vez, con artículos, pesos, destinatario, responsable y referencia en la bandeja.
 4. **Presupuestos:** uno aceptado se convierte en un único pedido; repetir la conversión devuelve el mismo.
 5. **Tarifas:** cambiar una tarifa no altera el coste de envíos anteriores. El comparador marca las tarifas sin confirmar.

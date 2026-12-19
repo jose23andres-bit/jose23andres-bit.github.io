@@ -91,7 +91,7 @@
     Modal.close(true);
     if (!D.configured) {
       return gate(`<h1>Conecta la base de datos</h1><p>El CRM guarda los datos en Supabase, protegidos con permisos por rol. Todavía no está conectado.</p>
-        <ol><li>Crea un proyecto en supabase.com (región UE).</li><li>Ejecuta en su «SQL Editor», en orden: <b>schema.sql</b>, <b>002_crm_completo.sql</b>, <b>003_catalogo_web.sql</b>, <b>004_supabase_activacion.sql</b> y <b>005_perfil_fotos.sql</b>.</li>
+        <ol><li>Crea un proyecto en supabase.com (región UE).</li><li>Ejecuta en su «SQL Editor», en orden: <b>schema.sql</b>, <b>002_crm_completo.sql</b>, <b>003_catalogo_web.sql</b>, <b>004_supabase_activacion.sql</b>, <b>005_perfil_fotos.sql</b> y <b>006_carlos_quintero.sql</b>.</li>
         <li>Crea el código de activación y tu usuario (pasos 3 y 4 de la guía).</li><li>Pega la URL y la clave <b>anon</b> en <b>config.js</b> y entra aquí con tu cuenta.</li></ol>
         <div class="acts"><a class="btn" href="../database/README.md" target="_blank" rel="noopener">Ver la guía completa</a>${demoBtn}</div>`);
     }
