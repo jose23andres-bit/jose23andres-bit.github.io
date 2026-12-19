@@ -27,7 +27,7 @@ create table if not exists public.team_members (
 insert into public.team_members(id,full_name,role_title,flags,sort_order) values
  ('dayana','Dayana Quintero','CEO · Embajadora en España y Venezuela','{es,ve}',10),
  ('jose','José Andrés Gómez','Embajador en España','{es}',20),
- ('miguel','Miguel Quintero','Embajador en Venezuela','{ve}',30)
+ ('miguel','Carlos Quintero','Embajador en Venezuela','{ve}',30)
 on conflict (id) do nothing;
 
 create table if not exists public.role_permissions (
@@ -176,7 +176,7 @@ begin
   return p_prefix || '-' || y || '-' || lpad(n::text, 4, '0');
 end $$;
 
--- De España a Venezuela (y nacional): mujer → Dayana, hombre → José Andrés. De Venezuela a España: todo → Miguel.
+-- De España a Venezuela (y nacional): mujer → Dayana, hombre → José Andrés. De Venezuela a España: todo → Carlos.
 create or replace function public.vt_route(p_direction text, p_sex text) returns text
 language sql stable security definer set search_path = public as $$
   with r as (select coalesce((select value from public.business_settings where key = 'routing'), '{}'::jsonb) as v)
