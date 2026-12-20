@@ -69,12 +69,48 @@
     if (old) h += (h ? '</div><div id="banner2" style="padding:10px 0 0;display:flex;gap:8px;flex-wrap:wrap;width:100%">' : '') + '<span>Este navegador guarda datos del CRM anterior (transportistas, proveedores y pedidos locales). Descarga una copia antes de borrarlos.</span><button class="btn sm line" type="button" data-act="oldexport">Descargar copia</button><button class="btn sm line" type="button" data-act="olddrop">Borrarlos del navegador</button>';
     $('#banner').innerHTML = h;
   }
+  /* ── Avisos inteligentes: con ✓ (o al abrirlo) el aviso se quita; si no, se quita solo a las 24 horas,
+        o antes si el pedido, presupuesto, colaboración o incidencia ya se ha atendido. ── */
+  const NOTIF_TTL = 24 * 3600e3, NOTIF_T = { pedidos: 'orders', presupuestos: 'quotes', colaboraciones: 'collaboration_leads', incidencias: 'incidents' };
+  const notifRef = n => { const m = String(n.link || '').match(/^#\/(\w+)\/([0-9a-f-]{36})$/i); return m && NOTIF_T[m[1]] ? { table: NOTIF_T[m[1]], id: m[2] } : null; };
+  function notifDone(n) {
+    const ref = notifRef(n); if (!ref || !D.loaded[ref.table]) return false;
+    const r = byId(ref.table, ref.id); if (!r) return false;  // si no se encuentra, el aviso se queda: mejor que perderlo
+    if (r.deleted_at) return true;
+    const t = n.title || '';
+    if (ref.table === 'quotes') return /^Presupuesto por validar/.test(t) ? r.status !== 'por_validar' : !['new', 'por_validar'].includes(r.status);
+    if (ref.table === 'orders') return ['entregado', 'cancelado', 'reembolsado'].includes(r.status) || (/^Nuevo pedido/.test(t) && r.status !== 'recibido');
+    if (ref.table === 'collaboration_leads') return r.status !== 'new';
+    if (ref.table === 'incidents') return ['resuelta', 'cerrada'].includes(r.status);
+    return false;
+  }
+  function notifList() {
+    const me = (D.user || {}).id, now = Date.now();
+    return T('notifications').filter(n => (!n.user_id || n.user_id === me) && !n.read_at && now - new Date(n.created_at).getTime() < NOTIF_TTL && !notifDone(n))
+      .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+  }
+  function paintNotMenu() {
+    const m = $('#notMenu'); if (!m) return;
+    const list = notifList().slice(0, 20);
+    m.innerHTML = (list.length ? `<div class="nt-h"><span>${list.length} aviso${list.length === 1 ? '' : 's'} pendiente${list.length === 1 ? '' : 's'}</span><button type="button" data-act="readall">Quitar todos</button></div>` +
+      list.map(n => `<div class="nt unread"><a href="javascript:void 0" data-act="notif" data-id="${esc(n.id)}"><b>${esc(n.title)}</b><small>${esc(n.body || '')}</small><small>${VT.fmtDT(n.created_at)}</small></a>` +
+        `<button type="button" class="nt-ok" data-act="notifok" data-id="${esc(n.id)}" aria-label="Hecho: quitar este aviso" title="Hecho: quitar este aviso">${I('<path d="M5 12.5l4.5 4.5L19 7.5"/>')}</button></div>`).join('')
+      : '<p class="empty">No tienes avisos pendientes.</p>') +
+      '<p class="nt-f">Con <svg class="ic-ok" viewBox="0 0 24 24" aria-label="el botón de hecho"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> el aviso se quita. Si no, se quita solo a las 24 horas, o antes si ya está atendido. El pedido o el presupuesto siguen en su lista.</p>';
+  }
   async function paintBell() {
     const bell = $('#bell'); if (!bell) return;
     try { await D.need('notifications'); } catch (e) { return; }
-    const mine = T('notifications').filter(n => !n.user_id || n.user_id === (D.user || {}).id), un = mine.filter(n => !n.read_at).length;
-    bell.innerHTML = I('<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/>') + (un ? `<i>${un > 9 ? '9+' : un}</i>` : '');
-    bell.setAttribute('aria-label', un ? un + ' avisos sin leer' : 'Avisos');
+    const draw = () => {
+      const un = notifList().length;
+      bell.innerHTML = I('<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/>') + (un ? `<i>${un > 9 ? '9+' : un}</i>` : '');
+      bell.setAttribute('aria-label', un ? un + ' avisos pendientes' : 'Avisos');
+      const m = $('#notMenu'); if (m && !m.hidden) paintNotMenu();
+    };
+    draw();
+    // para saber si ya está atendido, hace falta la lista a la que apunta cada aviso (se carga una vez)
+    const miss = [...new Set(T('notifications').filter(n => !n.read_at).map(n => (notifRef(n) || {}).table).filter(t => t && !D.loaded[t]))];
+    if (miss.length) { try { await D.need(...miss); } catch (e) { return; } draw(); }
   }
   function newMenu() {
     const items = [['orders', 'Pedido manual'], ['customers', 'Cliente'], ['quotes', 'Presupuesto'], ['leads', 'Colaboración'], ['incidents', 'Incidencia'], ['tasks', 'Tarea'], ['payments', 'Cobro'], ['expenses', 'Gasto'], ['purchases', 'Compra a proveedor'], ['products', 'Producto'], ['lots', 'Pack']];
@@ -405,8 +441,16 @@
     csvreport: () => { const O = live(T('orders')); VT.csvDownload('pedidos-informe', [{ l: 'Pedido', k: 'number' }, { l: 'Fecha', k: 'created_at' }, { l: 'Estado', csv: r => lab('orderStatus', r.status) }, { l: 'Ruta', csv: r => lab('dirs', r.direction) }, { l: 'Responsable', csv: r => VT.memberName(r.assigned_member) }, { l: 'Canal', k: 'channel' }, { l: 'Total', k: 'total' }, { l: 'Precio confirmado', csv: r => r.price_confirmed ? 'sí' : 'no' }, { l: 'Kg embalado', k: 'kg_gross' }], O); D.rpc('vt_log_export', { p_entity: 'orders', p_rows: O.length }).catch(() => {}); },
     oldexport: () => { let v = null; try { v = localStorage.getItem('vt-crm'); } catch (e) { /* */ } if (v) VT.download('crm-anterior-' + VT.todayISO() + '.json', v, 'application/json'); },
     olddrop: async () => { if (!await VT.confirmBox('¿Borrar del navegador los datos del CRM anterior? Descarga antes la copia.', 'Borrar', true)) return; try { localStorage.removeItem('vt-crm'); } catch (e) { /* */ } paintBanner(); },
-    notif: async el => { const n = T('notifications').find(x => x.id === el.dataset.id); $('#notMenu').hidden = true; if (n && !n.read_at) { try { await D.update('notifications', n.id, { read_at: VT.nowISO() }); } catch (e) { /* */ } } paintBell(); if (n && n.link) { const m = n.link.match(/^#\/(\w+)\/(.+)$/); if (m) { const map = { pedidos: 'orders', presupuestos: 'quotes', colaboraciones: 'leads', incidencias: 'incidents' }; if (map[m[1]]) { location.hash = '#/' + m[1]; VT.openRecord(map[m[1]], m[2]); return; } } location.hash = n.link; } },
-    readall: async () => { for (const n of T('notifications').filter(x => !x.read_at)) { try { await D.update('notifications', n.id, { read_at: VT.nowISO() }); } catch (e) { break; } } $('#notMenu').hidden = true; paintBell(); }
+    notif: async el => { const n = T('notifications').find(x => x.id === el.dataset.id); $('#notMenu').hidden = true; if (n && !n.read_at) { try { await D.update('notifications', n.id, { read_at: VT.nowISO() }); } catch (e) { /* */ } } paintBell();
+      // se va a la dirección del aviso (p. ej. #/presupuestos/<id>) y la vista abre la ficha; antes, el cambio de dirección cerraba la ficha recién abierta
+      if (n && n.link) { if (location.hash === n.link) { Modal.close(true); render(); } else location.hash = n.link; } },
+    notifok: async el => { const id = el.dataset.id, n = T('notifications').find(x => x.id === id), row = el.closest('.nt'); if (row) row.classList.add('gone');
+      if (n && !n.read_at) { try { await D.update('notifications', n.id, { read_at: VT.nowISO() }); } catch (e) { if (row) row.classList.remove('gone'); toast(D.friendly(e)); return; } }
+      paintBell(); paintNotMenu(); },
+    readall: async () => { const me = (D.user || {}).id, now = VT.nowISO(), rows = T('notifications').filter(x => !x.read_at && (!x.user_id || x.user_id === me));
+      if (D.mode === 'cloud' && D.sb && me) { const { error } = await D.sb.from('notifications').update({ read_at: now }).is('read_at', null).eq('user_id', me); if (error) throw error; rows.forEach(r => { r.read_at = now; }); }
+      else for (const n of rows) { try { await D.update('notifications', n.id, { read_at: now }); } catch (e) { break; } }
+      paintBell(); paintNotMenu(); }
   };
 
   /* ── Eventos ── */
@@ -418,8 +462,7 @@
     if (t.closest('#burger') || t.closest('[data-tab-more]')) { sideOpen(!$('#side').classList.contains('open')); return; }
     if (t.closest('#nav a') || t.closest('#shade') || t.closest('#sidex') || t.closest('#who a')) sideOpen(false);
     if (t.closest('#newBtn')) { const m = $('#newMenu'); m.hidden = !m.hidden; $('#newBtn').setAttribute('aria-expanded', String(!m.hidden)); return; }
-    if (t.closest('#bell')) { const m = $('#notMenu'); m.hidden = !m.hidden; if (!m.hidden) { const mine = T('notifications').filter(n => !n.user_id || n.user_id === (D.user || {}).id).slice(0, 15);
-      m.innerHTML = (mine.length ? `<button type="button" data-act="readall" style="text-align:right;color:var(--muted);font-size:12px">Marcar todo como leído</button>` + mine.map(n => `<a class="nt${n.read_at ? '' : ' unread'}" href="javascript:void 0" data-act="notif" data-id="${esc(n.id)}"><b>${esc(n.title)}</b><small>${esc(n.body || '')}</small><small>${VT.fmtDT(n.created_at)}</small></a>`).join('') : '<p class="empty">Sin avisos.</p>'); } return; }
+    if (t.closest('#bell')) { const m = $('#notMenu'); m.hidden = !m.hidden; if (!m.hidden) paintNotMenu(); return; }
     const act = t.closest('[data-act]'); if (act && act.tagName !== 'SELECT' && !(act.tagName === 'INPUT' && act.type === 'checkbox' && act.dataset.act === 'toggleclosed' && false)) { if (act.tagName === 'INPUT') return; ev.preventDefault(); const fn = ACT[act.dataset.act]; if (fn) { try { await fn(act, ev); } catch (x) { console.error(x); toast(D.friendly(x)); } } return; }
     const nw = t.closest('[data-new]'); if (nw) { $('#newMenu').hidden = true; openNew(nw.dataset.new); return; }
     const tab = t.closest('[data-tab]'); if (tab) { const [key, v] = tab.dataset.tab.split(':'); ui.tab[key] = v; if (key.startsWith('rec-')) await VT.refreshRecord(); else render(); return; }

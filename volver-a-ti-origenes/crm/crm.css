@@ -365,3 +365,18 @@ td.ck,th.ck{width:36px;padding-right:0}
 .photo-up .pu-in input[type=text]{margin-top:0}
 .photo-up .pu-b{align-self:flex-start;cursor:pointer}
 .photo-up.busy .pu-b{opacity:.5;pointer-events:none}
+
+/* Avisos: ✓ para quitarlos; se quitan solos a las 24 horas o al atenderse */
+.menu.nots .nt{display:flex;align-items:flex-start;gap:8px;padding:10px 8px 10px 12px;border-bottom:1px solid var(--line);transition:opacity .2s}
+.menu.nots .nt>a{flex:1;min-width:0;display:block;width:auto;padding:2px 0;border-radius:0;font-size:inherit}
+.menu.nots .nt>a:hover{background:none}
+.menu.nots .nt:hover{background:var(--soft)}
+.menu.nots .nt.gone{opacity:.25;pointer-events:none}
+.menu.nots .nt-ok{flex:none;width:36px;height:36px;padding:0;margin-top:2px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ok);background:var(--white);cursor:pointer}
+.menu.nots .nt-ok:hover,.menu.nots .nt-ok:focus-visible{background:#E9F5EE;border-color:#B7DCC5}
+.menu.nots .nt-ok svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.menu.nots .nt-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;font-size:12px;color:var(--muted)}
+.menu.nots .nt-h button{display:inline-block;width:auto;flex:none;padding:4px 0;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer}
+.menu.nots .nt-h button:hover{background:none;color:var(--ink)}
+.menu.nots .nt-f .ic-ok{display:inline-block;width:13px;height:13px;vertical-align:-2px;fill:none;stroke:var(--ok);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.menu.nots .nt-f{margin:0;padding:8px 12px 10px;font-size:11.5px;line-height:1.4;color:var(--muted)}
