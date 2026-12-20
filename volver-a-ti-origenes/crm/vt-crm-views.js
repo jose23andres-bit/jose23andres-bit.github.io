@@ -537,7 +537,7 @@
     return ['ok', `Teléfono: ${esc(p)}`];
   }
   VT.quoteSignals = function (q) {
-    const out = [['info', `Comprueba que te ha llegado su WhatsApp con la referencia <b>${esc(q.quote_number || '')}</b>. Es la mejor prueba de que es real.`]];
+    const out = [['info', `Comprueba que te ha llegado su WhatsApp con el enlace a esta ficha (o con la referencia <b>${esc(q.quote_number || '')}</b>). Es la mejor prueba de que es real.`]];
     out.push(nameSignal(q.contact_name), phoneSignal(q.contact_phone));
     if (q.request_type === 'custom_basket') {
       const it = Array.isArray(q.payload && q.payload.items) ? q.payload.items : [], u = it.reduce((a, i) => a + (Number(i.qty) || 0), 0);
