@@ -326,5 +326,15 @@ select t.ok('010: la ficha de la cuenta toma el nombre del primer pedido', (sele
 insert into auth.users(email, raw_user_meta_data) values ('nueva@t', '{"full_name":"Nueva Cliente","phone":"611 222 333","marketing":true}');
 select t.ok('009: cada cuenta nueva queda en Clientes (con promociones si las acepta)', (select full_name = 'Nueva Cliente' and phone = '611 222 333' and marketing_consent and consent_source = 'cuenta web' from public.customers where auth_user_id = t.uid('nueva@t')));
 select t.ok('009: una sola ficha por cuenta', (select count(*) from public.customers where auth_user_id = t.uid('cli@t')) = 1);
+-- ───── 011: la cesta llega con su identificador (el WhatsApp ya lleva el enlace a su ficha)
+reset role; select set_config('request.jwt.claims', '', false);
+create table t.r011 as select gen_random_uuid() as id, null::jsonb as a, null::jsonb as b;
+update t.r011 set a = public.vt_web_request('cesta', jsonb_build_object('id', id::text, 'name','Toque Uno','sex','m','det','1 kg','terms_version','C1-2026-12','terms_accepted',true));
+update t.r011 set b = public.vt_web_request('cesta', jsonb_build_object('id', id::text, 'name','Toque Uno','sex','m','det','1 kg','terms_version','C1-2026-12','terms_accepted',true));
+select t.ok('011: la cesta se guarda con el identificador de la web', (select count(*) = 1 from public.quotes q join t.r011 r on r.id = q.id));
+select t.ok('011: el mismo envío repetido devuelve la misma referencia', (select (a->>'reference') = (b->>'reference') and (a->>'id') = id::text from t.r011));
+select t.ok('011: la bandeja apunta a la misma ficha', (select related_id = r.id from public.web_requests w join t.r011 r on w.reference = r.a->>'reference'));
+select t.ok('011: un identificador mal escrito se ignora', (public.vt_web_request('cesta','{"id":"no-es-uuid","name":"Toque Dos","det":"1 kg","terms_version":"C1-2026-12","terms_accepted":true}')->>'id') ~ '^[0-9a-f-]{36}$');
+select t.err('011: repetir el identificador no se salta las condiciones', format($$select public.vt_web_request('cesta','{"id":"%s","name":"Otra persona"}')$$, (select id from t.r011)), '%CONDICIONES_NO_ACEPTADAS%');
 select (case when ok then 'PASS ' else 'FAIL ' end) || name || coalesce('  ['||info||']','') from t.results order by id;
 select 'TOTAL ' || count(*) filter (where ok) || '/' || count(*) from t.results;

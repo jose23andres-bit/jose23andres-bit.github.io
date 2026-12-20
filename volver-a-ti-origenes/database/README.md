@@ -10,7 +10,7 @@ Mientras Supabase no esté conectado, el CRM ofrece una **demostración** con da
 |---|---|
 | Proyecto | `volver-a-ti-origenes` · referencia `ivisfwvxomizzhmnomwk` |
 | Región | UE (París, `eu-west-3`) · plan gratuito |
-| Estado | Base de datos instalada y verificada (005_perfil_fotos.sql aplicado el 19-12-2026) (misma huella que las pruebas locales). `007_presupuestos_por_validar.sql` y `008_condiciones_firmadas.sql` se aplicaron el 19-12-2026; `009_contactos_y_venezuela.sql` y `010_nombre_en_ficha.sql`, el 20-12-2026. Todas se comprobaron en la base real dentro de transacciones que se deshacen (las 19 pruebas nuevas de 009 y 010 pasaron así). Sus pruebas están en `tests/test_crm.sql`, pendientes de pasar completas en local. La web y el CRM ya están conectados en `config.js`. |
+| Estado | Base de datos instalada y verificada (005_perfil_fotos.sql aplicado el 19-12-2026) (misma huella que las pruebas locales). `007_presupuestos_por_validar.sql` y `008_condiciones_firmadas.sql` se aplicaron el 19-12-2026; `009_contactos_y_venezuela.sql`, `010_nombre_en_ficha.sql` y `011_cesta_un_toque.sql`, el 20-12-2026. Todas se comprobaron en la base real dentro de transacciones que se deshacen (las 19 pruebas nuevas de 009 y 010 pasaron así). Sus pruebas están en `tests/test_crm.sql`, pendientes de pasar completas en local. La web y el CRM ya están conectados en `config.js`. |
 | Falta | 1) Crear la cuenta de la propietaria y activar el CRM con el código de activación. 2) Poner la dirección de la web en *Authentication → URL Configuration*. 3) Opcional: pegar `rgpd_supresion.sql` en el *SQL Editor*. |
 
 El plan gratuito pausa el proyecto tras unos 7 días sin actividad: se reactiva desde el panel de Supabase.
@@ -29,8 +29,9 @@ El plan gratuito pausa el proyecto tras unos 7 días sin actividad: se reactiva 
 | `008_condiciones_firmadas.sql` | **Condiciones del pedido firmadas**: el carrito y la cesta personalizada exigen correo y la casilla de condiciones; se guardan la versión, la fecha del servidor y la firma (`terms_*` en `orders` y `quotes`). La supresión RGPD borra también la firma. Añade las plantillas «Foto y peso antes del envío» y «Número de envío y peso». Sin `DELETE` ni cambios de permisos. |
 | `009_contactos_y_venezuela.sql` | **Correo opcional y todos los contactos en Clientes**: el carrito y la cesta personalizada ya no exigen correo (si se escribe, se comprueba); el carrito guarda el teléfono de quien compra. Quien hace un pedido, una cesta o un presupuesto queda en Clientes si deja correo o teléfono, sin duplicar (función interna `vt_web_contact`), y cada cuenta nueva de la web también. El permiso de promociones (`marketing_consent`, `marketing_consent_at`) solo se marca si la persona lo acepta. **Catálogo por país**: `lots.market` (`es`, `ve`, `ambos`) y bucket público `vt-catalogo` para las fotos de los packs (sube quien edita el catálogo). Sin `DELETE` ni cambios de permisos de las tablas. |
 | `010_nombre_en_ficha.sql` | La ficha creada al abrir una cuenta sin nombre («Cliente de la web») toma el nombre y el tratamiento del primer pedido. Solo cambia esa línea de `create_order`. |
+| `011_cesta_un_toque.sql` | **La cesta se envía por WhatsApp de un solo toque.** La web crea el identificador de la solicitud antes de abrir WhatsApp y lo manda en `id`: el mensaje ya lleva el enlace a la ficha del CRM (con la copia firmada en PDF) y la solicitud se registra a la vez. Si llega dos veces el mismo identificador, se devuelve la misma solicitud. Solo cambia `vt_web_request`. |
 | `rgpd_supresion.sql` | La función de supresión RGPD de un cliente. Ya va dentro de `002`; este archivo solo hace falta en el proyecto instalado desde Kiro (ver abajo). Se puede ejecutar varias veces. |
-| `tests/` | 178 pruebas automáticas de la base de datos (permisos por rol, reparto, stock, tarifas, RGPD, activación…). |
+| `tests/` | 183 pruebas automáticas de la base de datos (permisos por rol, reparto, stock, tarifas, RGPD, activación…). |
 
 ## Puesta en marcha (unos 15 minutos)
 
@@ -46,6 +47,7 @@ El plan gratuito pausa el proyecto tras unos 7 días sin actividad: se reactiva 
    8. `008_condiciones_firmadas.sql`
    9. `009_contactos_y_venezuela.sql`
    10. `010_nombre_en_ficha.sql`
+   11. `011_cesta_un_toque.sql`
 3. **Crea el código de activación** en *SQL Editor* (cambia `TU-CODIGO` por un código aleatorio largo; solo se guarda su huella):
    ```sql
    insert into public.vt_bootstrap(id, code_hash, expires_at) values (1, public.vt_code_hash('TU-CODIGO'), now() + interval '14 days')
@@ -125,8 +127,8 @@ Necesitas PostgreSQL 15 o superior en local:
 
 ```bash
 psql -f tests/00_entorno_local.sql          # imita los roles y esquemas de Supabase
-psql -f schema.sql -f 002_crm_completo.sql -f 003_catalogo_web.sql -f 004_supabase_activacion.sql -f 005_perfil_fotos.sql -f 006_carlos_quintero.sql -f 007_presupuestos_por_validar.sql -f 008_condiciones_firmadas.sql -f 009_contactos_y_venezuela.sql -f 010_nombre_en_ficha.sql
-psql -f tests/test_crm.sql                  # debe terminar en «TOTAL 178/178»
+psql -f schema.sql -f 002_crm_completo.sql -f 003_catalogo_web.sql -f 004_supabase_activacion.sql -f 005_perfil_fotos.sql -f 006_carlos_quintero.sql -f 007_presupuestos_por_validar.sql -f 008_condiciones_firmadas.sql -f 009_contactos_y_venezuela.sql -f 010_nombre_en_ficha.sql -f 011_cesta_un_toque.sql
+psql -f tests/test_crm.sql                  # debe terminar en «TOTAL 183/183»
 ```
 
 No ejecutes las pruebas en el proyecto real: crean usuarios ficticios.
