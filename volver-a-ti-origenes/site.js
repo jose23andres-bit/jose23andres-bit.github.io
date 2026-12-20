@@ -21,7 +21,12 @@ function toast(t){var e=$('#toast');if(!e)return;e.textContent=t;e.classList.add
 var H=$('#hdr');function onS(){H.classList.toggle('solid',window.scrollY>40)}onS();window.addEventListener('scroll',onS,{passive:true});
 var dr=$('#drawer');function dro(o){dr.classList.toggle('on',o);dr.setAttribute('aria-hidden',o?'false':'true');document.body.style.overflow=o?'hidden':''}
 $('#burger').onclick=function(){dro(true)};$('#dx').onclick=function(){dro(false)};$$('#drawer a').forEach(function(a){a.addEventListener('click',function(){dro(false)})});
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});$$('.rv').forEach(function(el){io.observe(el)})}else{$$('.rv').forEach(function(el){el.classList.add('in')})}
+/* aparición al bajar: basta con que el bloque asome. Con «12 % visible», los bloques muy altos (la lista de productos de la cesta
+   mide más de 5.000 px en el móvil) no llegaban nunca a ese 12 % en un iPhone y se quedaban invisibles. */
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -8% 0px'});$$('.rv').forEach(function(el){io.observe(el)});
+ /* red de seguridad: lo que ya ha entrado en la pantalla se muestra aunque el navegador no avise */
+ var rvT=0,rvOn=function(){if(!rvT)rvT=setTimeout(rvSweep,200)},rvSweep=function(){rvT=0;var left=$$('.rv:not(.in)'),lim=window.innerHeight*.92;if(!left.length){window.removeEventListener('scroll',rvOn);return}left.forEach(function(el){if(el.getBoundingClientRect().top<lim){el.classList.add('in');io.unobserve(el)}})};window.addEventListener('scroll',rvOn,{passive:true})}
+else{$$('.rv').forEach(function(el){el.classList.add('in')})}
 /* ---- parallax hero ---- */
 var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduce){var hero=$('#inicio'),layers=$$('#inicio [data-d]'),mx=0,my=0,sy=0,tick=false;
@@ -74,7 +79,12 @@ function renderB(){var c=calc(),pct=Math.min(100,c.net/target*100),left=Math.max
  $('#b-list').innerHTML=L||'<p class="hint">Aún no has añadido productos.</p>';
  $$('#b-list [data-m]').forEach(function(b){b.onclick=function(){dec(b.dataset.m)}});$$('#b-list [data-p]').forEach(function(b){b.onclick=function(){inc(b.dataset.p)}});
  $$('#bp .pi').forEach(function(el){var k=el.dataset.k,q=sel[k]||0,p=D.products[k];$('.q',el).textContent=q;$('[data-m]',el).disabled=q==0;$('[data-p]',el).disabled=(c.net+p.g/1000)>target+.0001});
- var mb=$('#minibar');mb.classList.toggle('on',c.net>0);$('#mb-t').textContent=kgf(c.net)+' / '+target+' kg'+(PEND?'':' · '+eur(c.price));$('#b-send').disabled=c.net<=0}
+ var mb=$('#minibar');mb.classList.toggle('on',c.net>0);$('#mb-t').textContent=kgf(c.net)+' / '+target+' kg'+(PEND?'':' · '+eur(c.price));var bs=$('#b-send');if(!bs.dataset.busy)bs.disabled=false;var fm=$('#b-form'),nd=$('#b-need');if(fm)fm.hidden=c.net<=0;if(nd)nd.hidden=c.net>0}  // sin productos no se pide ningún dato: primero se elige
+/* lleva a la lista de productos (debajo de la cabecera fija) */
+function toBP(){var g=$('#gchips')||$('#bp');if(!g)return;window.scrollTo({top:Math.max(0,g.getBoundingClientRect().top+window.scrollY-96),behavior:reduce?'auto':'smooth'})}
+if($('#b-need'))$('#b-need').onclick=toBP;
+/* la barra «Ver cesta» se aparta mientras el resumen de la cesta está en pantalla (ya estás en él y tapaba el formulario) */
+if('IntersectionObserver' in window&&$('#bsum')&&$('#minibar'))new IntersectionObserver(function(es){es.forEach(function(e){$('#minibar').classList.toggle('away',e.isIntersecting)})},{threshold:0,rootMargin:'-35% 0px -35% 0px'}).observe($('#bsum'));
 function inc(k){var p=D.products[k],c=calc();if(c.net+p.g/1000>target+.0001){toast('Superarías los '+target+' kg del pack');return}sel[k]=(sel[k]||0)+1;renderB()}
 function dec(k){if(sel[k]){sel[k]--;if(!sel[k])delete sel[k]}renderB()}
 $$('#bp .pi').forEach(function(el){$('[data-p]',el).onclick=function(){inc(el.dataset.k)};$('[data-m]',el).onclick=function(){dec(el.dataset.k)}});
@@ -82,18 +92,17 @@ $$('#tgt button').forEach(function(b){b.onclick=function(){var t=+b.dataset.t,c=
 $$('#gchips button').forEach(function(b){b.onclick=function(){grp=b.dataset.g;$$('#gchips button').forEach(function(x){x.classList.toggle('on',x===b)});$$('#bp .pi').forEach(function(el){el.style.display=(grp=='Todos'||D.products[el.dataset.k].grp==grp)?'':'none'})}});
 $('#b-clear').onclick=function(){sel={};renderB()};$('#mb-go').onclick=function(){$('#bsum').scrollIntoView({behavior:reduce?'auto':'smooth'})};
 if(window.VT_sexAuto)VT_sexAuto($('#b-name'),$('#b-sex'),$('#b-sexw'));
-$('#b-send').onclick=function(){var btn=this,c=calc();if(c.net<=0)return;var bn=$('#b-name').value.trim(),bx=$('#b-sex').value||(window.VT_sexOf?VT_sexOf(bn):'');
+$('#b-send').onclick=function(){var btn=this,c=calc();if(c.net<=0){toast('Primero elige los productos de tu cesta');toBP();return}var bn=$('#b-name').value.trim(),bx=$('#b-sex').value||(window.VT_sexOf?VT_sexOf(bn):'');
  $('#b-name').classList.toggle('bad',!bn);if(!bn){toast('Escribe tu nombre');$('#b-name').focus();return}
  $('#b-sex').classList.remove('bad');  // el tratamiento es opcional: detectado o no, la cesta se envía
- var bp=$('#b-phone'),bph=bp?bp.value.trim():'';if(bp){var okp=bph.replace(/\D/g,'').length>=6;bp.classList.toggle('bad',!okp);if(!okp){toast('Escribe tu teléfono de WhatsApp');bp.focus();return}}
- var bm=$('#b-email'),be=bm?bm.value.trim().toLowerCase():'',bt=$('#b-terms'),bk=$('#b-mkt'),TV=(window.VT_COND&&VT_COND.version)||'C1-2026-12';
- if(bm){var okm=!be||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(be);bm.classList.toggle('bad',!okm);if(!okm){toast('El correo no es válido: corrígelo o déjalo en blanco');bm.focus();return}}
+ var bc=$('#b-contact'),ct=window.VT_contact?VT_contact(bc&&bc.value):{},bph=ct.phone||'',be=ct.email||'',bt=$('#b-terms'),bk=$('#b-mkt'),TV=(window.VT_COND&&VT_COND.version)||'C1-2026-12';
+ if(bc){bc.classList.toggle('bad',!!ct.bad);if(ct.bad){toast('Escribe un WhatsApp o un correo válido, o déjalo en blanco');bc.focus();return}}
  if(bt){bt.closest('.terms').classList.toggle('bad',!bt.checked);if(!bt.checked){toast('Acepta las condiciones del pedido y del envío');bt.focus();return}}
  if(window.VT_client)VT_client({name:bn,sex:bx,dir:'es-ve',email:be,phone:bph});btn.disabled=true;btn.dataset.busy='1';setTimeout(function(){
  var TR=window.VT_TRAT||{},L=['*Pack personalizado ('+target+' kg)*','Envío: De España a Venezuela','Cliente: '+bn+(bx?' ('+(TR[bx]||'')+')':'')];Object.keys(sel).forEach(function(k){L.push(sel[k]+' x '+D.products[k].n+' ('+D.products[k].g*sel[k]+' g)')});
  L.push('Peso neto: '+kgf(c.net),'Peso embalado: '+kgf(c.gross),'Peso a cobrar (volumétrico incl.): '+c.bill+' kg',(PEND?'Precio: pendiente de confirmar':'Precio orientativo: '+eur(c.price)+' (IVA no incl.)'),'Quiero confirmar disponibilidad y precio final.');
  if(be)L.push('Correo: '+be);if(bt)L.push('Condiciones aceptadas: versión '+TV);
- vtRecord('cesta',{name:bn,sex:bx,dir:'es-ve',phone:bph,email:be,marketing:!!(bk&&bk.checked),terms_version:bt?TV:'',terms_accepted:!!(bt&&bt.checked),tipo:'Cesta personalizada de '+target+' kg',det:L.join('\n'),items:Object.keys(sel).map(function(k){return{code:k,qty:sel[k]}})}).then(function(res){
+ vtRecord('cesta',{name:bn,sex:bx,dir:'es-ve',phone:bph,email:be,marketing:!!(bk&&bk.checked&&(bph||be)),terms_version:bt?TV:'',terms_accepted:!!(bt&&bt.checked),tipo:'Cesta personalizada de '+target+' kg',det:L.join('\n'),items:Object.keys(sel).map(function(k){return{code:k,qty:sel[k]}})}).then(function(res){
   if(res&&res.reference)L.push('Referencia: '+res.reference);
   $('#b-wa').innerHTML=(window.VT_waBtn?window.VT_waBtn(L.join('\n'),'es-ve',bx,{label:'Enviar mi cesta por WhatsApp'}):'')+refHtml(res);
   if(bt&&window.VT_COND){var ref=(res&&res.reference)||('CESTA-'+new Date().toISOString().slice(0,10)),cont=Object.keys(sel).map(function(k){return sel[k]+' × '+D.products[k].n+' ('+D.products[k].g*sel[k]+' g)'}),
@@ -103,7 +112,9 @@ $('#b-send').onclick=function(){var btn=this,c=calc();if(c.net<=0)return;var bn=
    var pn=document.createElement('p');pn.className='pdf-n';pn.textContent='Guárdala: es tu copia de la cesta y de las condiciones que has aceptado.';$('#b-wa').appendChild(pb);var sh=VT_COND.botonCompartir?VT_COND.botonCompartir({ref:ref,tipo:'Cesta personalizada de '+target+' kg',fecha:(res&&res.terms_accepted_at)||new Date().toISOString(),firma:bn,email:be,telefono:bph,envio:'De España a Venezuela',contenido:cont,
     pesos:{neto:kgf(c.net),embalado:kgf(c.gross)},precio:PEND?'Pendiente de confirmar (te lo confirmamos antes de pagar)':eur(c.price)+' (orientativo, IVA no incluido)',version:TV,logo:'img/marca/logo-corazon-256.png'}):null;if(sh)$('#b-wa').appendChild(sh);$('#b-wa').appendChild(pn)}
   btn.disabled=false;delete btn.dataset.busy;toast('Tu selección está lista para enviar')})},450)};
-(function(){var c=window.VT_client?VT_client():{},em=$('#b-email'),ph=$('#b-phone');if(em&&!em.value&&c.email)em.value=c.email;if(ph&&!ph.value&&c.phone)ph.value=c.phone})();
+(function(){var c=window.VT_client?VT_client():{},bc=$('#b-contact');if(bc&&!bc.value&&(c.phone||c.email)){bc.value=c.phone||c.email;try{bc.dispatchEvent(new Event('input'))}catch(e){}}})();
+/* casilla de ofertas: solo aparece si hay WhatsApp o correo escrito (sin eso no hay a quién escribir) */
+$$('[data-mkt-for]').forEach(function(l){var i=document.getElementById(l.getAttribute('data-mkt-for'));if(!i)return;var sync=function(){var on=!!String(i.value||'').trim();l.hidden=!on;if(!on){var c=l.querySelector('input');if(c)c.checked=false}};i.addEventListener('input',sync);i.addEventListener('change',sync);sync()});
 /* al marcar la casilla desaparece el aviso en rojo (cesta y pedido) */
 ['b-terms','co-terms'].forEach(function(id){var t=document.getElementById(id);if(t)t.addEventListener('change',function(){if(!t.checked)return;t.closest('.terms').classList.remove('bad');var er=document.getElementById('co-err');if(id==='co-terms'&&er&&/condiciones/.test(er.textContent))er.textContent=''})});
 if(PEND){$$('#bp .pp-p').forEach(function(e){e.textContent=PT})}
