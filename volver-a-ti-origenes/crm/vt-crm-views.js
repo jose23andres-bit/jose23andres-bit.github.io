@@ -102,7 +102,7 @@
   V.incidencias = async () => { await D.need(VT.NEEDS.incidents); return VT.listView('incidents', 'Retrasos, daños, pérdidas, aduanas y cualquier problema con un pedido.'); };
   V.gastos = async () => { await D.need(VT.NEEDS.expenses); return VT.listView('expenses', 'Producto, embalaje, transporte, aduanas, publicidad y otros costes.'); };
   V.catalogo = async function () {
-    await D.need('lots', 'lot_items', 'products', 'collections', 'categories', 'suppliers');
+    await D.need('lots', 'lot_items', 'products', 'collections', 'categories', 'suppliers', 'team_members');
     const { cur, html } = tabBar('catalogo', [['lots', 'Packs'], ['products', 'Productos'], ['collections', 'Colecciones'], ['categories', 'Categorías']]);
     const warn = '<div class="infobox">Los pesos importados de la web están marcados como <b>Estimado</b> y los precios como <b>Pendiente</b>. Cámbialos solo cuando el proveedor los confirme.</div>';
     return VT.head('Catálogo', 'Lo que se vende: packs por peso, productos sueltos y colecciones', '') + html + warn + VT.listView(cur, '').replace(/^<div class="head">[\s\S]*?<\/div><div class="tools">/, '<div class="head"><div></div><div class="tools">');

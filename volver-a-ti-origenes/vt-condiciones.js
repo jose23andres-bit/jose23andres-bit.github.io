@@ -54,8 +54,11 @@
   }
   const fmtDT = iso => { try { return new Date(iso).toLocaleString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return String(iso || ''); } };
 
+  /* La web y el CRM escriben el contenido con formatos algo distintos («2 × Arroz (2000 g)» / «2 x Arroz (2000 g)»)
+     y el correo puede faltar: la huella usa una forma común para que las dos copias coincidan. */
+  const linea = s => String(s || '').replace(/\s*\([^)]*\)\s*$/, '').replace(/^(\d+)\s*[x×]\s*/i, '$1 × ').replace(/\s+/g, ' ').trim();
   async function huella(d) {
-    const txt = JSON.stringify([d.ref, d.fecha, d.firma, d.email, d.version, d.contenido || []]);
+    const txt = JSON.stringify([d.ref, d.fecha, d.firma, d.email || '', d.version, (d.contenido || []).map(linea)]);
     try { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)); return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 24).toUpperCase(); }
     catch (e) { let h = 0; for (let i = 0; i < txt.length; i++) h = (h * 31 + txt.charCodeAt(i)) >>> 0; return h.toString(16).toUpperCase(); }
   }
@@ -130,5 +133,25 @@
     return b;
   }
 
-  window.VT_COND = { version: C1.version, fecha: C1.fecha, VERSIONS, html, pdf, descargar, huella };
+  /* «Compartir el PDF por WhatsApp»: solo en los móviles que dejan compartir archivos. El PDF se prepara antes del
+     toque porque algunos navegadores (iPhone) solo abren el menú de compartir justo después de tocar. */
+  function puedeCompartir() {
+    try { return !!(navigator.share && navigator.canShare && window.File && navigator.canShare({ files: [new File(['x'], 'x.pdf', { type: 'application/pdf' })] })); }
+    catch (e) { return false; }
+  }
+  function botonCompartir(d, nombre) {
+    if (!puedeCompartir()) return null;
+    const name = nombre || ('condiciones-' + String(d.ref || 'pedido').replace(/[^\w-]+/g, '') + '.pdf');
+    let file = null;
+    const listo = pdf(d).then(b => { file = new File([b], name, { type: 'application/pdf' }); return file; });
+    listo.catch(() => {});
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pdf-b pdf-s';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.5 19zM9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 .7a4 4 0 0 1-2-2l.7-1-1-2z"/></svg>Compartir el PDF por WhatsApp';
+    const enviar = f => navigator.share({ files: [f], title: 'Copia firmada ' + (d.ref || ''), text: 'Copia firmada ' + (d.ref || '') + ' · Volver a Ti · Orígenes' })
+      .catch(e => { if (!e || e.name !== 'AbortError') window.VT_PDF.download(f, name); });
+    btn.onclick = () => { if (file) { enviar(file); return; } btn.disabled = true; listo.then(enviar, () => {}).then(() => { btn.disabled = false; }); };
+    return btn;
+  }
+
+  window.VT_COND = { version: C1.version, fecha: C1.fecha, VERSIONS, html, pdf, descargar, huella, puedeCompartir, botonCompartir };
 })();

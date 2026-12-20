@@ -20,7 +20,10 @@ $('#cart-body').innerHTML=h;var T=totals();$('#c-w').textContent=T.n.toFixed(1)+
 $$('#cart-body [data-m]').forEach(function(b){b.onclick=function(){var k=b.dataset.m;cart[k]--;if(cart[k]<1)delete cart[k];save();renderCart()}});
 $$('#cart-body [data-p]').forEach(function(b){b.onclick=function(){var k=b.dataset.p;if(cart[k]<20)cart[k]++;save();renderCart()}});
 $$('#cart-body [data-d]').forEach(function(b){b.onclick=function(){delete cart[b.dataset.d];save();renderCart()}})}
-$$('.add').forEach(function(b){b.onclick=function(){var k=b.dataset.code;cart[k]=Math.min(20,(cart[k]||0)+1);save();toast('Añadido a tu selección: '+b.dataset.name)}});
+function bindAdd(b){b.onclick=function(){var k=b.dataset.code;cart[k]=Math.min(20,(cart[k]||0)+1);save();toast('Añadido a tu selección: '+b.dataset.name)}}
+$$('.add').forEach(bindAdd);
+/* packs que publica el equipo desde el CRM (Venezuela y nuevos): entran en el carrito igual que los de la página */
+window.VT_cartAdd=function(b){if(!b||!b.dataset.code)return;cat[b.dataset.code]={name:b.dataset.name,price:+b.dataset.price||0,kg:+b.dataset.kg||0,gross:+b.dataset.gross||0};bindAdd(b)};
 $('#b-cart').onclick=function(){renderCart();open('#ov-cart')};
 // ---- Supabase ----
 var ON=!!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY&&window.supabase);
@@ -62,7 +65,7 @@ $('#f-pf').onsubmit=function(e){e.preventDefault();if(!user)return;var f=e.targe
 if(ON){sb.auth.getSession().then(function(r){setUser(r.data.session&&r.data.session.user)});sb.auth.onAuthStateChange(function(_e,s){setUser(s&&s.user)})}
 var mode='in';$$('[data-tab]').forEach(function(b){b.onclick=function(){mode=b.dataset.tab;$$('[data-tab]').forEach(function(x){x.classList.toggle('on',x===b)});$('#up-f').style.display=mode=='up'?'block':'none';$('#auth-go').textContent=mode=='up'?'Crear cuenta':'Entrar';$('#auth-err').textContent=''}});
 $('#f-auth').onsubmit=function(e){e.preventDefault();if(!ON)return;var f=new FormData(e.target),em=f.get('email'),pw=f.get('pass'),er=$('#auth-err');er.textContent='';
- var p=mode=='up'?sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.href.split('#')[0],data:{full_name:f.get('name')||'',phone:f.get('phone')||''}}}):sb.auth.signInWithPassword({email:em,password:pw});
+ var p=mode=='up'?sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.href.split('#')[0],data:{full_name:f.get('name')||'',phone:f.get('phone')||'',marketing:!!f.get('mkt')}}}):sb.auth.signInWithPassword({email:em,password:pw});
  p.then(function(r){if(r.error){var m=String(r.error.message||'');er.textContent=/Invalid login credentials/i.test(m)?'Correo o contraseña incorrectos.':/Email not confirmed/i.test(m)?'Confirma tu correo antes de entrar (revisa tu bandeja de entrada).':/already registered/i.test(m)?'Ese correo ya tiene cuenta. Entra o recupera la contraseña.':/rate limit|429/i.test(m)?'Demasiados intentos. Espera unos minutos.':/Password should|weak/i.test(m)?'La contraseña debe tener al menos 8 caracteres.':m;return}
   if(mode=='up'&&!r.data.session){er.style.color='#2a6b2a';er.textContent='Cuenta creada. Revisa tu correo para confirmarla y luego entra.';return}
   closeAll();toast('Sesión iniciada');if(pending){pending=false;startCheckout()}})};
@@ -83,25 +86,28 @@ var pending=false;
 function startCheckout(){closeAll();open('#ov-co')}  // sin cuenta: la cuenta es opcional (create_order admite pedidos de invitado)
 $('#to-checkout').onclick=startCheckout;
 function coDir(){var d=$('#co-dir'),ve=d&&d.value==='ve-es';if(!d)return;$('#co-h').textContent=ve?'Entrega en España':'Entrega en Venezuela';$('#co-ced').style.display=ve?'none':'';$('#co-st').textContent=ve?'Provincia':'Estado'}
-function coFill(){var c=window.VT_client?VT_client():{};if($('#co-buyer')&&c.name)$('#co-buyer').value=c.name;var em=$('#co-email');if(em&&!em.value)em.value=(user&&user.email)||c.email||'';if($('#co-sex')&&c.sex)$('#co-sex').value=c.sex;if($('#co-dir')&&c.dir)$('#co-dir').value=c.dir;coDir()}
+function coFill(){var c=window.VT_client?VT_client():{};if($('#co-buyer')&&c.name)$('#co-buyer').value=c.name;var em=$('#co-email');if(em&&!em.value)em.value=(user&&user.email)||c.email||'';var cp=$('#co-phone');if(cp&&!cp.value)cp.value=c.phone||(profile&&profile.phone)||'';if($('#co-sex')&&c.sex)$('#co-sex').value=c.sex;if($('#co-dir')&&c.dir)$('#co-dir').value=c.dir;coDir()}
 if($('#co-dir')){$('#co-dir').onchange=coDir;coFill();if(window.VT_sexAuto)VT_sexAuto($('#co-buyer'),$('#co-sex'),$('#co-sexw'))}
 function waLinks(num,T,rec){var dir=rec.dir==='ve-es'?'ve-es':'es-ve',TR=window.VT_TRAT||{};var L=['*Nuevo pedido '+num+'*','Envío: '+(dir==='ve-es'?'De Venezuela a España':'De España a Venezuela'),'Cliente: '+(rec.buyer||'')+(rec.sex?' ('+(TR[rec.sex]||'')+')':'')];Object.keys(cart).forEach(function(k){if(cat[k])L.push(cart[k]+' x '+cat[k].name+' ('+cat[k].kg+' kg)')});
  L.push(PEND?'Precio: pendiente de confirmar':'Total: '+eur(T.t)+' (IVA no incl.)','Peso neto/embalado: '+T.n.toFixed(1)+'/'+T.g.toFixed(1)+' kg','Destinatario: '+rec.name+' · '+rec.phone,'Dirección: '+rec.address+' '+(rec.city||'')+' '+(rec.state||''));
  if(rec.email)L.push('Correo: '+rec.email);else if(user)L.push('Cliente: '+user.email);if(rec.terms_version)L.push('Condiciones aceptadas: versión '+rec.terms_version);if(rec.message)L.push('Tarjeta: '+rec.message);
  if(window.VT_waBtn)return window.VT_waBtn(L.join('\n'),dir,rec.sex,{label:'Enviar pedido por WhatsApp'});var m=encodeURIComponent(L.join('\n'));return (C.ORDER_PHONES||[]).map(function(p,i){return '<a class="wab'+(i?' alt':'')+'" target="_blank" rel="noopener" href="https://wa.me/'+p.wa+'?text='+m+'">Enviar por WhatsApp a '+esc(p.label)+'</a>'}).join('')}
 $('#f-co').onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),rec={name:f.get('name'),phone:f.get('phone'),cedula:f.get('dir')==='ve-es'?'':f.get('cedula'),address:f.get('address'),state:f.get('state'),city:f.get('city'),reference:f.get('reference'),message:f.get('message'),buyer:String(f.get('buyer')||'').trim(),sex:f.get('sex'),dir:f.get('dir')},er=$('#co-err'),btn=$('#co-go');er.textContent='';
- if(!rec.buyer){er.textContent='Indica tu nombre.';return}if(!rec.sex&&window.VT_sexOf)rec.sex=VT_sexOf(rec.buyer);if(!rec.sex){$('#co-sexw').hidden=false;er.textContent='Indica el tratamiento (Señora o Señor).';return}var cem=$('#co-email');rec.email=String(f.get('email')||(user&&user.email)||'').trim().toLowerCase();if(cem&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(rec.email)){er.textContent='Escribe un correo electrónico válido: ahí va la copia de tu pedido.';cem.focus();return}
+ if(!rec.buyer){er.textContent='Indica tu nombre.';return}if(!rec.sex&&window.VT_sexOf)rec.sex=VT_sexOf(rec.buyer);  // el tratamiento es opcional: si no se sabe, el pedido sigue igual
+ var cph=$('#co-phone');rec.buyer_phone=String(f.get('buyer_phone')||'').trim();if(cph&&rec.buyer_phone.replace(/\D/g,'').length<6){er.textContent='Escribe tu teléfono de WhatsApp: ahí te confirmamos el pedido.';cph.focus();return}
+ var cem=$('#co-email');rec.email=String(f.get('email')||(user&&user.email)||'').trim().toLowerCase();if(cem&&rec.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(rec.email)){er.textContent='El correo electrónico no es válido. Corrígelo o déjalo en blanco (es opcional).';cem.focus();return}
+ rec.marketing=!!f.get('mkt');rec.market=document.documentElement.getAttribute('data-mk')||'';
  var tc=$('#co-terms');if(tc){tc.closest('.terms').classList.toggle('bad',!tc.checked);if(!tc.checked){er.textContent='Para enviar el pedido tienes que aceptar las condiciones del pedido y del envío.';tc.focus();return}rec.terms_version=(window.VT_COND&&VT_COND.version)||'C1-2026-12';rec.terms_accepted=true}
- if(window.VT_client)VT_client({name:rec.buyer,sex:rec.sex,dir:rec.dir,email:rec.email});
+ if(window.VT_client)VT_client({name:rec.buyer,sex:rec.sex,dir:rec.dir,email:rec.email,phone:rec.buyer_phone});
  var items=Object.keys(cart).filter(function(k){return cat[k]}).map(function(k){return{code:k,qty:cart[k]}});if(!items.length){er.textContent='El pedido está vacío.';return}
  btn.disabled=true;btn.textContent='Enviando…';var T=totals();
  var lines=Object.keys(cart).filter(function(k){return cat[k]}).map(function(k){return cart[k]+' × '+cat[k].name+' ('+cat[k].kg+' kg)'});
- function pdfData(num,tot,at){return{ref:num,tipo:'Pedido de la web',fecha:at||new Date().toISOString(),firma:rec.buyer,email:rec.email,envio:rec.dir==='ve-es'?'De Venezuela a España':'De España a Venezuela',
+ function pdfData(num,tot,at){return{ref:num,tipo:'Pedido de la web',fecha:at||new Date().toISOString(),firma:rec.buyer,email:rec.email,telefono:rec.buyer_phone,envio:rec.dir==='ve-es'?'De Venezuela a España':'De España a Venezuela',
   destinatario:{nombre:rec.name,telefono:rec.phone,documento:rec.cedula,direccion:rec.address,ciudad:rec.city,estado:rec.state,referencia:rec.reference},contenido:lines,
   pesos:{neto:T.n.toFixed(2).replace('.',',')+' kg',embalado:T.g.toFixed(2).replace('.',',')+' kg'},precio:PEND||tot==null?'Pendiente de confirmar (te lo confirmamos antes de pagar)':eur(tot)+' (IVA no incluido)',version:rec.terms_version,logo:'img/marca/logo-corazon-256.png'}}
  function pdfBtn(num,tot,at){if(!window.VT_COND||!rec.terms_version)return;var b=document.createElement('button');b.type='button';b.className='pdf-b';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Descargar mi copia firmada (PDF)';
-  var n=document.createElement('p');n.className='pdf-n';n.textContent='Guárdala: es tu copia del pedido y de las condiciones que has aceptado.';
-  b.onclick=function(){b.disabled=true;VT_COND.descargar(pdfData(num,tot,at)).catch(function(){toast('No se pudo crear el PDF. Inténtalo de nuevo.')}).then(function(){b.disabled=false})};var d=$('#done-body');d.appendChild(b);d.appendChild(n)}
+  var n=document.createElement('p');n.className='pdf-n';n.textContent='Guárdala: es tu copia del pedido y de las condiciones que has aceptado.';var sh=VT_COND.botonCompartir?VT_COND.botonCompartir(pdfData(num,tot,at)):null;
+  b.onclick=function(){b.disabled=true;VT_COND.descargar(pdfData(num,tot,at)).catch(function(){toast('No se pudo crear el PDF. Inténtalo de nuevo.')}).then(function(){b.disabled=false})};var d=$('#done-body');d.appendChild(b);if(sh)d.appendChild(sh);d.appendChild(n)}
  function done(num,tot,at){var T2={t:tot,n:T.n,g:T.g};$('#done-body').innerHTML='<p>Tu número de pedido es <b>'+esc(num)+'</b>. '+(PEND?'El precio final te lo confirmamos por WhatsApp antes de pagar.':'Total: <b>'+eur(tot)+'</b> (IVA no incl.).')+'</p><p class="sm">Para que lo recibamos al instante, envíanos el resumen por WhatsApp. Te confirmaremos el pago y el envío.</p>'+waLinks(num,T2,rec);pdfBtn(num,tot,at);cart={};save();open('#ov-done');btn.disabled=false;btn.textContent='Enviar solicitud';e.target.reset();var tb=$('#co-terms');if(tb)tb.closest('.terms').classList.remove('bad');coFill()}
  if(!ON){done('VT-'+Date.now().toString(36).toUpperCase(),T.t);return}
  // Con base de datos: se registra el pedido. Si la red falla o tarda, el pedido sigue por WhatsApp (nunca se pierde).

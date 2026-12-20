@@ -52,6 +52,8 @@
     rate: [['publica', 'Pública'], ['b2b', 'B2B negociada'], ['pendiente', 'Pendiente'], ['vencida', 'Vencida']],
     lotStatus: [['draft', 'Borrador'], ['published', 'Publicado'], ['paused', 'Pausado'], ['archived', 'Archivado']],
     avail: [['to_confirm', 'A confirmar'], ['available', 'Disponible'], ['limited', 'Limitada'], ['unavailable', 'No disponible']],
+    markets: [['es', 'España'], ['ve', 'Venezuela'], ['ambos', 'España y Venezuela']],
+    yesno: [['true', 'Sí'], ['false', 'No']],
     dataStatus: [['estimado', 'Estimado'], ['pendiente', 'Pendiente de validar'], ['confirmado', 'Confirmado']],
     stockMove: [['initial', 'Inventario inicial'], ['purchase', 'Compra'], ['sale', 'Salida por envío'], ['adjustment', 'Ajuste'], ['return', 'Devolución'],
       ['waste', 'Merma'], ['reservation', 'Reserva'], ['release', 'Liberación']],
@@ -120,7 +122,7 @@
   }
 
   /* ── Formularios declarativos ──
-     campo: {k, l, t: text|email|tel|number|money|date|datetime|textarea|select|check|tags|member|ref, req, opts, full, ro, hint, min, max, step, ph, max_len} */
+     campo: {k, l, t: text|email|tel|number|money|date|datetime|textarea|select|check|tags|member|ref|photo, req, opts, full, ro, hint, min, max, step, ph, max_len} */
   function optHtml(list, cur, blank) {
     return (blank !== undefined ? `<option value="">${esc(blank)}</option>` : '') +
       (list || []).map(([k, n]) => `<option value="${esc(k)}"${String(cur) === String(k) ? ' selected' : ''}>${esc(n)}</option>`).join('');
@@ -137,6 +139,11 @@
       const list = typeof f.opts === 'function' ? f.opts(rec) : f.opts;
       const blank = f.t === 'ref' ? (f.blank || (f.req ? 'Elige…' : '—')) : (f.req && f.t !== 'member' ? undefined : (f.blank || '—'));
       return `<label class="${cls}">${label}<select name="${esc(f.k)}" id="${id}"${req}${f.ro ? ' disabled' : ''}>${optHtml(list, v, blank)}</select>${hint}</label>`;
+    }
+    if (f.t === 'photo') {  // ruta o dirección de la foto + botón para subirla (crm.js → uploadPhoto)
+      const sv = String(v || ''), src = /^https:\/\//.test(sv) ? sv : /^img\//.test(sv) ? '../' + sv : '';
+      return `<div class="fld full photo-up"><label for="${id}">${label}</label><div class="pu-row"><img alt=""${src ? ` src="${esc(src)}"` : ' hidden'}><div class="pu-in"><input type="text" name="${esc(f.k)}" id="${id}" value="${esc(sv)}" maxlength="500"${ro} placeholder="${esc(f.ph || 'Sube una foto o pega su dirección')}">` +
+        (f.ro ? '' : `<label class="btn line sm pu-b">Subir foto<input type="file" accept="image/*" data-photo-up="${esc(f.k)}" hidden></label>`) + `</div></div>${hint}</div>`;
     }
     if (f.t === 'tags') return `<label class="${cls}">${label}<input name="${esc(f.k)}" id="${id}" value="${esc(Array.isArray(v) ? v.join(', ') : v)}"${ro} placeholder="${esc(f.ph || 'separadas por comas')}">${hint}</label>`;
     const type = f.t === 'money' || f.t === 'number' ? 'number' : f.t === 'datetime' ? 'datetime-local' : (f.t || 'text');
@@ -168,6 +175,18 @@
       out[f.k] = v;
     });
     return { data: out, errors };
+  }
+
+  /* Foto reducida a JPEG (lado mayor ≤ max px) para subirla al almacenamiento */
+  async function jpegResize(file, max, q) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('No se pudo leer la imagen')); i.src = url; });
+      const k = Math.min(1, max / Math.max(img.naturalWidth || 1, img.naturalHeight || 1)), w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k));
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(img, 0, 0, w, h);
+      let b = await new Promise(r => cv.toBlob(r, 'image/jpeg', q || 0.85)); if (b && b.size > 2.9e6) b = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.7));
+      if (!b) throw new Error('No se pudo preparar la foto'); return b;
+    } finally { URL.revokeObjectURL(url); }
   }
 
   /* ── Tablas con orden, selección y páginas ── */
@@ -214,6 +233,6 @@
   const telLink = phone => { const d = digits(phone); return d.length >= 6 ? 'tel:+' + d : ''; };
   const ICON = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 
-  Object.assign(VT, { $, $$, esc, norm, digits, hit, todayISO, nowISO, toDate, fmtD, fmtDT, money, num, kg, uid, round2, L, lab, pill, TONE, FLAG, SYMBOL,
+  Object.assign(VT, { jpegResize, $, $$, esc, norm, digits, hit, todayISO, nowISO, toDate, fmtD, fmtDT, money, num, kg, uid, round2, L, lab, pill, TONE, FLAG, SYMBOL,
     toast, Modal, confirmBox, optHtml, fieldHtml, fieldsHtml, readFields, tableHtml, boardHtml, csvDownload, download, waLink, telLink, ICON, PAGE });
 })();
