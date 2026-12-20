@@ -12,7 +12,7 @@ begin
   exception when others then insert into t.results(name,ok,info) values (p_name, sqlerrm ilike p_like, sqlerrm); end;
 end $$;
 create or replace function t.as_user(p_email text) returns void language plpgsql as $$
-begin perform set_config('request.jwt.claims', json_build_object('sub',(select id from auth.users where email=p_email),'role','authenticated')::text, false); end $$;
+begin perform set_config('request.jwt.claims', json_build_object('sub', t.uid(p_email), 'role','authenticated')::text, false); end $$;  -- t.uid lee auth.users aunque ya se haya cambiado de rol
 create or replace function t.uid(p_email text) returns uuid language sql security definer as $$ select id from auth.users where email=p_email $$;
 grant execute on all functions in schema t to anon, authenticated;
 
@@ -281,9 +281,9 @@ select t.ok('007: lo borrado sigue en la base y se puede recuperar', (select cou
 -- ───── 008: condiciones del pedido aceptadas (firma) y correo para la copia
 reset role; select set_config('request.jwt.claims', '', false);
 select t.err('008: pedido sin aceptar las condiciones', $$select public.create_order('[{"code":"ALI-05","qty":1}]','{"name":"Ana Ruiz","phone":"+58 412 7654321","address":"Calle 5, Caracas centro","buyer":"Laura","sex":"f","dir":"es-ve","email":"a@ejemplo.es"}')$$, '%CONDICIONES_NO_ACEPTADAS%');
-select t.err('008: pedido sin correo', $$select public.create_order('[{"code":"ALI-05","qty":1}]','{"name":"Ana Ruiz","phone":"+58 412 7654321","address":"Calle 5, Caracas centro","buyer":"Laura","sex":"f","dir":"es-ve","terms_version":"C1-2026-12","terms_accepted":true}')$$, '%CORREO_NO_VALIDO%');
+select t.err('008/009: pedido con el correo mal escrito', $$select public.create_order('[{"code":"ALI-05","qty":1}]','{"name":"Ana Ruiz","phone":"+58 412 7654321","address":"Calle 5, Caracas centro","buyer":"Laura","sex":"f","dir":"es-ve","email":"laura@","terms_version":"C1-2026-12","terms_accepted":true}')$$, '%CORREO_NO_VALIDO%');
 select t.err('008: cesta sin aceptar las condiciones', $$select public.vt_web_request('cesta','{"name":"Pepe","sex":"m","det":"1 kg","email":"p@ejemplo.es"}')$$, '%CONDICIONES_NO_ACEPTADAS%');
-select t.err('008: cesta sin correo', $$select public.vt_web_request('cesta','{"name":"Pepe","sex":"m","det":"1 kg","terms_version":"C1-2026-12","terms_accepted":true}')$$, '%CORREO_NO_VALIDO%');
+select t.ok('008/009: cesta sin correo (desde 009 el correo es opcional)', (public.vt_web_request('cesta','{"name":"Pepe","sex":"m","det":"1 kg","terms_version":"C1-2026-12","terms_accepted":true}')->>'reference') like 'PR-%');
 select t.ok('008: el presupuesto de boda no pide condiciones', (public.vt_web_request('presupuesto','{"name":"Marta","sex":"f","tipo":"Boda","pais":"España"}')->>'reference') like 'PR-%');
 create table t.r008 as select public.create_order('[{"code":"ALI-05","qty":1}]','{"name":"Ana Ruiz","phone":"+58 412 7654321","address":"Calle 5, Caracas centro","buyer":"Marta Gil","sex":"f","dir":"es-ve","email":"Marta@Ejemplo.es","terms_version":"C1-2026-12","terms_accepted":true}') as o;
 select t.ok('008: el pedido guarda la versión, la fecha y la firma', (select terms_version = 'C1-2026-12' and terms_accepted_at is not null and terms_signature = 'Marta Gil' and client_email = 'marta@ejemplo.es' from public.orders where number = (select o->>'number' from t.r008)));
@@ -292,5 +292,39 @@ select t.ok('008: la cesta guarda la firma', (select terms_signature = 'Rosa' an
 update public.orders set client_name = 'Anonimizado' where number = (select o->>'number' from t.r008);
 select t.ok('008: la supresión RGPD borra la firma', (select terms_signature = 'Anonimizado' from public.orders where number = (select o->>'number' from t.r008)));
 select t.ok('008: plantillas de foto y número de envío', (select count(*) from public.message_templates where name in ('Foto y peso antes del envío','Número de envío y peso')) = 2);
+-- ───── 009: correo opcional, todos los contactos en Clientes, catálogo de Venezuela y fotos · 010: nombre en la ficha
+reset role; select set_config('request.jwt.claims', '', false);
+create table t.r009 as select public.create_order('[{"code":"ALI-05","qty":1}]','{"name":"Ana Ruiz","phone":"+58 412 7654321","address":"Calle 5, Caracas centro","buyer":"Jos","buyer_phone":"+34 611 000 999","marketing":true,"dir":"es-ve","market":"es","terms_version":"C1-2026-12","terms_accepted":true}') as o;
+select t.ok('009: pedido sin correo ni tratamiento', (select client_email is null and client_sex is null from public.orders where number = (select o->>'number' from t.r009)));
+select t.ok('009: sin tratamiento lo atiende quien marca «sin indicar» (Dayana)', (select o->>'assigned_member' from t.r009) = 'dayana');
+select t.ok('009: el pedido guarda el teléfono de quien compra', (select client_phone from public.orders where number = (select o->>'number' from t.r009)) = '+34 611 000 999');
+select t.ok('009: quien compra sin cuenta queda en Clientes con su permiso de promociones', (select c.full_name = 'Jos' and c.marketing_consent and c.marketing_consent_at is not null and c.consent_source = 'pedido web' and c.country_code = 'ES'
+  from public.customers c join public.orders o on o.customer_id = c.id where o.number = (select o->>'number' from t.r009)));
+create table t.r009c as select public.vt_web_request('cesta','{"name":"Jos","phone":"+34 611 000 999","email":"Jos@Ejemplo.es","det":"1 kg","terms_version":"C1-2026-12","terms_accepted":true}') as c;
+select t.ok('009: mismo teléfono, misma ficha (se completa el correo)', (select q.customer_id = o.customer_id and c.email = 'jos@ejemplo.es' from public.quotes q, public.orders o, public.customers c
+  where q.quote_number = (select c->>'reference' from t.r009c) and o.number = (select o->>'number' from t.r009) and c.id = q.customer_id));
+select t.ok('009: sin marcar la casilla no se quita el permiso de promociones', (select c.marketing_consent from public.customers c join public.quotes q on q.customer_id = c.id where q.quote_number = (select c->>'reference' from t.r009c)));
+create table t.r009p as select public.vt_web_request('presupuesto','{"name":"Empresa Caracas","phone":"0414 555 0000","email":"eventos@ejemplo.ve","tipo":"Empresa","pais":"Venezuela","market":"ve"}') as p,
+  public.vt_web_request('cesta','{"name":"Jo","det":"1 kg","terms_version":"C1-2026-12","terms_accepted":true}') as n,
+  public.vt_web_request('cesta','{"name":"Pepa","email":"pepa@","phone":"612 000 111","det":"1 kg","terms_version":"C1-2026-12","terms_accepted":true}') as m;
+select t.ok('009: presupuesto de quien vive en Venezuela: ficha con país VE y para Carlos', (select c.country_code = 'VE' and c.assigned_member = 'miguel' and not c.marketing_consent
+  from public.customers c join public.quotes q on q.customer_id = c.id where q.quote_number = (select p->>'reference' from t.r009p)));
+select t.ok('009: sin correo ni teléfono no se crea ficha', (select customer_id is null from public.quotes where quote_number = (select n->>'reference' from t.r009p)));
+select t.ok('009: correo mal escrito en la cesta: se guarda sin correo (con ficha por el teléfono)', (select contact_email is null and customer_id is not null from public.quotes where quote_number = (select m->>'reference' from t.r009p)));
+select t.err('009: nadie de fuera llama a vt_web_contact', $$set local role anon; select public.vt_web_contact('x','x@ejemplo.es',null,null,'es-ve',true,'x')$$, '%permission denied%');
+reset role;
+select t.ok('009: los packs de siempre son de España', (select count(*) filter (where market = 'es') = count(*) from public.lots));
+select t.err('009: país de pack no válido', $$update public.lots set market = 'xx' where code = 'ALI-05'$$, '%lots_market_check%');
+select t.ok('009: bucket de fotos del catálogo (público, solo JPEG, 3 MB)', (select public and allowed_mime_types = array['image/jpeg'] and file_size_limit = 3145728 from storage.buckets where id = 'vt-catalogo'));
+select t.as_user('ceo@t'); set role authenticated;
+with x as (insert into storage.objects(bucket_id, name) values ('vt-catalogo', 'lotes/VE-01-1734567890123.jpg') returning 1) select t.ok('009: quien edita el catálogo sube fotos de packs', (select count(*) = 1 from x));
+select t.err('009: solo con el nombre previsto', $$insert into storage.objects(bucket_id, name) values ('vt-catalogo', 'otra/foto.jpg')$$, '%row-level security%');
+select t.as_user('cli@t');
+select t.err('009: un cliente no sube fotos al catálogo', $$insert into storage.objects(bucket_id, name) values ('vt-catalogo', 'lotes/VE-02-1734567890123.jpg')$$, '%row-level security%');
+reset role; select set_config('request.jwt.claims', '', false);
+select t.ok('010: la ficha de la cuenta toma el nombre del primer pedido', (select full_name from public.customers where auth_user_id = t.uid('cli@t')) = 'Carlos');
+insert into auth.users(email, raw_user_meta_data) values ('nueva@t', '{"full_name":"Nueva Cliente","phone":"611 222 333","marketing":true}');
+select t.ok('009: cada cuenta nueva queda en Clientes (con promociones si las acepta)', (select full_name = 'Nueva Cliente' and phone = '611 222 333' and marketing_consent and consent_source = 'cuenta web' from public.customers where auth_user_id = t.uid('nueva@t')));
+select t.ok('009: una sola ficha por cuenta', (select count(*) from public.customers where auth_user_id = t.uid('cli@t')) = 1);
 select (case when ok then 'PASS ' else 'FAIL ' end) || name || coalesce('  ['||info||']','') from t.results order by id;
 select 'TOTAL ' || count(*) filter (where ok) || '/' || count(*) from t.results;

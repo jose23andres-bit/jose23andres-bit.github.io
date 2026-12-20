@@ -14,7 +14,9 @@
   const list = k => { const l = D.setting('lists') || {}; return (l[k] || []).map(x => [x, x.charAt(0).toUpperCase() + x.slice(1)]); };
   const refOpts = (t, labelFn, filter) => () => live(T(t)).filter(filter || (() => true)).map(r => [r.id, labelFn(r)]);
   const cur = [['EUR', 'EUR (€)'], ['USD', 'USD (US$)']];
-  Object.assign(VT, { T, byId, live, member, memHtml, memOpts, list, refOpts });
+  const mkHtml = m => { m = m || 'es'; const f = m === 'ambos' ? ['es', 've'] : [m]; return `<span class="mem">${f.map(x => VT.FLAG[x] || '').join('')}${esc(lab('markets', m))}</span>`; };
+  const myMarket = () => { const tm = T('team_members').find(m => D.me && m.profile_id === D.me.id); return tm && (tm.flags || []).join() === 've' ? 've' : 'es'; };
+  Object.assign(VT, { T, byId, live, member, memHtml, memOpts, list, refOpts, mkHtml });
 
   /* ── Definición de entidades ── */
   const ENT = VT.ENT = {
@@ -46,8 +48,9 @@
         { k: 'customer_message', l: 'Mensaje para la tarjeta', t: 'textarea' }, { k: 'internal_notes', l: 'Notas internas', t: 'textarea' }, { k: 'cancel_reason', l: 'Motivo de cancelación', hide: r => !r || r.status !== 'cancelado' }] },
     customers: { table: 'customers', module: 'customers', route: 'clientes', title: 'Clientes', one: 'cliente', soft: true,
       label: r => r.full_name, search: r => [r.full_name, r.phone, r.email, (r.tags || []).join(' '), r.notes],
-      filters: [['customer_type', 'Tipo', () => L.custType], ['assigned_member', 'Responsable', memOpts]],
-      cols: [{ k: 'full_name', l: 'Nombre', f: r => `<b>${esc(r.full_name)}</b>` }, { k: 'phone', l: 'Teléfono', f: r => esc(r.phone || '—') }, { k: 'customer_type', l: 'Tipo', f: r => esc(lab('custType', r.customer_type)) },
+      filters: [['customer_type', 'Tipo', () => L.custType], ['assigned_member', 'Responsable', memOpts], ['marketing_consent', 'Promociones', () => L.yesno]],
+      cols: [{ k: 'full_name', l: 'Nombre', f: r => `<b>${esc(r.full_name)}</b>` }, { k: 'phone', l: 'Teléfono', f: r => esc(r.phone || '—') }, { k: 'email', l: 'Correo', f: r => esc(r.email || '—') },
+        { k: 'marketing_consent', l: 'Promociones', f: r => r.marketing_consent ? '<span class="pill ok">Sí</span>' : '<span class="pill">No</span>', sort: r => r.marketing_consent ? 1 : 0 }, { k: 'customer_type', l: 'Tipo', f: r => esc(lab('custType', r.customer_type)) },
         { k: 'assigned_member', l: 'Responsable', f: r => memHtml(r.assigned_member) }, { k: 'tags', l: 'Etiquetas', f: r => (r.tags || []).map(t => `<span class="pill">${esc(t)}</span>`).join(' ') || '—' },
         { k: 'n', l: 'Pedidos', num: true, f: r => num(VT.custStats(r).n), sort: r => VT.custStats(r).n }, { k: 'spent', l: 'Gastado', num: true, f: r => money(VT.custStats(r).spent), sort: r => VT.custStats(r).spent },
         { k: 'last', l: 'Último pedido', f: r => fmtD(VT.custStats(r).last), sort: r => VT.custStats(r).last || '' }],
@@ -56,7 +59,7 @@
         { k: 'email', l: 'Correo', t: 'email' }, { k: 'country_code', l: 'País' }, { k: 'customer_type', l: 'Tipo', t: 'select', opts: L.custType },
         { k: 'preferred_contact', l: 'Contacto preferido', t: 'select', opts: L.contact }, { k: 'assigned_member', l: 'Responsable', t: 'member', opts: memOpts },
         { k: 'tags', l: 'Etiquetas', t: 'tags', ph: 'nuevo, recurrente, VIP…' }, { k: 'source', l: 'Origen' },
-        { k: 'marketing_consent', l: 'Acepta comunicaciones comerciales', t: 'check' }, { k: 'privacy_consent_at', l: 'Aceptó la privacidad el', t: 'datetime' },
+        { k: 'marketing_consent', l: 'Acepta recibir promociones', t: 'check', hint: 'Solo si lo marcó en la web o lo pidió. Si pide la baja, desmárcalo.' }, { k: 'marketing_consent_at', l: 'Aceptó las promociones el', t: 'datetime', ro: true }, { k: 'privacy_consent_at', l: 'Aceptó la privacidad el', t: 'datetime' },
         { k: 'consent_source', l: 'Cómo lo aceptó' }, { k: 'notes', l: 'Notas', t: 'textarea' }] },
     addresses: { table: 'customer_addresses', module: 'customers', title: 'Destinatarios', one: 'destinatario', soft: true, label: r => r.recipient_name || r.label,
       fields: [{ k: 'label', l: 'Etiqueta', ph: 'Casa de mamá' }, { k: 'relationship', l: 'Relación', ph: 'madre, hermano…' }, { k: 'recipient_name', l: 'Destinatario', req: true },
@@ -121,17 +124,19 @@
         { k: 'requires_carrier_approval', l: 'Requiere aprobación del transportista', t: 'check' }, { k: 'active', l: 'Activo', t: 'check' }, { k: 'image_url', l: 'Imagen (ruta o URL)', full: true }, { k: 'description', l: 'Descripción', t: 'textarea' }] },
     lots: { table: 'lots', module: 'catalog', route: 'catalogo', title: 'Packs', one: 'pack',
       label: r => r.code + ' · ' + r.name, search: r => [r.code, r.name, r.description],
-      filters: [['collection_id', 'Colección', refOpts('collections', c => c.name)], ['status', 'Publicación', () => L.lotStatus], ['availability', 'Disponibilidad', () => L.avail]],
+      filters: [['market', 'País', () => L.markets], ['collection_id', 'Colección', refOpts('collections', c => c.name)], ['status', 'Publicación', () => L.lotStatus], ['availability', 'Disponibilidad', () => L.avail]],
       cols: [{ k: 'code', l: 'Código', f: r => `<b>${esc(r.code)}</b>` }, { k: 'name', l: 'Pack' }, { k: 'collection_id', l: 'Colección', f: r => esc((byId('collections', r.collection_id) || {}).name || '—') },
         { k: 'target_net_weight_g', l: 'Peso objetivo', num: true, f: r => kg(r.target_net_weight_g / 1000) }, { k: 'real', l: 'Peso real', num: true, f: r => kg(VT.lotWeight(r.id) / 1000), sort: r => VT.lotWeight(r.id) },
         { k: 'sale_price', l: 'Precio', num: true, f: r => r.price_confirmed ? money(r.sale_price, r.currency) : '<span class="pill warn">Pendiente</span>' },
+        { k: 'market', l: 'País', f: r => mkHtml(r.market) },
         { k: 'availability', l: 'Disponibilidad', f: r => pill('avail', r.availability) }, { k: 'status', l: 'Publicación', f: r => pill('lotStatus', r.status) }],
-      def: () => ({ status: 'draft', availability: 'to_confirm', currency: 'EUR', data_status: 'pendiente', target_net_weight_g: 5000, packed_weight_g: 0 }),
+      def: () => ({ status: 'draft', availability: 'to_confirm', currency: 'EUR', data_status: 'pendiente', target_net_weight_g: 5000, packed_weight_g: 0, market: myMarket() }),
       fields: [{ k: 'code', l: 'Código', req: true }, { k: 'name', l: 'Nombre', req: true }, { k: 'collection_id', l: 'Colección', t: 'ref', opts: refOpts('collections', c => c.name) },
+        { k: 'market', l: 'Se muestra a quien vive en', t: 'select', opts: L.markets, req: true, hint: 'Venezuela: sale en la web al elegir «Vivo en Venezuela» (lo publican Carlos y Dayana). España: el catálogo de España. Hace falta «Publicado».' },
         { k: 'status', l: 'Publicación', t: 'select', opts: L.lotStatus }, { k: 'availability', l: 'Disponibilidad', t: 'select', opts: L.avail }, { k: 'data_status', l: 'Estado de los datos', t: 'select', opts: L.dataStatus },
         { k: 'target_net_weight_g', l: 'Peso neto objetivo (g)', t: 'number', min: 0, step: 1 }, { k: 'packed_weight_g', l: 'Peso embalado (g)', t: 'number', min: 0, step: 1 },
         { k: 'sale_price', l: 'Precio de venta', t: 'money', min: 0 }, { k: 'currency', l: 'Moneda', t: 'select', opts: cur }, { k: 'price_confirmed', l: 'Precio confirmado (se puede mostrar)', t: 'check' },
-        { k: 'featured', l: 'Destacado', t: 'check' }, { k: 'sort_order', l: 'Orden', t: 'number', step: 1 }, { k: 'image_url', l: 'Imagen', full: true }, { k: 'packaging_note', l: 'Notas de embalaje', t: 'textarea' }, { k: 'description', l: 'Descripción', t: 'textarea' }] },
+        { k: 'featured', l: 'Destacado', t: 'check' }, { k: 'sort_order', l: 'Orden', t: 'number', step: 1 }, { k: 'image_url', l: 'Foto del pack', t: 'photo', full: true, hint: 'Se reduce sola antes de subirla. Mejor apaisada (4:3).' }, { k: 'packaging_note', l: 'Notas de embalaje', t: 'textarea' }, { k: 'description', l: 'Descripción', t: 'textarea' }] },
     collections: { table: 'collections', module: 'catalog', title: 'Colecciones', one: 'colección', label: r => r.name, search: r => [r.name, r.slug],
       cols: [{ k: 'name', l: 'Colección', f: r => `<b>${esc(r.name)}</b>` }, { k: 'slug', l: 'Identificador' }, { k: 'n', l: 'Packs', num: true, f: r => num(T('lots').filter(l => l.collection_id === r.id).length) }, { k: 'active', l: 'Activa', f: r => r.active ? 'Sí' : 'No' }, { k: 'sort_order', l: 'Orden', num: true }],
       def: () => ({ active: true, sort_order: 100 }),
@@ -204,7 +209,7 @@
   VT.entByTable = t => Object.values(ENT).find(e => e.table === t);
   const NEEDS = {
     orders: ['orders', 'customers', 'team_members'], customers: ['customers', 'orders', 'team_members'], quotes: ['quotes', 'customers', 'team_members'],
-    leads: ['collaboration_leads', 'team_members'], suppliers: ['suppliers'], products: ['products', 'categories', 'suppliers'], lots: ['lots', 'lot_items', 'products', 'collections'],
+    leads: ['collaboration_leads', 'team_members'], suppliers: ['suppliers'], products: ['products', 'categories', 'suppliers'], lots: ['lots', 'lot_items', 'products', 'collections', 'team_members'],
     collections: ['collections', 'lots'], categories: ['categories', 'products'], carriers: ['carriers', 'carrier_rates'], purchases: ['purchase_orders', 'suppliers'],
     payments: ['payments', 'orders'], expenses: ['expenses', 'suppliers', 'orders'], incidents: ['incidents', 'orders', 'team_members'], tasks: ['tasks', 'orders', 'customers', 'quotes', 'team_members']
   };

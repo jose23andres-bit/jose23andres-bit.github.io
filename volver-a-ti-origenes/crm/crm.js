@@ -443,8 +443,27 @@
       if (t.matches('[data-act-change="period"]')) { ui.period = t.value; render(); return; }
       if (t.matches('[data-act-change="setrole"]')) { const role = t.value; if (!await VT.confirmBox('¿Cambiar el rol a «' + lab('roles', role) + '»?', 'Cambiar')) { render(); return; } await D.update('profiles', t.dataset.id, { role, is_admin: ['owner', 'admin'].includes(role) }); toast('Rol actualizado'); render(); return; }
       if (t.matches('[data-perm]')) { const [role, module, f] = t.dataset.perm.split(':'); await setPerm(role, module, f, t.checked); toast('Permiso actualizado'); return; }
+      if (t.matches('[data-photo-up]')) { await uploadPhoto(t); return; }
     } catch (x) { console.error(x); toast(D.friendly(x)); render(); }
   });
+  /* Fotos de los packs: se reducen a JPEG (lado mayor 1400 px) y se suben a «vt-catalogo»; la dirección queda en el campo */
+  async function uploadPhoto(inp) {
+    const file = inp.files && inp.files[0]; inp.value = ''; if (!file) return;
+    const form = inp.closest('form'), field = form && form.elements[inp.dataset.photoUp], box = inp.closest('.photo-up'); if (!field) return;
+    if (!/^image\//.test(file.type)) { toast('Elige una imagen (JPG, PNG o similar).'); return; }
+    if (D.mode !== 'cloud' || !D.sb) { toast('Las fotos se suben con el CRM conectado a Supabase. En la demostración puedes pegar la dirección de una imagen.'); return; }
+    const code = String((form.elements.code && form.elements.code.value) || 'pack').trim().replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'pack';
+    if (box) box.classList.add('busy');
+    try {
+      const blob = await VT.jpegResize(file, 1400, 0.85), path = 'lotes/' + code + '-' + Date.now() + '.jpg';
+      const { error } = await D.sb.storage.from('vt-catalogo').upload(path, blob, { contentType: 'image/jpeg', cacheControl: '31536000', upsert: false });
+      if (error) throw error;
+      const url = D.sb.storage.from('vt-catalogo').getPublicUrl(path).data.publicUrl;
+      field.value = url; const pv = box && box.querySelector('img'); if (pv) { pv.src = url; pv.hidden = false; }
+      toast('Foto subida. Guarda el pack para que salga en la web.');
+    } catch (x) { console.error(x); toast('No se pudo subir la foto: ' + D.friendly(x)); }
+    finally { if (box) box.classList.remove('busy'); }
+  }
   async function setPerm(role, module, f, v) {
     if (D.mode === 'demo') { let p = T('role_permissions').find(x => x.role === role && x.module === module); if (!p) { p = { role, module, can_read: false, can_write: false, can_delete: false, scope: 'all' }; D.t.role_permissions.push(p); } p[f] = v; return; }
     const ex = T('role_permissions').find(x => x.role === role && x.module === module);

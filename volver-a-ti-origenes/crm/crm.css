@@ -358,3 +358,10 @@ td.ck,th.ck{width:36px;padding-right:0}
   .print .sign{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
   .print .sign div{border-top:1px solid #000;padding-top:4px}
 }
+/* Foto del pack: vista previa, dirección y botón para subirla */
+.photo-up .pu-row{display:flex;gap:12px;align-items:flex-start;margin-top:5px}
+.photo-up img{width:120px;height:90px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--soft);flex:none}
+.photo-up .pu-in{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.photo-up .pu-in input[type=text]{margin-top:0}
+.photo-up .pu-b{align-self:flex-start;cursor:pointer}
+.photo-up.busy .pu-b{opacity:.5;pointer-events:none}
