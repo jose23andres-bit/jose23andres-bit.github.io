@@ -517,7 +517,7 @@ html.re-intro-on .intro{display:flex}
     e.preventDefault();
     clearSearchError();
     const city = $('#sCity').value.trim(), from = $('#sIn').value, out = $('#sOut').value;
-    const pax = $('#sPax').value, subtype = $('#sSubtype').value, events = $('#sType').value === 'events';
+    const p = $('#sPax').value, subtype = $('#sSubtype').value, events = $('#sType').value === 'events';
     const today = localISO(new Date());
     if (from && from < today) return showSearchError('La fecha no puede ser anterior a hoy.', $('#sIn'));
     if (!events && from && out && out <= from) return showSearchError('La salida debe ser posterior a la entrada.', $('#sOut'));
@@ -526,7 +526,7 @@ html.re-intro-on .intro{display:flex}
     if (from) q.set('fecha', from);
     if (subtype) q.set('tipo', subtype);
     if (!events && out) q.set('salida', out);
-    if (/^\d{1,5}$/.test(pax) && Number(pax) > 0) q.set('pax', pax);
+    if (/^\d{1,5}$/.test(p) && Number(p) > 0) q.set('pax', p);
     const query = q.toString();
     location.href = (events ? 'eventos.html' : 'habitaciones.html') + (query ? '?' + query : '');
   });
