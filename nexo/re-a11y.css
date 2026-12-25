@@ -1,167 +1,63 @@
-/* ═══════════════════════════════════════════════════════════
-   ROOMSEDITION® — Accesibilidad mejorada
-   · Contraste aumentado para oro/amber
-   · Mejoras para navegación por teclado
-   · Ocultación semántica para lectores de pantalla
-   · Indicadores visuales de foco mejorados
-   ═══════════════════════════════════════════════════════════ */
-
-/* —— Aumento de contraste de oro —— */
-:root{
-  --gold:#C9A35A;
-  --gold-d:#A9843F;
-  --gold-l:#E2C384;
-  --gold-contrast:#16130F;
-  --gold-hover:#B48C45;
-}
-
-/* —— Ocultación semántica para lectores de pantalla —— */
+/* ROOMSEDITION® — accesibilidad común de la portada */
 .sr-only{
-  position:absolute;
-  width:1px;height:1px;
-  padding:0;margin:-1px;
-  overflow:hidden;
-  clip:rect(0,0,0,0);
-  white-space:nowrap;
-  border:0;
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  padding:0!important;
+  margin:-1px!important;
+  overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;
+  white-space:nowrap!important;
+  border:0!important;
 }
 
-/* —— Mejoras de foco para navegación por teclado —— */
 :focus-visible{
-  outline:3px solid var(--gold);
-  outline-offset:2px;
-  border-radius:4px;
-}
-
-/* —— Aumentar contraste de textos —— */
-a{color:var(--ink-2)}
-a:hover{color:var(--gold-d)}
-
-/* —— Ajustes para menú desplegable accesible —— */
-.dd:focus-within ul{
-  display:block;
-}
-
-/* —— Mejoras para botones —— */
-button:not(:disabled):focus-visible{
-  outline:3px solid var(--gold);
+  outline:3px solid var(--gold-d,#A9843F);
   outline-offset:3px;
 }
 
-/* —— Aumentar contraste de enlaces —— */
-.hdr nav > a, .hdr nav > a:hover{
-  color:var(--ink-2);
+.intro:focus-visible{
+  outline-color:#E2C384;
+  outline-offset:-6px;
 }
 
-/* —— Mejoras para selects y inputs —— */
-input:focus-visible, select:focus-visible{
-  outline:3px solid var(--gold);
-  outline-offset:2px;
+.sf-label{
+  display:block;
+  color:var(--ink);
+  font-size:13.5px;
+  font-weight:600;
 }
 
-/* —— Mejoras para modo oscuro opcional —— */
-@media (prefers-color-scheme: dark){
-  :root{
-    --cream:#1a1612;
-    --ink:#e0dcd5;
-    --ink-2:#cfc2a6;
-    --muted:#a89f91;
-    --line:#3a352e;
-  }
-  body{
-    background:var(--cream);
-    color:var(--ink);
-  }
-  .hdr{
-    background:var(--cream);
-    box-shadow:none;
-  }
-  .logo-tab{
-    background:var(--cream);
-  }
-  .hero{
-    background:#0d0b09;
-  }
-  .hero h1, .hero p{
-    color:var(--cream);
-  }
+.search-error{
+  grid-column:1/-1;
+  margin:4px 10px 2px;
+  padding:9px 12px;
+  border-left:3px solid #A12D2D;
+  border-radius:6px;
+  background:#FFF1F1;
+  color:#7E2020;
+  font-size:13px;
+  font-weight:500;
 }
 
-/* —— Prevenir text size auto-increase en iOS —— */
-html{
-  -webkit-text-size-adjust:100%;
-  text-size-adjust:100%;
-}
+.search-error[hidden]{display:none}
 
-/* —— Mejoras para impresión —— */
-@media print{
-  .hdr, .feats, .dest-h, .real, .how, .partner-cta{
-    display:none;
-  }
-  .hero{
-    height:auto;
-    background:none;
-  }
-  .hero > img, .hero::after{
-    display:none;
-  }
-  .hero .wrap{
-    padding-top:0;
-    padding-bottom:0;
-  }
-}
-
-/* —— Ajustes para reducción de movimiento —— */
-@media (prefers-reduced-motion: reduce){
-  .intro{
-    animation:none;
-    opacity:1;
-    visibility:visible;
-  }
-  .intro .lift{
-    transform:none;
-  }
-  .intro .bg{
-    animation:none;
-    opacity:0.8;
-  }
-  *{
-    animation-duration:0.01ms !important;
-    animation-iteration-count:1 !important;
-    transition-duration:0.01ms !important;
-  }
-}
-
-/* —— Ajustes para pantallas grandes —— */
-@media (min-width: 1400px){
-  .wrap{
-    max-width:1320px;
-  }
-}
-
-/* —— Mejoras para zoom del navegador —— */
-body{
-  line-height:1.6;
-}
-
-/* —— Aumentar área táctil en móviles —— */
-@media (max-width: 768px){
-  button, a.btn-gold, .btn-dark{
+@media(max-width:768px){
+  .burger,.re-favs,.re-acc-in,.mode-tabs button,.search .go{
     min-width:44px;
     min-height:44px;
   }
-  .sf label{
-    min-height:44px;
-    display:flex;
-    align-items:center;
+}
+
+@media(prefers-reduced-motion:reduce){
+  html:focus-within{scroll-behavior:auto}
+  .live-card,.live-card img,.mode-tabs button,.re-chev,.re-fav,.re-toast{
+    transition:none!important;
   }
 }
 
-/* —— Mejoras para contraste de oro —— */
-.btn-gold, .btn-gold:hover{
-  color:var(--gold-contrast);
-}
-
-.btn-dark{
-  color:var(--gold-l);
+@media(forced-colors:active){
+  .btn-gold,.search .go,.mode-tabs button[aria-pressed="true"]{
+    border:1px solid ButtonText;
+  }
 }
