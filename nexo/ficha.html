@@ -361,6 +361,7 @@ footer .fl{width:200px}
   /* ═════════ HABITACIÓN ═════════ */
   function renderRoom() {
     const D = f._details || {};
+    const q = new URLSearchParams(location.search);
     const AM = window.RE_AMENITIES || {};
     const priceNum = parseInt(String(f.price).replace(/\D/g, ''), 10) || 0;
     // Fotos del anuncio
@@ -488,14 +489,17 @@ footer .fl{width:200px}
     // Solicitar
     const today = new Date().toISOString().slice(0, 10);
     const minDate = D.availableFrom && D.availableFrom > today ? D.availableFrom : today;
+    const qIn = /^\d{4}-\d{2}-\d{2}$/.test(q.get('fecha') || '') && q.get('fecha') >= minDate ? q.get('fecha') : '';
+    const qOut = /^\d{4}-\d{2}-\d{2}$/.test(q.get('salida') || '') && q.get('salida') >= (qIn || minDate) ? q.get('salida') : '';
+    const qPax = Math.max(1, Math.min(10, parseInt(q.get('pax'), 10) || 1));
     const mReq = $('#mReq');
     function openReq() {
       mReq.innerHTML = `<div class="box"><button class="x" type="button" data-x aria-label="Cerrar">×</button>
         <h2 id="mReqH">Solicitar esta habitación</h2><p class="hint">${esc(title)}</p>
         <form id="fReq" novalidate>
-          <div class="two"><label class="fld">Entrada<input id="rIn" type="date" min="${minDate}" required></label>
-          <label class="fld">Salida<input id="rOut" type="date" min="${minDate}" required></label></div>
-          <label class="fld">Personas<input id="rGuests" type="number" min="1" max="10" value="1"></label>
+          <div class="two"><label class="fld">Entrada<input id="rIn" type="date" min="${minDate}" value="${qIn}" required></label>
+          <label class="fld">Salida<input id="rOut" type="date" min="${qIn || minDate}" value="${qOut}" required></label></div>
+          <label class="fld">Personas<input id="rGuests" type="number" min="1" max="10" value="${qPax}"></label>
           <label class="fld">Mensaje para el anunciante (opcional)<textarea id="rNote" maxlength="500" placeholder="Cuéntale quién eres y qué buscas"></textarea></label>
           <div class="est"><span>Importe estimado</span><b id="rEst">—</b></div>
           <p class="err" id="rErr" role="alert"></p>
@@ -507,7 +511,7 @@ footer .fl{width:200px}
         const n = Math.max(1, Math.round((new Date(b) - new Date(a)) / 864e5));
         $('#rEst').textContent = eur(Math.round(/mes/.test(f.price) ? priceNum * 100 * n / 30 : priceNum * 100 * n));
       };
-      $('#rIn').addEventListener('change', () => { $('#rOut').min = $('#rIn').value; calc(); }); $('#rOut').addEventListener('change', calc);
+      $('#rIn').addEventListener('change', () => { $('#rOut').min = $('#rIn').value; if ($('#rOut').value && $('#rOut').value < $('#rIn').value) $('#rOut').value = ''; calc(); }); $('#rOut').addEventListener('change', calc); calc();
       $('#fReq').addEventListener('submit', e => {
         e.preventDefault(); const err = $('#rErr'); err.textContent = '';
         if (!$('#rIn').value || !$('#rOut').value || $('#rOut').value < $('#rIn').value) { err.textContent = 'Elige las fechas de entrada y salida.'; return; }

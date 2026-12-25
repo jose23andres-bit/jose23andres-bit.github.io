@@ -1,0 +1,35 @@
+name: ROOMSEDITION catalog agent
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 7 * * 1,4"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: roomsedition-catalog-agent
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      AGENT_URL: ${{ secrets.ROOMSEDITION_AGENT_URL }}
+      AGENT_SECRET: ${{ secrets.ROOMSEDITION_AGENT_SECRET }}
+    steps:
+      - name: Run authorized product discovery
+        shell: bash
+        run: |
+          if [ -z "$AGENT_URL" ] || [ -z "$AGENT_SECRET" ]; then
+            echo "::warning::ROOMSEDITION catalog agent is not configured; skipping."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error \
+            --max-time 180 \
+            -X POST "$AGENT_URL" \
+            -H "content-type: application/json" \
+            -H "x-agent-secret: $AGENT_SECRET" \
+            --data '{"source":"github-schedule"}'

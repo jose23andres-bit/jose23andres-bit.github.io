@@ -76,6 +76,12 @@
     EMPRESA_NO_ACTIVA: 'La cuenta de empresa no está activa.', EMPRESA_YA_REGISTRADA: 'Esta cuenta ya está registrada como empresa.',
     HONORARIOS_NO_VALIDOS: 'Indica un importe de honorarios válido.', CONFIRMACION_DE_EMPRESA: 'Este anuncio es de empresa: confirma indicando tus honorarios.',
     CONDICIONES_NO_ACEPTADAS: 'Acepta las condiciones vigentes para continuar.', PRO_NO_NECESARIO: 'Los anuncios de empresa no necesitan Pro.',
+    PLAN_NO_VALIDO: 'El plan elegido no es válido.', DATOS_NO_VALIDOS: 'Revisa los datos obligatorios.', CORREO_NO_VALIDO: 'Escribe un correo válido.',
+    TELEFONO_NO_VALIDO: 'Escribe un teléfono válido con prefijo.', WEB_NO_VALIDA: 'La web debe empezar por https://', WEB_NECESARIA_PARA_IMPORTAR: 'Indica la web que autorizas a consultar.',
+    AUTORIZACION_OBLIGATORIA: 'Confirma que existe autorización verificable.', ANUNCIO_NO_PUBLICADO: 'El anuncio debe estar aprobado antes de activar Partner.',
+    PLAN_YA_ACTIVO: 'Este espacio ya tiene Partner activo.', PAGO_NO_DISPONIBLE: 'El pago Partner todavía no está configurado.',
+    'Stripe está confirmando': 'Stripe está confirmando el pago. Actualiza Mi cuenta en unos segundos.',
+    'Esta suscripción debe gestionarse': 'Gestiona esta suscripción desde el botón Partner de Mi cuenta.',
     re_agencies_tax_id_check: 'Revisa el CIF/NIF.', re_agencies_billing_email_check: 'Revisa el correo de facturación.',
     re_agencies_phone_check: 'Revisa el teléfono.', re_agencies_website_check: 'La web debe empezar por https://',
     re_agencies_address_check: 'Revisa la dirección fiscal.', re_agencies_legal_name_check: 'Revisa la razón social.',
@@ -285,6 +291,20 @@
     return API.rpc('re_create_request', { p_listing: listingId, p_in: from, p_out: to, p_guests: guests, p_note: note || null });
   };
   API.report = (listingId, reason, details) => API.rpc('re_report_listing', { p_listing: listingId, p_reason: reason, p_details: details || null });
+  API.eventPartnerCheckout = async listingId => {
+    if (!API.isUuid(listingId)) throw new Error('ANUNCIO_NO_DISPONIBLE');
+    await ensureLogin({ reason: 'Entra con la cuenta propietaria del espacio.' });
+    const data = await req('/functions/v1/partner-checkout', { method: 'POST', body: { listing_id: listingId } });
+    if (!data || !/^https:\/\/checkout\.stripe\.com\//.test(String(data.checkout_url || ''))) throw new Error('PAGO_NO_DISPONIBLE');
+    return data.checkout_url;
+  };
+  API.eventPartnerPortal = async listingId => {
+    if (!API.isUuid(listingId)) throw new Error('ANUNCIO_NO_DISPONIBLE');
+    await ensureLogin({ reason: 'Entra con la cuenta propietaria del espacio.' });
+    const data = await req('/functions/v1/partner-portal', { method: 'POST', body: { listing_id: listingId } });
+    if (!data || !/^https:\/\/billing\.stripe\.com\//.test(String(data.portal_url || ''))) throw new Error('PAGO_NO_DISPONIBLE');
+    return data.portal_url;
+  };
 
   /* ── Detección: solo "listo" si el SQL está instalado ── */
   API.whenReady = configured

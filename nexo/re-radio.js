@@ -4,11 +4,9 @@
    · Chill-out lounge sin anuncios ni locutores (ambiente de hotel boutique).
      Emisora principal: SomaFM Groove Salad (con un segundo servidor de reserva).
      Si las dos fallan: Radio Swiss Jazz (SRG SSR, pública y sin publicidad).
-   · Empieza sola. Los navegadores no dejan sonar audio hasta que el visitante
-     toca la página, así que si lo bloquean arranca con el primer toque, clic o tecla.
-   · El botón no muestra texto: barras doradas en movimiento cuando suena, altavoz
-     tachado en pausa. Permite pararla (obligatorio para cualquier audio automático)
-     y se respeta la elección del visitante en su navegador.
+   · Nunca empieza sola: el visitante la activa expresamente desde el botón.
+   · El botón muestra barras doradas en movimiento cuando suena y un altavoz
+     tachado en pausa. La elección se recuerda en el navegador.
    · Entra con un fundido suave y se pausa al cambiar de pestaña.
    ═══════════════════════════════════════════════════════════ */
 (function () {
@@ -21,7 +19,7 @@
   ];
   const KEY = 're-radio', VOL = 0.28;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const wantOn = () => { try { return localStorage.getItem(KEY) !== 'off'; } catch (e) { return true; } };
+  const wantOn = () => { try { return localStorage.getItem(KEY) === 'on'; } catch (e) { return false; } };
   const setPref = on => { try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) {} };
 
   let i = 0, playing = false, fadeT = null, hiddenPause = false;
@@ -76,15 +74,6 @@
 
   function play() { return audio.play().then(() => true, () => false); }
   function live() { audio.src = STREAMS[i]; return play(); }   // una radio en directo se retoma desde el directo
-  function unlockOnce() {
-    const go = e => {
-      if (e && e.target && e.target.closest && e.target.closest('.re-radio')) return;   // ese toque lo gestiona el botón
-      off(); if (wantOn() && !playing) play();
-    };
-    const evs = ['pointerdown', 'keydown', 'touchstart'];
-    const off = () => evs.forEach(n => document.removeEventListener(n, go, true));
-    evs.forEach(n => document.addEventListener(n, go, { capture: true, passive: true }));
-  }
 
   btn.addEventListener('click', () => {
     if (playing) { setPref(false); fade(0, reduced ? 0 : 400, () => audio.pause()); }
@@ -100,7 +89,7 @@
     addEventListener('resize', place);
     // La ficha se pinta después de consultar Supabase: recoloca el botón cuando aparezca su barra móvil.
     new MutationObserver(place).observe(document.body, { childList: true, subtree: true });
-    if (wantOn()) play().then(ok => { if (!ok) unlockOnce(); });
+    // La música es siempre voluntaria. El botón es el único punto de activación.
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

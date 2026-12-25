@@ -19,6 +19,11 @@
 - Captación: `nexo/propietarios.html` (página para anuncios con utm_source), «Recomienda y gana» en Mi cuenta (?ref=CÓDIGO),
   pestaña Captación en el panel y entrada automática al CRM desde `re_crm_inbox` (SQL 09). Nunca scraping de portales
   ni mensajes a quien no ha dado sus datos (LSSI art. 21, RGPD).
+- Motor de producto (SQL 12): `nexo/partner-eventos.html`, Panel → Motor de producto y Edge Function
+  `supabase/functions/catalog-agent/`. Solo descubre webs independientes y guarda URL/título/resumen como candidatos
+  internos. Nunca extrae contactos, fotos ni fichas de portales; nunca publica ni contacta automáticamente. Para marcar
+  `authorized` o configurar un feed debe existir permiso verificable. Plan Partner destaca anuncios aprobados mediante
+  `featured_until`; no prometer solicitudes, reservas ni ingresos.
 - Radio de fondo `nexo/re-radio.js` (Afro House, arranca con el primer toque, botón para silenciar).
 
 ## Logo — NO CAMBIAR

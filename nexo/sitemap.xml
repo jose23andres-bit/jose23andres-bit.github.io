@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://jose23andres-bit.github.io/nexo/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://jose23andres-bit.github.io/nexo/habitaciones.html</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://jose23andres-bit.github.io/nexo/eventos.html</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://jose23andres-bit.github.io/nexo/propietarios.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jose23andres-bit.github.io/nexo/partner-eventos.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jose23andres-bit.github.io/nexo/publicar.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://jose23andres-bit.github.io/nexo/publicar-espacio.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://jose23andres-bit.github.io/nexo/colaboraciones.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://jose23andres-bit.github.io/nexo/empresas.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+</urlset>
