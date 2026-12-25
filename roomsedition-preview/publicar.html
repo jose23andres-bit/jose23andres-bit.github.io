@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FBF7F0">
+<title>Publicar habitación — ROOMSEDITION®</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   ROOMSEDITION® — Publicar habitación (formulario en pasos)
+   Publicar es gratis. Pasos: anunciante y ubicación · habitación · piso y servicios ·
+   fotos y tour 3D · título y descripción · precio y estancias · normas · declaraciones.
+   ═══════════════════════════════════════════════════════════ */
+:root{--ink:#16130F;--ink2:#3A352E;--muted:#7A7268;--line:#E9E1D4;--cream:#FBF7F0;--soft:#F6F1E8;--white:#fff;--gold:#C9A35A;--gold-d:#A9843F;--bad:#B03030;
+  --grad:linear-gradient(180deg,#E3C381 0%,#C9A35A 55%,#B48C45 100%);--serif:"Playfair Display",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[data-logo] svg{display:block;width:100%;height:auto}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.hdr{background:var(--white);border-bottom:1px solid var(--line)}
+.hdr .in{max-width:1180px;margin:0 auto;padding:0 28px;height:68px;display:flex;align-items:center;gap:20px}
+.hdr .brand{width:190px}
+.hdr .exit{margin-left:auto;font-size:13px;font-weight:500;color:var(--muted)}
+.hdr .exit:hover{color:var(--ink)}
+.page{max-width:1180px;margin:0 auto;padding:36px 28px 80px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:44px;align-items:start}
+.side h1{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.15}
+.side p{color:var(--muted);font-size:13.5px;margin:8px 0 20px}
+.steps{list-style:none;display:grid;gap:4px}
+.steps li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;font-size:14px;color:var(--muted)}
+.steps li b{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--white)}
+.steps li.on{background:var(--white);color:var(--ink);font-weight:600;box-shadow:0 1px 8px rgba(22,19,15,.08)}
+.steps li.on b{background:var(--grad);border-color:transparent}
+.steps li.done b{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:0 6px 24px rgba(22,19,15,.05)}
+.card h2{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.15}
+.card .lead{color:var(--muted);margin:6px 0 24px;font-size:14.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:block;margin-top:16px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.fld small{font-weight:400;color:var(--muted);display:block;margin-top:3px}
+.fld input,.fld select,.fld textarea{display:block;width:100%;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;font-weight:400;background:var(--white);outline:0}
+.fld textarea{min-height:150px;resize:vertical;line-height:1.5}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--ink)}
+.fld.bad input,.fld.bad select,.fld.bad textarea{border-color:var(--bad)}
+.msg{color:var(--bad);font-size:13px;margin-top:6px;min-height:0}
+.seg{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.seg label{flex:1 1 150px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:14px;font-weight:500;display:flex;gap:10px;align-items:flex-start}
+.seg label small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.seg input{accent-color:var(--ink);margin-top:3px}
+.seg label:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-top:12px;font-size:14px;cursor:pointer}
+.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--ink);flex-shrink:0}
+.amen{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
+.amen label{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;cursor:pointer}
+.amen label:has(input:checked){border-color:var(--gold);background:#FBF3E1}
+.amen input{accent-color:var(--ink)}
+.amen svg.i{width:20px;height:20px;color:var(--gold-d)}
+.drop{margin-top:10px;border:2px dashed var(--line);border-radius:14px;padding:26px;text-align:center;background:var(--cream);cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--gold)}
+.drop b{display:block;font-size:15px}
+.drop span{font-size:13px;color:var(--muted)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:14px}
+.th{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft);aspect-ratio:4/3}
+.th img{width:100%;height:100%;object-fit:cover}
+.th .tag{position:absolute;left:6px;top:6px;background:var(--ink);color:var(--white);font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
+.th .rm{position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.95);font-size:16px;line-height:1}
+.th .cover{position:absolute;left:6px;bottom:6px;background:rgba(255,255,255,.95);font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px}
+.th.bad{border-color:var(--bad)}
+.th .why{position:absolute;inset:auto 0 0 0;background:rgba(176,48,48,.92);color:#fff;font-size:11px;padding:4px 8px}
+.note{background:#FBF3E1;border:1px solid var(--gold);border-radius:12px;padding:14px 16px;font-size:13.5px;margin-top:18px;color:var(--ink2)}
+.note b{color:var(--ink)}
+.count{font-size:12px;color:var(--muted);text-align:right;margin-top:4px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 28px;border-radius:10px;background:var(--grad);color:var(--ink);font-weight:600;font-size:15px;box-shadow:0 4px 14px rgba(169,132,63,.3)}
+.btn:hover{filter:brightness(1.05)}
+.btn.line{background:transparent;border:1px solid var(--ink);box-shadow:none}
+.btn.line:hover{background:var(--soft)}
+.btn[disabled]{opacity:.5;cursor:default}
+.ok{text-align:center;padding:30px 10px}
+.ok .big{width:64px;height:64px;border-radius:50%;background:var(--grad);display:grid;place-items:center;margin:0 auto 18px}
+.ok .big svg{width:30px;height:30px}
+@media(max-width:900px){
+  .page{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 16px 80px}
+  .side,.card{min-width:0;max-width:100%}
+  .steps{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;gap:6px;padding-bottom:6px;scrollbar-width:none}
+  .steps li span{display:none}.steps li.on span{display:inline}
+  .side p{display:none}
+  .card{padding:22px 18px}
+  .grid2{grid-template-columns:1fr}
+  .amen{grid-template-columns:1fr}
+  .nav .btn{flex:1}
+}
+</style>
+<link rel="stylesheet" href="re-mobile.css">
+<meta name="robots" content="noindex,nofollow">
+<script src="preview-guard.js"></script>
+</head>
+<body>
+<header class="hdr"><div class="in">
+  <a class="brand" href="index.html" aria-label="ROOMSEDITION inicio"><span data-logo="horizontal"></span></a>
+  <a class="exit" href="habitaciones.html">Salir</a>
+</div></header>
+
+<div class="page">
+  <aside class="side">
+    <h1>Publica tu habitación</h1>
+    <p>Es gratis y se hace en pocos minutos. Guardamos tu borrador mientras escribes.</p>
+    <ol class="steps" id="steps"></ol>
+  </aside>
+  <section class="card" id="card" aria-live="polite"></section>
+</div>
+
+<script src="re-config.js"></script>
+<script src="re-api.js"></script>
+<script src="re-logo.js"></script>
+<script src="contact-guard.js"></script>
+<script src="fichas.js"></script>
+<script>
+(function () {
+  'use strict';
+  /* Condiciones que se muestran al anunciante (deben coincidir con re_settings) */
+  const COMMISSION_PCT = 50, PRO_PRICE = '20 €', PRO_CONTACTS = 10, FREE_VISIBLE = 3;
+  const REQUIRE_REG_SHORT = true;   // registro de alquiler de corta duración (confirmar con el gestor)
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const AM = window.RE_AMENITIES || {};
+  const ico = d => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
+
+  const DEFAULT = { adv: 'particular', trader: '', traderId: '', city: '', zone: '', address: '',
+    rtype: 'individual', size: '', bed: 'sencilla', furnished: true, bath: false, exterior: true,
+    flatRooms: '', flatBaths: '', flatM2: '', flatmates: '0', amen: [],
+    title: '', desc: '', price: '', unit: 'month', bills: false, deposit: '1', from: '', minStay: '30', maxStay: '',
+    rules: { smoke: false, pets: false, couples: true, parties: false }, regnum: '',
+    decl: { owner: false, true_: false, law: false, nocontact: false, terms: false } };
+  let S;
+  try { localStorage.removeItem('re-draft'); S = Object.assign({}, DEFAULT, JSON.parse(sessionStorage.getItem('re-draft') || '{}')); } catch (e) { S = Object.assign({}, DEFAULT); }
+  S.address = '';   // la dirección exacta nunca se conserva en el navegador
+  S.rules = Object.assign({}, DEFAULT.rules, S.rules); S.decl = Object.assign({}, DEFAULT.decl, S.decl);
+  const photos = [];   // { file, url }
+  const panos = [];    // { file, url, ok, why }
+  let step = 0, done = false;
+  const save = () => { try { const d = Object.assign({}, S, { address: '' }); sessionStorage.setItem('re-draft', JSON.stringify(d)); } catch (e) {} };
+  const get = (o, p) => p.split('.').reduce((a, k) => a && a[k], o);
+  const set = (o, p, v) => { const ks = p.split('.'); const l = ks.pop(); ks.reduce((a, k) => a[k], o)[l] = v; };
+
+  /* ── Piezas de formulario ── */
+  const inp = (k, label, o = {}) => `<label class="fld" data-f="${k}">${label}${o.hint ? '<small>' + o.hint + '</small>' : ''}<input data-k="${k}" type="${o.type || 'text'}" value="${esc(get(S, k))}"${o.ph ? ' placeholder="' + esc(o.ph) + '"' : ''}${o.min != null ? ' min="' + o.min + '"' : ''}${o.max != null ? ' max="' + o.max + '"' : ''}${o.len ? ' maxlength="' + o.len + '"' : ''}${o.list ? ' list="' + o.list + '"' : ''}><span class="msg" data-m="${k}"></span></label>`;
+  const sel = (k, label, opts, o = {}) => `<label class="fld" data-f="${k}">${label}<select data-k="${k}">${opts.map(([v, t]) => `<option value="${esc(v)}"${String(get(S, k)) === String(v) ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><span class="msg" data-m="${k}"></span></label>`;
+  const radios = (k, label, opts) => `<div class="fld" data-f="${k}">${label}<div class="seg">${opts.map(([v, t, h]) => `<label><input type="radio" name="${k}" data-k="${k}" value="${esc(v)}"${String(get(S, k)) === String(v) ? ' checked' : ''}><span>${esc(t)}${h ? '<small>' + esc(h) + '</small>' : ''}</span></label>`).join('')}</div><span class="msg" data-m="${k}"></span></div>`;
+  const yn = (k, label) => radios(k, label, [[true, 'Sí'], [false, 'No']]);
+  const chk = (k, text) => `<label class="chk" data-f="${k}"><input type="checkbox" data-k="${k}"${get(S, k) ? ' checked' : ''}><span>${text}</span></label><span class="msg" data-m="${k}"></span>`;
+
+  const CITIES = ['Madrid', 'Barcelona', 'Valencia', 'Sevilla', 'Málaga', 'Bilbao', 'Zaragoza', 'Granada', 'Alicante', 'Palma', 'Salamanca', 'Santander'];
+  const MIN = [['1', '1 noche'], ['2', '2 noches'], ['7', '1 semana'], ['15', '15 noches'], ['30', '1 mes'], ['90', '3 meses'], ['180', '6 meses'], ['365', '1 año']];
+  const MAX = [['', 'Sin límite'], ['7', '1 semana'], ['30', '1 mes'], ['90', '3 meses'], ['180', '6 meses'], ['365', '1 año']];
+
+  /* ── Pasos ── */
+  const STEPS = [
+    { name: 'Anunciante y ubicación', render: () => `
+      <h2>¿Quién anuncia y dónde está?</h2><p class="lead">La dirección exacta no se muestra: solo la zona.</p>
+      ${radios('adv', 'Soy…', [['particular', 'Particular', 'Alquilo una habitación de mi vivienda'], ['profesional', 'Profesional o empresa', 'Gestiono alquileres como actividad']])}
+      ${S.adv === 'profesional' ? '<div class="grid2">' + inp('trader', 'Nombre o razón social', { len: 80 }) + inp('traderId', 'NIF / CIF', { len: 20 }) + '</div>' : ''}
+      <div class="grid2">${inp('city', 'Ciudad', { list: 'cities', len: 60, ph: 'Madrid' })}${inp('zone', 'Barrio o zona', { len: 60, ph: 'Chamberí' })}</div>
+      <datalist id="cities">${CITIES.map(c => '<option>' + c + '</option>').join('')}</datalist>
+      ${inp('address', 'Dirección exacta', { len: 120, hint: 'Privada. Solo se facilita a la persona con la que confirmes el alquiler.' })}`,
+      check() { const e = {};
+        if (S.city.trim().length < 2) e.city = 'Indica la ciudad.';
+        if (S.zone.trim().length < 2) e.zone = 'Indica el barrio o la zona.';
+        if (S.address.trim().length < 5) e.address = 'Indica la dirección (no se mostrará).';
+        if (S.adv === 'profesional') { if (S.trader.trim().length < 2) e.trader = 'Indica el nombre o razón social.'; if (S.traderId.trim().length < 5) e.traderId = 'Indica el NIF o CIF.'; }
+        return e; } },
+    { name: 'La habitación', render: () => `
+      <h2>Cuéntanos cómo es la habitación</h2><p class="lead">Cuanto más claro, más solicitudes buenas recibirás.</p>
+      ${radios('rtype', 'Tipo', [['individual', 'Individual'], ['doble', 'Doble'], ['estudio', 'Estudio', 'Espacio independiente']])}
+      <div class="grid2">${inp('size', 'Superficie (m²)', { type: 'number', min: 3, max: 500 })}${sel('bed', 'Cama', [['sencilla', 'Cama sencilla (90 cm)'], ['doble', 'Cama doble (135-150 cm)'], ['litera', 'Litera'], ['sofa_cama', 'Sofá cama'], ['otra', 'Otra']])}</div>
+      ${yn('furnished', '¿Está amueblada?')}${yn('bath', '¿Tiene baño privado?')}${yn('exterior', '¿La ventana da al exterior?')}`,
+      check() { const e = {}; const n = +S.size; if (!(n >= 3 && n <= 500)) e.size = 'Indica los m² (entre 3 y 500).'; return e; } },
+    { name: 'El piso y servicios', render: () => `
+      <h2>El piso y lo que incluye</h2><p class="lead">Marca los servicios que tiene la vivienda.</p>
+      <div class="grid2">${inp('flatRooms', 'Habitaciones del piso', { type: 'number', min: 1, max: 30 })}${inp('flatBaths', 'Baños', { type: 'number', min: 1, max: 30 })}</div>
+      <div class="grid2">${inp('flatM2', 'Superficie total (m²)', { type: 'number', min: 10, max: 2000 })}${inp('flatmates', 'Personas que viven ya en el piso', { type: 'number', min: 0, max: 30 })}</div>
+      <div class="fld">Servicios<div class="amen">${Object.keys(AM).map(k => `<label>${ico(AM[k].d)}<input type="checkbox" data-am="${k}"${S.amen.includes(k) ? ' checked' : ''}>${esc(AM[k].label)}</label>`).join('')}</div></div>`,
+      check() { const e = {}; if (!(+S.flatRooms >= 1)) e.flatRooms = 'Indica cuántas habitaciones tiene.'; if (!(+S.flatBaths >= 1)) e.flatBaths = 'Indica cuántos baños tiene.'; if (!(+S.flatM2 >= 10)) e.flatM2 = 'Indica los m² del piso.'; return e; } },
+    { name: 'Fotos y tour 3D', render: () => `
+      <h2>Fotos y recorrido 3D</h2><p class="lead">Mínimo 3 fotos. La primera será la portada.</p>
+      <div class="drop" id="dropP" tabindex="0" role="button"><b>Añadir fotos</b><span>JPG, PNG o WebP · hasta 5 MB cada una · máximo 12</span><input id="fileP" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden></div>
+      <div class="thumbs" id="thP"></div><p class="msg" data-m="photos"></p>
+      <div class="note"><b>Recorrido 3D (opcional, muy recomendable).</b> Sube fotos 360° de la habitación, el salón o el baño. Se hacen con una cámara 360 o con la app de tu móvil (por ejemplo Google Street View). Deben tener proporción 2:1.</div>
+      <div class="drop" id="dropT" tabindex="0" role="button"><b>Añadir fotos 360°</b><span>Hasta 8 · proporción 2:1</span><input id="fileT" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden></div>
+      <div class="thumbs" id="thT"></div><p class="msg" data-m="panos"></p>`,
+      after() { drawThumbs(); },
+      check() { const e = {}; if (photos.length < 3) e.photos = 'Sube al menos 3 fotos.'; if (panos.some(p => !p.ok)) e.panos = 'Hay fotos 360° que no tienen proporción 2:1. Quítalas o cámbialas.'; return e; } },
+    { name: 'Título y descripción', render: () => `
+      <h2>Título y descripción</h2><p class="lead">Describe la habitación, el piso y el barrio. No incluyas teléfonos, correos ni enlaces: el contacto se hace por el chat de ROOMSEDITION.</p>
+      ${inp('title', 'Título del anuncio', { len: 80, ph: 'Habitación luminosa con balcón en Chamberí' })}<div class="count" id="cT"></div>
+      <label class="fld" data-f="desc">Descripción<textarea data-k="desc" maxlength="2000" placeholder="Cuenta cómo es la habitación, el piso, el ambiente y el barrio…">${esc(S.desc)}</textarea><span class="msg" data-m="desc"></span></label><div class="count" id="cD"></div>`,
+      after() { counts(); },
+      check() { const e = {};
+        if (S.title.trim().length < 3) e.title = 'El título debe tener al menos 3 caracteres.'; else if (window.REGuard.check(S.title)) e.title = 'No se pueden incluir datos de contacto en el título.';
+        if (S.desc.trim().length < 20) e.desc = 'La descripción debe tener al menos 20 caracteres.'; else if (window.REGuard.check(S.desc)) e.desc = 'No se pueden incluir datos de contacto (teléfonos, correos, enlaces ni apps de mensajería).';
+        return e; } },
+    { name: 'Precio y estancias', render: () => `
+      <h2>Precio y estancias</h2><p class="lead">Tú decides la duración: desde una noche hasta un año o más.</p>
+      <div class="grid2">${inp('price', 'Precio (€)', { type: 'number', min: 1, max: 1000000 })}${sel('unit', 'Se cobra', [['month', 'Por mes'], ['night', 'Por noche']])}</div>
+      ${yn('bills', '¿Los gastos (luz, agua, wifi) están incluidos?')}
+      <div class="grid2">${sel('deposit', 'Fianza', [['0', 'Sin fianza'], ['1', '1 mes'], ['2', '2 meses'], ['3', '3 meses']])}${inp('from', 'Disponible desde', { type: 'date' })}</div>
+      <div class="grid2">${sel('minStay', 'Estancia mínima', MIN)}${sel('maxStay', 'Estancia máxima', MAX)}</div>`,
+      check() { const e = {}; if (!(+S.price > 0)) e.price = 'Indica el precio.'; if (!S.from) e.from = 'Indica desde cuándo está disponible.';
+        if (S.maxStay && +S.maxStay < +S.minStay) e.maxStay = 'La estancia máxima no puede ser menor que la mínima.'; return e; } },
+    { name: 'Normas de la casa', render: () => `
+      <h2>Normas de la casa</h2><p class="lead">Normas de convivencia objetivas. No pedimos filtros por sexo, edad, origen u otras características personales.</p>
+      ${yn('rules.smoke', '¿Se permite fumar?')}${yn('rules.pets', '¿Se admiten mascotas?')}${yn('rules.couples', '¿Se admiten parejas?')}${yn('rules.parties', '¿Se permiten fiestas o reuniones?')}`,
+      check: () => ({}) },
+    { name: 'Declaraciones', render: () => {
+      const short = +S.minStay < 30;
+      return `
+      <h2>Último paso</h2><p class="lead">Revisa y confirma para enviar tu anuncio a revisión.</p>
+      ${short && REQUIRE_REG_SHORT ? inp('regnum', 'Número de registro de alquiler de corta duración', { len: 40, hint: 'Obligatorio si alquilas por menos de un mes. Si tu zona exige licencia, indícala aquí.' }) : ''}
+      <div class="note"><b>Condiciones de ROOMSEDITION para ti.</b> Publicar es gratis. Si alquilas a través de la plataforma, ROOMSEDITION percibe el <b>${COMMISSION_PCT} % del primer alquiler</b> de este anuncio, que pagas al confirmar a la persona inquilina. Sin membresía ves ${FREE_VISIBLE} solicitudes y chateas con 1 candidato; con <b>ROOMSDELUXE Pro</b> (${PRO_PRICE} por anuncio) ves todas y chateas hasta con ${PRO_CONTACTS}.</div>
+      ${chk('decl.owner', 'Soy titular de la vivienda o tengo autorización para alquilarla.')}
+      ${chk('decl.true_', 'La información y las fotos de este anuncio son veraces y actuales.')}
+      ${chk('decl.law', 'Cumplo la normativa aplicable a este alquiler (contrato, registro, licencias, impuestos y consumo).')}
+      ${chk('decl.nocontact', 'No incluiré datos de contacto en el anuncio ni en el chat, y entiendo que los mensajes pueden ser revisados.')}
+      ${chk('decl.terms', 'He leído y acepto los <a href="legal/terminos.html" target="_blank" rel="noopener" style="text-decoration:underline">términos</a> y la <a href="legal/privacidad.html" target="_blank" rel="noopener" style="text-decoration:underline">política de privacidad</a>.')}`;
+    },
+      check() { const e = {}; const short = +S.minStay < 30;
+        if (short && REQUIRE_REG_SHORT && !/^[A-Za-z0-9 \/.-]{3,40}$/.test((S.regnum || '').trim())) e.regnum = 'Indica el número de registro (3 a 40 caracteres).';
+        ['owner', 'true_', 'law', 'nocontact', 'terms'].forEach(k => { if (!S.decl[k]) e['decl.' + k] = 'Es necesario marcar esta casilla.'; });
+        return e; } },
+  ];
+
+  /* ── Pintado ── */
+  function paintSteps() {
+    $('#steps').innerHTML = STEPS.map((s, i) => `<li class="${i === step ? 'on' : i < step ? 'done' : ''}"><b>${i < step ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>' : i + 1}</b><span>${esc(s.name)}</span></li>`).join('');
+  }
+  function paint() {
+    paintSteps();
+    const s = STEPS[step], last = step === STEPS.length - 1;
+    $('#card').innerHTML = s.render() + `<div class="nav"><button class="btn line" type="button" id="bBack"${step ? '' : ' style="visibility:hidden"'}>Atrás</button><button class="btn" type="button" id="bNext">${last ? 'Enviar anuncio' : 'Continuar'}</button></div>`;
+    bind(); if (s.after) s.after();
+    $('#bBack').addEventListener('click', () => { step--; paint(); window.scrollTo(0, 0); });
+    $('#bNext').addEventListener('click', next);
+  }
+  function showErrors(errs) {
+    document.querySelectorAll('.fld.bad').forEach(x => x.classList.remove('bad'));
+    document.querySelectorAll('[data-m]').forEach(x => x.textContent = '');
+    Object.keys(errs).forEach(k => { const m = document.querySelector('[data-m="' + k + '"]'); if (m) m.textContent = errs[k]; const f = document.querySelector('[data-f="' + k + '"]'); if (f) f.classList.add('bad'); });
+    const first = document.querySelector('.msg:not(:empty)'); if (first) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  function bind() {
+    document.querySelectorAll('[data-k]').forEach(el => {
+      const k = el.dataset.k, ev = el.type === 'radio' || el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input';
+      el.addEventListener(ev, () => {
+        let v = el.type === 'checkbox' ? el.checked : el.value;
+        if (el.type === 'radio') v = el.value === 'true' ? true : el.value === 'false' ? false : el.value;
+        set(S, k, v); save();
+        if (k === 'adv' || k === 'minStay') { paint(); return; }
+        if (k === 'title' || k === 'desc') counts();
+        // Aviso inmediato de datos de contacto mientras escribe
+        if (k === 'title' || k === 'desc') { const m = document.querySelector('[data-m="' + k + '"]'); const bad = window.REGuard.check(v); if (m) m.textContent = bad ? 'No se pueden incluir datos de contacto (teléfonos, correos, enlaces ni apps de mensajería).' : ''; }
+      });
+    });
+    document.querySelectorAll('[data-am]').forEach(el => el.addEventListener('change', () => {
+      const k = el.dataset.am; S.amen = el.checked ? Array.from(new Set(S.amen.concat(k))) : S.amen.filter(x => x !== k); save();
+    }));
+    const dp = $('#dropP'), dt = $('#dropT');
+    if (dp) wireDrop(dp, $('#fileP'), addPhotos); if (dt) wireDrop(dt, $('#fileT'), addPanos);
+  }
+  function counts() { const t = $('#cT'), d = $('#cD'); if (t) t.textContent = S.title.length + '/80'; if (d) d.textContent = S.desc.length + '/2000'; }
+
+  /* ── Fotos ── */
+  function wireDrop(zone, input, fn) {
+    zone.addEventListener('click', () => input.click());
+    zone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
+    input.addEventListener('change', () => { fn([...input.files]); input.value = ''; });
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('over'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+    zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('over'); fn([...e.dataTransfer.files]); });
+  }
+  const okFile = f => /^image\/(jpeg|png|webp)$/.test(f.type) && f.size <= 5 * 1024 * 1024;
+  function addPhotos(files) {
+    const m = document.querySelector('[data-m="photos"]'); let skipped = 0;
+    files.forEach(f => { if (!okFile(f) || photos.length >= 12) { skipped++; return; } photos.push({ file: f, url: URL.createObjectURL(f) }); });
+    if (m) m.textContent = skipped ? skipped + ' archivo(s) no válidos o fuera del límite (JPG, PNG o WebP de hasta 5 MB; máximo 12).' : '';
+    drawThumbs();
+  }
+  function addPanos(files) {
+    const m = document.querySelector('[data-m="panos"]'); let skipped = 0;
+    files.forEach(f => {
+      if (!okFile(f) || panos.length >= 8) { skipped++; return; }
+      const p = { file: f, url: URL.createObjectURL(f), ok: true, why: '' }; panos.push(p);
+      const im = new Image(); im.onload = () => { const r = im.naturalWidth / im.naturalHeight; if (r < 1.9 || r > 2.1) { p.ok = false; p.why = 'No es 2:1 (' + r.toFixed(2) + ':1)'; } drawThumbs(); }; im.src = p.url;
+    });
+    if (m) m.textContent = skipped ? skipped + ' archivo(s) no válidos o fuera del límite.' : '';
+    drawThumbs();
+  }
+  function drawThumbs() {
+    const a = $('#thP'), b = $('#thT');
+    if (a) {
+      a.innerHTML = photos.map((p, i) => `<div class="th"><img src="${p.url}" alt="Foto ${i + 1}">${i === 0 ? '<span class="tag">Portada</span>' : ''}<button class="rm" type="button" data-rm="p${i}" aria-label="Quitar">×</button>${i ? `<button class="cover" type="button" data-cv="${i}">Hacer portada</button>` : ''}</div>`).join('');
+    }
+    if (b) {
+      b.innerHTML = panos.map((p, i) => `<div class="th${p.ok ? '' : ' bad'}"><img src="${p.url}" alt="Foto 360 ${i + 1}"><span class="tag">360°</span><button class="rm" type="button" data-rm="t${i}" aria-label="Quitar">×</button>${p.ok ? '' : '<span class="why">' + esc(p.why) + '</span>'}</div>`).join('');
+    }
+    document.querySelectorAll('[data-rm]').forEach(x => x.onclick = () => { const k = x.dataset.rm, i = +k.slice(1); (k[0] === 'p' ? photos : panos).splice(i, 1); drawThumbs(); });
+    document.querySelectorAll('[data-cv]').forEach(x => x.onclick = () => { const i = +x.dataset.cv; photos.unshift(photos.splice(i, 1)[0]); drawThumbs(); });
+  }
+
+  /* ── Avance y envío ── */
+  function next() {
+    const errs = STEPS[step].check(); showErrors(errs);
+    if (Object.keys(errs).length) return;
+    if (step < STEPS.length - 1) { step++; paint(); window.scrollTo(0, 0); return; }
+    submit();
+  }
+  function payload() {
+    return { advertiser_type: S.adv, trader_name: S.adv === 'profesional' ? S.trader.trim() : null, trader_id: S.adv === 'profesional' ? S.traderId.trim() : null,
+      kind: 'room', city: S.city.trim(), zone: S.zone.trim(), address_private: S.address.trim(),
+      room_type: S.rtype, size_m2: +S.size, bed: S.bed, furnished: S.furnished, private_bath: S.bath, exterior: S.exterior,
+      flat_rooms: +S.flatRooms, flat_baths: +S.flatBaths, flat_m2: +S.flatM2, flatmates: +S.flatmates || 0, amenities: S.amen,
+      title: S.title.trim(), description: S.desc.trim(),
+      price_cents: Math.round(+S.price * 100), price_unit: S.unit, bills_included: S.bills, deposit_months: +S.deposit, available_from: S.from,
+      min_stay_nights: +S.minStay, max_stay_nights: S.maxStay ? +S.maxStay : null,
+      house_rules: S.rules, registration_number: (S.regnum || '').trim() || null };
+  }
+  function finish(demo) {
+    done = true; paintSteps(); try { sessionStorage.removeItem('re-draft'); localStorage.removeItem('re-draft'); } catch (e) {}
+    $('#card').innerHTML = `<div class="ok"><div class="big">${ico('<path d="m5 12 5 5 9-10"/>')}</div>
+      <h2>${demo ? 'Anuncio guardado en modo demostración' : 'Anuncio enviado a revisión'}</h2>
+      <p class="lead" style="max-width:48ch;margin:10px auto 0">${demo ? 'Todavía no está conectada la base de datos, así que el anuncio no se ha enviado. Cuando se conecte, aquí se enviará a revisión.' : 'Revisaremos tu anuncio y te avisaremos cuando esté publicado. Entonces podrás recibir solicitudes.'}</p>
+      <div class="nav" style="justify-content:center"><a class="btn" href="habitaciones.html">Ver habitaciones</a></div></div>`;
+  }
+  function submit() {
+    const btn = $('#bNext'); btn.disabled = true; btn.textContent = 'Enviando…';
+    const reset = msg => { btn.disabled = false; btn.textContent = 'Enviar anuncio'; const m = document.querySelector('[data-m="decl.terms"]'); if (m) m.textContent = msg || ''; };
+    Promise.resolve(window.REApi ? window.REApi.whenReady : false).then(ready => {
+      if (ready) {
+        return window.REApi.publish(payload(), photos.map(p => p.file), panos.filter(p => p.ok).map(p => p.file))
+          .then(() => finish(false))
+          .catch(x => reset(x && x.message === 'CANCELADO' ? '' : window.REApi.friendly(x)));
+      }
+      reset('No podemos conectar con la plataforma. No se ha enviado ni guardado la dirección. Comprueba tu conexión e inténtalo de nuevo.');
+    });
+  }
+
+  window.__reWizard = { S, photos, panos, go: i => { step = i; paint(); }, STEPS };   // para pruebas
+  paint();
+})();
+</script>
+<script src="re-radio.js"></script>
+</body>
+</html>
