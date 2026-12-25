@@ -10,16 +10,19 @@
 <meta property="og:site_name" content="ROOMSEDITION®">
 <meta property="og:title" content="ROOMSEDITION® — Luxury Living Spaces">
 <meta property="og:description" content="Habitaciones exclusivas y espacios únicos para vivir, trabajar o celebrar eventos en España.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1200&h=630&fit=crop&q=80">
+<meta property="og:image" content="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1200&amp;h=630&amp;fit=crop&amp;q=80">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://jose23andres-bit.github.io/nexo/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://jose23andres-bit.github.io/nexo/">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>ROOMSEDITION® — Habitaciones y espacios revisados</title>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ROOMSEDITION","url":"https://jose23andres-bit.github.io/nexo/","logo":"https://jose23andres-bit.github.io/nexo/roomsedition-mark.svg","description":"Plataforma de habitaciones y espacios para eventos revisados antes de publicarse en España."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://jose23andres-bit.github.io/nexo/#organization","name":"ROOMSEDITION","url":"https://jose23andres-bit.github.io/nexo/","logo":"https://jose23andres-bit.github.io/nexo/roomsedition-mark.svg","description":"Plataforma de habitaciones y espacios para eventos revisados antes de publicarse en España."},{"@type":"WebSite","@id":"https://jose23andres-bit.github.io/nexo/#website","name":"ROOMSEDITION","url":"https://jose23andres-bit.github.io/nexo/","inLanguage":"es-ES","publisher":{"@id":"https://jose23andres-bit.github.io/nexo/#organization"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:wght@500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&amp;family=Cormorant+Garamond:wght@500&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https://xmalqvftfkyurnrmpwnb.supabase.co; connect-src 'self' https://xmalqvftfkyurnrmpwnb.supabase.co; media-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <style>
 /* ═══════════════════════════════════════════════════════════
    ROOMSEDITION® — Portada según la maqueta del cliente
@@ -234,13 +237,14 @@ html.re-intro-on .intro{display:flex}
 <script>/* Intro: se decide antes de pintar para que no parpadee. No se repite durante 7 días. */try{const k='re-intro-seen-v5',last=Number(localStorage.getItem(k)||0),force=/[?&]intro=1/.test(location.search);if(force||!last||Date.now()-last>7*864e5)document.documentElement.classList.add('re-intro-on')}catch(e){document.documentElement.classList.add('re-intro-on')}</script>
 <link rel="stylesheet" href="re-growth.css">
 <link rel="stylesheet" href="re-mobile.css">
+<link rel="stylesheet" href="re-a11y.css">
 <meta name="robots" content="noindex,nofollow">
 <script src="preview-guard.js"></script>
 </head>
 <body>
 
 <div class="intro" id="intro" role="button" tabindex="0" aria-label="Entrar en ROOMSEDITION">
-  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=2000&q=85')"></div>
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=2000&amp;q=85')"></div>
   <div class="glow"></div>
   <div class="lift">
     <div class="logo"><span data-logo="full" data-tone="light"></span><span class="shine" aria-hidden="true" data-logo="full" data-tone="light"></span></div>
@@ -283,7 +287,7 @@ html.re-intro-on .intro{display:flex}
 
 <main>
 <section class="hero">
-  <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=2000&q=85" alt="Habitación de lujo con vistas a la ciudad" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=2000&q=85'">
+  <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=2000&amp;q=85" alt="Habitación de lujo con vistas a la ciudad" loading="eager" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=2000&amp;q=85'">
   <div class="wrap">
     <span class="eyebrow">Luxury Living Spaces</span>
     <h1>Habitaciones y espacios singulares, revisados antes de publicar</h1>
@@ -293,21 +297,22 @@ html.re-intro-on .intro{display:flex}
 </section>
 
 <div class="wrap search-shell">
-  <div class="mode-tabs" role="tablist" aria-label="Qué buscas">
-    <button type="button" role="tab" data-mode="rooms" aria-selected="true">Quiero vivir</button>
-    <button type="button" role="tab" data-mode="events" aria-selected="false">Quiero celebrar</button>
+  <div class="mode-tabs" role="group" aria-label="Qué buscas">
+    <button id="roomsTab" type="button" data-mode="rooms" aria-pressed="true">Quiero vivir</button>
+    <button id="eventsTab" type="button" data-mode="events" aria-pressed="false">Quiero celebrar</button>
   </div>
-  <form class="search" id="search" data-mode="rooms" autocomplete="off">
+  <form class="search" id="search" data-mode="rooms" autocomplete="off" role="search" aria-label="Buscar habitaciones o espacios para eventos">
     <input id="sType" type="hidden" value="rooms">
-    <div class="sf"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-      <div style="flex:1;min-width:0"><label for="sCity">¿Dónde?</label><input id="sCity" placeholder="Ciudad o zona" maxlength="60" list="cities"></div></div>
-    <div class="sf"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-      <div style="flex:1;min-width:0"><label id="dateLabel">Fechas</label><div class="two"><label class="dl"><span id="inLabel">Entrada</span><input id="sIn" type="date" aria-label="Entrada"></label><label class="dl" id="outWrap"><span>Salida</span><input id="sOut" type="date" aria-label="Salida"></label></div></div></div>
-    <div class="sf"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>
-      <div style="flex:1;min-width:0"><label for="sPax">Personas</label><input id="sPax" type="number" min="1" max="5000" placeholder="1"></div></div>
-    <div class="sf"><svg class="i" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+    <div class="sf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <div style="flex:1;min-width:0"><label for="sCity">¿Dónde?</label><input id="sCity" type="text" placeholder="Ciudad o zona" maxlength="60" list="cities" autocomplete="off"></div></div>
+    <div class="sf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <div style="flex:1;min-width:0"><span class="sf-label" id="dateLabel">Fechas</span><div class="two"><label class="dl"><span id="inLabel">Entrada</span><input id="sIn" type="date" aria-labelledby="dateLabel inLabel"></label><label class="dl" id="outWrap"><span id="outLabel">Salida</span><input id="sOut" type="date" aria-labelledby="dateLabel outLabel"></label></div></div></div>
+    <div class="sf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>
+      <div style="flex:1;min-width:0"><label for="sPax">Personas</label><input id="sPax" type="number" min="1" max="5000" inputmode="numeric" placeholder="1"></div></div>
+    <div class="sf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
       <div style="flex:1;min-width:0"><label for="sSubtype" id="subtypeLabel">Tipo de estancia</label><select id="sSubtype"><option value="">Cualquier habitación</option><option value="individual">Individual</option><option value="doble">Doble</option><option value="estudio">Estudio</option></select></div></div>
-    <button class="go" type="submit"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span id="goLabel">Buscar estancia</span></button>
+    <button class="go" type="submit"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span id="goLabel">Buscar estancia</span></button>
+    <p class="search-error" id="searchError" role="alert" hidden></p>
     <datalist id="cities"><option>Madrid</option><option>Barcelona</option><option>Valencia</option><option>Sevilla</option><option>Málaga</option><option>Bilbao</option></datalist>
   </form>
 </div>
@@ -322,7 +327,7 @@ html.re-intro-on .intro{display:flex}
 <div class="wrap">
   <div class="duo">
     <a href="habitaciones.html">
-      <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1400&q=80" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1540518614846-7eded433c457?w=1400&q=80'">
+      <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1400&amp;q=80" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1540518614846-7eded433c457?w=1400&amp;q=80'">
       <div class="tx">
         <svg class="i" viewBox="0 0 24 24"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M3 18v2M21 18v2M6 10V6h12v4"/></svg>
         <h2>Habitaciones</h2>
@@ -331,7 +336,7 @@ html.re-intro-on .intro{display:flex}
       </div>
     </a>
     <a href="eventos.html">
-      <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1400&q=80" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=1400&q=80'">
+      <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1400&amp;q=80" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=1400&amp;q=80'">
       <div class="tx">
         <svg class="i" viewBox="0 0 24 24"><path d="M5 4h14l-7 8z"/><path d="M12 12v7M8 20h8"/></svg>
         <h2>Espacios para Eventos</h2>
@@ -434,9 +439,18 @@ html.re-intro-on .intro{display:flex}
   }
 
   /* Menú móvil */
-  $('#burger').addEventListener('click', e => {
-    const o = $('#nav').classList.toggle('open');
-    e.currentTarget.setAttribute('aria-expanded', o);
+  const burger = $('#burger'), nav = $('#nav');
+  const setNav = open => {
+    nav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  };
+  burger.addEventListener('click', () => setNav(!nav.classList.contains('open')));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); burger.focus(); }
+  });
+  document.addEventListener('click', e => {
+    if (nav.classList.contains('open') && !e.target.closest('.hdr')) setNav(false);
   });
 
   /* Buscador: dos recorridos distintos y todos los campos llegan al resultado */
@@ -444,26 +458,79 @@ html.re-intro-on .intro{display:flex}
     rooms: { subtype: [['', 'Cualquier habitación'], ['individual', 'Individual'], ['doble', 'Doble'], ['estudio', 'Estudio']], label: 'Tipo de estancia', go: 'Buscar estancia', date: 'Fechas', input: 'Entrada' },
     events: { subtype: [['', 'Cualquier evento'], ['boda', 'Boda'], ['empresa', 'Corporativo'], ['fiesta', 'Fiesta privada'], ['cena', 'Cena privada'], ['cumple', 'Cumpleaños'], ['rodaje', 'Rodaje o sesión']], label: 'Tipo de evento', go: 'Buscar espacio', date: 'Fecha del evento', input: 'Fecha' },
   };
+  const tabs = [...document.querySelectorAll('.mode-tabs button')];
+  const searchError = $('#searchError');
+  const localISO = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+  const nextISO = value => {
+    const [y, m, d] = value.split('-').map(Number), date = new Date(y, m - 1, d + 1);
+    return localISO(date);
+  };
+  const clearSearchError = () => {
+    searchError.hidden = true;
+    searchError.textContent = '';
+    $('#search').querySelectorAll('[aria-invalid="true"]').forEach(field => field.removeAttribute('aria-invalid'));
+  };
+  const showSearchError = (message, field) => {
+    searchError.textContent = message;
+    searchError.hidden = false;
+    field.setAttribute('aria-invalid', 'true');
+    field.focus();
+  };
+  const syncOutMin = () => {
+    const rooms = $('#sType').value === 'rooms', from = $('#sIn').value;
+    $('#sOut').min = rooms && from ? nextISO(from) : localISO(new Date());
+    if (rooms && from && $('#sOut').value && $('#sOut').value <= from) $('#sOut').value = '';
+  };
   function setMode(mode) {
     if (!MODE[mode]) mode = 'rooms';
-    const m = MODE[mode]; $('#sType').value = mode; $('#search').dataset.mode = mode;
-    document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === mode)));
-    $('#dateLabel').textContent = m.date; $('#inLabel').textContent = m.input; $('#sIn').setAttribute('aria-label', m.input);
-    $('#outWrap').classList.toggle('is-hidden', mode === 'events'); $('#sOut').disabled = mode === 'events';
-    $('#subtypeLabel').textContent = m.label; $('#sSubtype').innerHTML = m.subtype.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
-    $('#goLabel').textContent = m.go; $('#sPax').placeholder = mode === 'events' ? '50' : '1';
+    const m = MODE[mode];
+    $('#sType').value = mode;
+    $('#search').dataset.mode = mode;
+    tabs.forEach(tab => {
+      const selected = tab.dataset.mode === mode;
+      tab.setAttribute('aria-pressed', String(selected));
+    });
+    $('#dateLabel').textContent = m.date;
+    $('#inLabel').textContent = m.input;
+    $('#outWrap').classList.toggle('is-hidden', mode === 'events');
+    $('#sOut').disabled = mode === 'events';
+    $('#subtypeLabel').textContent = m.label;
+    $('#sSubtype').replaceChildren(...m.subtype.map(([value, text]) => new Option(text, value)));
+    $('#goLabel').textContent = m.go;
+    $('#sPax').placeholder = mode === 'events' ? '50' : '1';
+    clearSearchError();
+    syncOutMin();
   }
-  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
-  $('#sIn').min = new Date().toISOString().slice(0, 10);
-  $('#sIn').addEventListener('change', () => { $('#sOut').min = $('#sIn').value; if ($('#sOut').value && $('#sOut').value < $('#sIn').value) $('#sOut').value = ''; });
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => setMode(tab.dataset.mode));
+    tab.addEventListener('keydown', e => {
+      let next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (index + 1) % tabs.length;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
+      if (e.key === 'Home') next = 0;
+      if (e.key === 'End') next = tabs.length - 1;
+      if (next !== null) { e.preventDefault(); setMode(tabs[next].dataset.mode); tabs[next].focus(); }
+    });
+  });
+  $('#sIn').min = localISO(new Date());
+  $('#sIn').addEventListener('change', syncOutMin);
+  $('#search').addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); clearSearchError(); });
   $('#search').addEventListener('submit', e => {
     e.preventDefault();
-    const q = new URLSearchParams(), c = $('#sCity').value.trim(), d = $('#sIn').value, out = $('#sOut').value, p = $('#sPax').value, typ = $('#sSubtype').value;
-    if (c) q.set('ciudad', c); if (d) q.set('fecha', d); if (typ) q.set('tipo', typ);
-    const ev = $('#sType').value === 'events';
-    if (!ev && out) q.set('salida', out);
+    clearSearchError();
+    const city = $('#sCity').value.trim(), from = $('#sIn').value, out = $('#sOut').value;
+    const p = $('#sPax').value, subtype = $('#sSubtype').value, events = $('#sType').value === 'events';
+    const today = localISO(new Date());
+    if (from && from < today) return showSearchError('La fecha no puede ser anterior a hoy.', $('#sIn'));
+    if (!events && from && out && out <= from) return showSearchError('La salida debe ser posterior a la entrada.', $('#sOut'));
+    const q = new URLSearchParams();
+    if (city) q.set('ciudad', city);
+    if (from) q.set('fecha', from);
+    if (subtype) q.set('tipo', subtype);
+    if (!events && out) q.set('salida', out);
     if (/^\d{1,5}$/.test(p) && Number(p) > 0) q.set('pax', p);
-    location.href = (ev ? 'eventos.html' : 'habitaciones.html') + (q.toString() ? '?' + q : '');
+    const query = q.toString();
+    location.href = (events ? 'eventos.html' : 'habitaciones.html') + (query ? '?' + query : '');
   });
   setMode('rooms');
 
@@ -491,6 +558,11 @@ html.re-intro-on .intro{display:flex}
     grid.innerHTML = all.length ? all.map(card).join('') : empty(!!window.RELive.state.lastError);
   }).catch(() => { grid.innerHTML = empty(true); });
   else grid.innerHTML = empty(true);
+
+  /* PWA limitada al directorio actual: no toma el control del resto del dominio. */
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {}));
+  }
 })();
 </script>
 <script src="re-radio.js"></script>
