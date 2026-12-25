@@ -296,6 +296,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
 
     // Administrador: accesos directos
     if (ui.admin) h += `<div class="card collab"><div><h2>Administración</h2><p>Revisa anuncios, cobros y colaboraciones, y gestiona tus contactos en el CRM.</p></div><div class="acts" style="margin:0"><a class="btn sm" href="admin/index.html">Panel</a><a class="btn sm" href="crm/index.html">CRM</a></div></div>`;
+    if (L.some(l => l.kind === 'event' && l.status === 'approved')) h += `<div class="card ref"><h2>Haz más visible tu espacio</h2><p class="sub" style="margin:2px 0 10px">Conoce el plan Partner para destacar una ficha de eventos sin promesas de reservas.</p><a class="btn sm" href="partner-eventos.html">Ver programa Partner</a></div>`;
 
     // Para anunciantes: cómo mejorar cada anuncio
     if (owner) {
@@ -348,14 +349,21 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
   async function tAnuncios() {
     const LQ = 'owner_id=eq.' + uid + '&order=created_at.desc&limit=100&select=id,title,city,zone,status,price_cents,price_unit,created_at,kind';
     const CQ = 'owner_id=eq.' + uid + '&order=created_at.desc&limit=100&select=id,request_id,pct,amount_cents,status,pay_link,reference';
-    const [ls, coms, ag] = await Promise.all([
+    const [ls, coms, ag, partners, growth] = await Promise.all([
       sel2('re_listings', LQ + ',agency_id', LQ),
       sel2('re_commissions', CQ + ',kind,fee_declared_cents,base_cents,vat_pct,vat_cents,due_at,bank_details,invoice_number', CQ),
-      A.rpc('re_agency_status').then(r => (Array.isArray(r) ? r[0] : r) || null).catch(() => null)]);
+      A.rpc('re_agency_status').then(r => (Array.isArray(r) ? r[0] : r) || null).catch(() => null),
+      A.select('re_event_partner_subscriptions', 'owner_id=eq.' + uid + '&select=listing_id,status,current_period_end,provider_customer_id&limit=100').catch(() => []),
+      A.rpc('re_public_growth_info', {}, { anon: true }).then(r => (Array.isArray(r) ? r[0] : r) || null).catch(() => null)]);
+    ui.partnerAvailable = !!(growth && growth.partner_available);
+    ui.partnerPlans = Object.fromEntries(partners.map(p => [p.listing_id, p]));
     ui.agencyListings = new Set(ls.filter(l => l.agency_id).map(l => l.id));
     ui.eventListings = new Set(ls.filter(l => l.kind === 'event').map(l => l.id));
     const ST = { pending: ['En revisión', ''], approved: ['Publicado', 'ok'], rejected: ['Rechazado', 'bad'], paused: ['Pausado', ''] };
     let html = '';
+    const partnerResult = new URLSearchParams(location.search).get('partner');
+    if (partnerResult === 'success') html += '<div class="note"><b>Pago enviado.</b> Stripe confirmará la suscripción por webhook y el distintivo Partner aparecerá cuando quede activa.</div>';
+    else if (partnerResult === 'cancel') html += '<div class="note">No se completó el pago Partner. Tu anuncio sigue publicado con normalidad.</div>';
     if (ag) {
       const AS = { pending: 'Tu alta como empresa está en revisión.', approved: 'Cuenta de empresa activa: sin límites de solicitudes ni contactos.', suspended: 'Tu cuenta de empresa está suspendida. Tus anuncios están pausados.', rejected: 'Tu alta como empresa no ha sido aprobada.' };
       html += `<div class="note"><b>${esc(ag.legal_name)}</b> · ${esc(AS[ag.status] || ag.status)}${ag.overdue ? `<br><b style="color:var(--bad)">Tienes ${ag.overdue} pago(s) vencido(s).</b> No podrás confirmar más alquileres hasta pagarlos.` : ''} <a href="empresas.html" style="text-decoration:underline">Condiciones</a></div>`;
@@ -366,7 +374,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
       ? `${c.pct}% de tus honorarios (${eur(c.base_cents)})${c.vat_cents ? ' + IVA ' + c.vat_pct + '% (' + eur(c.vat_cents) + ')' : ''}${c.due_at ? ' · vence el ' + fd(c.due_at) : ''}${c.bank_details ? '<br>Transferencia: ' + esc(c.bank_details) : ''}`
       : `${c.pct}% del primer alquiler`;
     if (due.length) html += `<div class="card"><h2>Pagos pendientes</h2><p class="sub" style="margin:2px 0 8px">La parte de ROOMSEDITION de tus alquileres confirmados.</p>${due.map(c => `<div class="row"><div class="l"><b>${eur(total(c))}</b><small>${desc(c)}${c.reference ? ' · avisaste con la referencia ' + esc(c.reference) : ''}</small></div><div class="acts">${link(c.pay_link) ? `<a class="btn sm" href="${esc(link(c.pay_link))}" target="_blank" rel="noopener noreferrer">Pagar ${eur(total(c))}</a>` : ''}<form data-pay="${esc(c.id)}" class="acts"><input name="ref" maxlength="80" placeholder="Referencia del pago" aria-label="Referencia del pago" style="border:1px solid var(--line);border-radius:8px;padding:7px 10px"><button class="btn sm line" type="submit">Ya he pagado</button></form></div></div>`).join('')}</div>`;
-    html += ls.length ? ls.map(l => { const [t, c] = ST[l.status] || [l.status, '']; return `<div class="card" data-l="${esc(l.id)}"><div class="row" style="border:0;padding:0"><div class="l"><h2>${esc(l.title)}</h2><small>${esc([l.zone, l.city].filter(Boolean).join(', '))} · ${eur(l.price_cents)}${l.price_unit === 'night' ? ' /noche' : l.price_unit === 'event' ? ' /evento' : ' /mes'}</small></div><span class="pill ${c}">${t}</span></div>${l.status === 'approved' ? `<div class="acts" style="margin-top:12px"><button class="btn sm" type="button" data-open="${esc(l.id)}">${l.kind === 'event' ? 'Solicitudes' : 'Solicitudes y membresía'}</button><a class="btn sm line" href="ficha.html?id=${esc(l.id)}">Ver anuncio</a></div><div data-body="${esc(l.id)}"></div>` : ''}</div>`; }).join('')
+    html += ls.length ? ls.map(l => { const [t, c] = ST[l.status] || [l.status, ''], ep = (ui.partnerPlans || {})[l.id], epActive = ep && ep.status === 'active' && ep.current_period_end && new Date(ep.current_period_end) > new Date(), epManage = ep && /^cus_/.test(ep.provider_customer_id || '') && ep.status !== 'cancelled'; return `<div class="card" data-l="${esc(l.id)}"><div class="row" style="border:0;padding:0"><div class="l"><h2>${esc(l.title)}</h2><small>${esc([l.zone, l.city].filter(Boolean).join(', '))} · ${eur(l.price_cents)}${l.price_unit === 'night' ? ' /noche' : l.price_unit === 'event' ? ' /evento' : ' /mes'}</small></div><div class="acts"><span class="pill ${c}">${t}</span>${epActive ? '<span class="pill gold">Partner activo</span>' : ep && ep.status === 'paused' ? '<span class="pill bad">Partner: revisa el pago</span>' : ''}</div></div>${l.status === 'approved' ? `<div class="acts" style="margin-top:12px"><button class="btn sm" type="button" data-open="${esc(l.id)}">${l.kind === 'event' ? 'Solicitudes' : 'Solicitudes y membresía'}</button><a class="btn sm line" href="ficha.html?id=${esc(l.id)}">Ver anuncio</a>${l.kind === 'event' ? (epManage ? `<button class="btn sm line" type="button" data-partner-portal="${esc(l.id)}">Gestionar Partner</button>` : (ui.partnerAvailable ? `<button class="btn sm line" type="button" data-event-partner="${esc(l.id)}">${ep && ep.status === 'pending_payment' ? 'Continuar pago Partner' : 'Activar Partner'}</button>` : '<a class="btn sm line" href="partner-eventos.html">Lista Partner</a>')) : ''}</div><div data-body="${esc(l.id)}"></div>` : epManage ? `<div class="acts" style="margin-top:12px"><button class="btn sm line" type="button" data-partner-portal="${esc(l.id)}">Gestionar o cancelar Partner</button></div>` : ''}</div>`; }).join('')
       : '<div class="card empty">Aún no has publicado nada. <a href="propietarios.html" style="text-decoration:underline">Publicar una habitación</a> · <a href="publicar-espacio.html" style="text-decoration:underline">Publicar un espacio para eventos</a></div>';
     T().innerHTML = html;
   }
@@ -448,6 +456,8 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
     if ((el = t.closest('[data-tab]'))) { ui.tab = el.dataset.tab; shell(); return; }
     if ((el = t.closest('[data-chat]'))) { ui.chat = el.dataset.chat; ui.tab = 'chats'; shell(); return; }
     if ((el = t.closest('[data-addr]'))) { const id = el.dataset.addr; run(async () => { const a = await A.rpc('re_confirmed_address', { p_request: id }); const m = document.querySelector('[data-e="' + id + '"]'); m.style.color = 'var(--ink)'; m.textContent = a ? 'Dirección: ' + a : 'La dirección todavía no está disponible.'; }, '[data-e="' + id + '"]'); return; }
+    if ((el = t.closest('[data-event-partner]'))) { const id = el.dataset.eventPartner; el.disabled = true; A.eventPartnerCheckout(id).then(url => { location.href = url; }).catch(x => { el.disabled = false; alert(A.friendly(x)); }); return; }
+    if ((el = t.closest('[data-partner-portal]'))) { const id = el.dataset.partnerPortal; el.disabled = true; A.eventPartnerPortal(id).then(url => { location.href = url; }).catch(x => { el.disabled = false; alert(A.friendly(x)); }); return; }
     if ((el = t.closest('[data-open]'))) { run(() => openListing(el.dataset.open), '[data-eb="' + el.dataset.open + '"]'); return; }
     if ((el = t.closest('[data-pro]'))) { const id = el.dataset.pro; run(async () => { await A.rpc('re_request_pro', { p_listing: id }); await openListing(id); }, '[data-eb="' + id + '"]'); return; }
     if ((el = t.closest('[data-resp]'))) { const [rid, ok] = el.dataset.resp.split(':'), lid = el.closest('[data-l]').dataset.l; run(async () => { await A.rpc('re_respond_request', { p_request: rid, p_accept: ok === '1' }); await openListing(lid); }, '[data-eb="' + lid + '"]'); return; }

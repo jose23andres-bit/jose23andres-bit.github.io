@@ -171,6 +171,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
       <a href="index.html">Inicio</a>
       <a href="habitaciones.html">Habitaciones</a>
       <a href="eventos.html" aria-current="page">Eventos</a>
+      <a href="partner-eventos.html">Tengo un espacio</a>
       <a href="cuenta.html">Mi cuenta</a>
     </nav>
     <div class="hacts"><a data-favs href="favoritos.html" aria-label="Favoritos"></a><span data-account></span></div>
@@ -221,7 +222,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
 <footer id="contacto">
   <div class="wrap">
     <div class="ft1"><a class="flogo" href="index.html" data-logo="full" data-tone="light" aria-label="ROOMSEDITION inicio"></a></div>
-    <div class="fb">© 2026 ROOMSEDITION® · <a href="legal/aviso-legal.html">Aviso legal</a> · <a href="legal/privacidad.html">Privacidad</a> · <a href="legal/cookies.html">Cookies</a> · <a href="legal/terminos.html">Términos</a> · <a href="colaboraciones.html">Colaboraciones</a></div>
+    <div class="fb">© 2026 ROOMSEDITION® · <a href="legal/aviso-legal.html">Aviso legal</a> · <a href="legal/privacidad.html">Privacidad</a> · <a href="legal/cookies.html">Cookies</a> · <a href="legal/terminos.html">Términos</a> · <a href="partner-eventos.html">Programa para espacios</a> · <a href="colaboraciones.html">Colaboraciones</a></div>
   </div>
 </footer>
 
@@ -257,14 +258,14 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
   function paint() {
     if (!LOADED) { $('#grid').innerHTML = msg('Cargando espacios…'); return; }
     if (FAILED) { $('#grid').innerHTML = msg('<b>No podemos cargar los espacios ahora mismo.</b><br>Comprueba tu conexión e inténtalo de nuevo.<br><button type="button" onclick="location.reload()" style="margin-top:10px;text-decoration:underline">Reintentar</button>'); return; }
-    if (!ALL.length) { $('#grid').innerHTML = msg('Todavía no hay espacios publicados. Muy pronto verás aquí los primeros.<br><a href="publicar-espacio.html" style="text-decoration:underline">¿Tienes un espacio para eventos? Publícalo</a>'); return; }
+    if (!ALL.length) { $('#grid').innerHTML = msg('Todavía no hay espacios publicados. Muy pronto verás aquí los primeros.<br><a href="partner-eventos.html" style="text-decoration:underline">¿Tienes un espacio? Conoce el programa para colaboradores</a>'); return; }
     const list = ALL.filter(f => (!F.city || norm(f.city).includes(norm(F.city)) || norm(f.zone).includes(norm(F.city)))
       && (!filtered || !F.pax || (f.pax || 0) >= F.pax) && (!F.type || f.eventTypes.includes(F.type)));
     const qs = new URLSearchParams(); if (F.date) qs.set('fecha', F.date); if (F.pax && filtered) qs.set('pax', F.pax);
     const href = f => 'ficha.html?id=' + encodeURIComponent(f.id) + (qs.toString() ? '&' + qs : '');
     $('#grid').innerHTML = list.length ? list.map(f => `
     <article class="room" data-fav-host><button class="re-fav" type="button" data-fav="${esc(f.id)}"></button>
-      <a class="ph" href="${href(f)}"><img src="${esc(f.imgs[0])}" alt="${esc(f.name)}" loading="lazy"></a>
+      <a class="ph" href="${href(f)}"><img src="${esc(f.imgs[0])}" alt="${esc(f.name)}" loading="lazy">${f._featured ? '<span class="badge">Partner destacado</span>' : ''}</a>
       <h3>${esc(f.name)}</h3>
       <div class="meta">${esc(f.zone)}, ${esc(f.city)}<i>|</i>Hasta ${esc(f.pax)} pers.<i>|</i>${esc(f.price)}</div>
       <a class="btn" href="${href(f)}">Solicitar</a>

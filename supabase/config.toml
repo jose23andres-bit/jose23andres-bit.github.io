@@ -1,0 +1,11 @@
+[functions.catalog-agent]
+verify_jwt = false
+
+[functions.partner-checkout]
+verify_jwt = true
+
+[functions.partner-portal]
+verify_jwt = true
+
+[functions.partner-webhook]
+verify_jwt = false

@@ -11,7 +11,7 @@
   const fmt = d => d ? new Date(d).toLocaleString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
   const fmtD = d => d ? new Date(String(d).length > 10 ? d : d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
   const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2400); };
-  const ROUTES = [['resumen', 'Resumen'], ['anuncios', 'Anuncios'], ['eventos', 'Eventos'], ['cobros', 'Cobros y Pro'], ['empresas', 'Empresas'], ['colabora', 'Colaboraciones'], ['captacion', 'Captación'], ['novedades', 'Novedades'], ['chats', 'Chats'], ['avisos', 'Avisos'], ['ajustes', 'Ajustes']];
+  const ROUTES = [['resumen', 'Resumen'], ['anuncios', 'Anuncios'], ['eventos', 'Eventos'], ['cobros', 'Cobros y Pro'], ['empresas', 'Empresas'], ['colabora', 'Colaboraciones'], ['captacion', 'Captación'], ['producto', 'Motor de producto'], ['novedades', 'Novedades'], ['chats', 'Chats'], ['avisos', 'Avisos'], ['ajustes', 'Ajustes']];
   const LST = [['pending', 'Pendientes'], ['approved', 'Aprobados'], ['rejected', 'Rechazados'], ['paused', 'Pausados']];
   const ui = { status: 'pending', cache: {} };
   const route = () => { const h = (location.hash || '').replace(/^#\/?/, ''); return ROUTES.some(r => r[0] === h) ? h : 'resumen'; };
@@ -69,6 +69,8 @@
     const evReview = await get('re_requests', 'status=eq.review&select=id&limit=5000');
     const evDeals = await get('re_event_deals', 'select=status,amount_cents,updated_at&limit=5000');
     const inbox = await get('re_crm_inbox', 'select=id&imported_at=is.null&limit=5000');
+    const candidates = await get('re_catalog_candidates', 'select=status&limit=5000');
+    const partnerPlans = await get('re_event_partner_subscriptions', 'select=status&limit=5000');
     let crmDue = 0;
     try { const c = await A.rpc('re_admin_crm_get'); const d = (Array.isArray(c) ? c[0] : c) || {}; const t = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
       crmDue = ((d.data && d.data.tasks) || []).filter(x => x && !x.done && x.due && x.due <= t).length; } catch (e) {}
@@ -89,6 +91,8 @@
       evDue: evDeals.filter(d => d.status === 'pending' && d.amount_cents > 0).reduce((a, d) => a + d.amount_cents, 0),
       evMonth: evDeals.filter(d => d.status === 'paid' && new Date(d.updated_at) >= m0).reduce((a, d) => a + (d.amount_cents || 0), 0),
       evAll: evDeals.filter(d => d.status === 'paid').reduce((a, d) => a + (d.amount_cents || 0), 0), leads: leads.filter(l => l.status === 'new').length, leadsOpen: leads.filter(l => ['new', 'contacted', 'in_progress'].includes(l.status)).length,
+      candidates: candidates.filter(c => c.status === 'new').length,
+      partnerPlans: partnerPlans.filter(p => ['requested', 'pending_payment'].includes(p.status)).length,
     };
   }
   async function vSummary() {
@@ -101,6 +105,8 @@
       [s.reported, 'cobros', s.reported === 1 ? 'pago avisado por comprobar' : 'pagos avisados por comprobar'],
       [s.late, 'cobros', s.late === 1 ? 'pago vencido de empresa' : 'pagos vencidos de empresas'],
       [s.pro, 'cobros', s.pro === 1 ? 'Pro por activar' : 'Pro por activar'],
+      [s.partnerPlans, 'producto', s.partnerPlans === 1 ? 'plan Partner por comprobar' : 'planes Partner por comprobar'],
+      [s.candidates, 'producto', s.candidates === 1 ? 'candidato nuevo del agente' : 'candidatos nuevos del agente'],
       [s.leads, 'colabora', s.leads === 1 ? 'colaboración nueva (hotel, hostal…)' : 'colaboraciones nuevas (hoteles, hostales…)'],
       [s.inbox, '../crm/index.html', s.inbox === 1 ? 'contacto nuevo espera en el CRM (se añade al abrirlo)' : 'contactos nuevos esperan en el CRM (se añaden al abrirlo)'],
       [s.crmDue, '../crm/index.html#/agenda', s.crmDue === 1 ? 'tarea del CRM para hoy' : 'tareas del CRM para hoy'],
@@ -114,7 +120,7 @@
   }
   function paintNav() {
     const s = ui.stats || {}, r = route();
-    const n = { eventos: s.evReview, anuncios: s.listings, cobros: (s.reported || 0) + (s.late || 0) + (s.pro || 0), empresas: s.agencies, colabora: s.leads, avisos: s.reports };
+    const n = { eventos: s.evReview, anuncios: s.listings, cobros: (s.reported || 0) + (s.late || 0) + (s.pro || 0), empresas: s.agencies, colabora: s.leads, producto: (s.candidates || 0) + (s.partnerPlans || 0), avisos: s.reports };
     $('#nav').innerHTML = ROUTES.map(([k, t]) => `<a href="#/${k}" class="${r === k ? 'on' : ''}">${t}${n[k] ? `<span class="n hot">${n[k]}</span>` : ''}</a>`).join('')
       + `<a href="../crm/index.html" class="ext">CRM${s.crmDue ? `<span class="n hot">${s.crmDue}</span>` : ' <span aria-hidden="true">↗</span>'}</a>`;
   }
@@ -238,7 +244,7 @@
     openModal(`<h2 id="mTitle">${esc(r.business_name)}</h2><div>${leadPill(r.status)}</div>
       <dl class="kv"><dt>Tipo</dt><dd>${esc(BTYPE[r.business_type] || r.business_type)}</dd><dt>Ciudad</dt><dd>${esc(r.city)}</dd><dt>Habitaciones</dt><dd>${r.rooms || '—'}</dd>
       <dt>Contacto</dt><dd>${esc(r.contact_name)}</dd><dt>Teléfono</dt><dd>${esc(r.phone)}</dd><dt>Correo</dt><dd>${esc(r.email)}</dd>
-      ${r.source ? `<dt>Llegó desde</dt><dd>${esc(r.source)}</dd>` : ''}${r.ref_code ? `<dt>Recomendado</dt><dd>Sí (código ${esc(r.ref_code)})</dd>` : ''}<dt>Web</dt><dd>${r.website && /^https?:\/\//.test(r.website) ? `<a href="${esc(r.website)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">${esc(r.website)}</a>` : '—'}</dd><dt>Recibida</dt><dd>${fmt(r.created_at)}</dd></dl>
+      ${r.source ? `<dt>Llegó desde</dt><dd>${esc(r.source)}</dd>` : ''}${r.growth_plan ? `<dt>Plan</dt><dd>${r.growth_plan === 'partner' ? 'Partner' : 'Esencial gratuito'}</dd>` : ''}${r.import_authorized ? `<dt>Importación</dt><dd>Autorizada ${r.import_authorized_at ? fmtD(r.import_authorized_at) : ''}</dd>` : ''}${r.ref_code ? `<dt>Recomendado</dt><dd>Sí (código ${esc(r.ref_code)})</dd>` : ''}<dt>Web</dt><dd>${r.website && /^https?:\/\//.test(r.website) ? `<a href="${esc(r.website)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">${esc(r.website)}</a>` : '—'}</dd><dt>Recibida</dt><dd>${fmt(r.created_at)}</dd></dl>
       ${r.message ? `<p style="white-space:pre-line;font-size:13.5px;background:var(--soft,#F6F1E8);padding:10px 12px;border-radius:10px">${esc(r.message)}</p>` : ''}
       <div class="acts" style="margin-top:12px">${wa ? `<a class="btn" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>` : ''}<a class="btn line" href="mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent('ROOMSEDITION · Colaboración con ' + r.business_name)}">Enviar correo</a></div>
       <form data-leadform="${r.id}" style="margin-top:16px"><label class="fld">Estado<select name="st" style="display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:8px">${Object.entries(LEAD).map(([k, n]) => `<option value="${k}"${k === r.status ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
@@ -299,6 +305,51 @@
     return h;
   }
 
+  /* ── Motor de producto: descubrimiento, permisos y Partner de eventos ── */
+  const CANDIDATE = { new: 'Nuevo', reviewing: 'Revisando', authorized: 'Autorizado', rejected: 'Descartado', imported: 'Importado' };
+  const PLAN = { requested: 'Solicitado', pending_payment: 'Pago pendiente', active: 'Activo', paused: 'Pausado', cancelled: 'Cancelado' };
+  async function vProduct() {
+    let candidates, searches, sources, runs, plans;
+    try {
+      [candidates, searches, sources, runs, plans] = await Promise.all([
+        A.select('re_catalog_candidates', 'select=*&order=first_seen_at.desc&limit=500'),
+        A.select('re_catalog_searches', 'select=*&order=active.desc,city,query&limit=100'),
+        A.select('re_catalog_sources', 'select=*&order=active.desc,created_at.desc&limit=200'),
+        A.select('re_catalog_runs', 'select=*&order=started_at.desc&limit=20'),
+        A.select('re_event_partner_subscriptions', 'select=id,listing_id,status,price_cents,checkout_reference,provider_subscription_id,current_period_end,created_at,re_listings(title,city,zone)&order=created_at.desc&limit=200')]);
+    } catch (e) {
+      return head('Motor de producto', 'Descubrimiento legal y planes de visibilidad', '<a class="btn sm line" href="../partner-eventos.html" target="_blank" rel="noopener">Ver página Partner</a>') + '<div class="panel empty">Falta instalar <b>12_growth_engine.sql</b> en Supabase.</div>';
+    }
+    ui.cache.candidates = candidates; ui.cache.searches = searches; ui.cache.sources = sources; ui.cache.partnerPlans = plans;
+    const fresh = candidates.filter(c => c.status === 'new').length, authorized = candidates.filter(c => c.status === 'authorized').length;
+    const active = plans.filter(p => p.status === 'active' && p.current_period_end && new Date(p.current_period_end) > new Date()).length, pending = plans.filter(p => ['requested', 'pending_payment'].includes(p.status)).length;
+    const last = runs[0];
+    const cp = c => pill(CANDIDATE[c.status] || c.status, c.status === 'authorized' || c.status === 'imported' ? 'ok' : c.status === 'rejected' ? 'bad' : c.status === 'new' ? 'gold' : '');
+    const pp = p => { const expired = p.status === 'active' && (!p.current_period_end || new Date(p.current_period_end) <= new Date()); return pill(expired ? 'Caducado' : (PLAN[p.status] || p.status), !expired && p.status === 'active' ? 'ok' : p.status === 'cancelled' || expired ? 'bad' : ['requested', 'pending_payment'].includes(p.status) ? 'gold' : ''); };
+    return head('Motor de producto', 'Encuentra webs independientes, registra permisos y monetiza visibilidad sin copiar portales', '<a class="btn sm line" href="../partner-eventos.html" target="_blank" rel="noopener">Ver página Partner</a>') + `
+      <div class="kpis" style="margin-bottom:14px"><div class="kpi gold"><small>Candidatos nuevos</small><b>${fresh}</b></div><div class="kpi"><small>Con autorización</small><b>${authorized}</b></div><div class="kpi gold"><small>Partner pendientes</small><b>${pending}</b></div><div class="kpi"><small>Partner activos</small><b>${active}</b></div></div>
+      <div class="panel" style="margin-bottom:14px;border-color:var(--gold)"><h2>Estado del agente</h2>${last ? `<p style="color:var(--muted);font-size:13.5px">Última ejecución: <b>${fmt(last.started_at)}</b> · ${esc(last.status)} · ${last.searches} búsquedas · ${last.discovered} resultados guardados · ${last.skipped} bloqueados${last.error_summary ? '<br><span style="color:var(--bad)">' + esc(last.error_summary) + '</span>' : ''}</p>` : '<p style="color:var(--muted);font-size:13.5px">Todavía no hay ejecuciones. Despliega la función y configura los secretos descritos en <b>supabase/AGENTE_PRODUCTO.md</b>.</p>'}<p style="color:var(--muted);font-size:12.5px;margin-top:8px">El agente solo crea candidatos internos. No extrae contactos, no envía mensajes y no publica sin permiso.</p></div>
+      <div class="panel" style="margin-bottom:14px"><div class="row" style="border:0;padding-top:0"><div class="l"><h2>Búsquedas automáticas</h2><small>Mercados que consulta la tarea programada.</small></div><button class="btn sm" type="button" data-cat-search="new">Nueva búsqueda</button></div><div class="list">${searches.map(s => `<div class="row"><div class="l"><b>${esc(s.query)}</b><small>${esc(s.city)} · ${s.active ? 'Activa' : 'Pausada'}</small></div><button class="btn sm line" type="button" data-cat-search="${s.id}">Editar</button></div>`).join('') || '<p class="empty">No hay búsquedas configuradas.</p>'}</div></div>
+      <div class="panel" style="margin-bottom:14px"><div class="row" style="border:0;padding-top:0"><div class="l"><h2>Fuentes autorizadas</h2><small>Una fuente solo puede tener feed cuando existe permiso verificable.</small></div><button class="btn sm" type="button" data-cat-source="new">Nueva fuente</button></div><div class="list">${sources.map(s => `<div class="row"><div class="l"><b>${esc(s.name)}</b><small>${esc(s.website_url)}${s.feed_url ? ' · feed configurado' : ''} · ${s.authorized_at ? 'autorizada ' + fmtD(s.authorized_at) : 'sin autorización'} · ${s.active ? 'activa' : 'pausada'}</small></div><button class="btn sm line" type="button" data-cat-source="${s.id}">Editar</button></div>`).join('') || '<p class="empty">No hay fuentes autorizadas todavía.</p>'}</div></div>
+      <div class="panel" style="margin-bottom:14px"><h2>Candidatos descubiertos</h2><div class="tablewrap" style="margin-top:8px"><table><thead><tr><th>Web</th><th>Ciudad</th><th>Origen</th><th>Estado</th><th>Visto</th></tr></thead><tbody>${candidates.map(c => `<tr data-cat-candidate="${c.id}"><td><b>${esc(c.title)}</b><br><small style="color:var(--muted)">${esc(c.domain)}</small></td><td>${esc(c.city || '—')}</td><td>${esc(c.source_query || '—')}</td><td>${cp(c)}</td><td>${fmtD(c.last_seen_at)}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">El agente aún no ha guardado candidatos.</td></tr>'}</tbody></table></div></div>
+      <div class="panel"><h2>Planes Partner para eventos</h2><p style="color:var(--muted);font-size:13px;margin-bottom:8px">Estado sincronizado desde Stripe. Las cancelaciones y cobros se gestionan en Stripe o desde el portal del propietario.</p><div class="list">${plans.map(p => { const l = p.re_listings || {}; return `<div class="row"><div class="l"><b>${esc(l.title || p.listing_id)}</b><small>${esc([l.zone,l.city].filter(Boolean).join(', '))} · ${eur(p.price_cents)} · ref. ${esc(p.checkout_reference || '—')}${p.provider_subscription_id ? ' · Stripe ' + esc(p.provider_subscription_id) : ''}${p.current_period_end ? ' · hasta ' + fmtD(p.current_period_end) : ''}</small></div><div class="tools">${pp(p)}</div></div>`; }).join('') || '<p class="empty">Todavía no hay solicitudes Partner vinculadas a anuncios.</p>'}</div></div>`;
+  }
+  function catalogCandidateModal(id) {
+    const c = (ui.cache.candidates || []).find(x => String(x.id) === String(id)); if (!c) return;
+    const inp = 'display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:8px';
+    openModal(`<h2 id="mTitle">${esc(c.title)}</h2><p style="color:var(--muted);font-size:13px;overflow-wrap:anywhere"><a href="${esc(c.source_url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">${esc(c.source_url)}</a></p>${c.summary ? `<p style="margin-top:12px;font-size:13.5px">${esc(c.summary)}</p>` : ''}
+      <form data-cat-candidate-form="${c.id}" style="margin-top:16px"><label class="fld">Estado<select name="st" style="${inp}">${Object.entries(CANDIDATE).map(([k,v]) => `<option value="${k}"${c.status===k?' selected':''}>${v}</option>`).join('')}</select></label><label class="fld" style="margin-top:10px">Nota interna<textarea name="note" maxlength="1000" style="${inp};min-height:80px">${esc(c.admin_note || '')}</textarea></label><label class="fld" style="margin-top:10px">Prueba de autorización (ID del formulario, contrato o URL de condiciones)<input name="evidence" maxlength="500" value="${esc(c.authorization_evidence || '')}" placeholder="Ej.: lead 184 · contrato 2026-03-12" style="${inp}"></label><label class="fld" style="margin-top:10px">ID del anuncio importado (solo al marcar Importado)<input name="listing" value="${esc(c.imported_listing_id || '')}" placeholder="UUID" style="${inp}"></label><label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:12.5px"><input name="permission" type="checkbox"${c.authorized_at ? ' checked' : ''}> Confirmo que ROOMSEDITION conserva una autorización verificable del titular para preparar o importar este producto.</label><p class="err" id="eCat" style="color:var(--bad);min-height:18px;margin-top:6px"></p><div class="acts"><button class="btn sm" type="submit">Guardar</button></div></form>`);
+  }
+  function catalogSearchModal(id) {
+    const s = id === 'new' ? { active:true } : (ui.cache.searches || []).find(x => String(x.id) === String(id)); if (!s) return;
+    const inp = 'display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:8px';
+    openModal(`<h2 id="mTitle">${id === 'new' ? 'Nueva búsqueda' : 'Editar búsqueda'}</h2><form data-cat-search-form="${id === 'new' ? '' : s.id}"><label class="fld">Qué negocio buscar<input name="q" maxlength="120" value="${esc(s.query || '')}" placeholder="finca para eventos independiente" style="${inp}"></label><label class="fld" style="margin-top:10px">Ciudad<input name="city" maxlength="60" value="${esc(s.city || '')}" style="${inp}"></label><label style="display:flex;gap:8px;margin-top:12px;font-size:13px"><input name="active" type="checkbox"${s.active ? ' checked' : ''}> Búsqueda activa</label><p class="err" id="eCat" style="color:var(--bad);min-height:18px;margin-top:6px"></p><div class="acts"><button class="btn sm" type="submit">Guardar</button></div></form>`);
+  }
+  function catalogSourceModal(id) {
+    const s = id === 'new' ? { active:true } : (ui.cache.sources || []).find(x => String(x.id) === String(id)); if (!s) return;
+    const inp = 'display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:8px';
+    openModal(`<h2 id="mTitle">${id === 'new' ? 'Nueva fuente' : 'Editar fuente'}</h2><form data-cat-source-form="${id === 'new' ? '' : s.id}"><label class="fld">Nombre<input name="name" maxlength="120" value="${esc(s.name || '')}" style="${inp}"></label><label class="fld" style="margin-top:10px">Web oficial<input name="web" type="url" maxlength="500" value="${esc(s.website_url || '')}" placeholder="https://" style="${inp}"></label><label class="fld" style="margin-top:10px">Feed autorizado (opcional)<input name="feed" type="url" maxlength="500" value="${esc(s.feed_url || '')}" placeholder="https://…/catalogo.json" style="${inp}"></label><label class="fld" style="margin-top:10px">Base del permiso<select name="kind" style="${inp}"><option value="owner_form"${s.authorization_kind==='owner_form'?' selected':''}>Formulario del titular</option><option value="contract"${s.authorization_kind==='contract'?' selected':''}>Contrato</option><option value="api_terms"${s.authorization_kind==='api_terms'?' selected':''}>Condiciones de API/feed</option></select></label><label class="fld" style="margin-top:10px">Prueba o referencia del permiso<input name="evidence" maxlength="500" value="${esc(s.authorization_evidence || '')}" placeholder="ID del formulario, contrato o URL de condiciones" style="${inp}"></label><label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:12.5px"><input name="permission" type="checkbox"${s.authorized_at ? ' checked' : ''}> Confirmo que existe autorización verificable para esta fuente.</label><label style="display:flex;gap:8px;margin-top:8px;font-size:13px"><input name="active" type="checkbox"${s.active ? ' checked' : ''}> Fuente activa</label><p class="err" id="eCat" style="color:var(--bad);min-height:18px;margin-top:6px"></p><div class="acts"><button class="btn sm" type="submit">Guardar</button></div></form>`);
+  }
   /* ── Novedades que ven los usuarios en Mi cuenta → Inicio ── */
   const AUD = { all: 'Todos', guests: 'Quien busca', owners: 'Anunciantes' };
   async function vNews() {
@@ -351,11 +402,11 @@
 
   async function vSettings() {
     const rows = await A.select('re_settings', 'select=key,value&order=key');
-    const NAMES = { commission_first_pct: 'Habitaciones: comisión del primer alquiler (%)', commission_next_pct: 'Habitaciones: comisión a partir del segundo (%)', payment_link: 'Enlace de pago de la comisión', pro_payment_link: 'Enlace de pago de Pro', pro_price_cents: 'Precio de Pro (céntimos)', pro_contacts: 'Contactos con Pro', free_contacts: 'Contactos sin Pro', free_visible_requests: 'Solicitudes visibles sin Pro', require_registration_short_stay: 'Exigir registro en estancias cortas (true/false)', agency_fee_share_pct: 'Empresas: % de sus honorarios para nuevas altas', agency_min_fee_pct: 'Empresas: honorarios mínimos (% del alquiler, 0 = sin mínimo)', agency_vat_pct: 'Empresas: IVA (%)', agency_pay_days: 'Empresas: días para pagar', agency_payment_link: 'Empresas: enlace de pago (vacío = el de la comisión)', agency_bank_details: 'Empresas: datos para transferencia (IBAN y titular)', whatsapp_number: 'Tu WhatsApp para colaboraciones (con prefijo, p. ej. 34600111222)', referral_reward: 'Recompensa por recomendar (la ven los usuarios; vacío = sin recompensa)' };
+    const NAMES = { commission_first_pct: 'Habitaciones: comisión del primer alquiler (%)', commission_next_pct: 'Habitaciones: comisión a partir del segundo (%)', payment_link: 'Enlace de pago de la comisión', pro_payment_link: 'Enlace de pago de Pro', pro_price_cents: 'Precio de Pro (céntimos)', pro_contacts: 'Contactos con Pro', free_contacts: 'Contactos sin Pro', free_visible_requests: 'Solicitudes visibles sin Pro', require_registration_short_stay: 'Exigir registro en estancias cortas (true/false)', agency_fee_share_pct: 'Empresas: % de sus honorarios para nuevas altas', agency_min_fee_pct: 'Empresas: honorarios mínimos (% del alquiler, 0 = sin mínimo)', agency_vat_pct: 'Empresas: IVA (%)', agency_pay_days: 'Empresas: días para pagar', agency_payment_link: 'Empresas: enlace de pago (vacío = el de la comisión)', agency_bank_details: 'Empresas: datos para transferencia (IBAN y titular)', whatsapp_number: 'Tu WhatsApp para colaboraciones (con prefijo, p. ej. 34600111222)', referral_reward: 'Recompensa por recomendar (la ven los usuarios; vacío = sin recompensa)', event_partner_price_cents: 'Eventos Partner: precio mensual de referencia (céntimos)', commercial_ready: 'Cobros comerciales habilitados tras revisión legal (true/false)' };
     return head('Ajustes', 'Cambios que afectan a toda la web', '') + `<div class="panel">${rows.filter(r => NAMES[r.key]).map(r => `<form class="fg" data-set-key="${esc(r.key)}" style="margin-bottom:12px;align-items:end"><label class="fld">${esc(NAMES[r.key])}<input name="v" maxlength="300" value="${esc(r.value)}"></label><div><button class="btn sm" type="submit">Guardar</button></div></form>`).join('')}</div>`;
   }
 
-  const VIEWS = { resumen: vSummary, anuncios: vListings, eventos: vEvents, cobros: vMoney, empresas: vAgencies, colabora: vLeads, captacion: vCapture, novedades: vNews, chats: vChats, avisos: vReports, ajustes: vSettings };
+  const VIEWS = { resumen: vSummary, anuncios: vListings, eventos: vEvents, cobros: vMoney, empresas: vAgencies, colabora: vLeads, captacion: vCapture, producto: vProduct, novedades: vNews, chats: vChats, avisos: vReports, ajustes: vSettings };
   async function render() {
     const r = route();
     paintNav();
@@ -395,6 +446,9 @@
     if ((el = t.closest('[data-ev]'))) return eventModal(el.dataset.ev);
     if ((el = t.closest('[data-leadst]'))) { ui.leadSt = el.dataset.leadst; return render(); }
     if ((el = t.closest('[data-lead]'))) return leadModal(el.dataset.lead);
+    if ((el = t.closest('[data-cat-candidate]'))) return catalogCandidateModal(el.dataset.catCandidate);
+    if ((el = t.closest('[data-cat-search]'))) return catalogSearchModal(el.dataset.catSearch);
+    if ((el = t.closest('[data-cat-source]'))) return catalogSourceModal(el.dataset.catSource);
     if ((el = t.closest('[data-newsdel]'))) { if (!window.confirm('¿Borrar esta novedad?')) return; return act(() => A.rpc('re_admin_delete_news', { p_id: Number(el.dataset.newsdel) }), 'Novedad borrada'); }
     if ((el = t.closest('[data-news]'))) return newsModal(el.dataset.news);
     if ((el = t.closest('[data-pro]'))) return act(() => A.rpc('re_admin_activate_pro', { p_pro: el.dataset.pro }), 'Pro activado');
@@ -410,6 +464,28 @@
       if (action === 'decline' && !window.confirm('¿Rechazar esta solicitud? El solicitante verá «No aceptada».')) return;
       return act(() => A.rpc('re_admin_event_request', { p_request: ef.dataset.evform, p_action: action, p_amount_cents: cents, p_note: ef.elements.note.value.trim() || null, p_deal_status: ef.elements.dst.value }),
         action === 'forward' ? 'Solicitud enviada al espacio' : action === 'decline' ? 'Solicitud rechazada' : 'Cobro guardado');
+    }
+    const cf = e.target.closest('[data-cat-candidate-form]');
+    if (cf) {
+      e.preventDefault(); const st = cf.elements.st.value, listing = cf.elements.listing.value.trim(), evidence = cf.elements.evidence.value.trim(), er = cf.querySelector('#eCat');
+      if (['authorized','imported'].includes(st) && !cf.elements.permission.checked) { er.textContent = 'Confirma la autorización antes de usar este estado.'; return; }
+      if (['authorized','imported'].includes(st) && evidence.length < 5) { er.textContent = 'Anota dónde se conserva la prueba de autorización.'; return; }
+      if (st === 'imported' && !A.isUuid(listing)) { er.textContent = 'Indica el UUID del anuncio importado.'; return; }
+      return act(() => A.rpc('re_admin_catalog_candidate_set', { p_id: Number(cf.dataset.catCandidateForm), p_status: st, p_note: cf.elements.note.value.trim() || null, p_permission_confirmed: cf.elements.permission.checked, p_evidence: evidence || null, p_listing: st === 'imported' ? listing : null }), 'Candidato actualizado');
+    }
+    const csf = e.target.closest('[data-cat-search-form]');
+    if (csf) {
+      e.preventDefault(); const q = csf.elements.q.value.trim(), city = csf.elements.city.value.trim(), er = csf.querySelector('#eCat');
+      if (q.length < 3 || city.length < 2) { er.textContent = 'Completa la búsqueda y la ciudad.'; return; }
+      return act(() => A.rpc('re_admin_catalog_search_save', { p_id: csf.dataset.catSearchForm ? Number(csf.dataset.catSearchForm) : null, p_query: q, p_city: city, p_active: csf.elements.active.checked }), 'Búsqueda guardada');
+    }
+    const csrc = e.target.closest('[data-cat-source-form]');
+    if (csrc) {
+      e.preventDefault(); const web = csrc.elements.web.value.trim(), feed = csrc.elements.feed.value.trim(), evidence = csrc.elements.evidence.value.trim(), er = csrc.querySelector('#eCat');
+      if (csrc.elements.name.value.trim().length < 2 || !/^https:\/\//.test(web) || (feed && !/^https:\/\//.test(feed))) { er.textContent = 'Revisa el nombre y las direcciones HTTPS.'; return; }
+      if (csrc.elements.permission.checked && evidence.length < 5) { er.textContent = 'Anota dónde se conserva la prueba de autorización.'; return; }
+      if (feed && !csrc.elements.permission.checked) { er.textContent = 'Un feed solo se guarda cuando confirmas su autorización.'; return; }
+      return act(() => A.rpc('re_admin_catalog_source_save', { p_id: csrc.dataset.catSourceForm ? Number(csrc.dataset.catSourceForm) : null, p_name: csrc.elements.name.value.trim(), p_website_url: web, p_feed_url: feed || null, p_authorization_kind: csrc.elements.kind.value, p_evidence: evidence || null, p_permission_confirmed: csrc.elements.permission.checked, p_active: csrc.elements.active.checked }), 'Fuente guardada');
     }
     const lf = e.target.closest('[data-leadform]');
     if (lf) { e.preventDefault(); return act(() => A.rpc('re_admin_set_lead', { p_lead: Number(lf.dataset.leadform), p_status: lf.elements.st.value, p_note: lf.elements.note.value.trim() || null }), 'Colaboración actualizada'); }

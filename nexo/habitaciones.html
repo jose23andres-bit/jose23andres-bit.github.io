@@ -265,20 +265,22 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
     const k = b.dataset.step, o = document.getElementById(k);
     o.value = o.textContent = Math.max(lim[k][0], Math.min(lim[k][1], +o.textContent + +b.dataset.d));
   }));
-  $('#dIn').addEventListener('change', () => { $('#dOut').min = $('#dIn').value; });
+  const today = new Date().toISOString().slice(0, 10); $('#dIn').min = today; $('#dOut').min = today;
+  $('#dIn').addEventListener('change', () => { $('#dOut').min = $('#dIn').value || today; if ($('#dOut').value && $('#dOut').value < $('#dIn').value) $('#dOut').value = ''; });
   $('#resForm').addEventListener('submit', e => {
-    e.preventDefault(); F.date = $('#dIn').value; F.guests = +$('#a').textContent + +$('#n').textContent;
+    e.preventDefault(); F.date = $('#dIn').value; F.out = $('#dOut').value; F.guests = +$('#a').textContent + +$('#n').textContent;
     apply(); document.getElementById('grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   /* Rejilla: solo anuncios reales aprobados. Con filtros. */
   const img = x => /^https:\/\//.test(x) ? x : 'https://images.unsplash.com/photo-' + x + '?w=800&q=80';
   const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-  const F = { city: '', type: '', max: 0, date: '', guests: 1 };
+  const F = { city: '', type: '', max: 0, date: '', out: '', guests: 1 };
   let ALL = [], LOADED = false, FAILED = false;
   const detail = f => f._details || {};
   const priceOf = f => parseInt(String(f.price).replace(/\D/g, ''), 10) || 0;
   const monthly = f => /noche/.test(f.price) ? priceOf(f) * 30 : priceOf(f);
+  const href = f => { const q = new URLSearchParams(); if (F.date) q.set('fecha', F.date); if (F.out) q.set('salida', F.out); if (F.guests > 1) q.set('pax', F.guests); return 'ficha.html?id=' + encodeURIComponent(f.id) + (q.toString() ? '&' + q : ''); };
   function match(f) {
     const d = detail(f);
     if (F.city && norm(f.city).indexOf(norm(F.city)) === -1 && norm(f.zone).indexOf(norm(F.city)) === -1) return false;
@@ -294,25 +296,28 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
     if (!ALL.length) { $('#grid').innerHTML = '<p class="none">Todavía no hay habitaciones publicadas. Muy pronto verás aquí las primeras.<br><a href="publicar.html" style="text-decoration:underline">¿Tienes una habitación? Publícala</a></p>'; return; }
     $('#grid').innerHTML = list.length ? list.map(f => `
     <article class="room" data-fav-host><button class="re-fav" type="button" data-fav="${esc(f.id)}"></button>
-      <a class="ph" href="ficha.html?id=${encodeURIComponent(f.id)}"><img src="${esc(img(f.imgs[0]))}" alt="${esc(f.name)}" loading="lazy"></a>
+      <a class="ph" href="${href(f)}"><img src="${esc(img(f.imgs[0]))}" alt="${esc(f.name)}" loading="lazy"></a>
       <h3>${esc(f.name)}</h3>
       <div class="meta">${esc(f.zone)}, ${esc(f.city)}<i>|</i>${esc(f.price)}</div>
-      <a class="btn" href="ficha.html?id=${encodeURIComponent(f.id)}">Ver habitación</a>
+      <a class="btn" href="${href(f)}">Ver habitación</a>
     </article>`).join('') : '<p class="none">No hay habitaciones con esos filtros. Prueba con otra ciudad o quita algún filtro.</p>';
   }
   function apply() {
     const list = ALL.filter(match); paint(list);
-    const active = F.city || F.type || F.max || F.date || F.guests > 1;
+    const active = F.city || F.type || F.max || F.date || F.out || F.guests > 1;
     $('#count').textContent = active ? list.length + (list.length === 1 ? ' habitación' : ' habitaciones') : '';
   }
   const q = new URLSearchParams(location.search);
   F.city = (q.get('ciudad') || '').slice(0, 60); F.type = norm(q.get('tipo')); F.date = /^\d{4}-\d{2}-\d{2}$/.test(q.get('fecha') || '') ? q.get('fecha') : '';
+  F.out = /^\d{4}-\d{2}-\d{2}$/.test(q.get('salida') || '') && (!F.date || q.get('salida') >= F.date) ? q.get('salida') : '';
+  F.guests = Math.max(1, Math.min(10, parseInt(q.get('pax'), 10) || 1));
   $('#fCity').value = F.city; if (['individual', 'doble', 'estudio'].includes(F.type)) $('#fType').value = F.type; else F.type = '';
-  if (F.date) $('#dIn').value = F.date;
+  if (F.date) $('#dIn').value = F.date; if (F.out) $('#dOut').value = F.out;
+  $('#a').value = $('#a').textContent = Math.min(6, F.guests); $('#n').value = $('#n').textContent = Math.max(0, F.guests - 6);
   $('#fCity').addEventListener('input', e => { F.city = e.target.value; apply(); });
   $('#fType').addEventListener('change', e => { F.type = e.target.value; apply(); });
   $('#fMax').addEventListener('input', e => { F.max = Math.max(0, +e.target.value || 0); apply(); });
-  $('#fClear').addEventListener('click', () => { Object.assign(F, { city: '', type: '', max: 0, date: '', guests: 1 }); $('#fCity').value = ''; $('#fType').value = ''; $('#fMax').value = ''; $('#dIn').value = ''; apply(); });
+  $('#fClear').addEventListener('click', () => { Object.assign(F, { city: '', type: '', max: 0, date: '', out: '', guests: 1 }); $('#fCity').value = ''; $('#fType').value = ''; $('#fMax').value = ''; $('#dIn').value = ''; $('#dOut').value = ''; $('#a').value = $('#a').textContent = 1; $('#n').value = $('#n').textContent = 0; apply(); });
   apply();
   (window.RELive ? window.RELive.rooms() : Promise.resolve([])).catch(() => []).then(list => { ALL = list; FAILED = !!(window.RELive && window.RELive.state.lastError); LOADED = true; apply(); });
 })();

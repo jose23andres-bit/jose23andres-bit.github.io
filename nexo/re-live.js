@@ -19,7 +19,8 @@
   const begin = () => { state.lastError = null; };
   const unavailable = e => { state.lastError = e || new Error('SERVICIO_NO_DISPONIBLE'); return []; };
 
-  const EV_FIELDS = 'id,kind,status,title,description,city,zone,price_cents,price_unit,capacity,photos,venue_type,event_types,event_features,advertiser_type,trader_name,created_at';
+  const EV_FIELDS = 'id,kind,status,title,description,city,zone,price_cents,price_unit,capacity,photos,venue_type,event_types,event_features,advertiser_type,trader_name,created_at,featured_until';
+  const EV_FIELDS_LEGACY = 'id,kind,status,title,description,city,zone,price_cents,price_unit,capacity,photos,venue_type,event_types,event_features,advertiser_type,trader_name,created_at';
   const VENUE = { finca: 'Finca', salon: 'Salón', terraza: 'Terraza', loft: 'Loft', restaurante: 'Restaurante', hotel: 'Hotel', otro: 'Espacio' };
   const EVT = { boda: 'Bodas', empresa: 'Eventos de empresa', fiesta: 'Fiestas privadas', cena: 'Cenas privadas', cumple: 'Cumpleaños', rodaje: 'Rodajes y sesiones' };
   const FEAT = { catering: 'Catering propio o libre', cocina: 'Cocina', exterior: 'Zona exterior', parking: 'Aparcamiento', sonido: 'Equipo de sonido', accesible: 'Accesible', wifi: 'Wifi', clima: 'Climatización', mobiliario: 'Mesas y sillas', alojamiento: 'Alojamiento', piscina: 'Piscina', sin_horario: 'Sin límite de horario' };
@@ -30,6 +31,7 @@
       price: 'Desde ' + euro(r.price_cents) + ' €', pax: r.capacity, specs: ['Hasta ' + r.capacity + ' personas'], imgs, text: r.description,
       features: (r.event_types || []).map(k => EVT[k]).filter(Boolean).concat((r.event_features || []).map(k => FEAT[k]).filter(Boolean)),
       eventTypes: r.event_types || [], _real: true, _priceCents: r.price_cents,
+      _featured: !!(r.featured_until && new Date(r.featured_until) > new Date()),
       _details: { advertiser: r.advertiser_type === 'profesional' ? (r.trader_name || 'Profesional') : 'Particular' },
     };
   }
@@ -58,7 +60,21 @@
   }
   async function events() {
     begin(); if (!A() || !(await A().whenReady)) return unavailable();
-    try { const rows = await A().select('re_listings', 'select=' + EV_FIELDS + '&status=eq.approved&kind=eq.event&order=created_at.desc&limit=60'); return rows.map(toEvent).filter(f => f.imgs.length); }
+    try {
+      let rows;
+      try {
+        const now = encodeURIComponent(new Date().toISOString()), featured = [];
+        for (let offset = 0; ; offset += 500) {
+          const page = await A().select('re_listings', 'select=' + EV_FIELDS + '&status=eq.approved&kind=eq.event&featured_until=gt.' + now + '&order=featured_until.desc&limit=500&offset=' + offset);
+          featured.push(...page);
+          if (page.length < 500) break;
+        }
+        const recent = await A().select('re_listings', 'select=' + EV_FIELDS + '&status=eq.approved&kind=eq.event&order=created_at.desc&limit=60');
+        rows = featured.concat(recent.filter(r => !featured.some(f => f.id === r.id)));
+      }
+      catch (e) { rows = await A().select('re_listings', 'select=' + EV_FIELDS_LEGACY + '&status=eq.approved&kind=eq.event&order=created_at.desc&limit=60'); }
+      return rows.map(toEvent).filter(f => f.imgs.length).sort((a, b) => Number(b._featured) - Number(a._featured));
+    }
     catch (e) { return unavailable(e); }
   }
   async function byId(id) {
@@ -66,7 +82,12 @@
     try {
       const k = await A().select('re_listings', 'select=kind&id=eq.' + id + '&status=eq.approved');
       if (!k[0]) return null;
-      if (k[0].kind === 'event') { const rows = await A().select('re_listings', 'select=' + EV_FIELDS + '&id=eq.' + id + '&status=eq.approved'); return rows[0] ? toEvent(rows[0]) : null; }
+      if (k[0].kind === 'event') {
+        let rows;
+        try { rows = await A().select('re_listings', 'select=' + EV_FIELDS + '&id=eq.' + id + '&status=eq.approved'); }
+        catch (e) { rows = await A().select('re_listings', 'select=' + EV_FIELDS_LEGACY + '&id=eq.' + id + '&status=eq.approved'); }
+        return rows[0] ? toEvent(rows[0]) : null;
+      }
       const rows = await A().select('re_listings', 'select=' + FIELDS + '&id=eq.' + id + '&status=eq.approved&kind=eq.room'); return rows[0] ? toFicha(rows[0]) : null;
     } catch (e) { state.lastError = e; return null; }
   }

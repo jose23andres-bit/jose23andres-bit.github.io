@@ -26,6 +26,8 @@ User-agent: Bytespider
 Disallow: /
 User-agent: Diffbot
 Disallow: /
+
+Sitemap: https://jose23andres-bit.github.io/nexo/sitemap.xml
 User-agent: omgili
 Disallow: /
 User-agent: ImagesiftBot
