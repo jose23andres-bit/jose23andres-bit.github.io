@@ -1,68 +1,92 @@
-/* Service Worker para ROOMSEDITION */
-const CACHE_NAME = 'roomsedition-v1';
-const ASSETS = [
-  '/',
-  '/index.html',
-  '/habitaciones.html',
-  '/eventos.html',
-  '/cuenta.html',
-  '/favoritos.html',
-  '/ficha.html',
-  '/publicar.html',
-  '/publicar-espacio.html',
-  '/partner-eventos.html',
-  '/propietarios.html',
-  '/colaboraciones.html',
-  '/re-config.js',
-  '/re-api.js',
-  '/re-account.js',
-  '/re-live.js',
-  '/re-logo.js',
-  '/re-growth.css',
-  '/re-mobile.css',
-  '/re-a11y.css',
-  '/re-radio.js',
-  '/favicon.svg',
-  '/roomsedition-mark.svg',
-  'https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:wght@500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap'
+/* ROOMSEDITION® — caché segura y limitada al directorio /nexo/ */
+const CACHE = 'roomsedition-shell-v2';
+const PREFIX = 'roomsedition-shell-';
+const LEGACY = new Set(['roomsedition-v1']);
+const SHELL = [
+  './',
+  './index.html',
+  './re-growth.css',
+  './re-mobile.css',
+  './re-a11y.css',
+  './re-config.js',
+  './re-api.js',
+  './re-live.js',
+  './re-logo.js',
+  './re-account.js',
+  './re-radio.js',
+  './favicon.svg',
+  './icon-192.png',
+  './icon-512.png'
 ];
+const PRIVATE = ['admin/', 'crm/', 'cuenta.html'];
+const STATIC_ASSET = /\.(?:css|js|png|svg|webp|jpe?g|woff2?)$/i;
 
-// Instalación del service worker
-self.addEventListener('install', e => {
-  e.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(ASSETS);
-    })
+function relativePath(url) {
+  const scope = new URL(self.registration.scope);
+  return url.pathname.slice(scope.pathname.length);
+}
+
+function isPrivate(url) {
+  const path = relativePath(url);
+  return PRIVATE.some(prefix => path === prefix.replace(/\/$/, '') || path.startsWith(prefix));
+}
+
+function cacheable(response) {
+  return response.ok && !/\b(?:no-store|private)\b/i.test(response.headers.get('Cache-Control') || '');
+}
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(key => (key.startsWith(PREFIX) && key !== CACHE) || LEGACY.has(key)).map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
   );
 });
 
-// Activación del service worker
-self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys().then(cacheNames => {
-      return Promise.all(
-        cacheNames.map(cacheName => {
-          if (cacheName !== CACHE_NAME) {
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    })
-  );
-});
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  const scope = new URL(self.registration.scope);
+  if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
 
-// Interceptar peticiones
-self.addEventListener('fetch', e => {
-  e.respondWith(
-    caches.match(e.request).then(response => {
-      return response || fetch(e.request);
-    })
-  );
-});
-
-// Mensajes desde la página
-self.addEventListener('message', e => {
-  if (e.data && e.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
+  if (request.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (!isPrivate(url) && cacheable(response)) {
+          const cache = await caches.open(CACHE);
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch (error) {
+        if (!isPrivate(url)) {
+          const cached = await caches.match(request);
+          if (cached) return cached;
+          const home = await caches.match('./index.html');
+          if (home) return home;
+        }
+        return new Response('Esta página necesita conexión a internet.', {
+          status: 503,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+        });
+      }
+    })());
+    return;
   }
+
+  if (!STATIC_ASSET.test(url.pathname) || isPrivate(url)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (cacheable(response) && response.type === 'basic') await cache.put(request, response.clone());
+    return response;
+  })());
 });
