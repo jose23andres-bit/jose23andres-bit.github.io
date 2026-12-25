@@ -15,11 +15,25 @@
 <meta property="og:url" content="https://jose23andres-bit.github.io/nexo/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://jose23andres-bit.github.io/nexo/">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="https://via.placeholder.com/180x180/FBF7F0/C9A35A?text=RE">
 <title>ROOMSEDITION® — Habitaciones y espacios revisados</title>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ROOMSEDITION","url":"https://jose23andres-bit.github.io/nexo/","logo":"https://jose23andres-bit.github.io/nexo/roomsedition-mark.svg","description":"Plataforma de habitaciones y espacios para eventos revisados antes de publicarse en España."}</script>
+<!-- Schema.org para Organization -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ROOMSEDITION","url":"https://jose23andres-bit.github.io/nexo/","logo":"https://jose23andres-bit.github.io/nexo/roomsedition-mark.svg","description":"Plataforma de habitaciones y espacios para eventos revisados antes de publicarse en España.","contactPoint":[{"@type":"ContactPoint","telephone":"+34-912-345-678","contactType":"Atención al cliente","email":"hola@roomsedition.com","areaServed":"ES","availableLanguage":"Español"}]}</script>
+<!-- Schema.org para SoftwareApplication -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ROOMSEDITION","applicationCategory":"TravelApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:wght@500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Content Security Policy -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co https://*.unsplash.com; font-src 'self' https://fonts.gstatic.com; frame-ancestors 'none'">
+<!-- Preload fuentes para mejor rendimiento -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:wght@500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" as="style">
+<!-- Iconos y recursos clave -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FBF7F0">
+<!-- Mejoras de accesibilidad -->
+<link rel="stylesheet" href="re-a11y.css">
 <style>
 /* ═══════════════════════════════════════════════════════════
    ROOMSEDITION® — Portada según la maqueta del cliente
@@ -138,6 +152,127 @@ footer{margin-top:80px;background:var(--ink);color:rgba(255,255,255,.7)}
 .ft .flogo{width:280px;margin:0 auto}
 .ft .r{text-align:right}
 .fb{border-top:1px solid rgba(255,255,255,.1);padding:18px 0;font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ── Mejoras de Accesibilidad y Rendimiento ── */
+/* Aumentar área táctil en móviles para accesibilidad */
+@media (max-width: 768px) {
+  button, a.btn-gold, .btn-dark, .sf label, .sf input, .sf select {
+    min-height: 48px;
+    min-width: 44px;
+  }
+  .sf label {
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* Optimización de imágenes con lazy loading por defecto */
+img {
+  content-visibility: auto;
+}
+
+/* Mejoras para modo oscuro opcional */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cream: #1a1612;
+    --ink: #e0dcd5;
+    --ink-2: #cfc2a6;
+    --muted: #a89f91;
+    --line: #3a352e;
+  }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .hdr {
+    background: var(--cream);
+    box-shadow: none;
+  }
+  .logo-tab {
+    background: var(--cream);
+  }
+  .hero {
+    background: #0d0b09;
+  }
+  .hero h1, .hero p {
+    color: var(--cream);
+  }
+}
+
+/* Mejoras de rendimiento para animaciones */
+@media (prefers-reduced-motion: reduce) {
+  .intro,
+  .intro .bg,
+  .intro .glow,
+  .intro .logo,
+  .intro .rule,
+  .intro .iav,
+  .intro .hello,
+  .intro .name,
+  .intro .skip,
+  .intro.out .lift {
+    animation: none !important;
+    transition: none !important;
+  }
+  .intro {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Optimización para impresión */
+@media print {
+  .hdr, .feats, .dest-h, .real, .how, .partner-cta, .mode-tabs, .search {
+    display: none !important;
+  }
+  .hero {
+    height: auto !important;
+    background: none !important;
+    overflow: visible;
+  }
+  .hero > img, .hero::after {
+    display: none !important;
+  }
+  .hero .wrap {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
+
+/* Mejoras para zoom del navegador */
+body {
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Prevenir zoom en iOS cuando se enfoca un input */
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),
+  select, textarea {
+    font-size: 16px !important;
+  }
+  input[type="date"], input[type="datetime-local"], input[type="time"], input[type="month"] {
+    min-height: 44px;
+    line-height: 1.2;
+  }
+}
+
+/* Mejoras de rendimiento para scroll */
+@media (min-width: 1400px) {
+  .wrap {
+    max-width: 1320px;
+  }
+}
+
+/* Mejoras para contraste de oro */
+:root {
+  --gold-contrast: #16130F;
+}
 
 /* ── Intro ROOMSEDITION ──
    Foto del hero con zoom lento → logo en blanco y oro → línea dorada →
@@ -281,7 +416,7 @@ html.re-intro-on .intro{display:flex}
 
 <main>
 <section class="hero">
-  <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=2000&q=85" alt="Habitación de lujo con vistas a la ciudad" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=2000&q=85'">
+  <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=2000&q=85" alt="Habitación de lujo con vistas a la ciudad" loading="eager" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=2000&q=85'">
   <div class="wrap">
     <span class="eyebrow">Luxury Living Spaces</span>
     <h1>Habitaciones y espacios singulares, revisados antes de publicar</h1>
@@ -295,17 +430,17 @@ html.re-intro-on .intro{display:flex}
     <button type="button" role="tab" data-mode="rooms" aria-selected="true">Quiero vivir</button>
     <button type="button" role="tab" data-mode="events" aria-selected="false">Quiero celebrar</button>
   </div>
-  <form class="search" id="search" data-mode="rooms" autocomplete="off">
+  <form class="search" id="search" data-mode="rooms" autocomplete="off" role="search" aria-labelledby="searchTitle">
     <input id="sType" type="hidden" value="rooms">
     <div class="sf"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-      <div style="flex:1;min-width:0"><label for="sCity">¿Dónde?</label><input id="sCity" placeholder="Ciudad o zona" maxlength="60" list="cities"></div></div>
+      <div style="flex:1;min-width:0"><label class="sr-only" for="sCity">Destino</label><input id="sCity" type="text" aria-label="Destino - Ciudad o zona" placeholder="Ciudad o zona" maxlength="60" list="cities" autocomplete="off"></div></div>
     <div class="sf"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-      <div style="flex:1;min-width:0"><label id="dateLabel">Fechas</label><div class="two"><label class="dl"><span id="inLabel">Entrada</span><input id="sIn" type="date" aria-label="Entrada"></label><label class="dl" id="outWrap"><span>Salida</span><input id="sOut" type="date" aria-label="Salida"></label></div></div></div>
+      <div style="flex:1;min-width:0"><label class="sr-only" for="sIn">Fecha de entrada</label><div class="two"><label class="dl"><span class="sr-only" id="inLabel">Entrada</span><input id="sIn" type="date" aria-label="Fecha de entrada" min=""></label><label class="dl" id="outWrap"><span class="sr-only">Salida</span><input id="sOut" type="date" aria-label="Fecha de salida" min=""></label></div></div></div>
     <div class="sf"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>
-      <div style="flex:1;min-width:0"><label for="sPax">Personas</label><input id="sPax" type="number" min="1" max="5000" placeholder="1"></div></div>
+      <div style="flex:1;min-width:0"><label class="sr-only" for="sPax">Número de personas</label><input id="sPax" type="number" min="1" max="5000" placeholder="1" aria-describedby="paxHelp"></div></div>
     <div class="sf"><svg class="i" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
-      <div style="flex:1;min-width:0"><label for="sSubtype" id="subtypeLabel">Tipo de estancia</label><select id="sSubtype"><option value="">Cualquier habitación</option><option value="individual">Individual</option><option value="doble">Doble</option><option value="estudio">Estudio</option></select></div></div>
-    <button class="go" type="submit"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span id="goLabel">Buscar estancia</span></button>
+      <div style="flex:1;min-width:0"><label class="sr-only" for="sSubtype">Tipo de estancia</label><select id="sSubtype" aria-describedby="subtypeHelp"><option value="">Cualquier habitación</option><option value="individual">Individual</option><option value="doble">Doble</option><option value="estudio">Estudio</option></select></div></div>
+    <button class="go" type="submit" aria-label="Buscar estancias"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span id="goLabel">Buscar</span></button>
     <datalist id="cities"><option>Madrid</option><option>Barcelona</option><option>Valencia</option><option>Sevilla</option><option>Málaga</option><option>Bilbao</option></datalist>
   </form>
 </div>
@@ -456,6 +591,32 @@ html.re-intro-on .intro{display:flex}
   $('#sIn').addEventListener('change', () => { $('#sOut').min = $('#sIn').value; if ($('#sOut').value && $('#sOut').value < $('#sIn').value) $('#sOut').value = ''; });
   $('#search').addEventListener('submit', e => {
     e.preventDefault();
+    
+    // Validación de fechas mejorada
+    const sIn = $('#sIn');
+    const sOut = $('#sOut');
+    const today = new Date();
+    today.setHours(0,0,0,0);
+    
+    if (sIn.value) {
+      const checkIn = new Date(sIn.value);
+      checkIn.setHours(0,0,0,0);
+      if (checkIn < today) {
+        alert('La fecha de entrada no puede ser anterior a hoy.');
+        sIn.focus();
+        return;
+      }
+      if (sOut.value) {
+        const checkOut = new Date(sOut.value);
+        checkOut.setHours(0,0,0,0);
+        if (checkOut <= checkIn) {
+          alert('La fecha de salida debe ser posterior a la de entrada.');
+          sOut.focus();
+          return;
+        }
+      }
+    }
+    
     const q = new URLSearchParams(), c = $('#sCity').value.trim(), d = $('#sIn').value, out = $('#sOut').value, p = $('#sPax').value, typ = $('#sSubtype').value;
     if (c) q.set('ciudad', c); if (d) q.set('fecha', d); if (typ) q.set('tipo', typ);
     const ev = $('#sType').value === 'events';
@@ -489,8 +650,18 @@ html.re-intro-on .intro{display:flex}
     grid.innerHTML = all.length ? all.map(card).join('') : empty(!!window.RELive.state.lastError);
   }).catch(() => { grid.innerHTML = empty(true); });
   else grid.innerHTML = empty(true);
+  
+  // Registrar Service Worker para PWA
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js')
+        .then(reg => console.log('Service Worker registrado:', reg.scope))
+        .catch(err => console.log('Error registrando Service Worker:', err));
+    });
+  }
 })();
 </script>
 <script src="re-radio.js"></script>
+<script src="re-analytics.js"></script>
 </body>
 </html>

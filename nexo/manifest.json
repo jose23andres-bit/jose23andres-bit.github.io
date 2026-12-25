@@ -1,0 +1,27 @@
+{
+  "name": "ROOMSEDITION",
+  "short_name": "ROOMSEDITION",
+  "description": "Habitaciones y espacios únicos para vivir, trabajar o celebrar eventos en España",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF7F0",
+  "theme_color": "#FBF7F0",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192x192/FBF7F0/C9A35A?text=RE",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://via.placeholder.com/512x512/FBF7F0/C9A35A?text=RE",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["travel", "business"],
+  "screenshots": [],
+  "prefer_related_applications": false
+}
