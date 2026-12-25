@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ROOMSEDITION® — Luxury Living Spaces. Habitaciones exclusivas y espacios únicos para vivir, trabajar o celebrar eventos en España.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FBF7F0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ROOMSEDITION®">
+<meta property="og:title" content="ROOMSEDITION® — Luxury Living Spaces">
+<meta property="og:description" content="Habitaciones exclusivas y espacios únicos para vivir, trabajar o celebrar eventos en España.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1200&h=630&fit=crop&q=80">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://jose23andres-bit.github.io/nexo/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jose23andres-bit.github.io/nexo/">
+<title>ROOMSEDITION® — Habitaciones y espacios revisados</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ROOMSEDITION","url":"https://jose23andres-bit.github.io/nexo/","logo":"https://jose23andres-bit.github.io/nexo/roomsedition-mark.svg","description":"Plataforma de habitaciones y espacios para eventos revisados antes de publicarse en España."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:wght@500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   ROOMSEDITION® — Portada según la maqueta del cliente
+   Cabecera con logo completo · hero con texto a la izquierda ·
+   buscador de 4 campos · 4 ventajas · 2 tarjetas · destinos · footer
+   ═══════════════════════════════════════════════════════════ */
+:root{
+  --ink:#16130F; --ink-2:#3A352E; --muted:#7A7268; --line:#E9E1D4; --cream:#FBF7F0; --white:#fff;
+  --gold:#C9A35A; --gold-d:#A9843F; --gold-l:#E2C384;
+  --grad:linear-gradient(180deg,#E3C381 0%,#C9A35A 55%,#B48C45 100%);
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+[data-logo] svg{display:block;width:100%;height:auto}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.btn-gold{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:8px;background:var(--grad);color:var(--ink);font-weight:600;font-size:14px;box-shadow:0 4px 14px rgba(169,132,63,.35)}
+.btn-gold:hover{filter:brightness(1.05)}
+.btn-gold svg.i{width:16px;height:16px}
+
+/* ── Cabecera ── */
+.hdr{position:relative;z-index:20;background:var(--white);box-shadow:0 1px 0 var(--line)}
+.hdr .wrap{height:68px;display:flex;align-items:center;gap:28px}
+.logo-tab{position:relative;align-self:flex-start;width:230px;flex-shrink:0;padding:8px 16px 16px;background:var(--white);border-radius:0 0 50% 50%/0 0 22px 22px;z-index:2;box-shadow:0 8px 18px rgba(22,19,15,.08)}
+.hdr nav{display:flex;gap:28px;margin:0 auto}
+.hdr nav > a,.dd > button{font-size:14px;font-weight:500;color:var(--ink-2);display:flex;align-items:center;gap:4px;height:68px}
+.hdr nav > a:hover,.dd > button:hover{color:var(--gold-d)}
+.dd{position:relative}
+.dd > button svg{width:14px;height:14px}
+.dd ul{list-style:none;position:absolute;top:60px;left:-14px;min-width:180px;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 14px 30px rgba(22,19,15,.12);display:none}
+.dd:hover ul,.dd:focus-within ul{display:block}
+.dd ul a{display:block;padding:8px 12px;border-radius:6px;font-size:14px}
+.dd ul a:hover{background:var(--cream)}
+.hdr .right{display:flex;align-items:center;gap:18px}
+.hdr .right a.ic{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500}
+.hdr .right a.ic:hover{color:var(--gold-d)}
+.hdr .right .btn-dark{white-space:nowrap}
+@media(max-width:1199px) and (min-width:861px){.hdr nav{gap:14px}.hdr nav a[href="partner-eventos.html"]{display:none}.re-acc-in span{display:none}.hdr .wrap{gap:18px}}
+@media(max-width:1024px) and (min-width:861px){.hdr nav a[href="publicar.html"]{display:none}}
+@media(max-width:400px){.logo-tab{width:140px!important;padding:6px 10px 10px!important}.hdr .right{gap:4px!important}.hdr .wrap{padding:0 12px}}
+.btn-dark{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:8px;background:var(--ink);color:var(--gold-l);font-size:14px;font-weight:600;border:1px solid #3a3020}
+.btn-dark:hover{background:#2a241c}
+.burger{display:none}
+
+/* ── Hero ── */
+.hero{position:relative;height:420px;background:#2a2018;overflow:hidden}
+.hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,15,8,.82) 0%,rgba(22,15,8,.55) 38%,rgba(22,15,8,0) 70%)}
+.hero .wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:40px;padding-bottom:70px;color:var(--white)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-l)}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(36px,4.6vw,56px);line-height:1.08;margin-top:10px;max-width:560px}
+.hero p{font-size:16px;color:rgba(255,255,255,.88);margin-top:14px;max-width:460px}
+.hero .rule{width:46px;height:2px;background:var(--gold);margin-top:18px}
+
+/* ── Buscador ── */
+.search{position:relative;z-index:5;margin:-38px auto 0;max-width:1100px;background:var(--white);border-radius:12px;box-shadow:0 18px 44px rgba(22,19,15,.16);display:grid;grid-template-columns:1.1fr 1.5fr .9fr 1.1fr auto;align-items:center;padding:8px}
+.sf{display:flex;align-items:center;gap:12px;padding:8px 18px;border-right:1px solid var(--line);min-width:0}
+.sf:nth-child(4){border-right:0}
+.sf > svg.i{color:var(--ink-2)}
+.sf label:not(.dl){display:block;font-size:13.5px;font-weight:600;color:var(--ink)}
+.sf input,.sf select{display:block;width:100%;border:0;outline:0;background:transparent;font-size:12.5px;color:var(--muted);padding:1px 0;-webkit-appearance:none;appearance:none}
+.sf .two{display:flex;gap:6px}
+.sf .two .dl{display:block;width:50%;min-width:0}
+.sf .two .dl span{display:none}
+.sf .two .dl input{width:100%;min-width:0}
+@media(max-width:600px){.sf .two{flex-direction:column;gap:6px}.sf .two .dl{width:100%;display:flex;align-items:center;gap:10px}.sf .two .dl span{display:block;flex:none;width:56px;font-size:12px;font-weight:500;color:var(--muted)}}
+.search .go{height:50px;padding:0 30px;border-radius:9px;background:var(--grad);font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(169,132,63,.35)}
+.search .go svg.i{width:18px;height:18px}
+
+/* ── Ventajas ── */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);max-width:1100px;margin:26px auto 0;padding:0 40px}
+.feats div{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 10px;border-right:1px solid var(--line)}
+.feats div:last-child{border-right:0}
+.feats svg.i{width:30px;height:30px;color:var(--gold);stroke-width:1.3}
+.feats b{display:block;font-size:13.5px;font-weight:600}
+.feats span{font-size:12.5px;color:var(--muted)}
+
+/* ── Dos tarjetas ── */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+.duo a{position:relative;display:block;height:280px;border-radius:12px;overflow:hidden;background:#1d1812;color:var(--white);box-shadow:0 10px 30px rgba(22,19,15,.15)}
+.duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.duo a::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,10,6,.88) 0%,rgba(14,10,6,.55) 40%,rgba(14,10,6,0) 72%)}
+.duo .tx{position:absolute;z-index:1;left:22px;top:22px;bottom:22px;display:flex;flex-direction:column;max-width:300px}
+.duo .tx > svg.i{width:30px;height:30px;color:var(--gold);stroke-width:1.3}
+.duo h2{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.1;margin-top:auto}
+.duo p{font-size:14px;color:rgba(255,255,255,.85);margin:8px 0 16px}
+.duo .btn-gold{align-self:flex-start}
+
+/* ── Destinos ── */
+.dest-h{display:flex;align-items:center;gap:18px;margin:48px 0 18px}
+.dest-h::before{content:"";width:48px;height:1px;background:var(--gold)}
+.dest-h h2{font-family:var(--serif);font-weight:500;font-size:28px}
+.dest-h a{margin-left:auto;font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:6px}
+.dest-h a:hover{color:var(--gold-d)}
+.dest-h a svg.i{width:16px;height:16px;color:var(--gold)}
+.dest{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.dest a{position:relative;display:block;height:200px;border-radius:12px 12px 0 0;overflow:hidden;background:#2a2018;color:var(--white)}
+.dest img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dest a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 45%,rgba(0,0,0,.35))}
+.dest b{position:absolute;z-index:1;left:18px;top:14px;font-family:var(--serif);font-weight:500;font-size:24px}
+.dest a > svg.i{position:absolute;z-index:1;left:18px;bottom:14px;width:20px;height:20px}
+
+/* ── Footer ── */
+footer{margin-top:80px;background:var(--ink);color:rgba(255,255,255,.7)}
+.ft{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:40px;align-items:center;padding:56px 0 40px}
+.ft h4{color:var(--white);font-size:14px;font-weight:600;margin-bottom:10px}
+.ft a{display:block;font-size:14px;padding:2px 0}
+.ft a:hover{color:var(--gold-l)}
+.ft .flogo{width:280px;margin:0 auto}
+.ft .r{text-align:right}
+.fb{border-top:1px solid rgba(255,255,255,.1);padding:18px 0;font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ── Intro ROOMSEDITION ──
+   Foto del hero con zoom lento → logo en blanco y oro → línea dorada →
+   «Te damos la bienvenida» + el nombre que eligió el usuario → fundido a la portada.
+   Solo opacidad y transformaciones (funciona en todos los navegadores). */
+.intro{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;background:#0E0C09;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .55s ease,visibility .55s}
+.intro.out{opacity:0;visibility:hidden;pointer-events:none}
+html.re-intro-on .intro{display:flex}
+.intro:focus{outline:none}
+.intro.gone{display:none!important}
+.intro .bg{position:absolute;top:0;left:0;right:0;bottom:0;background:#0E0C09 center/cover no-repeat;opacity:0;transform:scale(1.1);animation:reBg 2.5s cubic-bezier(.2,.6,.2,1) .05s forwards}
+.intro .bg::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at center,rgba(14,12,9,.35) 0%,rgba(14,12,9,.8) 60%,#0E0C09 100%)}
+.intro .glow{position:absolute;left:50%;top:50%;width:90vmax;height:90vmax;margin:-45vmax 0 0 -45vmax;border-radius:50%;background:radial-gradient(circle,rgba(201,163,90,.18) 0%,rgba(201,163,90,0) 55%);opacity:0;animation:reFade .8s ease .1s forwards}
+.intro .lift{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:620px;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.intro.out .lift{transform:translateY(-10px) scale(1.02)}
+.intro .logo{position:relative;width:min(520px,80vw);opacity:0;transform:translateY(12px) scale(.98);animation:reUp .7s cubic-bezier(.2,.7,.2,1) .15s forwards}
+.intro [data-logo]{display:block;width:100%}
+.intro .shine{display:none}
+.intro .rule{width:min(220px,44vw);height:1px;margin:26px 0 18px;background:linear-gradient(90deg,transparent,#C9A35A 30%,#E3C381 50%,#C9A35A 70%,transparent);transform:scaleX(0);animation:reRule .45s cubic-bezier(.65,0,.25,1) .65s forwards}
+.intro .iav{width:84px;height:84px;border-radius:50%;object-fit:cover;margin:0 0 16px;box-shadow:0 0 0 3px #0E0C09,0 0 0 4px #C9A35A,0 12px 30px rgba(0,0,0,.45);opacity:0;transform:scale(.85);animation:reUp .45s cubic-bezier(.2,.7,.2,1) .8s forwards}
+.intro .iav[hidden]{display:none}
+.intro .hello{font:500 11.5px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:#CFC2A6;opacity:0;transform:translateY(8px);animation:reUp .4s ease .85s forwards}
+.intro .name{margin-top:14px;font:italic 500 clamp(32px,8vw,62px)/1.1 "Playfair Display",Georgia,serif;letter-spacing:.12em;color:#E3C381;opacity:0;transform:translateY(12px);animation:reName .6s cubic-bezier(.2,.7,.2,1) 1s forwards;overflow-wrap:anywhere}
+.intro .name:empty{display:none}
+.intro .bar{position:absolute;left:50%;bottom:40px;width:min(200px,46vw);height:1px;margin-left:calc(min(200px,46vw) / -2);background:rgba(255,255,255,.14)}
+.intro .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#B48C45,#E3C381);transform:scaleX(0);transform-origin:left;animation:reBar var(--dur,3.6s) linear forwards}
+.intro .skip{position:absolute;left:0;right:0;bottom:56px;margin:0;text-align:center;font:500 10.5px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.42);opacity:0;animation:reFade .4s ease .4s forwards}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .intro .name{background:linear-gradient(180deg,#F1DCA6 0%,#E3C381 40%,#B48C45 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+}
+@supports ((mask-image:linear-gradient(#000,#000)) or (-webkit-mask-image:linear-gradient(#000,#000))){
+  .intro .shine{display:block;position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;filter:brightness(1.8) saturate(1.15);
+    -webkit-mask-image:linear-gradient(100deg,transparent 42%,#000 50%,transparent 58%);mask-image:linear-gradient(100deg,transparent 42%,#000 50%,transparent 58%);
+    -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0;
+    animation:reShine .7s ease-in-out .9s forwards}
+}
+@keyframes reBg{to{opacity:.5;transform:scale(1)}}
+@keyframes reFade{to{opacity:1}}
+@keyframes reUp{to{opacity:1;transform:none}}
+@keyframes reRule{to{transform:scaleX(1)}}
+@keyframes reName{to{opacity:1;transform:none;letter-spacing:.01em}}
+@keyframes reShine{to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes reBar{to{transform:scaleX(1)}}
+@media(max-width:640px){.intro .iav{width:70px;height:70px;margin-bottom:12px}.intro .bar{bottom:30px}.intro .skip{bottom:44px}.intro .rule{margin:20px 0 14px}}
+@media (prefers-reduced-motion:reduce){
+  .intro .bg,.intro .glow,.intro .logo,.intro .rule,.intro .iav,.intro .hello,.intro .name,.intro .skip{animation:none;opacity:1;transform:none;letter-spacing:.01em}
+  .intro .hello{letter-spacing:.34em}
+  .intro .bg{opacity:.45}
+  .intro .shine,.intro .bar{display:none}
+  .intro.out .lift{transform:none}
+}
+
+/* ── Responsive ── */
+@media(max-width:1080px){
+  .hdr nav{gap:18px}
+  .hdr .right a.ic span{display:none}
+  .search{grid-template-columns:1fr 1fr;gap:4px}
+  .sf{border-right:0;border-bottom:1px solid var(--line)}
+  .search .go{grid-column:1/-1;justify-content:center;margin-top:6px}
+  .feats{grid-template-columns:1fr 1fr;row-gap:14px}
+  .feats div:nth-child(2){border-right:0}
+  .dest{grid-template-columns:1fr 1fr}
+}
+@media(max-width:860px){
+  .wrap{padding:0 18px}
+  .hdr .wrap{gap:12px}
+  .logo-tab{width:170px;padding:6px 12px 12px}
+  .hdr nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--white);flex-direction:column;gap:0;padding:6px 18px 12px;box-shadow:0 12px 24px rgba(22,19,15,.1)}
+  .hdr nav.open{display:flex}
+  .hdr nav > a,.dd > button{height:auto;padding:12px 0;border-bottom:1px solid var(--line);width:100%}
+  .dd ul{position:static;display:block;box-shadow:none;border:0;padding:0 0 6px 10px}
+  .hdr .right{margin-left:auto;gap:10px}
+  .btn-dark{display:none}
+  .burger{display:flex;width:40px;height:40px;align-items:center;justify-content:center}
+  .hero{height:440px}
+  .hero .wrap{padding-top:60px}
+  .search{margin:-34px 18px 0;grid-template-columns:1fr}
+  .feats{padding:0 18px}
+  .feats div{justify-content:flex-start;border-right:0}
+  .duo{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr;text-align:center}
+  .ft .r{text-align:center}
+}
+@media(max-width:520px){
+  .feats{grid-template-columns:1fr}
+  .dest{grid-template-columns:1fr 1fr;gap:12px}
+  .dest a{height:150px}
+  .dest b{font-size:19px;left:12px}
+  .dest-h{flex-wrap:wrap}
+  .dest-h::before{display:none}
+  .duo a{height:300px}
+}
+</style>
+<script>/* Intro: se decide antes de pintar para que no parpadee. No se repite durante 7 días. */try{const k='re-intro-seen-v5',last=Number(localStorage.getItem(k)||0),force=/[?&]intro=1/.test(location.search);if(force||!last||Date.now()-last>7*864e5)document.documentElement.classList.add('re-intro-on')}catch(e){document.documentElement.classList.add('re-intro-on')}</script>
+<link rel="stylesheet" href="re-growth.css">
+<link rel="stylesheet" href="re-mobile.css">
+<meta name="robots" content="noindex,nofollow">
+<script src="preview-guard.js"></script>
+</head>
+<body>
+
+<div class="intro" id="intro" role="button" tabindex="0" aria-label="Entrar en ROOMSEDITION">
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=2000&q=85')"></div>
+  <div class="glow"></div>
+  <div class="lift">
+    <div class="logo"><span data-logo="full" data-tone="light"></span><span class="shine" aria-hidden="true" data-logo="full" data-tone="light"></span></div>
+    <div class="rule"></div>
+    <img class="iav" id="introAv" alt="" hidden referrerpolicy="no-referrer">
+    <p class="hello">Te damos la bienvenida</p>
+    <p class="name" id="introName"></p>
+  </div>
+  <p class="skip" aria-hidden="true">Pulsa para entrar</p>
+  <div class="bar" aria-hidden="true"><i></i></div>
+</div>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo-tab" href="index.html" aria-label="ROOMSEDITION inicio"><span data-logo="full"></span></a>
+    <nav id="nav" aria-label="Principal">
+      <a href="habitaciones.html">Habitaciones</a>
+      <a href="eventos.html">Espacios para Eventos</a>
+      <div class="dd">
+        <button type="button" aria-haspopup="true">Ciudades <svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul>
+          <li><a href="habitaciones.html?ciudad=Madrid">Madrid</a></li>
+          <li><a href="habitaciones.html?ciudad=Barcelona">Barcelona</a></li>
+          <li><a href="habitaciones.html?ciudad=Valencia">Valencia</a></li>
+          <li><a href="habitaciones.html?ciudad=Sevilla">Sevilla</a></li>
+          <li><a href="habitaciones.html?ciudad=Málaga">Málaga</a></li>
+        </ul>
+      </div>
+      <a href="propietarios.html">Propietarios</a>
+      <a href="partner-eventos.html">Para espacios</a>
+    </nav>
+    <div class="right">
+      <a data-favs href="favoritos.html" aria-label="Favoritos"></a>
+      <span data-account></span>
+      <a class="btn-dark" href="publicar.html">Publicar Espacio</a>
+      <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=2000&q=85" alt="Habitación de lujo con vistas a la ciudad" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=2000&q=85'">
+  <div class="wrap">
+    <span class="eyebrow">Luxury Living Spaces</span>
+    <h1>Habitaciones y espacios singulares, revisados antes de publicar</h1>
+    <p>Encuentra estancias flexibles y espacios para eventos en España con solicitudes protegidas y atención directa.</p>
+    <span class="rule"></span>
+  </div>
+</section>
+
+<div class="wrap search-shell">
+  <div class="mode-tabs" role="tablist" aria-label="Qué buscas">
+    <button type="button" role="tab" data-mode="rooms" aria-selected="true">Quiero vivir</button>
+    <button type="button" role="tab" data-mode="events" aria-selected="false">Quiero celebrar</button>
+  </div>
+  <form class="search" id="search" data-mode="rooms" autocomplete="off">
+    <input id="sType" type="hidden" value="rooms">
+    <div class="sf"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <div style="flex:1;min-width:0"><label for="sCity">¿Dónde?</label><input id="sCity" placeholder="Ciudad o zona" maxlength="60" list="cities"></div></div>
+    <div class="sf"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <div style="flex:1;min-width:0"><label id="dateLabel">Fechas</label><div class="two"><label class="dl"><span id="inLabel">Entrada</span><input id="sIn" type="date" aria-label="Entrada"></label><label class="dl" id="outWrap"><span>Salida</span><input id="sOut" type="date" aria-label="Salida"></label></div></div></div>
+    <div class="sf"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>
+      <div style="flex:1;min-width:0"><label for="sPax">Personas</label><input id="sPax" type="number" min="1" max="5000" placeholder="1"></div></div>
+    <div class="sf"><svg class="i" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+      <div style="flex:1;min-width:0"><label for="sSubtype" id="subtypeLabel">Tipo de estancia</label><select id="sSubtype"><option value="">Cualquier habitación</option><option value="individual">Individual</option><option value="doble">Doble</option><option value="estudio">Estudio</option></select></div></div>
+    <button class="go" type="submit"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span id="goLabel">Buscar estancia</span></button>
+    <datalist id="cities"><option>Madrid</option><option>Barcelona</option><option>Valencia</option><option>Sevilla</option><option>Málaga</option><option>Bilbao</option></datalist>
+  </form>
+</div>
+
+<div class="feats">
+  <div><svg class="i" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><p><b>Anuncios Revisados</b><span>Control antes de publicar</span></p></div>
+  <div><svg class="i" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><p><b>Solicitud Directa</b><span>El anunciante te responde</span></p></div>
+  <div><svg class="i" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a4 4 0 0 1-4 2h-2"/></svg><p><b>Chat Protegido</b><span>Sin compartir datos de contacto</span></p></div>
+  <div><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/></svg><p><b>Experiencias Exclusivas</b><span>Para vivir y celebrar</span></p></div>
+</div>
+
+<div class="wrap">
+  <div class="duo">
+    <a href="habitaciones.html">
+      <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1400&q=80" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1540518614846-7eded433c457?w=1400&q=80'">
+      <div class="tx">
+        <svg class="i" viewBox="0 0 24 24"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M3 18v2M21 18v2M6 10V6h12v4"/></svg>
+        <h2>Habitaciones</h2>
+        <p>Alquileres flexibles por días, semanas o meses.</p>
+        <span class="btn-gold">Ver Habitaciones <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+    <a href="eventos.html">
+      <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1400&q=80" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=1400&q=80'">
+      <div class="tx">
+        <svg class="i" viewBox="0 0 24 24"><path d="M5 4h14l-7 8z"/><path d="M12 12v7M8 20h8"/></svg>
+        <h2>Espacios para Eventos</h2>
+        <p>Salas, terrazas y ubicaciones premium para eventos privados, marcas y rodajes.</p>
+        <span class="btn-gold">Ver Espacios <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+  </div>
+
+  <div class="dest-h" id="destinos">
+    <h2>Destinos Destacados en España</h2>
+    <a href="habitaciones.html">Ver todos los destinos <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="dest" id="dest"></div>
+
+  <section class="real" aria-labelledby="realTitle">
+    <div class="sec-head"><div><span class="kicker">Catálogo real</span><h2 id="realTitle">Selección ROOMSEDITION</h2></div><p>Solo mostramos anuncios reales aprobados. Las fichas se cargan desde la plataforma y desaparecen cuando dejan de estar disponibles.</p></div>
+    <div class="live-grid" id="liveGrid" aria-live="polite"><div class="live-empty"><b>Cargando la selección…</b><p>Estamos consultando los anuncios aprobados.</p></div></div>
+  </section>
+
+  <section class="how" aria-labelledby="howTitle">
+    <div><span class="kicker">Confianza antes del contacto</span><h2 id="howTitle">Buscar sin exponer tus datos</h2><p class="lead">Cada anuncio pasa por revisión. Las solicitudes y conversaciones permanecen dentro de ROOMSEDITION hasta que ambas partes avanzan.</p></div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><div><b>Elige un espacio real</b><p>Consulta información, fotografías, condiciones y disponibilidad declarada.</p></div></div>
+      <div class="step"><span class="n">2</span><div><b>Envía una solicitud protegida</b><p>El anunciante recibe fechas, número de personas y tu mensaje, sin publicar tus datos.</p></div></div>
+      <div class="step"><span class="n">3</span><div><b>Confirma desde tu cuenta</b><p>Sigue el estado, recibe avisos y conserva el historial de la conversación.</p></div></div>
+    </div>
+  </section>
+
+  <section class="partner-cta" aria-labelledby="partnerTitle">
+    <div><span class="kicker">Para fincas, salas, hoteles y restaurantes</span><h2 id="partnerTitle">Convierte tu espacio en solicitudes cualificadas</h2><p>Publicación revisada, ficha premium, captación medible y opción Partner para obtener mayor visibilidad. La importación solo se realiza con tu autorización.</p></div>
+    <a class="btn-gold" href="partner-eventos.html">Conocer el programa <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </section>
+</div>
+</main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <h4>Contacto</h4>
+        <a href="cuenta.html">Acceder a tu cuenta</a>
+        <a href="propietarios.html">Soy propietario</a>
+        <a href="publicar-espacio.html">Tengo un espacio para eventos</a>
+        <a href="partner-eventos.html">Programa para espacios</a>
+        <a href="colaboraciones.html">Hoteles y hostales: colabora</a>
+      </div>
+      <a class="flogo" href="index.html" data-logo="full" data-tone="light" aria-label="ROOMSEDITION inicio"></a>
+      <div class="r">
+        <h4>Explorar</h4>
+        <a href="habitaciones.html">Habitaciones</a>
+        <a href="eventos.html">Espacios para eventos</a>
+        <a href="legal/privacidad.html">Privacidad</a>
+      </div>
+    </div>
+    <div class="fb"><span>© 2026 ROOMSEDITION® · Luxury Living Spaces · España</span><span><a href="legal/aviso-legal.html">Aviso legal</a> · <a href="legal/cookies.html">Cookies</a> · <a href="legal/terminos.html">Términos</a></span></div>
+  </div>
+</footer>
+
+<script src="re-config.js"></script>
+<script src="re-api.js"></script>
+<script src="re-live.js"></script>
+<script src="re-logo.js"></script>
+<script src="re-account.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* Intro: como máximo una vez cada 7 días (o con ?intro=1). Saluda con el nombre elegido.
+     Se cierra sola o al tocar; la música solo se activa desde su propio botón. */
+  const intro = $('#intro'), KEY = 're-intro-seen-v5', root = document.documentElement;
+  const force = new URLSearchParams(location.search).get('intro') === '1';
+  if (root.classList.contains('re-intro-on')) {
+    let name = '';
+    try { name = String(localStorage.getItem('re-name') || '').slice(0, 40); } catch (e) {}
+    $('#introName').textContent = name;                     // textContent: nunca se interpreta como HTML
+    let av = ''; try { av = String(localStorage.getItem('re-avatar') || ''); } catch (e) {}
+    if (/^https:\/\/[^/?#"'<>\s]+\/storage\/v1\/object\/public\/re-listings\/[0-9a-f-]{36}\/perfil\/[0-9]{10,16}\.jpg$/i.test(av)) {
+      const im = $('#introAv'); im.onerror = () => { im.hidden = true; }; im.src = av; im.hidden = false;
+    }
+    if (name) intro.setAttribute('aria-label', 'Te damos la bienvenida, ' + name + '. Entrar en ROOMSEDITION');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dur = reduced ? 500 : (name ? 2100 : 1800);
+    intro.style.setProperty('--dur', dur + 'ms');
+    root.style.overflow = 'hidden';
+    if (force) history.replaceState(null, '', location.pathname + location.hash);
+    let done = false;
+    const end = () => {
+      if (done) return; done = true;
+      try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+      intro.classList.add('out'); root.style.overflow = '';
+      setTimeout(() => { intro.classList.add('gone'); root.classList.remove('re-intro-on'); }, 600);
+    };
+    setTimeout(end, dur);
+    intro.addEventListener('click', end);
+    intro.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); end(); } });
+    try { intro.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  /* Menú móvil */
+  $('#burger').addEventListener('click', e => {
+    const o = $('#nav').classList.toggle('open');
+    e.currentTarget.setAttribute('aria-expanded', o);
+  });
+
+  /* Buscador: dos recorridos distintos y todos los campos llegan al resultado */
+  const MODE = {
+    rooms: { subtype: [['', 'Cualquier habitación'], ['individual', 'Individual'], ['doble', 'Doble'], ['estudio', 'Estudio']], label: 'Tipo de estancia', go: 'Buscar estancia', date: 'Fechas', input: 'Entrada' },
+    events: { subtype: [['', 'Cualquier evento'], ['boda', 'Boda'], ['empresa', 'Corporativo'], ['fiesta', 'Fiesta privada'], ['cena', 'Cena privada'], ['cumple', 'Cumpleaños'], ['rodaje', 'Rodaje o sesión']], label: 'Tipo de evento', go: 'Buscar espacio', date: 'Fecha del evento', input: 'Fecha' },
+  };
+  function setMode(mode) {
+    if (!MODE[mode]) mode = 'rooms';
+    const m = MODE[mode]; $('#sType').value = mode; $('#search').dataset.mode = mode;
+    document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === mode)));
+    $('#dateLabel').textContent = m.date; $('#inLabel').textContent = m.input; $('#sIn').setAttribute('aria-label', m.input);
+    $('#outWrap').classList.toggle('is-hidden', mode === 'events'); $('#sOut').disabled = mode === 'events';
+    $('#subtypeLabel').textContent = m.label; $('#sSubtype').innerHTML = m.subtype.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+    $('#goLabel').textContent = m.go; $('#sPax').placeholder = mode === 'events' ? '50' : '1';
+  }
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  $('#sIn').min = new Date().toISOString().slice(0, 10);
+  $('#sIn').addEventListener('change', () => { $('#sOut').min = $('#sIn').value; if ($('#sOut').value && $('#sOut').value < $('#sIn').value) $('#sOut').value = ''; });
+  $('#search').addEventListener('submit', e => {
+    e.preventDefault();
+    const q = new URLSearchParams(), c = $('#sCity').value.trim(), d = $('#sIn').value, out = $('#sOut').value, p = $('#sPax').value, typ = $('#sSubtype').value;
+    if (c) q.set('ciudad', c); if (d) q.set('fecha', d); if (typ) q.set('tipo', typ);
+    const ev = $('#sType').value === 'events';
+    if (!ev && out) q.set('salida', out);
+    if (/^\d{1,5}$/.test(p) && Number(p) > 0) q.set('pax', p);
+    location.href = (ev ? 'eventos.html' : 'habitaciones.html') + (q.toString() ? '?' + q : '');
+  });
+  setMode('rooms');
+
+  /* Destinos (foto propia de cada ciudad; si no carga, foto de respaldo) */
+  const U = id => 'https://images.unsplash.com/photo-' + id + '?w=700&q=80';
+  const ARROW = '<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const DEST = [
+    ['Madrid', '1539037116277-4db20889f2d4', '1512917774080-9991f1c4c750'],
+    ['Barcelona', '1583422409516-2895a77efded', '1540518614846-7eded433c457'],
+    ['Valencia', '1599302592205-d7d683c83eea', '1555041469-a586c61ea9bc'],
+    ['Sevilla', '1559386081-325882507af7', '1560448204-603b3fc33ddc'],
+  ];
+  $('#dest').innerHTML = DEST.map(([c, i, fb]) => `
+    <a href="habitaciones.html?ciudad=${encodeURIComponent(c)}">
+      <img src="${U(i)}" alt="${c}" loading="lazy" onerror="this.onerror=null;this.src='${U(fb)}'">
+      <b>${c}</b>${ARROW}
+    </a>`).join('');
+
+  /* Una portada de producto: anuncios reales aprobados, nunca fichas inventadas. */
+  const grid = $('#liveGrid');
+  const card = f => `<a class="live-card" href="ficha.html?id=${encodeURIComponent(f.id)}"><div class="pic"><img src="${esc(f.imgs[0])}" alt="${esc(f.name)}" loading="lazy"><span class="badge${f._featured ? ' gold' : ''}">${f._featured ? 'Partner destacado' : 'Anuncio revisado'}</span></div><div class="bd"><h3>${esc(f.name)}</h3><p class="place">${esc([f.zone, f.city].filter(Boolean).join(', '))}</p><strong class="price">${esc(f.price)}</strong></div></a>`;
+  const empty = failed => `<div class="live-empty"><b>${failed ? 'No podemos cargar la selección ahora mismo' : 'Estamos seleccionando los primeros espacios'}</b><p>${failed ? 'La portada sigue disponible. Vuelve a intentarlo en unos minutos.' : 'ROOMSEDITION solo publica producto real autorizado y revisado. Si tienes una habitación o un espacio, puedes ser de los primeros.'}</p><a class="btn-gold" href="${failed ? 'habitaciones.html' : 'partner-eventos.html'}">${failed ? 'Ver catálogo' : 'Publicar mi espacio'}</a></div>`;
+  if (window.RELive) Promise.all([window.RELive.rooms(), window.RELive.events()]).then(([rooms, events]) => {
+    const all = events.filter(x => x._featured).concat(rooms, events.filter(x => !x._featured)).filter((x, i, a) => a.findIndex(y => y.id === x.id) === i).slice(0, 3);
+    grid.innerHTML = all.length ? all.map(card).join('') : empty(!!window.RELive.state.lastError);
+  }).catch(() => { grid.innerHTML = empty(true); });
+  else grid.innerHTML = empty(true);
+})();
+</script>
+<script src="re-radio.js"></script>
+</body>
+</html>

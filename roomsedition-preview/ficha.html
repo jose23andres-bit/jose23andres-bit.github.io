@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ROOMSEDITION® — Ficha de habitación o espacio para eventos.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FBF7F0">
+<title>Ficha — ROOMSEDITION®</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tour360.css">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   ROOMSEDITION® — Ficha
+   · Habitaciones: formato de portal de habitaciones (galería, tour 3D, servicios,
+     el piso, condiciones, anunciante y tarjeta de solicitud fija)
+   · Eventos: estilo de página de proyecto (portada a pantalla completa)
+   Sin animaciones. Colores de la portada: crema, negro cálido y oro.
+   ═══════════════════════════════════════════════════════════ */
+:root{--ink:#16130F;--ink2:#3A352E;--muted:#7A7268;--line:#E9E1D4;--cream:#FBF7F0;--soft:#F6F1E8;--white:#fff;--gold:#C9A35A;--gold-d:#A9843F;
+  --grad:linear-gradient(180deg,#E3C381 0%,#C9A35A 55%,#B48C45 100%);
+  --title:"Cinzel",Georgia,serif;--serif:"Playfair Display",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--white);color:var(--ink);font:15px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+[data-logo] svg{display:block;width:100%;height:auto}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+body.lock{overflow:hidden}
+
+.hdr{position:sticky;top:0;z-index:30;background:var(--white);border-bottom:1px solid var(--line)}
+.hdr .wrap{height:72px;display:flex;align-items:center;gap:24px}
+.hdr .brand{width:200px}
+.hdr .back{margin-left:auto;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.hdr .back:hover{color:var(--gold-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 28px;border-radius:10px;background:var(--grad);color:var(--ink);font-weight:600;font-size:15px;box-shadow:0 4px 14px rgba(169,132,63,.3)}
+.btn:hover{filter:brightness(1.05)}
+.btn.line{background:transparent;border:1px solid var(--ink);box-shadow:none}
+.btn.line:hover{background:var(--soft)}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn.dark{background:var(--ink);color:var(--white);box-shadow:none}
+
+/* ───────── HABITACIÓN ───────── */
+.crumbs{padding:18px 0 14px;font-size:13px;color:var(--muted)}
+.crumbs a:hover{color:var(--ink);text-decoration:underline}
+.gal{position:relative;display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:8px;border-radius:14px;overflow:hidden}
+.gal button{display:block;padding:0;background:var(--soft);overflow:hidden}
+.gal button img{width:100%;height:100%;object-fit:cover}
+.gal button:hover img{filter:brightness(.95)}
+.gal .g0{grid-row:1/3}
+.gal.n1{grid-template-columns:1fr;grid-template-rows:440px}
+.gal.n1 .g0{grid-row:1}
+.gal.n2{grid-template-columns:2fr 1fr;grid-template-rows:200px 200px}
+.gal.n2 .g1{grid-row:1/3}
+.gal.n3{grid-template-columns:2fr 1fr;grid-template-rows:200px 200px}
+.gal.n4{grid-template-columns:2fr 1fr 1fr}
+.gal.n4 .g3{grid-column:2/4}
+.gal .pill{position:absolute;bottom:14px;height:40px;padding:0 16px;border-radius:999px;background:var(--white);font-weight:600;font-size:13.5px;box-shadow:0 2px 10px rgba(22,19,15,.2);display:inline-flex;align-items:center;gap:8px}
+.gal .pill:hover{background:var(--cream)}
+.gal .p-tour{left:14px}
+.gal .p-all{right:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:start;margin-top:28px}
+.top h1{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.2vw,40px);line-height:1.12}
+.top .sub{color:var(--muted);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.chips span.ok{border-color:var(--gold);background:#FBF3E1}
+.sec{padding:30px 0;border-top:1px solid var(--line);margin-top:30px}
+.sec h2{font-family:var(--serif);font-weight:500;font-size:24px;margin-bottom:16px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 24px}
+.fact{display:flex;gap:12px;align-items:flex-start}
+.fact svg.i{color:var(--gold-d);margin-top:2px}
+.fact b{display:block;font-size:14px;font-weight:600}
+.fact span{font-size:13.5px;color:var(--muted)}
+.tourbox{height:460px;border-radius:14px;overflow:hidden}
+.tour-note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.desc{white-space:pre-line;color:var(--ink2);max-width:68ch}
+.amen{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 28px}
+.amen div{display:flex;align-items:center;gap:12px;font-size:14.5px}
+.amen svg.i{color:var(--gold-d)}
+.rules{list-style:none;display:grid;gap:8px}
+.rules li{display:flex;gap:10px;align-items:center;font-size:14.5px}
+.rules li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.rows{border:1px solid var(--line);border-radius:12px}
+.rows div{display:flex;justify-content:space-between;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14.5px}
+.rows div:last-child{border-bottom:0}
+.rows span{color:var(--muted)}
+.map{height:200px;border-radius:12px;background:
+  radial-gradient(circle at 50% 50%,rgba(201,163,90,.35) 0 60px,rgba(201,163,90,.12) 60px 100px,transparent 100px),
+  repeating-linear-gradient(0deg,var(--soft) 0 38px,#EFE8DA 38px 40px),repeating-linear-gradient(90deg,transparent 0 58px,#EFE8DA 58px 60px);
+  border:1px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--ink2);text-align:center;padding:16px}
+.map b{background:var(--white);padding:6px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(22,19,15,.15)}
+.host{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:18px}
+.host .av{width:56px;height:56px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-family:var(--serif);font-size:24px}
+.host b{display:block}
+.host span{font-size:13.5px;color:var(--muted)}
+.legal{font-size:12.5px;color:var(--muted);margin-top:26px;max-width:70ch}
+.legal button{text-decoration:underline;color:var(--ink)}
+.book{position:sticky;top:96px;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 12px 40px rgba(22,19,15,.08);background:var(--white)}
+.book .price{font-family:var(--serif);font-size:34px;line-height:1}
+.book .price small{font-family:var(--sans);font-size:14px;color:var(--muted)}
+.book .tag{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;background:#FBF3E1;border:1px solid var(--gold);padding:3px 10px;border-radius:999px}
+.book dl{margin:18px 0}
+.book dl div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.book dt{color:var(--muted)}
+.book .btn{width:100%}
+.book .fine{font-size:12.5px;color:var(--muted);text-align:center;margin-top:12px}
+.mbar{display:none}
+
+/* Galería ampliada y ventanas */
+.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:16px;background:rgba(22,19,15,.6)}
+.modal.open{display:grid}
+.box{position:relative;width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--white);border-radius:16px;padding:28px 26px 24px}
+.box h2{font-family:var(--serif);font-weight:500;font-size:26px;margin-bottom:6px}
+.box .x{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;font-size:22px}
+.box .x:hover{background:var(--soft)}
+.box p.hint{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+.fld{display:block;margin-top:12px;font-size:12px;font-weight:600;color:var(--muted)}
+.fld input,.fld select,.fld textarea{display:block;width:100%;margin-top:5px;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:15px;font-weight:400;color:var(--ink);background:var(--white);outline:0}
+.fld textarea{min-height:90px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two > *{min-width:0}
+@media(max-width:480px){.two{grid-template-columns:1fr;gap:0}}
+.err{color:#B03030;font-size:13px;margin-top:8px;min-height:18px}
+.est{display:flex;justify-content:space-between;margin-top:14px;padding:12px 14px;background:var(--soft);border-radius:10px;font-size:14px}
+.box .btn{width:100%;margin-top:14px}
+.ok-note{background:#FBF3E1;border:1px solid var(--gold);border-radius:10px;padding:12px 14px;font-size:13.5px;margin-top:14px}
+.lb{background:rgba(10,8,5,.92);padding:0}
+.lb .stage{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.lb img{max-width:92vw;max-height:84vh;object-fit:contain;border-radius:6px}
+.lb button{position:absolute;color:#fff;background:rgba(255,255,255,.14);width:46px;height:46px;border-radius:50%;font-size:24px}
+.lb button:hover{background:rgba(255,255,255,.28)}
+.lb .l{left:18px;top:50%}.lb .r{right:18px;top:50%}.lb .c{right:18px;top:18px}
+.lb .n{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px}
+
+/* ───────── EVENTO (estilo proyecto) ───────── */
+.cover{position:relative;height:calc(100vh - 72px);min-height:480px;max-height:900px;background:#222 center/cover no-repeat;display:flex;align-items:flex-end}
+.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 55%)}
+.cover .wrap{position:relative;width:100%;padding-bottom:56px;color:var(--white)}
+.cover small{display:block;font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
+.cover h1{font-family:var(--title);font-weight:500;font-size:clamp(38px,6.5vw,92px);line-height:1;letter-spacing:.06em;text-transform:uppercase;margin-top:12px}
+.intro{display:grid;grid-template-columns:1fr 1.4fr;gap:64px;padding:96px 0}
+.intro h2{font-family:var(--title);font-weight:500;font-size:22px;letter-spacing:.12em;text-transform:uppercase;line-height:1.3}
+.intro .data{margin-top:28px;border-top:1px solid var(--line)}
+.intro .data div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.intro .data span{color:var(--muted)}
+.intro p{font-size:18px;font-weight:300;line-height:1.8;color:#333}
+.req{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 32px;margin-top:32px;background:var(--ink);color:var(--white);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.req:hover{background:#333}
+.egal{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.egal .full{grid-column:1/-1;aspect-ratio:16/8}
+.egal .half{aspect-ratio:4/5}
+.egal div{background:var(--soft) center/cover no-repeat}
+.feat{padding:96px 0;display:grid;grid-template-columns:1fr 1.4fr;gap:64px}
+.feat h2{font-family:var(--title);font-weight:500;font-size:22px;letter-spacing:.12em;text-transform:uppercase}
+.feat ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.feat li{padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.feat li:nth-child(odd){padding-right:24px}
+.cta{background:var(--soft);text-align:center;padding:88px 24px}
+.cta h2{font-family:var(--title);font-weight:500;font-size:clamp(24px,3vw,34px);letter-spacing:.1em;text-transform:uppercase}
+.cta p{color:var(--muted);margin-top:10px}
+.more{padding:88px 0}
+.more h2{font-family:var(--title);font-weight:500;font-size:20px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:28px}
+.more .row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.more a .ph{aspect-ratio:3/2;background:var(--soft) center/cover no-repeat}
+.more a b{display:block;font-family:var(--title);font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:15px;margin-top:14px}
+.more a span{font-size:13.5px;color:var(--muted)}
+.more a:hover b{color:var(--gold-d)}
+
+footer{border-top:1px solid var(--line);padding:40px 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+footer .fl{width:200px}
+.missing{padding:160px 24px;text-align:center}
+.missing h1{font-family:var(--title);font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:28px}
+.missing a{display:inline-block;margin-top:20px;text-decoration:underline}
+
+@media(max-width:980px){
+  .cols{grid-template-columns:1fr;gap:0}
+  .book{display:none}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--white);border-top:1px solid var(--line);padding:12px 18px;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 -6px 20px rgba(22,19,15,.08)}
+  .mbar .price{font-family:var(--serif);font-size:24px;line-height:1}
+  .mbar .price small{font-family:var(--sans);font-size:12px;color:var(--muted)}
+  .mbar .btn{height:46px;padding:0 22px}
+  body.has-mbar{padding-bottom:78px}
+}
+@media(max-width:860px){
+  .wrap{padding:0 18px}
+  .hdr .wrap{height:64px}.hdr .brand{width:160px}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:240px 120px}
+  .gal .g0{grid-column:1/3;grid-row:1}
+  .gal .g3,.gal .g4{display:none}
+  .facts{grid-template-columns:1fr 1fr}
+  .amen{grid-template-columns:1fr}
+  .tourbox{height:340px}
+  .cover{height:72vh;min-height:420px}
+  .cover .wrap{padding-bottom:36px}
+  .intro,.feat{grid-template-columns:1fr;gap:28px;padding:56px 0}
+  .intro p{font-size:16.5px}
+  .req{width:100%}
+  .egal{grid-template-columns:1fr;gap:10px}
+  .egal .full,.egal .half{aspect-ratio:4/3}
+  .feat ul{grid-template-columns:1fr}
+  .feat li:nth-child(odd){padding-right:0}
+  .cta{padding:56px 18px}
+  .more{padding:56px 0}
+  .more .row{grid-template-columns:1fr}
+}
+.hacts{display:flex;align-items:center;gap:10px;margin-left:auto}
+.hacts .back{margin-left:6px}
+.favrow{margin:14px 0 0}
+</style>
+<link rel="stylesheet" href="re-mobile.css">
+<meta name="robots" content="noindex,nofollow">
+<script src="preview-guard.js"></script>
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="ROOMSEDITION inicio"><span data-logo="horizontal"></span></a>
+    <div class="hacts"><a data-favs href="favoritos.html" aria-label="Favoritos"></a><span data-account></span><a class="back" href="index.html">Volver</a></div>
+  </div>
+</header>
+<main id="main"></main>
+<footer>
+  <div class="wrap">
+    <a class="fl" href="index.html" data-logo="horizontal" aria-label="ROOMSEDITION inicio"></a>
+    <span>© 2026 ROOMSEDITION® · Luxury Living Spaces</span>
+  </div>
+</footer>
+
+<div class="modal" id="mReq" role="dialog" aria-modal="true" aria-labelledby="mReqH"></div>
+<div class="modal" id="mRep" role="dialog" aria-modal="true" aria-labelledby="mRepH"></div>
+<div class="modal lb" id="mLb" role="dialog" aria-modal="true" aria-label="Fotografías"></div>
+
+<script src="re-config.js"></script>
+<script src="re-api.js"></script>
+<script src="re-live.js"></script>
+<script src="re-logo.js"></script>
+<script src="re-account.js"></script>
+<script src="contact-guard.js"></script>
+<script src="tour360.js"></script>
+<script src="fichas.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const U = (id, w) => /^https:\/\//.test(id) ? id : 'https://images.unsplash.com/photo-' + id + '?w=' + (w || 1400) + '&q=80';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ico = d => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
+  const eur = c => (c / 100).toLocaleString('es-ES', { useGrouping: 'always', maximumFractionDigits: 0 }) + ' €';
+  const main = $('#main');
+  const id = new URLSearchParams(location.search).get('id');
+  let f = null;   // solo anuncios reales aprobados
+  const start = () => {
+    if (!f) { const fail = window.RELive && window.RELive.state.lastError; main.innerHTML = fail ? '<div class="missing"><h1>No podemos cargar este anuncio</h1><p>Comprueba tu conexión e inténtalo de nuevo.</p><button type="button" onclick="location.reload()" style="margin-top:20px;text-decoration:underline">Reintentar</button></div>' : '<div class="missing"><h1>Anuncio no disponible</h1><p>Puede que ya no esté publicado.</p><a href="habitaciones.html">Ver habitaciones</a></div>'; return; }
+    document.title = f.name + ' — ROOMSEDITION®';
+    f.kind === 'events' ? renderEvent() : renderRoom();
+    if (f._real) { const ft = document.querySelector('footer .wrap span'); if (ft) ft.textContent = '© 2026 ROOMSEDITION® · Luxury Living Spaces'; }
+  };
+  if (window.RELive && window.REApi && window.REApi.isUuid(id)) window.RELive.byId(id).then(x => { f = x; start(); });
+  else start();
+
+  /* ═════════ Ventanas ═════════ */
+  function openModal(m) { m.classList.add('open'); document.body.classList.add('lock'); }
+  function closeModal(m) { m.classList.remove('open'); if (!document.querySelector('.modal.open')) document.body.classList.remove('lock'); }
+  document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-x]')) closeModal(m); }));
+  addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach(closeModal); });
+
+  /* ═════════ ESPACIO PARA EVENTOS (diseño tipo ARK) ═════════ */
+  function renderEvent() {
+    const im = i => f.imgs[i] || f.imgs[0];
+    const q = new URLSearchParams(location.search);
+    main.innerHTML = `
+      <section class="cover" style="background-image:url('${esc(U(im(0), 2000))}')">
+        <div class="wrap"><small>${esc(f.type)} · ${esc(f.zone)}, ${esc(f.city)}</small><h1>${esc(f.name)}</h1></div>
+      </section>
+      <div class="wrap">
+        <section class="intro">
+          <div><h2>El espacio</h2>
+            <div class="data">
+              <div><span>Precio</span><b>${esc(f.price)}</b></div>
+              <div><span>Tipo</span><b>${esc(f.type)}</b></div>
+              <div><span>Ubicación</span><b>${esc(f.zone)}, ${esc(f.city)}</b></div>
+              <div><span>Capacidad</span><b>${esc(f.specs[0])}</b></div>
+            </div></div>
+          <div><p style="white-space:pre-line">${esc(f.text)}</p><button class="req" type="button" data-ereq>Solicitar disponibilidad</button><p class="favrow"><button class="re-fav-inline" type="button" data-fav="${esc(f.id)}"></button></p></div>
+        </section>
+        ${f.imgs.length > 1 ? `<section class="egal" aria-label="Fotografías">
+          <div class="full" style="background-image:url('${esc(U(im(1), 2000))}')" role="img" aria-label="${esc(f.name)}"></div>
+          ${f.imgs.length > 2 ? `<div class="half" style="background-image:url('${esc(U(im(2), 1200))}')" role="img" aria-label="${esc(f.name)}"></div>
+          <div class="half" style="background-image:url('${esc(U(im(3), 1200))}')" role="img" aria-label="${esc(f.name)}"></div>` : ''}
+        </section>` : ''}
+        ${f.features.length ? `<section class="feat"><h2>Características</h2><ul>${f.features.map(x => '<li>' + esc(x) + '</li>').join('')}</ul></section>` : ''}
+        <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Anunciante: ${esc(f._details.advertiser)} · ¿Algo no es correcto? <button type="button" id="rep" style="text-decoration:underline">Denunciar este anuncio</button></p>
+      </div>
+      <section class="cta"><h2>¿Lo quieres para tu evento?</h2><p>Envía tu solicitud. Si el anunciante la acepta, podréis hablar por el chat de ROOMSEDITION.</p><button class="req" type="button" data-ereq>Solicitar disponibilidad</button></section>
+      <div class="wrap"><section class="more" id="more" hidden><h2>Otros espacios</h2><div class="row" id="moreRow"></div></section></div>`;
+    if (window.RELive) window.RELive.events().then(l => {
+      const o = l.filter(x => x.id !== f.id).slice(0, 3); if (!o.length) return;
+      $('#moreRow').innerHTML = o.map(x => `<a href="ficha.html?id=${encodeURIComponent(x.id)}"><div class="ph" style="background-image:url('${esc(U(x.imgs[0], 800))}')"></div><b>${esc(x.name)}</b><span>${esc(x.zone)}, ${esc(x.city)} · ${esc(x.price)}</span></a>`).join('');
+      $('#more').hidden = false;
+    }).catch(() => {});
+
+    const today = new Date().toISOString().slice(0, 10), mReq = $('#mReq');
+    const qDate = /^\d{4}-\d{2}-\d{2}$/.test(q.get('fecha') || '') && q.get('fecha') >= today ? q.get('fecha') : '';
+    const qPax = Math.min(f.pax || 500, Math.max(1, parseInt(q.get('pax'), 10) || 0)) || '';
+    function openReq() {
+      mReq.innerHTML = `<div class="box"><button class="x" type="button" data-x aria-label="Cerrar">×</button>
+        <h2 id="mReqH">Solicitar este espacio</h2><p class="hint">${esc(f.name)}</p>
+        <form id="fReq" novalidate>
+          <div class="two"><label class="fld">Fecha del evento<input id="rIn" type="date" min="${today}" value="${qDate}" required></label>
+          <label class="fld">Personas<input id="rGuests" type="number" min="1" max="${Math.min(f.pax || 500, 500)}" value="${qPax}" required></label></div>
+          <label class="fld">Tipo de evento y lo que necesitas (opcional)<textarea id="rNote" maxlength="500" placeholder="Por ejemplo: cena de empresa, de 20:00 a 01:00, con catering"></textarea></label>
+          <div class="est"><span>Precio orientativo</span><b>${esc(f.price)}</b></div>
+          <p class="err" id="rErr" role="alert"></p>
+          <button class="btn" type="submit">Enviar solicitud</button>
+        </form></div>`;
+      openModal(mReq);
+      $('#fReq').addEventListener('submit', e => {
+        e.preventDefault(); const err = $('#rErr'); err.textContent = '';
+        const d = $('#rIn').value, g = +$('#rGuests').value;
+        if (!d || d < today) { err.textContent = 'Elige la fecha del evento.'; return; }
+        if (!(g >= 1)) { err.textContent = 'Indica cuántas personas seréis.'; return; }
+        if (f.pax && g > f.pax) { err.textContent = 'El aforo máximo de este espacio es de ' + f.pax + ' personas.'; return; }
+        if (window.REGuard.check($('#rNote').value)) { err.textContent = 'No se pueden compartir datos de contacto. Cuando el anunciante te acepte, podréis hablar en el chat de ROOMSEDITION.'; return; }
+        const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true;
+        window.REApi.createRequest(f.id, d, d, g, $('#rNote').value).then(() => {
+          e.target.outerHTML = '<p class="ok-note">Solicitud enviada. El equipo de ROOMSEDITION la revisa y se la pasa al espacio; te avisaremos cuando te respondan. Puedes seguirla en <a href="cuenta.html" style="text-decoration:underline">Mi cuenta</a>.</p>';
+        }).catch(x => { btn.disabled = false; err.textContent = x && x.message === 'CANCELADO' ? '' : window.REApi.friendly(x); });
+      });
+    }
+    document.querySelectorAll('[data-ereq]').forEach(b => b.addEventListener('click', openReq));
+    wireReport();
+  }
+
+  /* Denunciar un anuncio (mecanismo de notificación), común a habitaciones y espacios */
+  function wireReport() {
+    const mRep = $('#mRep'), btn = $('#rep'); if (!btn) return;
+    btn.addEventListener('click', () => {
+      mRep.innerHTML = `<div class="box"><button class="x" type="button" data-x aria-label="Cerrar">×</button>
+        <h2 id="mRepH">Denunciar este anuncio</h2><p class="hint">Revisamos cada aviso y retiramos lo que no cumpla las normas.</p>
+        <form id="fRep" novalidate>
+          <label class="fld">Motivo<select id="pReason"><option>Información falsa o engañosa</option><option>Posible estafa</option><option>Contenido ilegal o discriminatorio</option><option>Datos de contacto en el anuncio</option><option>Otro motivo</option></select></label>
+          <label class="fld">Cuéntanos más<textarea id="pDet" maxlength="1000"></textarea></label>
+          <p class="err" id="pErr" role="alert"></p>
+          <button class="btn" type="submit">Enviar aviso</button>
+        </form></div>`;
+      openModal(mRep);
+      $('#fRep').addEventListener('submit', e => {
+        e.preventDefault();
+        window.REApi.report(f.id, $('#pReason').value, $('#pDet').value).then(() => { mRep.querySelector('form').outerHTML = '<p class="ok-note">Gracias. Hemos recibido tu aviso.</p>'; }).catch(() => { $('#pErr').textContent = 'No se pudo enviar. Inténtalo de nuevo.'; });
+      });
+    });
+  }
+
+  /* ═════════ HABITACIÓN ═════════ */
+  function renderRoom() {
+    const D = f._details || {};
+    const q = new URLSearchParams(location.search);
+    const AM = window.RE_AMENITIES || {};
+    const priceNum = parseInt(String(f.price).replace(/\D/g, ''), 10) || 0;
+    // Fotos del anuncio
+    const photos = f.imgs.slice(0, 5);
+    const place = f.zone + ', ' + f.city;
+    const rType = (D.roomType || f.type).toLowerCase();
+    const title = f._real ? f.name : (rType === 'estudio' ? 'Estudio' : 'Habitación ' + rType) + ' en ' + place;
+    const scenes = D.panos ? D.panos : (D.scenes || ['habitacion']).map(k => ({ name: { habitacion: 'Habitación', salon: 'Salón', bano: 'Baño' }[k] || k, src: 'demo:' + k }));
+    const hasTour = scenes.length > 0;
+    const dateFmt = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : 'A convenir';
+    const fact = (d, a, b) => '<div class="fact">' + ico(d) + '<div><b>' + esc(a) + '</b><span>' + esc(b) + '</span></div></div>';
+
+    main.innerHTML = `
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a> › <a href="habitaciones.html">Habitaciones</a> › ${esc(f.city)} › ${esc(f.zone)}</nav>
+      <section class="gal n${photos.length}" aria-label="Fotografías">
+        ${photos.map((p, i) => `<button type="button" class="g${i}" data-ph="${i}" aria-label="Ver foto ${i + 1}"><img src="${U(p, i ? 600 : 1200)}" alt="${esc(title)} — foto ${i + 1}" loading="${i ? 'lazy' : 'eager'}"></button>`).join('')}
+        ${hasTour ? `<button type="button" class="pill p-tour" id="goTour">${ico('<path d="M12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/>')}Tour 3D</button>` : ''}
+        <button type="button" class="pill p-all" data-ph="0">Ver las ${photos.length} fotos</button>
+      </section>
+
+      <div class="cols">
+        <div>
+          <header class="top">
+            <h1>${esc(title)}</h1>
+            <p class="sub">${esc(f.city)} · ${esc(f.zone)}</p>
+            <p class="favrow"><button class="re-fav-inline" type="button" data-fav="${esc(f.id)}"></button></p>
+            <div class="chips">
+              <span>${esc(f.specs[0])}</span>
+              ${D.furnished ? '<span>Amueblada</span>' : ''}
+              ${D.privateBath ? '<span class="ok">Baño privado</span>' : ''}
+              ${D.bills ? '<span class="ok">Gastos incluidos</span>' : ''}
+              ${D.exterior ? '<span>Exterior</span>' : ''}
+            </div>
+          </header>
+
+          <section class="sec" id="s-room"><h2>Sobre la habitación</h2>
+            <div class="facts">
+              ${fact('<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 3v18"/>', (D.size || '—') + ' m²', 'Superficie')}
+              ${fact('<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M6 10V6h12v4"/>', D.bed || '—', 'Cama')}
+              ${fact('<path d="M3 21h18M6 21V8l6-4 6 4v13"/>', D.furnished ? 'Amueblada' : 'Sin amueblar', 'Mobiliario')}
+              ${fact('<path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM7 12V6a2 2 0 0 1 4 0"/>', D.privateBath ? 'Privado' : 'Compartido', 'Baño')}
+              ${fact('<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M12 3v18M5 12h14"/>', D.exterior ? 'Exterior' : 'Interior', 'Ventana')}
+              ${fact('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', dateFmt(D.availableFrom), 'Disponible desde')}
+            </div>
+          </section>
+
+          ${hasTour ? `<section class="sec" id="s-tour"><h2>Recorre la habitación en 3D</h2>
+            <div class="tourbox" id="tour"></div>
+            <p class="tour-note">${f._real ? 'Recorrido 3D subido por el anunciante.' : 'Recorrido de muestra generado para esta ficha de ejemplo. Los anunciantes suben sus propias fotos 360°.'}</p>
+          </section>` : ''}
+
+          <section class="sec"><h2>Descripción</h2><p class="desc">${esc(f.text)}</p></section>
+
+          <section class="sec"><h2>Servicios</h2>
+            <div class="amen">${(D.amenities || []).map(k => AM[k] ? '<div>' + ico(AM[k].d) + esc(AM[k].label) + '</div>' : '').join('')}</div>
+          </section>
+
+          <section class="sec"><h2>El piso</h2>
+            <div class="facts">
+              ${fact('<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M6 10V6h12v4"/>', String(D.flatRooms || '—'), 'Habitaciones')}
+              ${fact('<path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM7 12V6a2 2 0 0 1 4 0"/>', String(D.flatBaths || '—'), 'Baños')}
+              ${fact('<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 3v18"/>', (D.flatM2 || '—') + ' m²', 'Superficie total')}
+            </div>
+            <p class="tour-note" style="margin-top:14px">${D.flatmates ? 'Conviven ' + D.flatmates + (D.flatmates === 1 ? ' persona' : ' personas') + ' en el piso.' : 'No hay otros compañeros de piso.'}</p>
+          </section>
+
+          <section class="sec"><h2>Condiciones</h2>
+            <div class="rows">
+              <div><span>Precio</span><b>${esc(f.price)}</b></div>
+              <div><span>Gastos (luz, agua, wifi)</span><b>${D.bills ? 'Incluidos' : 'No incluidos'}</b></div>
+              <div><span>Fianza</span><b>${D.deposit ? D.deposit + (D.deposit === 1 ? ' mes' : ' meses') : 'Sin fianza'}</b></div>
+              <div><span>Estancia mínima</span><b>${esc(D.minStay || 'A convenir')}</b></div>
+              <div><span>Estancia máxima</span><b>${esc(D.maxStay || 'Sin límite')}</b></div>
+            </div>
+            ${(D.rules || []).length ? '<ul class="rules" style="margin-top:18px">' + D.rules.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>' : ''}
+          </section>
+
+          <section class="sec"><h2>Ubicación</h2>
+            <div class="map"><b>${esc(place)}</b></div>
+            <p class="tour-note">Mostramos la zona aproximada. La dirección exacta se facilita cuando el alquiler está confirmado.</p>
+          </section>
+
+          <section class="sec"><h2>Anunciante</h2>
+            <div class="host"><div class="av">A</div><div>${f._real ? `<b>${esc(D.advertiser || 'Anunciante')}</b><span>Anunciante en ROOMSEDITION</span>` : '<b>Anunciante de ejemplo</b><span>Identidad por verificar · Ficha ilustrativa</span>'}</div></div>
+          </section>
+
+          <p class="legal">ROOMSEDITION® es una plataforma de intermediación: pone en contacto a anunciantes y personas interesadas. El anunciante es responsable de la veracidad del anuncio y del cumplimiento de la normativa aplicable a su alquiler.
+            ¿Algo no es correcto? <button type="button" id="rep">Denunciar este anuncio</button></p>
+        </div>
+
+        <aside class="book" aria-label="Solicitar">
+          <div class="price">${esc(f.price.replace(' /mes', ''))} <small>${/mes/.test(f.price) ? '/ mes' : '/ noche'}</small></div>
+          ${D.bills ? '<span class="tag">Gastos incluidos</span>' : ''}
+          <dl>
+            <div><dt>Disponible desde</dt><dd>${esc(dateFmt(D.availableFrom))}</dd></div>
+            <div><dt>Estancia mínima</dt><dd>${esc(D.minStay || 'A convenir')}</dd></div>
+            <div><dt>Fianza</dt><dd>${D.deposit ? D.deposit + (D.deposit === 1 ? ' mes' : ' meses') : 'Sin fianza'}</dd></div>
+          </dl>
+          <button class="btn" type="button" data-req>Solicitar habitación</button>
+          <p class="fine">Sin compromiso. El anunciante decide si acepta tu solicitud y entonces se abre el chat.</p>
+        </aside>
+      </div>
+    </div>
+    <div class="mbar"><div class="price">${esc(f.price.replace(' /mes', ''))} <small>${/mes/.test(f.price) ? '/ mes' : '/ noche'}</small></div><button class="btn" type="button" data-req>Solicitar</button></div>`;
+    document.body.classList.add('has-mbar');
+
+    // Recorrido 3D
+    if (hasTour) {
+      RETour.mount($('#tour'), scenes);
+      $('#goTour').addEventListener('click', () => $('#s-tour').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
+
+    // Fotos ampliadas
+    let cur = 0;
+    const lb = $('#mLb');
+    const showPh = i => {
+      cur = (i + photos.length) % photos.length;
+      lb.innerHTML = `<div class="stage"><img src="${U(photos[cur], 1800)}" alt="${esc(title)} — foto ${cur + 1}"><button class="l" type="button" data-n="-1" aria-label="Anterior">‹</button><button class="r" type="button" data-n="1" aria-label="Siguiente">›</button><button class="c" type="button" data-x aria-label="Cerrar">×</button><span class="n">${cur + 1} / ${photos.length}</span></div>`;
+    };
+    document.querySelectorAll('[data-ph]').forEach(b => b.addEventListener('click', () => { showPh(+b.dataset.ph); openModal(lb); }));
+    lb.addEventListener('click', e => { const n = e.target.closest('[data-n]'); if (n) showPh(cur + +n.dataset.n); });
+    addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'ArrowLeft') showPh(cur - 1); if (e.key === 'ArrowRight') showPh(cur + 1); });
+
+    // Solicitar
+    const today = new Date().toISOString().slice(0, 10);
+    const minDate = D.availableFrom && D.availableFrom > today ? D.availableFrom : today;
+    const qIn = /^\d{4}-\d{2}-\d{2}$/.test(q.get('fecha') || '') && q.get('fecha') >= minDate ? q.get('fecha') : '';
+    const qOut = /^\d{4}-\d{2}-\d{2}$/.test(q.get('salida') || '') && q.get('salida') >= (qIn || minDate) ? q.get('salida') : '';
+    const qPax = Math.max(1, Math.min(10, parseInt(q.get('pax'), 10) || 1));
+    const mReq = $('#mReq');
+    function openReq() {
+      mReq.innerHTML = `<div class="box"><button class="x" type="button" data-x aria-label="Cerrar">×</button>
+        <h2 id="mReqH">Solicitar esta habitación</h2><p class="hint">${esc(title)}</p>
+        <form id="fReq" novalidate>
+          <div class="two"><label class="fld">Entrada<input id="rIn" type="date" min="${minDate}" value="${qIn}" required></label>
+          <label class="fld">Salida<input id="rOut" type="date" min="${qIn || minDate}" value="${qOut}" required></label></div>
+          <label class="fld">Personas<input id="rGuests" type="number" min="1" max="10" value="${qPax}"></label>
+          <label class="fld">Mensaje para el anunciante (opcional)<textarea id="rNote" maxlength="500" placeholder="Cuéntale quién eres y qué buscas"></textarea></label>
+          <div class="est"><span>Importe estimado</span><b id="rEst">—</b></div>
+          <p class="err" id="rErr" role="alert"></p>
+          <button class="btn" type="submit">Enviar solicitud</button>
+        </form></div>`;
+      openModal(mReq);
+      const calc = () => {
+        const a = $('#rIn').value, b = $('#rOut').value; if (!a || !b || b < a) return $('#rEst').textContent = '—';
+        const n = Math.max(1, Math.round((new Date(b) - new Date(a)) / 864e5));
+        $('#rEst').textContent = eur(Math.round(/mes/.test(f.price) ? priceNum * 100 * n / 30 : priceNum * 100 * n));
+      };
+      $('#rIn').addEventListener('change', () => { $('#rOut').min = $('#rIn').value; if ($('#rOut').value && $('#rOut').value < $('#rIn').value) $('#rOut').value = ''; calc(); }); $('#rOut').addEventListener('change', calc); calc();
+      $('#fReq').addEventListener('submit', e => {
+        e.preventDefault(); const err = $('#rErr'); err.textContent = '';
+        if (!$('#rIn').value || !$('#rOut').value || $('#rOut').value < $('#rIn').value) { err.textContent = 'Elige las fechas de entrada y salida.'; return; }
+        if (window.REGuard.check($('#rNote').value)) { err.textContent = 'No se pueden compartir datos de contacto. Cuando el anunciante te acepte, podréis hablar en el chat de ROOMSEDITION.'; return; }
+        if (window.REApi && window.REApi.ready && window.REApi.isUuid(f.id)) { window.REApi.createRequest(f.id, $('#rIn').value, $('#rOut').value, +$('#rGuests').value, $('#rNote').value).then(() => { mReq.querySelector('.box').insertAdjacentHTML('beforeend', '<p class="ok-note">Solicitud enviada. Te avisaremos cuando el anunciante responda.</p>'); }).catch(x => { err.textContent = x && x.message === 'CANCELADO' ? '' : window.REApi.friendly(x); }); return; }
+        mReq.querySelector('form').insertAdjacentHTML('afterend', '<p class="ok-note">Esta es una ficha de ejemplo, por eso la solicitud no se envía. En las fichas reales, el anunciante recibirá tu solicitud y, si te acepta, se abrirá un chat.</p>');
+      });
+    }
+    document.querySelectorAll('[data-req]').forEach(b => b.addEventListener('click', openReq));
+
+    wireReport();
+  }
+})();
+</script>
+<script src="re-radio.js"></script>
+</body>
+</html>
