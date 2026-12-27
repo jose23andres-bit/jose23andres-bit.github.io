@@ -1,5 +1,5 @@
 /* ROOMSEDITION® — caché segura y limitada al directorio /nexo/ */
-const CACHE = 'roomsedition-shell-v2';
+const CACHE = 'roomsedition-shell-v3';
 const PREFIX = 'roomsedition-shell-';
 const LEGACY = new Set(['roomsedition-v1']);
 const SHELL = [
