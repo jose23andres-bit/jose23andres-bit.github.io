@@ -16,6 +16,13 @@ test('homepage sends complete room search and shows only live catalogue cards', 
   assert.match(live, /limit=500&offset=/);
 });
 
+test('event search switches to responsive columns before fields overlap', () => {
+  const css = read('nexo/re-growth.css');
+  assert.match(css, /@media\(max-width:1080px\)[\s\S]*?search\[data-mode="events"\]\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}/);
+  assert.match(css, /@media\(max-width:860px\)[\s\S]*?search\[data-mode="events"\]\{margin:0 18px;grid-template-columns:minmax\(0,1fr\)\}/);
+  assert.match(css, /@media\(max-width:600px\)[\s\S]*?\.search \.sf\{min-height:66px/);
+});
+
 test('background radio is opt-in and has no page-wide unlock listener', () => {
   const js = read('nexo/re-radio.js');
   assert.match(js, /localStorage\.getItem\(KEY\) === 'on'/);
