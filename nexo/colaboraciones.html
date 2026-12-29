@@ -164,14 +164,14 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
   <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=2000&q=80')"></div>
   <div class="wrap">
     <span class="eyebrow">Colaboraciones</span>
-    <h1>Tu hotel, <em>en ROOMSEDITION</em></h1>
-    <p>Hoteles, hostales, apartamentos y casas rurales: muestra tus habitaciones a quien busca estancias especiales en España. Hablas directamente con nosotros y te acompañamos desde el primer día.</p>
+    <h1 id="heroTitle">Tu hotel, <em>en ROOMSEDITION</em></h1>
+    <p id="heroLead">Hoteles, hostales, apartamentos y casas rurales: muestra tus habitaciones a quien busca estancias especiales en España. Hablas directamente con nosotros y te acompañamos desde el primer día.</p>
     <div class="acts"><a class="btn" href="#formulario">Quiero colaborar</a><a class="btn ghost" id="waTop" href="#" hidden target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Hablar por WhatsApp</a></div>
-    <div class="types" aria-label="Tipos de establecimiento"><span>Hoteles</span><span>Hostales</span><span>Apartamentos turísticos</span><span>Casas rurales</span><span>Coliving y residencias</span><span>Espacios para eventos</span></div>
+    <div class="types" aria-label="Tipos de establecimiento"><span>Hoteles</span><span>Hostales</span><span>Apartamentos turísticos</span><span>Casas rurales</span><span>Escapadas singulares</span><span>Espacios para eventos</span></div>
   </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="benefits">
   <div class="wrap">
     <h2>Por qué colaborar con nosotros</h2>
     <p class="lead">Una plataforma de habitaciones y espacios con estética de lujo, pensada para que tu establecimiento destaque.</p>
@@ -194,8 +194,8 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="fbox">
       <aside class="fside">
-        <h2>Hablemos de tu establecimiento</h2>
-        <p>Déjanos tus datos y te contactamos personalmente.</p>
+        <h2 id="fsideTitle">Hablemos de tu establecimiento</h2>
+        <p id="fsideLead">Déjanos tus datos y te contactamos personalmente.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Sin compromiso y sin coste por enviarlo</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Respuesta personal por WhatsApp o correo</li>
@@ -205,7 +205,7 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
       </aside>
       <div class="fmain" id="fmain">
         <form id="fC" novalidate>
-          <h3>Solicitud de colaboración</h3>
+          <h3 id="formTitle">Solicitud de colaboración</h3>
           <p class="hint">Los campos con * son obligatorios.</p>
           <div class="grid2">
             <div class="full"><span class="fld">Tipo de establecimiento *</span>
@@ -216,12 +216,13 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
                 <label><input type="radio" name="type" value="casa_rural"><span>Casa rural</span></label>
                 <label><input type="radio" name="type" value="coliving"><span>Coliving / residencia</span></label>
                 <label><input type="radio" name="type" value="eventos"><span>Espacio para eventos</span></label>
+                <label><input type="radio" name="type" value="otro" data-vertical="escapadas"><span>Escapada / experiencia</span></label>
                 <label><input type="radio" name="type" value="otro"><span>Otro</span></label>
               </div></div>
             <label class="fld" data-f="business">Nombre del establecimiento *<input name="business" maxlength="120" autocomplete="organization" placeholder="Hotel Las Arenas"></label>
             <label class="fld" data-f="city">Ciudad *<input name="city" maxlength="60" autocomplete="address-level2" list="cities" placeholder="Valencia"></label>
             <label class="fld" data-f="contact">Persona de contacto *<input name="contact" maxlength="80" autocomplete="name" placeholder="Nombre y apellido"></label>
-            <label class="fld" data-f="rooms">Número de habitaciones <span class="opt">(opcional)</span><input name="rooms" type="number" inputmode="numeric" min="1" max="5000" placeholder="12"></label>
+            <label class="fld" data-f="rooms"><span id="unitsLabel">Número de habitaciones</span> <span class="opt">(opcional)</span><input name="rooms" type="number" inputmode="numeric" min="1" max="5000" placeholder="12"></label>
             <label class="fld" data-f="phone">Teléfono (WhatsApp) *<input name="phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="+34 600 000 000"></label>
             <label class="fld" data-f="email">Correo *<input name="email" type="email" maxlength="120" autocomplete="email" placeholder="reservas@tuhotel.com"></label>
             <label class="fld full" data-f="web">Web o perfil <span class="opt">(opcional)</span><input name="web" type="url" maxlength="200" inputmode="url" placeholder="https://tuhotel.com"></label>
@@ -238,7 +239,7 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
 
     <div class="faq">
       <details><summary>¿Cuánto cuesta colaborar?</summary><p>Enviar la solicitud y publicar es gratis. Las condiciones de la colaboración se acuerdan contigo según tu establecimiento, y te las explicamos antes de empezar.</p></details>
-      <details><summary>¿Qué establecimientos pueden colaborar?</summary><p>Hoteles, hostales, apartamentos turísticos, casas rurales, coliving, residencias y espacios para eventos en España, siempre que cumplan la normativa de su comunidad autónoma.</p></details>
+      <details><summary>¿Qué establecimientos pueden colaborar?</summary><p>Hoteles, hostales, apartamentos turísticos, casas rurales, glamping, burbujas, retiros, operadores de escapadas, coliving, residencias y espacios para eventos en España, siempre que cumplan la normativa aplicable.</p></details>
       <details><summary>¿Necesito número de registro turístico?</summary><p>Si ofreces estancias cortas, sí: cada anuncio debe incluir su número de registro o licencia cuando la normativa lo exige. Te ayudamos a incluirlo.</p></details>
       <details><summary>¿Quién gestiona las reservas?</summary><p>Tú. Recibes las solicitudes en tu cuenta, hablas con el cliente por el chat de la plataforma y confirmas cuando quieras.</p></details>
     </div>
@@ -266,11 +267,29 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
   const TYPES = { hotel: 'hotel', hostal: 'hostal', apartamentos: 'apartamentos turísticos', casa_rural: 'casa rural', coliving: 'coliving / residencia', eventos: 'espacio para eventos', otro: 'establecimiento' };
   const t0 = Date.now();
   let WA = null;
+  const escapeMode = new URLSearchParams(location.search).get('tipo') === 'escapada';
+  const escapeChoice = f.querySelector('[data-vertical="escapadas"]');
+  const isEscape = () => !!f.querySelector('[name=type]:checked[data-vertical="escapadas"]');
+  function applyVerticalUI() {
+    const on = isEscape();
+    $('#heroTitle').innerHTML = on ? 'Tu escapada, <em>en ROOMSEDITION</em>' : 'Tu hotel, <em>en ROOMSEDITION</em>';
+    $('#heroLead').textContent = on ? 'Casas rurales, burbujas, glamping, retiros y operadores locales: presenta una estancia que merezca el viaje. Revisamos cada propuesta antes de publicarla.' : 'Hoteles, hostales, apartamentos y casas rurales: muestra tus habitaciones a quien busca estancias especiales en España. Hablas directamente con nosotros y te acompañamos desde el primer día.';
+    $('#benefits').hidden = on;
+    $('#fsideTitle').textContent = on ? 'Hablemos de tu escapada' : 'Hablemos de tu establecimiento';
+    $('#fsideLead').textContent = on ? 'Cuéntanos dónde se duerme, qué incluye el plan y quién lo organiza.' : 'Déjanos tus datos y te contactamos personalmente.';
+    $('#formTitle').textContent = on ? 'Presenta tu escapada' : 'Solicitud de colaboración';
+    $('#unitsLabel').textContent = on ? 'Alojamientos o unidades' : 'Número de habitaciones';
+    f.elements.rooms.placeholder = on ? '3' : '12';
+    f.elements.msg.maxLength = on ? 980 : 1000;
+    f.elements.msg.placeholder = on ? 'Cuéntanos dónde se duerme, qué incluye el plan y qué hace especial la escapada…' : 'Tipo de habitaciones, temporada, qué te gustaría conseguir…';
+  }
+  if (escapeMode && escapeChoice) escapeChoice.checked = true;
+  applyVerticalUI();
 
   const waLink = text => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
   const showWA = () => {
     if (!WA) return;
-    const hello = 'Hola, me interesa colaborar con ROOMSEDITION con mi establecimiento.';
+    const hello = isEscape() ? 'Hola, me interesa presentar una escapada en ROOMSEDITION.' : 'Hola, me interesa colaborar con ROOMSEDITION con mi establecimiento.';
     $('#waTop').href = waLink(hello); $('#waTop').hidden = false;
     $('#waSideBtn').href = waLink(hello); $('#waSide').hidden = false;
   };
@@ -285,7 +304,8 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
   const mark = (k, bad) => { const el = f.querySelector('[data-f="' + k + '"]'); if (el) el.classList.toggle('bad', bad); };
   function check() {
     const errs = [];
-    const type = (f.querySelector('[name=type]:checked') || {}).value;
+    const choice = f.querySelector('[name=type]:checked');
+    const type = (choice || {}).value, vertical = (choice && choice.dataset.vertical) || '';
     $('#types').classList.toggle('bad', !type); if (!type) errs.push('el tipo de establecimiento');
     const phone = v('phone').replace(/[\s().-]/g, '');
     const rules = {
@@ -295,27 +315,30 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
     };
     const names = { business: 'el nombre del establecimiento', city: 'la ciudad', contact: 'la persona de contacto', phone: 'un teléfono válido', email: 'un correo válido', rooms: 'un número de habitaciones válido', web: 'una web que empiece por https://', ok: 'aceptar la política de privacidad' };
     Object.keys(rules).forEach(k => { mark(k, !rules[k]); if (!rules[k]) errs.push(names[k]); });
-    return { errs, type, phone };
+    return { errs, type, vertical, phone };
   }
   f.addEventListener('input', e => { const l = e.target.closest('[data-f]'); if (l) l.classList.remove('bad'); if (!f.querySelector('.bad')) $('#eC').textContent = ''; if (e.target.name === 'type') $('#types').classList.remove('bad'); });
-  f.addEventListener('change', e => { const l = e.target.closest('[data-f]'); if (l) l.classList.remove('bad'); if (e.target.name === 'type') $('#types').classList.remove('bad'); if (!f.querySelector('.bad')) $('#eC').textContent = ''; });
+  f.addEventListener('change', e => { const l = e.target.closest('[data-f]'); if (l) l.classList.remove('bad'); if (e.target.name === 'type') { $('#types').classList.remove('bad'); applyVerticalUI(); if (WA) showWA(); } if (!f.querySelector('.bad')) $('#eC').textContent = ''; });
 
   f.addEventListener('submit', async e => {
     e.preventDefault();
     const er = $('#eC'), btn = $('#sendC'); er.textContent = '';
-    const { errs, type, phone } = check();
+    const { errs, type, vertical, phone } = check();
     if (errs.length) { er.textContent = 'Revisa ' + (errs.length > 1 ? errs.slice(0, -1).join(', ') + ' y ' + errs[errs.length - 1] : errs[0]) + '.'; const b = f.querySelector('.bad input, .bad textarea, .chips.bad input'); if (b) b.focus({ preventScroll: false }); return; }
     if (Date.now() - t0 < 2500) { er.textContent = 'Revisa los datos un momento antes de enviar.'; return; }
     if (!A || !(await A.whenReady)) { er.textContent = 'No podemos enviar el formulario ahora mismo.' + (WA ? ' Escríbenos por WhatsApp.' : ' Inténtalo de nuevo en unos minutos.'); return; }
     btn.disabled = true; btn.textContent = 'Enviando…';
     try {
+      const message = ((vertical === 'escapadas' ? '[Escapadas] ' : '') + (v('msg') || '')).slice(0, 1000);
       const payload = { p_business_name: v('business'), p_business_type: type, p_city: v('city'), p_rooms: v('rooms') ? Math.round(+v('rooms')) : null,
-        p_contact_name: v('contact'), p_email: v('email'), p_phone: phone, p_website: v('web') || null, p_message: v('msg') || null, p_trap: f.elements.website_url.value || null };
-      const ref = A.referral ? A.referral() : '', src = A.source ? A.source() : '';
-      try { await A.rpc('re_partner_apply', Object.assign({ p_source: src || null, p_ref: ref || null }, payload), { anon: !A.user() }); }
+        p_contact_name: v('contact'), p_email: v('email'), p_phone: phone, p_website: v('web') || null, p_message: message || null, p_trap: f.elements.website_url.value || null };
+      const ref = A.referral ? A.referral() : '', src = A.source ? A.source() : '', source = vertical === 'escapadas' ? 'escapadas' : (src || null);
+      try { await A.rpc('re_partner_apply', Object.assign({ p_source: source, p_ref: ref || null }, payload), { anon: !A.user() }); }
       catch (x) { if (!(x && (x.status === 404 || /PGRST202/.test(String(x.message || '') + (x.code || ''))))) throw x; await A.rpc('re_partner_apply', payload, { anon: !A.user() }); }   // sin 09_captacion.sql
       const first = v('contact').split(/\s+/)[0];
-      const msg = 'Hola, soy ' + v('contact') + ' de ' + v('business') + ' (' + TYPES[type] + ' en ' + v('city') + (v('rooms') ? ', ' + Math.round(+v('rooms')) + ' habitaciones' : '') + '). Acabo de enviar la solicitud de colaboración en ROOMSEDITION.';
+      const typeName = vertical === 'escapadas' ? 'escapada / experiencia' : TYPES[type];
+      const unitName = vertical === 'escapadas' ? ' unidades' : ' habitaciones';
+      const msg = 'Hola, soy ' + v('contact') + ' de ' + v('business') + ' (' + typeName + ' en ' + v('city') + (v('rooms') ? ', ' + Math.round(+v('rooms')) + unitName : '') + '). Acabo de enviar la solicitud de colaboración en ROOMSEDITION.';
       $('#fmain').innerHTML = `<div class="done" role="status"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
         <h3>¡Gracias, ${esc(first)}!</h3><p>Hemos recibido la solicitud de <b>${esc(v('business'))}</b>. Te contactaremos personalmente por WhatsApp o por correo.</p>
         <div class="acts">${WA ? `<a class="btn wa" href="${esc(waLink(msg))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Continuar por WhatsApp</a><small style="color:var(--muted)">Así hablamos antes: el mensaje ya va escrito.</small>` : ''}<a class="line" href="index.html">Volver a la portada</a></div></div>`;

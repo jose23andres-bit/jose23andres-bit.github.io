@@ -485,11 +485,12 @@
     }
     if (row.kind === 'partner') {
       const ext = 'partner:' + p.lead_id; if (hasExt(ext)) return 0;
-      const type = BTYPE[p.business_type] || 'Alojamiento', priv = p.business_type === 'propietario';
+      const escapeLead = p.source === 'escapadas' || /^\[Escapadas\]/.test(String(p.message || ''));
+      const type = escapeLead ? 'Escapada / experiencia' : (BTYPE[p.business_type] || 'Alojamiento'), priv = p.business_type === 'propietario';
       let c = findContact(db.owners, p.email, p.phone), isNew = !c;
-      if (!c) c = newContact('owner', { name: (priv ? nameOf() : nameOf() + ' · ' + (p.business_name || '')).slice(0, 80), email: p.email || '', phone: p.phone || '', city: p.city || '', stage: 'detectado', consent, created: at });
+      if (!c) c = newContact('owner', { name: (priv ? nameOf() : nameOf() + ' · ' + (p.business_name || '')).slice(0, 80), email: p.email || '', phone: p.phone || '', city: p.city || '', source: escapeLead ? 'Web ROOMSEDITION · Escapadas' : 'Web ROOMSEDITION', stage: 'detectado', consent, created: at });
       addExt(c, ext); c.updated = nowISO();
-      c.notes.push(note('Nota', (priv ? 'Pidió ayuda para publicar' : 'Solicitud de colaboración: ' + type + ' «' + (p.business_name || '') + '»') + (p.rooms ? ' · ' + p.rooms + ' habitaciones' : '') + (p.website ? ' · ' + p.website : '') + (from ? ' · ' + from : '')));
+      c.notes.push(note('Nota', (priv ? 'Pidió ayuda para publicar' : 'Solicitud de colaboración: ' + type + ' «' + (p.business_name || '') + '»') + (p.rooms ? ' · ' + p.rooms + (escapeLead ? ' unidades' : ' habitaciones') : '') + (p.website ? ' · ' + p.website : '') + (from ? ' · ' + from : '')));
       if (p.message) c.notes.push(note('Mensaje', p.message));
       task('Escribir por WhatsApp a ' + c.name + (priv ? '' : ' (' + type.toLowerCase() + ')'), 'owner', c.id);
       return isNew ? 1 : 0;
