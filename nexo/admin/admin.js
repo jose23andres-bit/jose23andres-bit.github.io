@@ -225,6 +225,8 @@
   /* ── Colaboraciones: hoteles, hostales… que escriben desde colaboraciones.html ── */
   const LEAD = { new: 'Nueva', contacted: 'Contactada', in_progress: 'En curso', won: 'Cerrada', lost: 'Descartada' };
   const BTYPE = { propietario: 'Propietario particular', hotel: 'Hotel', hostal: 'Hostal', apartamentos: 'Apartamentos', casa_rural: 'Casa rural', coliving: 'Coliving / residencia', eventos: 'Espacio para eventos', otro: 'Otro' };
+  const isEscapeLead = r => r.source === 'escapadas' || /^\[Escapadas\]/.test(String(r.message || ''));
+  const leadType = r => isEscapeLead(r) ? 'Escapada / experiencia' : (BTYPE[r.business_type] || r.business_type);
   const leadPill = st => pill(LEAD[st] || st, st === 'new' ? 'gold' : st === 'won' ? 'ok' : st === 'lost' ? 'bad' : '');
   const waTo = (phone, text) => { let d = String(phone || '').replace(/\D/g, ''); if (d.length === 9) d = '34' + d; return d.length >= 8 ? 'https://wa.me/' + d + (text ? '?text=' + encodeURIComponent(text) : '') : ''; };
   async function vLeads() {
@@ -235,14 +237,14 @@
     const F = [['open', 'Por gestionar', r => ['new', 'contacted', 'in_progress'].includes(r.status)], ['won', 'Cerradas', r => r.status === 'won'], ['lost', 'Descartadas', r => r.status === 'lost'], ['all', 'Todas', () => true]];
     const cur = F.find(x => x[0] === ui.leadSt) || F[0], list = rows.filter(cur[2]);
     const tools = '<div class="seg">' + F.map(([k, n, fn]) => `<button type="button" data-leadst="${k}" class="${ui.leadSt === k ? 'on' : ''}">${n} (${rows.filter(fn).length})</button>`).join('') + '</div>';
-    return head('Colaboraciones', 'Hoteles, hostales y alojamientos que quieren publicar contigo. Pulsa una fila para ver la ficha.', tools) +
-      `<div class="tablewrap"><table><thead><tr><th>Establecimiento</th><th>Tipo</th><th>Ciudad</th><th>Hab.</th><th>Contacto</th><th>Estado</th><th>Recibida</th></tr></thead><tbody>${list.map(r => `<tr data-lead="${r.id}"><td><b>${esc(r.business_name)}</b></td><td>${esc(BTYPE[r.business_type] || r.business_type)}</td><td>${esc(r.city)}</td><td>${r.rooms || '—'}</td><td>${esc(r.contact_name)}</td><td>${leadPill(r.status)}</td><td>${fmtD(r.created_at)}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">No hay colaboraciones en este estado. Comparte la página <b>colaboraciones.html</b> con hoteles y hostales.</td></tr>'}</tbody></table></div>`;
+    return head('Colaboraciones', 'Hoteles, alojamientos y anfitriones de escapadas que quieren publicar contigo. Pulsa una fila para ver la ficha.', tools) +
+      `<div class="tablewrap"><table><thead><tr><th>Establecimiento</th><th>Tipo</th><th>Ciudad</th><th>Unid.</th><th>Contacto</th><th>Estado</th><th>Recibida</th></tr></thead><tbody>${list.map(r => `<tr data-lead="${r.id}"><td><b>${esc(r.business_name)}</b></td><td>${esc(leadType(r))}</td><td>${esc(r.city)}</td><td>${r.rooms || '—'}</td><td>${esc(r.contact_name)}</td><td>${leadPill(r.status)}</td><td>${fmtD(r.created_at)}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">No hay colaboraciones en este estado. Comparte la página de colaboración con alojamientos y anfitriones.</td></tr>'}</tbody></table></div>`;
   }
   function leadModal(id) {
     const r = (ui.cache.leads || []).find(x => String(x.id) === String(id)); if (!r) return;
     const wa = waTo(r.phone, 'Hola ' + r.contact_name.split(' ')[0] + ', soy de ROOMSEDITION. Gracias por tu interés en colaborar con ' + r.business_name + '.');
     openModal(`<h2 id="mTitle">${esc(r.business_name)}</h2><div>${leadPill(r.status)}</div>
-      <dl class="kv"><dt>Tipo</dt><dd>${esc(BTYPE[r.business_type] || r.business_type)}</dd><dt>Ciudad</dt><dd>${esc(r.city)}</dd><dt>Habitaciones</dt><dd>${r.rooms || '—'}</dd>
+      <dl class="kv"><dt>Tipo</dt><dd>${esc(leadType(r))}</dd><dt>Ciudad</dt><dd>${esc(r.city)}</dd><dt>${isEscapeLead(r) ? 'Unidades' : 'Habitaciones'}</dt><dd>${r.rooms || '—'}</dd>
       <dt>Contacto</dt><dd>${esc(r.contact_name)}</dd><dt>Teléfono</dt><dd>${esc(r.phone)}</dd><dt>Correo</dt><dd>${esc(r.email)}</dd>
       ${r.source ? `<dt>Llegó desde</dt><dd>${esc(r.source)}</dd>` : ''}${r.growth_plan ? `<dt>Plan</dt><dd>${r.growth_plan === 'partner' ? 'Partner' : 'Esencial gratuito'}</dd>` : ''}${r.import_authorized ? `<dt>Importación</dt><dd>Autorizada ${r.import_authorized_at ? fmtD(r.import_authorized_at) : ''}</dd>` : ''}${r.ref_code ? `<dt>Recomendado</dt><dd>Sí (código ${esc(r.ref_code)})</dd>` : ''}<dt>Web</dt><dd>${r.website && /^https?:\/\//.test(r.website) ? `<a href="${esc(r.website)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">${esc(r.website)}</a>` : '—'}</dd><dt>Recibida</dt><dd>${fmt(r.created_at)}</dd></dl>
       ${r.message ? `<p style="white-space:pre-line;font-size:13.5px;background:var(--soft,#F6F1E8);padding:10px 12px;border-radius:10px">${esc(r.message)}</p>` : ''}

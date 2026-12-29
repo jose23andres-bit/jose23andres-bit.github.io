@@ -1,10 +1,11 @@
 /* ROOMSEDITION® — caché segura y limitada al directorio /nexo/ */
-const CACHE = 'roomsedition-shell-v3';
+const CACHE = 'roomsedition-shell-v4';
 const PREFIX = 'roomsedition-shell-';
 const LEGACY = new Set(['roomsedition-v1']);
 const SHELL = [
   './',
   './index.html',
+  './experiencias.html',
   './re-growth.css',
   './re-mobile.css',
   './re-a11y.css',

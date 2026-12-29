@@ -67,7 +67,7 @@
 .re-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .re-chev{width:14px!important;height:14px!important;transition:transform .2s}
 .re-acc.open .re-chev{transform:rotate(180deg)}
-.re-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:120;width:290px;background:#fff;border:1px solid #E9E1D4;border-radius:16px;box-shadow:0 18px 50px rgba(22,19,15,.16);padding:8px;display:none;text-align:left}
+.re-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:120;width:290px;max-height:min(680px,calc(100vh - 90px));overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid #E9E1D4;border-radius:16px;box-shadow:0 18px 50px rgba(22,19,15,.16);padding:8px;display:none;text-align:left}
 .re-acc.open .re-menu{display:block}
 .re-menu .hd{display:flex;gap:12px;align-items:center;padding:12px 10px 14px;border-bottom:1px solid #E9E1D4;margin-bottom:6px}
 .re-menu .hd .re-av{width:44px;height:44px;font-size:15px}

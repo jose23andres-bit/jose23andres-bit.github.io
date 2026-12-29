@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ROOMSEDITION® — Luxury Living Spaces. Habitaciones exclusivas y espacios únicos para vivir, trabajar o celebrar eventos en España.">
+<meta name="description" content="ROOMSEDITION® — Habitaciones y espacios para eventos revisados en España, con una nueva selección de escapadas singulares en preparación.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#FBF7F0">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ROOMSEDITION®">
 <meta property="og:title" content="ROOMSEDITION® — Luxury Living Spaces">
-<meta property="og:description" content="Habitaciones exclusivas y espacios únicos para vivir, trabajar o celebrar eventos en España.">
+<meta property="og:description" content="Habitaciones y espacios para eventos, más una nueva selección de escapadas singulares en preparación para toda España.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1200&amp;h=630&amp;fit=crop&amp;q=80">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://jose23andres-bit.github.io/nexo/">
@@ -17,8 +17,8 @@
 <link rel="canonical" href="https://jose23andres-bit.github.io/nexo/">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>ROOMSEDITION® — Habitaciones y espacios revisados</title>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://jose23andres-bit.github.io/nexo/#organization","name":"ROOMSEDITION","url":"https://jose23andres-bit.github.io/nexo/","logo":"https://jose23andres-bit.github.io/nexo/roomsedition-mark.svg","description":"Plataforma de habitaciones y espacios para eventos revisados antes de publicarse en España."},{"@type":"WebSite","@id":"https://jose23andres-bit.github.io/nexo/#website","name":"ROOMSEDITION","url":"https://jose23andres-bit.github.io/nexo/","inLanguage":"es-ES","publisher":{"@id":"https://jose23andres-bit.github.io/nexo/#organization"}}]}</script>
+<title>ROOMSEDITION® — Habitaciones, espacios y escapadas</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://jose23andres-bit.github.io/nexo/#organization","name":"ROOMSEDITION","url":"https://jose23andres-bit.github.io/nexo/","logo":"https://jose23andres-bit.github.io/nexo/roomsedition-mark.svg","description":"Plataforma de habitaciones y espacios para eventos revisados en España, con una nueva selección de escapadas singulares en preparación."},{"@type":"WebSite","@id":"https://jose23andres-bit.github.io/nexo/#website","name":"ROOMSEDITION","url":"https://jose23andres-bit.github.io/nexo/","inLanguage":"es-ES","publisher":{"@id":"https://jose23andres-bit.github.io/nexo/#organization"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&amp;family=Cormorant+Garamond:wght@500&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -107,8 +107,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .feats b{display:block;font-size:13.5px;font-weight:600}
 .feats span{font-size:12.5px;color:var(--muted)}
 
-/* ── Dos tarjetas ── */
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+/* ── Tres mundos ROOMSEDITION ── */
+.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
 .duo a{position:relative;display:block;height:280px;border-radius:12px;overflow:hidden;background:#1d1812;color:var(--white);box-shadow:0 10px 30px rgba(22,19,15,.15)}
 .duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .duo a::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,10,6,.88) 0%,rgba(14,10,6,.55) 40%,rgba(14,10,6,0) 72%)}
@@ -204,7 +204,7 @@ html.re-intro-on .intro{display:flex}
   .feats div:nth-child(2){border-right:0}
   .dest{grid-template-columns:1fr 1fr}
 }
-@media(max-width:860px){
+@media(max-width:1000px){
   .wrap{padding:0 18px}
   .hdr .wrap{gap:12px}
   .logo-tab{width:170px;padding:6px 12px 12px}
@@ -214,7 +214,7 @@ html.re-intro-on .intro{display:flex}
   .dd ul{position:static;display:block;box-shadow:none;border:0;padding:0 0 6px 10px}
   .hdr .right{margin-left:auto;gap:10px}
   .btn-dark{display:none}
-  .burger{display:flex;width:40px;height:40px;align-items:center;justify-content:center}
+  .burger{display:flex;width:44px;height:44px;align-items:center;justify-content:center}
   .hero{height:440px}
   .hero .wrap{padding-top:60px}
   .search{margin:-34px 18px 0;grid-template-columns:1fr}
@@ -235,7 +235,7 @@ html.re-intro-on .intro{display:flex}
 }
 </style>
 <script>/* Intro: se decide antes de pintar para que no parpadee. No se repite durante 7 días. */try{const k='re-intro-seen-v5',last=Number(localStorage.getItem(k)||0),force=/[?&]intro=1/.test(location.search);if(force||!last||Date.now()-last>7*864e5)document.documentElement.classList.add('re-intro-on')}catch(e){document.documentElement.classList.add('re-intro-on')}</script>
-<link rel="stylesheet" href="re-growth.css?v=3">
+<link rel="stylesheet" href="re-growth.css?v=4">
 <link rel="stylesheet" href="re-mobile.css">
 <link rel="stylesheet" href="re-a11y.css">
 </head>
@@ -261,6 +261,7 @@ html.re-intro-on .intro{display:flex}
     <nav id="nav" aria-label="Principal">
       <a href="habitaciones.html">Habitaciones</a>
       <a href="eventos.html">Espacios para Eventos</a>
+      <a href="experiencias.html">Escapadas</a>
       <div class="dd">
         <button type="button" aria-haspopup="true">Ciudades <svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
         <ul>
@@ -288,8 +289,8 @@ html.re-intro-on .intro{display:flex}
   <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=2000&amp;q=85" alt="Habitación de lujo con vistas a la ciudad" loading="eager" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=2000&amp;q=85'">
   <div class="wrap">
     <span class="eyebrow">Luxury Living Spaces</span>
-    <h1>Habitaciones y espacios singulares, revisados antes de publicar</h1>
-    <p>Encuentra estancias flexibles y espacios para eventos en España con solicitudes protegidas y atención directa.</p>
+    <h1>Habitaciones, espacios y escapadas singulares, revisados antes de publicar</h1>
+    <p>Encuentra estancias flexibles y espacios para eventos. Además, estamos creando una selección de viajes que merezcan la pena por toda España.</p>
     <span class="rule"></span>
   </div>
 </section>
@@ -298,8 +299,9 @@ html.re-intro-on .intro{display:flex}
   <div class="mode-tabs" role="group" aria-label="Qué buscas">
     <button id="roomsTab" type="button" data-mode="rooms" aria-pressed="true">Quiero vivir</button>
     <button id="eventsTab" type="button" data-mode="events" aria-pressed="false">Quiero celebrar</button>
+    <button id="escapesTab" type="button" data-mode="escapes" aria-pressed="false">Quiero escapar</button>
   </div>
-  <form class="search" id="search" data-mode="rooms" autocomplete="off" role="search" aria-label="Buscar habitaciones o espacios para eventos">
+  <form class="search" id="search" data-mode="rooms" autocomplete="off" role="search" aria-label="Buscar habitaciones, espacios para eventos o escapadas">
     <input id="sType" type="hidden" value="rooms">
     <div class="sf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
       <div style="flex:1;min-width:0"><label for="sCity">¿Dónde?</label><input id="sCity" type="text" placeholder="Ciudad o zona" maxlength="60" list="cities" autocomplete="off"></div></div>
@@ -311,15 +313,16 @@ html.re-intro-on .intro{display:flex}
       <div style="flex:1;min-width:0"><label for="sSubtype" id="subtypeLabel">Tipo de estancia</label><select id="sSubtype"><option value="">Cualquier habitación</option><option value="individual">Individual</option><option value="doble">Doble</option><option value="estudio">Estudio</option></select></div></div>
     <button class="go" type="submit"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span id="goLabel">Buscar estancia</span></button>
     <p class="search-error" id="searchError" role="alert" hidden></p>
-    <datalist id="cities"><option>Madrid</option><option>Barcelona</option><option>Valencia</option><option>Sevilla</option><option>Málaga</option><option>Bilbao</option></datalist>
+    <datalist id="cities"><option>Madrid</option><option>Barcelona</option><option>Valencia</option><option>Sevilla</option><option>Málaga</option><option>Bilbao</option><option>Granada</option><option>Palma</option><option>Alicante</option><option>San Sebastián</option></datalist>
+    <datalist id="regionsHome"><option>Andalucía</option><option>Aragón</option><option>Asturias</option><option>Illes Balears</option><option>Canarias</option><option>Cantabria</option><option>Castilla-La Mancha</option><option>Castilla y León</option><option>Cataluña</option><option>Comunitat Valenciana</option><option>Extremadura</option><option>Galicia</option><option>Comunidad de Madrid</option><option>Región de Murcia</option><option>Navarra</option><option>País Vasco</option><option>La Rioja</option><option>Ceuta</option><option>Melilla</option></datalist>
   </form>
 </div>
 
 <div class="feats">
-  <div><svg class="i" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><p><b>Anuncios Revisados</b><span>Control antes de publicar</span></p></div>
-  <div><svg class="i" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><p><b>Solicitud Directa</b><span>El anunciante te responde</span></p></div>
-  <div><svg class="i" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a4 4 0 0 1-4 2h-2"/></svg><p><b>Chat Protegido</b><span>Sin compartir datos de contacto</span></p></div>
-  <div><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/></svg><p><b>Experiencias Exclusivas</b><span>Para vivir y celebrar</span></p></div>
+  <div><svg class="i" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><p><b>Producto revisado</b><span>Solo propuestas autorizadas</span></p></div>
+  <div><svg class="i" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><p><b>Condiciones claras</b><span>Fechas, precio y qué incluye</span></p></div>
+  <div><svg class="i" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a4 4 0 0 1-4 2h-2"/></svg><p><b>Contacto protegido</b><span>Cuando se abra una solicitud</span></p></div>
+  <div><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/></svg><p><b>Escapadas con propósito</b><span>Estancia, entorno y plan en uno</span></p></div>
 </div>
 
 <div class="wrap">
@@ -340,6 +343,15 @@ html.re-intro-on .intro{display:flex}
         <h2>Espacios para Eventos</h2>
         <p>Salas, terrazas y ubicaciones premium para eventos privados, marcas y rodajes.</p>
         <span class="btn-gold">Ver Espacios <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+    <a href="experiencias.html">
+      <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=1400&amp;q=82" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=1400&amp;q=82'">
+      <div class="tx">
+        <svg class="i" viewBox="0 0 24 24"><path d="M3 20h18L14 8l-3 5-2-3z"/><path d="M16 5h.01"/></svg>
+        <h2>Escapadas</h2>
+        <p>Burbujas, casas rurales, naturaleza, bienestar y sabores con identidad propia.</p>
+        <span class="btn-gold">Descubrir España <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
   </div>
@@ -379,6 +391,7 @@ html.re-intro-on .intro{display:flex}
         <a href="cuenta.html">Acceder a tu cuenta</a>
         <a href="propietarios.html">Soy propietario</a>
         <a href="publicar-espacio.html">Tengo un espacio para eventos</a>
+        <a href="colaboraciones.html?tipo=escapada#formulario">Tengo una escapada</a>
         <a href="partner-eventos.html">Programa para espacios</a>
         <a href="colaboraciones.html">Hoteles y hostales: colabora</a>
       </div>
@@ -387,6 +400,7 @@ html.re-intro-on .intro{display:flex}
         <h4>Explorar</h4>
         <a href="habitaciones.html">Habitaciones</a>
         <a href="eventos.html">Espacios para eventos</a>
+        <a href="experiencias.html">Escapadas por España</a>
         <a href="legal/privacidad.html">Privacidad</a>
       </div>
     </div>
@@ -451,10 +465,11 @@ html.re-intro-on .intro{display:flex}
     if (nav.classList.contains('open') && !e.target.closest('.hdr')) setNav(false);
   });
 
-  /* Buscador: dos recorridos distintos y todos los campos llegan al resultado */
+  /* Buscador: tres recorridos distintos y todos los campos llegan al resultado */
   const MODE = {
     rooms: { subtype: [['', 'Cualquier habitación'], ['individual', 'Individual'], ['doble', 'Doble'], ['estudio', 'Estudio']], label: 'Tipo de estancia', go: 'Buscar estancia', date: 'Fechas', input: 'Entrada' },
     events: { subtype: [['', 'Cualquier evento'], ['boda', 'Boda'], ['empresa', 'Corporativo'], ['fiesta', 'Fiesta privada'], ['cena', 'Cena privada'], ['cumple', 'Cumpleaños'], ['rodaje', 'Rodaje o sesión']], label: 'Tipo de evento', go: 'Buscar espacio', date: 'Fecha del evento', input: 'Fecha' },
+    escapes: { subtype: [['', 'Cualquier escapada'], ['singulares', 'Burbujas y refugios'], ['rural', 'Campo y desconexión'], ['naturaleza', 'Naturaleza activa'], ['bienestar', 'Bienestar y retiro'], ['gastronomia', 'Sabores del territorio'], ['cultura', 'Cultura y oficios'], ['cielo', 'Noche y cielo']], label: 'Tipo de escapada', go: 'Descubrir escapadas', date: 'Fechas de la escapada', input: 'Entrada' },
   };
   const tabs = [...document.querySelectorAll('.mode-tabs button')];
   const searchError = $('#searchError');
@@ -474,14 +489,16 @@ html.re-intro-on .intro{display:flex}
     field.setAttribute('aria-invalid', 'true');
     field.focus();
   };
+  const currentMonth = () => localISO(new Date()).slice(0, 7);
   const syncOutMin = () => {
-    const rooms = $('#sType').value === 'rooms', from = $('#sIn').value;
-    $('#sOut').min = rooms && from ? nextISO(from) : localISO(new Date());
-    if (rooms && from && $('#sOut').value && $('#sOut').value <= from) $('#sOut').value = '';
+    const mode = $('#sType').value, from = $('#sIn').value, room = mode === 'rooms';
+    $('#sIn').min = mode === 'escapes' ? currentMonth() : localISO(new Date());
+    $('#sOut').min = room && from ? nextISO(from) : localISO(new Date());
+    if (room && from && $('#sOut').value && $('#sOut').value <= from) $('#sOut').value = '';
   };
   function setMode(mode) {
     if (!MODE[mode]) mode = 'rooms';
-    const m = MODE[mode];
+    const m = MODE[mode], escapes = mode === 'escapes', room = mode === 'rooms';
     $('#sType').value = mode;
     $('#search').dataset.mode = mode;
     tabs.forEach(tab => {
@@ -490,12 +507,16 @@ html.re-intro-on .intro{display:flex}
     });
     $('#dateLabel').textContent = m.date;
     $('#inLabel').textContent = m.input;
-    $('#outWrap').classList.toggle('is-hidden', mode === 'events');
-    $('#sOut').disabled = mode === 'events';
+    $('#sIn').type = escapes ? 'month' : 'date';
+    $('#sCity').setAttribute('list', escapes ? 'regionsHome' : 'cities');
+    $('#sCity').placeholder = escapes ? 'Comunidad o territorio' : 'Ciudad o zona';
+    $('#outWrap').classList.toggle('is-hidden', !room);
+    $('#sOut').disabled = !room;
     $('#subtypeLabel').textContent = m.label;
     $('#sSubtype').replaceChildren(...m.subtype.map(([value, text]) => new Option(text, value)));
     $('#goLabel').textContent = m.go;
-    $('#sPax').placeholder = mode === 'events' ? '50' : '1';
+    $('#sPax').placeholder = mode === 'events' ? '50' : escapes ? '2' : '1';
+    $('#sPax').max = escapes ? '30' : '5000';
     clearSearchError();
     syncOutMin();
   }
@@ -510,25 +531,26 @@ html.re-intro-on .intro{display:flex}
       if (next !== null) { e.preventDefault(); setMode(tabs[next].dataset.mode); tabs[next].focus(); }
     });
   });
-  $('#sIn').min = localISO(new Date());
   $('#sIn').addEventListener('change', syncOutMin);
   $('#search').addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); clearSearchError(); });
   $('#search').addEventListener('submit', e => {
     e.preventDefault();
     clearSearchError();
     const city = $('#sCity').value.trim(), from = $('#sIn').value, out = $('#sOut').value;
-    const p = $('#sPax').value, subtype = $('#sSubtype').value, events = $('#sType').value === 'events';
+    const p = $('#sPax').value, subtype = $('#sSubtype').value, mode = $('#sType').value, events = mode === 'events', escapes = mode === 'escapes';
     const today = localISO(new Date());
-    if (from && from < today) return showSearchError('La fecha no puede ser anterior a hoy.', $('#sIn'));
-    if (!events && from && out && out <= from) return showSearchError('La salida debe ser posterior a la entrada.', $('#sOut'));
+    if (!escapes && from && from < today) return showSearchError('La fecha no puede ser anterior a hoy.', $('#sIn'));
+    if (escapes && from && from < currentMonth()) return showSearchError('El mes no puede ser anterior al actual.', $('#sIn'));
+    if (mode === 'rooms' && from && out && out <= from) return showSearchError('La salida debe ser posterior a la entrada.', $('#sOut'));
     const q = new URLSearchParams();
-    if (city) q.set('ciudad', city);
-    if (from) q.set('fecha', from);
+    if (city) q.set(escapes ? 'region' : 'ciudad', city);
+    if (from) q.set(escapes ? 'mes' : 'fecha', from);
     if (subtype) q.set('tipo', subtype);
-    if (!events && out) q.set('salida', out);
+    if (mode === 'rooms' && out) q.set('salida', out);
     if (/^\d{1,5}$/.test(p) && Number(p) > 0) q.set('pax', p);
     const query = q.toString();
-    location.href = (events ? 'eventos.html' : 'habitaciones.html') + (query ? '?' + query : '');
+    const target = events ? 'eventos.html' : mode === 'escapes' ? 'experiencias.html' : 'habitaciones.html';
+    location.href = target + (query ? '?' + query : '');
   });
   setMode('rooms');
 

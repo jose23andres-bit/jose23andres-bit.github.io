@@ -16,6 +16,48 @@ test('homepage sends complete room search and shows only live catalogue cards', 
   assert.match(live, /limit=500&offset=/);
 });
 
+test('escapes vertical covers all Spain without invented inventory', () => {
+  const home = read('nexo/index.html');
+  const page = read('nexo/experiencias.html');
+  assert.match(home, /data-mode="escapes"/);
+  assert.match(home, /mode === 'escapes' \? 'experiencias\.html'/);
+  assert.match(home, /sIn'\)\.type = escapes \? 'month' : 'date'/);
+  assert.match(home, /q\.set\(escapes \? 'mes' : 'fecha', from\)/);
+  assert.match(home, /sPax'\)\.max = escapes \? '30' : '5000'/);
+  assert.match(home, /Estancias que merecen el viaje|Descubrir España/);
+  for (const territory of ['Andalucía', 'Aragón', 'Asturias', 'Illes Balears', 'Canarias', 'Cantabria', 'Castilla-La Mancha', 'Castilla y León', 'Cataluña', 'Comunitat Valenciana', 'Extremadura', 'Galicia', 'Comunidad de Madrid', 'Región de Murcia', 'Navarra', 'País Vasco', 'La Rioja', 'Ceuta', 'Melilla']) {
+    assert.match(page, new RegExp(territory));
+  }
+  for (const collection of ['Burbujas, glamping y refugios', 'Campo y desconexión', 'Naturaleza activa', 'Bienestar y retiro', 'Sabores del territorio', 'Cultura viva y oficios', 'Noche y cielo']) {
+    assert.match(page, new RegExp(collection));
+  }
+  assert.match(page, /Solo se publicarán propuestas autorizadas/);
+  assert.match(page, /Primera selección en marcha/);
+  assert.doesNotMatch(page, /ficha\.html\?id=|reseña|testimonio/i);
+  const collaboration = read('nexo/colaboraciones.html');
+  assert.match(collaboration, /data-vertical="escapadas"/);
+  assert.match(collaboration, /vertical === 'escapadas' \? 'escapadas'/);
+  assert.match(collaboration, /p_source: source/);
+  assert.match(collaboration, /\[Escapadas\]/);
+  const admin = read('nexo/admin/admin.js'), crm = read('nexo/crm/crm.js');
+  assert.match(admin, /isEscapeLead = r => r\.source === 'escapadas' \|\|/);
+  assert.match(crm, /p\.source === 'escapadas' \|\|/);
+});
+
+test('new navigation remains responsive after adding Escapadas', () => {
+  const home = read('nexo/index.html'), events = read('nexo/eventos.html'), rooms = read('nexo/habitaciones.html'), page = read('nexo/experiencias.html'), account = read('nexo/re-account.js');
+  assert.match(home, /@media\(max-width:1000px\)/);
+  assert.match(home, /\.burger\{display:flex;width:44px;height:44px/);
+  assert.match(events, /@media\(max-width:820px\)/);
+  assert.match(events, /\.burger\{display:none;width:44px;height:44px/);
+  assert.match(rooms, /@media\(max-width:820px\)/);
+  assert.match(rooms, /\.burger\{display:none;width:44px;height:44px/);
+  assert.match(page, /@media\(max-width:900px\)/);
+  assert.match(page, /flex:0 0 44px/);
+  assert.match(page, /\.field input:focus-visible/);
+  assert.match(account, /max-height:min\(680px,calc\(100vh - 90px\)\)/);
+});
+
 test('event search switches to responsive columns before fields overlap', () => {
   const css = read('nexo/re-growth.css');
   assert.match(css, /@media\(max-width:1080px\)[\s\S]*?search\[data-mode="events"\]\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}/);
