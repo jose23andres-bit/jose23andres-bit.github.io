@@ -1,8 +1,20 @@
 {
   "channelId": "UCTq2U_TT7BjBU3QTsp5ah0Q",
   "live": false,
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "videos": [
+    {
+      "id": "Ts8G77XSk-I",
+      "title": "Qué hacer cuando estás estresada 💜 #Shorts",
+      "published": "2026-12-29T02:45:52+00:00",
+      "series": "guiada"
+    },
+    {
+      "id": "y-KYX18z1Zc",
+      "title": "Música 432 Hz para Calmar la Mente 🌲 Bosque al Amanecer · 1 Hora para Dormir y Meditar",
+      "published": "2026-12-28T21:32:35+00:00",
+      "series": "dormir"
+    },
     {
       "id": "v7vosg-w2Qw",
       "title": "Suelta lo que pesa 🦋 417 Hz · Energía negativa fuera #Shorts",
@@ -62,18 +74,6 @@
       "title": "Lluvia Suave para Dormir Profundamente 🌧️ Ondas Delta · Sueño Reparador y Calma",
       "published": "2026-12-26T01:17:57+00:00",
       "series": "dormir"
-    },
-    {
-      "id": "wYnSsSXUTTA",
-      "title": "Tu mente necesita esto 🌲 432 Hz #Shorts",
-      "published": "2026-12-25T21:50:16+00:00",
-      "series": "guiada"
-    },
-    {
-      "id": "2hPCVkDKQ_s",
-      "title": "Música 432 Hz para Calmar la Mente 🌲 Bosque al Amanecer · Deja de Pensar y Relájate",
-      "published": "2026-12-25T16:33:14+00:00",
-      "series": "paz"
     }
   ]
 }
