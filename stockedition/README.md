@@ -1,85 +1,83 @@
 # StockEdition MVP
 
-Plataforma demostrativa de reventa de activos profesionales procedentes de canales de liquidación y subasta.
+Prototipo B2B de compra asistida para activos profesionales localizados en canales externos.
 
-## Propuesta
+## Modelo económico
 
-StockEdition transforma oportunidades difíciles de evaluar en una oferta clara para el comprador:
+StockEdition no cobra por visitas ni afirma ser propietario de activos sujetos a adjudicación. El modelo implementado es:
 
-- selección limitada;
-- coste completo calculado;
-- precio público definido;
-- separación entre inventario disponible y oportunidades bajo pedido;
-- captación de demanda antes de comprometer capital;
-- coordinación de documentación, inspección y logística.
+- comisión de gestión: **10 % del precio base indicado en el encargo**;
+- IVA del servicio: mostrado por separado;
+- devengo: únicamente si la adquisición se formaliza conforme a un encargo aceptado;
+- costes del canal, transporte, impuestos del activo, inspección y otros terceros: separados del 10 %;
+- solicitudes: identificadas con una referencia `ENC-año-número`.
 
-El proveedor original se mantiene como información privada. StockEdition aparece ante el cliente como vendedor y debe asumir sus obligaciones contractuales, fiscales y de garantía.
+Ejemplo con una base de 10.000 €:
 
-## Qué funciona en este MVP
+- base: 10.000 €;
+- gestión StockEdition: 1.000 €;
+- IVA del 21 % sobre la gestión: 210 €;
+- subtotal: 11.210 €, antes de costes externos.
 
-### Tienda pública
+El 10 % es ingreso bruto, no beneficio neto.
 
-- Página de marca responsive.
-- Catálogo con seis activos demostrativos.
-- Filtros por categoría, disponibilidad y texto.
-- Fichas completas de producto.
-- Diferenciación entre `Disponible` y `Bajo pedido`.
-- Formulario de solicitud y búsqueda personalizada.
-- Persistencia local de solicitudes.
+## Qué funciona
+
+### Sitio público
+
+- Diseño original y responsive.
+- Catálogo demostrativo con cálculo automático del 10 % y su IVA.
+- Desglose visible en tarjetas y fichas.
+- Separación entre oportunidad validada y activo sujeto a adjudicación.
+- Solicitud B2B con empresa, NIF/CIF, presupuesto y aceptación expresa de la comisión.
+- Referencia trazable de solicitud.
+- Aviso legal, condiciones y privacidad en versión borrador.
+- Sección que identifica a Escrapalia como canal externo sin afirmar afiliación.
 
 ### Panel privado
 
-- Resumen de valor publicado, margen medio y solicitudes.
+- Base económica monitorizada y comisión potencial.
 - Pipeline de oportunidades.
-- Tabla con costes y márgenes estimados.
-- Alta de nuevas oportunidades.
-- URL del proveedor guardada únicamente en el panel.
-- Calculadora de puja máxima, coste total, beneficio, margen y recargo.
-- Gestión básica del estado de las solicitudes.
+- URL original privada.
+- Alta manual de oportunidades.
+- Calculadora de adjudicación, comisión del canal, costes externos, gestión del 10 %, IVA y presupuesto máximo.
+- Gestión local de solicitudes de encargo.
 
 ## Ejecutar
 
-No necesita descargar dependencias.
+No requiere descargar dependencias:
 
 ```bash
 npm run check
 npm run dev
 ```
 
-Después se abre `http://localhost:4173`.
+Tienda: `http://localhost:4173`
 
-El panel privado está disponible desde el botón **Panel demo** o en `http://localhost:4173/#admin`.
+Panel: `http://localhost:4173/#admin`
 
-## Datos y seguridad del prototipo
+## Límites legales y operativos
 
-- Los activos, precios y referencias iniciales son ficticios.
-- Los datos introducidos se guardan en `localStorage` del navegador.
+El prototipo **no está listo para aceptar contratos, pagos ni datos reales**. Antes de activarlo hay que:
+
+1. Incorporar nombre o razón social, NIF/CIF, domicilio, contacto y datos registrales del prestador.
+2. Validar con abogado y gestoría el contrato de encargo, IVA y facturación.
+3. Definir con precisión qué hecho acredita el éxito y cuándo se devenga la comisión.
+4. Preparar un documento individual por operación con base de cálculo, presupuesto máximo, duración y terminación.
+5. Sustituir `localStorage` por una base de datos con autenticación, permisos y copias de seguridad.
+6. Implantar firma, correo transaccional, facturación y trazabilidad.
+7. Verificar las condiciones del canal externo antes de actuar o pujar por terceros.
+8. Obtener permiso para cualquier fotografía, texto, feed o API de terceros.
+9. No presentar como propio ni disponible un activo que todavía no se haya adquirido.
+10. Comprobar la disponibilidad jurídica de la marca StockEdition.
+
+## Relación con Escrapalia
+
+StockEdition no está afiliado, patrocinado ni respaldado por Escrapalia. El prototipo solo contiene un enlace identificativo a su página pública. No copia ni incrusta su catálogo. Las oportunidades reales deberán introducirse manualmente con contenido propio o mediante una integración autorizada.
+
+## Datos del prototipo
+
+- Los activos y precios iniciales son ficticios.
+- Los formularios se guardan en el navegador mediante `localStorage`.
 - El panel no tiene autenticación.
-- No hay pagos, correo, base de datos ni conexión con Escrapalia.
-- No se copian fotografías, textos ni datos de terceros.
-
-No debe publicarse como servicio real sin sustituir estas partes.
-
-## Flujo comercial recomendado
-
-1. Introducir una oportunidad y todos sus costes en el panel.
-2. Calcular la puja máxima con un margen objetivo.
-3. Publicarla como `Bajo pedido` para medir demanda sin cobrar una compra definitiva.
-4. Recabar solicitudes y confirmar requisitos del comprador.
-5. Inspeccionar documentación y estado del activo.
-6. Adquirirlo en nombre del negocio.
-7. Cambiarlo a `Disponible` cuando la propiedad y el precio estén asegurados.
-8. Vender, facturar y coordinar la entrega como operación propia.
-
-## Antes de pasar a producción
-
-- Comprobar marca y dominio de StockEdition.
-- Constituir la actividad y definir el tratamiento fiscal con una gestoría.
-- Preparar contratos, información precontractual, privacidad y garantías.
-- Obtener permiso para cualquier feed, fotografía o contenido de proveedores.
-- Incorporar autenticación y permisos en el panel.
-- Sustituir `localStorage` por una base de datos.
-- Integrar correo, CRM y almacenamiento documental.
-- Conectar pagos solamente para inventario adquirido y disponible.
-- Añadir trazabilidad de cambios, copias de seguridad y analítica.
-- Probar primero con una categoría y operaciones B2B controladas.
+- No existen pagos, backend, firma ni envío de correo.
