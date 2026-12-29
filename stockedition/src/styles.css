@@ -421,6 +421,58 @@ button { border: 0; padding: 0; background: none; cursor: pointer; }
 .private-note { display: flex; align-items: center; gap: 10px; background: #dedcd3; padding: 13px; margin: 17px 0; color: #62655c; font-size: 8px; }
 .private-note svg { color: #637d00; }
 
+.commission-section { background: #dcd6f4; display: grid; grid-template-columns: 1fr 1fr; gap: 9vw; align-items: center; }
+.commission-copy h2 { margin: 25px 0; font-size: clamp(48px, 5vw, 78px); font-weight: 500; line-height: .94; letter-spacing: -.07em; }
+.commission-copy h2 em { font-family: var(--serif); font-weight: 400; letter-spacing: -.035em; }
+.commission-copy > p { max-width: 500px; color: #55584f; font-size: 14px; line-height: 1.7; margin-bottom: 30px; }
+.commission-example { background: var(--ink); color: #f5f3eb; padding: clamp(28px, 4vw, 52px); box-shadow: 0 32px 70px rgba(23,25,20,.18); }
+.commission-example__head { display: flex; justify-content: space-between; color: #999c93; font-size: 8px; letter-spacing: .14em; padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,.18); }
+.commission-example dl { margin: 20px 0; }
+.commission-example dl div { display: flex; justify-content: space-between; align-items: center; min-height: 53px; border-bottom: 1px solid rgba(255,255,255,.13); font-size: 12px; }
+.commission-example dd { margin: 0; font-weight: 700; }
+.commission-example .fee-line { color: var(--acid); }
+.commission-example .commission-total { min-height: 75px; color: var(--acid); border-bottom: 0; }
+.commission-example .commission-total dd { font-size: 30px; letter-spacing: -.04em; }
+.commission-example > p { color: #85887f; font-size: 9px; line-height: 1.55; margin: 16px 0 0; }
+.channel-section { background: var(--acid); display: grid; grid-template-columns: 1fr auto; gap: 60px; align-items: end; }
+.channel-section h2 { font-size: clamp(58px, 7vw, 110px); letter-spacing: -.075em; line-height: .85; margin: 22px 0 28px; }
+.channel-section p { max-width: 690px; font-size: 14px; line-height: 1.7; margin: 0; }
+.channel-tag { font-size: 8px; font-weight: 700; letter-spacing: .16em; }
+.fee-breakdown { margin: 24px 0 10px; border-top: 1px solid var(--line); }
+.fee-breakdown > div { min-height: 43px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.fee-breakdown span { color: #686b62; font-size: 9px; }
+.fee-breakdown strong { font-size: 12px; }
+.fee-breakdown .fee-breakdown__total { min-height: 63px; background: var(--acid); padding: 0 13px; border: 0; }
+.fee-breakdown__total span { color: var(--ink); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.fee-breakdown__total strong { font-size: 25px; letter-spacing: -.04em; }
+.fee-caveat { margin: 0 0 18px; color: #85877f; font-size: 8px; line-height: 1.5; }
+.compact-breakdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #c7c5bc; margin: -16px 0 24px; border: 1px solid #c7c5bc; }
+.compact-breakdown span { background: #ece9df; padding: 12px; display: flex; flex-direction: column; gap: 5px; color: #777970; font-size: 7px; text-transform: uppercase; letter-spacing: .07em; }
+.compact-breakdown b { color: var(--ink); font-size: 11px; }
+.form-legal-links { display: flex; gap: 18px; margin: 12px 0 18px; }
+.form-legal-links button { color: #5f6259; font-size: 9px; text-decoration: underline; text-underline-offset: 4px; }
+.success-breakdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #c7c5bc; border: 1px solid #c7c5bc; margin: 25px 0; text-align: left; }
+.success-breakdown span { background: #e7e4da; padding: 13px; display: flex; flex-direction: column; gap: 6px; color: #70736a; font-size: 7px; text-transform: uppercase; }
+.success-breakdown b { color: var(--ink); font-size: 11px; }
+.success-close { margin: 23px auto 0; }
+.footer-legal { min-height: 57px; display: flex; align-items: center; gap: 25px; border-bottom: 1px solid rgba(255,255,255,.17); }
+.footer-legal button, .footer-legal span { color: #8d9087; font-size: 8px; text-transform: uppercase; letter-spacing: .09em; }
+.footer-legal button:hover { color: var(--acid); }
+.footer-legal span { margin-left: auto; }
+.legal-document { padding: 58px 50px 48px; }
+.legal-document h2 { margin: 17px 0 27px; font-size: 42px; letter-spacing: -.05em; }
+.legal-document h3 { margin: 24px 0 7px; font-size: 13px; }
+.legal-document p { color: #5e6158; font-size: 11px; line-height: 1.7; }
+.legal-document .legal-warning { background: #ffe0d4; color: #6f2d18; padding: 15px; }
+.legal-document .button { margin-top: 25px; }
+
+@media print {
+  body * { visibility: hidden; }
+  .modal, .modal * { visibility: visible; }
+  .modal { position: absolute; inset: 0; width: 100%; max-height: none; box-shadow: none; }
+  .modal__close, .success-close { display: none; }
+}
+
 @media (max-width: 1100px) {
   .hero { grid-template-columns: 1fr 1fr; padding-left: 45px; padding-right: 45px; }
   .hero h1 { font-size: 70px; }
@@ -470,6 +522,11 @@ button { border: 0; padding: 0; background: none; cursor: pointer; }
   .footer__bottom { flex-direction: column; gap: 10px; }
   .detail { grid-template-columns: 1fr; }
   .detail__image { position: relative; height: 360px; }
+  .commission-section { grid-template-columns: 1fr; }
+  .channel-section { grid-template-columns: 1fr; align-items: start; }
+  .channel-section .button { justify-self: start; }
+  .footer-legal { flex-wrap: wrap; padding: 18px 0; }
+  .footer-legal span { width: 100%; margin-left: 0; }
   .admin-shell { display: block; }
   .admin-sidebar { display: none; }
   .admin-mobile-header { height: 64px; background: var(--ink); padding: 0 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 30; }
@@ -511,6 +568,12 @@ button { border: 0; padding: 0; background: none; cursor: pointer; }
   .form-grid__wide { grid-column: auto; }
   .success-state { padding: 65px 24px 45px; }
   .success-state h2 { font-size: 38px; }
+  .compact-breakdown, .success-breakdown { grid-template-columns: 1fr; }
+  .commission-example { padding: 25px 20px; }
+  .commission-example .commission-total dd { font-size: 23px; }
+  .channel-section h2 { font-size: 58px; }
+  .legal-document { padding: 50px 22px 30px; }
+  .legal-document h2 { font-size: 34px; }
   .admin-main { padding: 33px 15px 50px; }
   .admin-heading { min-height: 0; margin-bottom: 28px; flex-direction: column; gap: 20px; }
   .admin-heading h1 { font-size: 43px; }
