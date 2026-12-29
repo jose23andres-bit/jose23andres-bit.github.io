@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9a7ff"/><stop offset="1" stop-color="#7561c8"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="#dcd8cc"/><path d="M0 500L1200 255V800H0Z" fill="url(#g)"/><path d="M0 638L1200 393V800H0Z" fill="#6f8056"/><g fill="none" stroke="#f4f1e7" stroke-width="7" opacity=".9"><path d="M106 620l675-154 306 94-688 171Z"/><path d="M371 560l292 107m123-199L488 688"/><path d="M104 620l267-60" stroke-dasharray="18 15"/></g><g transform="translate(715 120)"><path d="M0 114L177 0l190 114v209H0Z" fill="#242720"/><rect x="53" y="157" width="262" height="166" fill="#ece9df"/><g fill="#70848c"><rect x="75" y="184" width="56" height="51"/><rect x="155" y="184" width="56" height="51"/><rect x="235" y="184" width="56" height="51"/></g><rect x="149" y="260" width="69" height="63" fill="#8f928b"/></g>
+  <text x="58" y="75" fill="#20231d" font-family="Arial" font-size="24" letter-spacing="6">STOCKEDITION / ACTIVOS</text>
+</svg>
