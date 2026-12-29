@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8ff4f"/><stop offset="1" stop-color="#8fb626"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="#20231d"/><circle cx="970" cy="120" r="300" fill="url(#g)" opacity=".95"/><path d="M0 620L1200 430V800H0Z" fill="#141612"/>
+  <g transform="translate(125 250)"><path d="M85 100h560c55 0 105 20 145 60l92 94 93 24c34 9 58 39 58 74v68H45v-235c0-47 16-85 40-85Z" fill="#f3f2e9"/><path d="M634 126c42 4 76 19 107 49l72 73H634Z" fill="#343b34"/><rect x="112" y="140" width="440" height="144" rx="12" fill="#e2e1d7"/><path d="M115 297h767" stroke="#999d94" stroke-width="5"/><circle cx="252" cy="420" r="82" fill="#11130f"/><circle cx="252" cy="420" r="37" fill="#b8b9b1"/><circle cx="815" cy="420" r="82" fill="#11130f"/><circle cx="815" cy="420" r="37" fill="#b8b9b1"/><rect x="62" y="334" width="120" height="23" rx="8" fill="#d8ff4f"/></g>
+  <text x="58" y="80" fill="#f3f2e9" font-family="Arial" font-size="24" letter-spacing="6">STOCKEDITION / MOVILIDAD</text>
+</svg>

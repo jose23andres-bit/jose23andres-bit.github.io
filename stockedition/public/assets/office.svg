@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#80d4ff"/><stop offset="1" stop-color="#2879a4"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="#eeeade"/><rect x="755" width="445" height="800" fill="url(#g)"/><path d="M0 635L1200 465V800H0Z" fill="#cac6ba"/>
+  <g transform="translate(80 210)"><path d="M70 190h730l85 44H145Z" fill="#282b26"/><path d="M170 233h40v290h-40zm570 0h40v290h-40z" fill="#20231e"/><path d="M480 82h270v111H480Z" fill="#f4f2e8"/><path d="M505 105h220v66H505Z" fill="#212c31"/><path d="M598 193h25v40h-25Z" fill="#252824"/><g fill="#f6f3e8"><path d="M115 250h135c20 0 36 16 36 36v115H79V286c0-20 16-36 36-36Z"/><path d="M360 250h135c20 0 36 16 36 36v115H324V286c0-20 16-36 36-36Z"/></g><g stroke="#292c27" stroke-width="22"><path d="M110 400l-35 120m175-120l35 120M355 400l-35 120m175-120l35 120"/></g><rect x="260" y="150" width="80" height="40" rx="7" fill="#ff6a3d"/></g>
+  <text x="58" y="78" fill="#20231d" font-family="Arial" font-size="24" letter-spacing="6">STOCKEDITION / ESPACIOS</text>
+</svg>

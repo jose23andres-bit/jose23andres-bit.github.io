@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffc928"/><stop offset="1" stop-color="#e48a00"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="#22251f"/><circle cx="240" cy="170" r="285" fill="url(#g)"/><path d="M0 626L1200 478V800H0Z" fill="#11130f"/>
+  <g transform="translate(95 210)"><path d="M395 136h245l80 185H360Z" fill="#ffc928"/><path d="M443 165h153l62 137H419Z" fill="#293231"/><path d="M635 137h55l106 187h-77Z" fill="#e4a916"/><path d="M600 320h250v100H580Z" fill="#ffc928"/><path d="M745 344h124l37-55 75-18 12 31-58 31-48 92H745Z" fill="#ffc928"/><path d="M394 312L250 68l-31 18 111 263Z" fill="#ffc928"/><path d="M250 68L69 300l29 19L278 97Z" fill="#ffc928"/><path d="M67 295l-22 135 83-12 22-33-54-78Z" fill="#e3a70f"/><rect x="319" y="402" width="582" height="72" rx="30" fill="#343831"/><g fill="#161814"><circle cx="422" cy="438" r="75"/><circle cx="778" cy="438" r="75"/></g><g fill="#a6a89e"><circle cx="422" cy="438" r="37"/><circle cx="778" cy="438" r="37"/></g></g>
+  <text x="58" y="75" fill="#f3f2e9" font-family="Arial" font-size="24" letter-spacing="6">STOCKEDITION / OBRA</text>
+</svg>

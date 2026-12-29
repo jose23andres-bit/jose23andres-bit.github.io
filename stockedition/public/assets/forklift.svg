@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9dbc"/><stop offset="1" stop-color="#cb426e"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="#e8e5da"/><path d="M790 0h410v800H625Z" fill="url(#g)"/><path d="M0 640L1200 485V800H0Z" fill="#21241f"/>
+  <g transform="translate(160 210)"><path d="M179 223h360l115 113v87H148v-142Z" fill="#f1b61b"/><path d="M265 73h270l63 242H227Z" fill="#f1b61b"/><path d="M311 105h177l52 178H272Z" fill="#293435"/><path d="M358 106v176" stroke="#e7e5db" stroke-width="13"/><rect x="89" y="55" width="37" height="368" fill="#252822"/><rect x="139" y="55" width="24" height="368" fill="#252822"/><path d="M50 412h154v27H31Z" fill="#252822"/><path d="M49 446h155v20H20Z" fill="#252822"/><circle cx="256" cy="422" r="74" fill="#10120f"/><circle cx="256" cy="422" r="31" fill="#969890"/><circle cx="571" cy="422" r="83" fill="#10120f"/><circle cx="571" cy="422" r="35" fill="#969890"/><path d="M611 337h148v40H611Z" fill="#f1b61b"/></g>
+  <text x="58" y="76" fill="#20231d" font-family="Arial" font-size="24" letter-spacing="6">STOCKEDITION / LOGÍSTICA</text>
+</svg>
