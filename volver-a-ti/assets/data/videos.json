@@ -1,8 +1,14 @@
 {
   "channelId": "UCTq2U_TT7BjBU3QTsp5ah0Q",
   "live": false,
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "videos": [
+    {
+      "id": "ugtF2gocols",
+      "title": "Cómo respirar para calmarte 💜 #Shorts",
+      "published": "2026-12-29T22:35:30+00:00",
+      "series": "guiada"
+    },
     {
       "id": "moOU29KKZcE",
       "title": "528 Hz Frecuencia del Amor 🌅 Océano al Atardecer · Sanación y Paz Interior",
@@ -68,12 +74,6 @@
       "title": "528 Hz Frecuencia del Amor 🌅 Océano al Atardecer · Sanación y Paz Interior",
       "published": "2026-12-27T00:48:50+00:00",
       "series": "paz"
-    },
-    {
-      "id": "C4caFd0war8",
-      "title": "Cómo dejar de sobrepensar 💜 #Shorts",
-      "published": "2026-12-26T20:39:35+00:00",
-      "series": "guiada"
     }
   ]
 }
