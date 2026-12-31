@@ -1,8 +1,20 @@
 {
   "channelId": "UCTq2U_TT7BjBU3QTsp5ah0Q",
   "live": false,
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "videos": [
+    {
+      "id": "l3wnui_gROc",
+      "title": "Lluvia Suave para Dormir Profundamente 🌧️ Ondas Delta · Sueño Reparador y Calma",
+      "published": "2026-12-31T01:47:11+00:00",
+      "series": "dormir"
+    },
+    {
+      "id": "l1lGdTtUERE",
+      "title": "Cómo dejar de sobrepensar 💜 #Shorts",
+      "published": "2026-12-30T22:45:23+00:00",
+      "series": "guiada"
+    },
     {
       "id": "U_12sGzF8oo",
       "title": "Música 432 Hz para Calmar la Mente 🌲 Bosque al Amanecer · Deja de Pensar y Relájate",
@@ -62,18 +74,6 @@
       "title": "Suelta lo que pesa 🦋 417 Hz · Energía negativa fuera #Shorts",
       "published": "2026-12-28T17:30:11+00:00",
       "series": "guiada"
-    },
-    {
-      "id": "ir9knBspJkw",
-      "title": "Música 432 Hz para Calmar la Mente 🌲 Bosque al Amanecer · Deja de Pensar y Relájate",
-      "published": "2026-12-28T00:54:13+00:00",
-      "series": "paz"
-    },
-    {
-      "id": "KQHcxo1-mWY",
-      "title": "Deja ir el día 🌙 Ondas delta para dormir #Shorts",
-      "published": "2026-12-27T21:15:52+00:00",
-      "series": "dormir"
     }
   ]
 }
