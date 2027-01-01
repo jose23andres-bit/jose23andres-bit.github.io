@@ -266,10 +266,32 @@ footer .fl{width:200px}
   else start();
 
   /* ═════════ Ventanas ═════════ */
-  function openModal(m) { m.classList.add('open'); document.body.classList.add('lock'); }
-  function closeModal(m) { m.classList.remove('open'); if (!document.querySelector('.modal.open')) document.body.classList.remove('lock'); }
+  let returnFocus = null;
+  const modalFocusables = m => [...m.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el => !el.hidden && el.getClientRects().length);
+  function openModal(m) {
+    returnFocus = document.activeElement;
+    m.classList.add('open'); document.body.classList.add('lock');
+    requestAnimationFrame(() => { const first = m.querySelector('[autofocus]') || modalFocusables(m)[0]; if (first) first.focus(); });
+  }
+  function closeModal(m) {
+    m.classList.remove('open');
+    if (!document.querySelector('.modal.open')) {
+      document.body.classList.remove('lock');
+      if (returnFocus && returnFocus.isConnected) returnFocus.focus();
+      returnFocus = null;
+    }
+  }
   document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-x]')) closeModal(m); }));
-  addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach(closeModal); });
+  addEventListener('keydown', e => {
+    const m = document.querySelector('.modal.open'); if (!m) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(m); return; }
+    if (e.key !== 'Tab') return;
+    const list = modalFocusables(m); if (!list.length) return;
+    const first = list[0], last = list[list.length - 1];
+    if (!m.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 
   /* ═════════ ESPACIO PARA EVENTOS (diseño tipo ARK) ═════════ */
   function renderEvent() {
@@ -306,27 +328,29 @@ footer .fl{width:200px}
       $('#more').hidden = false;
     }).catch(() => {});
 
-    const today = new Date().toISOString().slice(0, 10), mReq = $('#mReq');
+    const today = new Date().toISOString().slice(0, 10), mReq = $('#mReq'), eventMax = Math.min(Number(f.pax) || 500, 500);
     const qDate = /^\d{4}-\d{2}-\d{2}$/.test(q.get('fecha') || '') && q.get('fecha') >= today ? q.get('fecha') : '';
-    const qPax = Math.min(f.pax || 500, Math.max(1, parseInt(q.get('pax'), 10) || 0)) || '';
+    const qPax = Math.min(eventMax, Math.max(1, parseInt(q.get('pax'), 10) || 0)) || '';
     function openReq() {
       mReq.innerHTML = `<div class="box"><button class="x" type="button" data-x aria-label="Cerrar">×</button>
         <h2 id="mReqH">Solicitar este espacio</h2><p class="hint">${esc(f.name)}</p>
         <form id="fReq" novalidate>
-          <div class="two"><label class="fld">Fecha del evento<input id="rIn" type="date" min="${today}" value="${qDate}" required></label>
-          <label class="fld">Personas<input id="rGuests" type="number" min="1" max="${Math.min(f.pax || 500, 500)}" value="${qPax}" required></label></div>
+          <div class="two"><label class="fld">Fecha del evento<input id="rIn" type="date" autofocus min="${today}" value="${qDate}" required></label>
+          <label class="fld">Personas<input id="rGuests" type="number" min="1" max="${eventMax}" value="${qPax}" required></label></div>
           <label class="fld">Tipo de evento y lo que necesitas (opcional)<textarea id="rNote" maxlength="500" placeholder="Por ejemplo: cena de empresa, de 20:00 a 01:00, con catering"></textarea></label>
           <div class="est"><span>Precio orientativo</span><b>${esc(f.price)}</b></div>
           <p class="err" id="rErr" role="alert"></p>
           <button class="btn" type="submit">Enviar solicitud</button>
         </form></div>`;
       openModal(mReq);
+      const guestInput = $('#rGuests');
+      guestInput.addEventListener('input', () => { if (Number.isFinite(guestInput.valueAsNumber) && guestInput.valueAsNumber > eventMax) guestInput.value = eventMax; });
       $('#fReq').addEventListener('submit', e => {
         e.preventDefault(); const err = $('#rErr'); err.textContent = '';
         const d = $('#rIn').value, g = +$('#rGuests').value;
         if (!d || d < today) { err.textContent = 'Elige la fecha del evento.'; return; }
         if (!(g >= 1)) { err.textContent = 'Indica cuántas personas seréis.'; return; }
-        if (f.pax && g > f.pax) { err.textContent = 'El aforo máximo de este espacio es de ' + f.pax + ' personas.'; return; }
+        if (g > eventMax) { err.textContent = 'El máximo que admite la plataforma para una solicitud es de ' + eventMax + ' personas.'; return; }
         if (window.REGuard.check($('#rNote').value)) { err.textContent = 'No se pueden compartir datos de contacto. Cuando el anunciante te acepte, podréis hablar en el chat de ROOMSEDITION.'; return; }
         const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true;
         window.REApi.createRequest(f.id, d, d, g, $('#rNote').value).then(() => {
@@ -497,7 +521,7 @@ footer .fl{width:200px}
       mReq.innerHTML = `<div class="box"><button class="x" type="button" data-x aria-label="Cerrar">×</button>
         <h2 id="mReqH">Solicitar esta habitación</h2><p class="hint">${esc(title)}</p>
         <form id="fReq" novalidate>
-          <div class="two"><label class="fld">Entrada<input id="rIn" type="date" min="${minDate}" value="${qIn}" required></label>
+          <div class="two"><label class="fld">Entrada<input id="rIn" type="date" autofocus min="${minDate}" value="${qIn}" required></label>
           <label class="fld">Salida<input id="rOut" type="date" min="${qIn || minDate}" value="${qOut}" required></label></div>
           <label class="fld">Personas<input id="rGuests" type="number" min="1" max="10" value="${qPax}"></label>
           <label class="fld">Mensaje para el anunciante (opcional)<textarea id="rNote" maxlength="500" placeholder="Cuéntale quién eres y qué buscas"></textarea></label>

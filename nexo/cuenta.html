@@ -339,10 +339,15 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
 
   /* ── Mis solicitudes (como huésped) ── */
   async function tSolicitudes() {
-    const rows = await A.select('re_requests', 'guest_id=eq.' + uid + '&select=id,status,check_in,check_out,total_cents,re_listings(title,city,zone)&order=created_at.desc&limit=100');
-    T().innerHTML = rows.length ? rows.map(r => `<div class="card"><div class="row" style="border:0;padding:0"><div class="l"><h2>${esc((r.re_listings || {}).title || 'Anuncio')}</h2><small>${esc([(r.re_listings || {}).zone, (r.re_listings || {}).city].filter(Boolean).join(', '))} · ${fd(r.check_in)} – ${fd(r.check_out)} · ${eur(r.total_cents)}</small></div>${pill(r.status)}</div>
-      <div class="acts" style="margin-top:12px">${['accepted', 'confirmed'].includes(r.status) ? `<button class="btn sm" type="button" data-chat="${esc(r.id)}">Abrir chat</button>` : ''}${r.status === 'confirmed' ? `<button class="btn sm line" type="button" data-addr="${esc(r.id)}">Ver dirección</button>` : ''}</div><p class="err" data-e="${esc(r.id)}"></p></div>`).join('')
-      : '<div class="card empty">Todavía no has enviado solicitudes. <a href="habitaciones.html" style="text-decoration:underline">Ver habitaciones</a></div>';
+    const rows = await A.select('re_requests', 'guest_id=eq.' + uid + '&select=id,status,check_in,check_out,total_cents,guests,note,re_listings(title,city,zone,kind)&order=created_at.desc&limit=100');
+    T().innerHTML = rows.length ? rows.map(r => {
+      const listing = r.re_listings || {}, event = listing.kind === 'event';
+      const when = event ? fd(r.check_in) : fd(r.check_in) + ' – ' + fd(r.check_out);
+      const kind = event ? 'Evento' : 'Estancia';
+      return `<div class="card"><div class="row" style="border:0;padding:0"><div class="l"><h2>${esc(listing.title || 'Anuncio')}</h2><small>${kind} · ${esc([listing.zone, listing.city].filter(Boolean).join(', '))} · ${when}${r.guests ? ' · ' + r.guests + ' pers.' : ''} · ${eur(r.total_cents)}</small>${r.note ? `<small style="margin-top:4px">“${esc(r.note)}”</small>` : ''}</div>${pill(r.status)}</div>
+        <div class="acts" style="margin-top:12px">${['accepted', 'confirmed'].includes(r.status) ? `<button class="btn sm" type="button" data-chat="${esc(r.id)}">Abrir chat</button>` : ''}${r.status === 'confirmed' ? `<button class="btn sm line" type="button" data-addr="${esc(r.id)}">Ver dirección</button>` : ''}</div><p class="err" data-e="${esc(r.id)}"></p></div>`;
+    }).join('')
+      : '<div class="card empty">Todavía no has enviado solicitudes. <a href="habitaciones.html" style="text-decoration:underline">Ver habitaciones</a> · <a href="eventos.html" style="text-decoration:underline">Ver espacios para eventos</a></div>';
   }
 
   /* ── Mis anuncios (como propietario) ── */
@@ -395,7 +400,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
       h += '</div>';
     }
     h += reqs.length ? reqs.map(r => r.locked ? `<div class="row"><div class="l"><b>Solicitud bloqueada</b><small>Disponible con ROOMSDELUXE Pro</small></div><span class="pill gold">Pro</span></div>`
-      : `<div class="row"><div class="l"><b>${esc(r.guest_alias)}</b><small>${fd(r.check_in)} – ${fd(r.check_out)} · ${r.guests} pers. · ${eur(r.total_cents)}${r.note ? '<br>“' + esc(r.note) + '”' : ''}</small></div><div class="acts">${pill(r.status)}${r.status === 'pending' ? `<button class="btn sm" type="button" data-resp="${esc(r.id)}:1">Aceptar</button><button class="btn sm line" type="button" data-resp="${esc(r.id)}:0">Rechazar</button>` : ''}${r.status === 'accepted' ? `<button class="btn sm line" type="button" data-chat="${esc(r.id)}">Chat</button><button class="btn sm" type="button" data-conf="${esc(r.id)}">Confirmar alquiler</button>` : ''}${r.status === 'confirmed' ? `<button class="btn sm line" type="button" data-chat="${esc(r.id)}">Chat</button>` : ''}</div></div>`).join('')
+      : `<div class="row"><div class="l"><b>${esc(r.guest_alias)}</b><small>${isEv ? 'Evento · ' + fd(r.check_in) : fd(r.check_in) + ' – ' + fd(r.check_out)} · ${r.guests} pers. · ${eur(r.total_cents)}${r.note ? '<br>“' + esc(r.note) + '”' : ''}</small></div><div class="acts">${pill(r.status)}${r.status === 'pending' ? `<button class="btn sm" type="button" data-resp="${esc(r.id)}:1">Aceptar</button><button class="btn sm line" type="button" data-resp="${esc(r.id)}:0">Rechazar</button>` : ''}${r.status === 'accepted' ? `<button class="btn sm line" type="button" data-chat="${esc(r.id)}">Chat</button><button class="btn sm" type="button" data-conf="${esc(r.id)}">${isEv ? 'Confirmar evento' : 'Confirmar alquiler'}</button>` : ''}${r.status === 'confirmed' ? `<button class="btn sm line" type="button" data-chat="${esc(r.id)}">Chat</button>` : ''}</div></div>`).join('')
       : '<p class="sub" style="margin-top:12px">Aún no hay solicitudes.</p>';
     if (locked) h += `<p class="sub" style="margin-top:8px">${locked} solicitud(es) más con Pro.</p>`;
     h += `<p class="err" data-eb="${esc(id)}"></p>`;

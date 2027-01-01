@@ -55,6 +55,7 @@
 .re-radio svg{width:19px;height:19px;fill:none;stroke:#A9843F;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @keyframes reEq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.re-radio .eq i{animation:none}.re-radio .eq i:nth-child(1){transform:scaleY(.5)}.re-radio .eq i:nth-child(3){transform:scaleY(.7)}.re-radio,.re-radio:hover{transition:none;transform:none}}
+@media(max-width:760px){.re-radio{display:none!important}}
 @media print{.re-radio{display:none}}`;
   document.head.appendChild(css);
   const btn = document.createElement('button');

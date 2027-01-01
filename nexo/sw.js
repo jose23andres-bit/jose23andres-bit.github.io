@@ -1,5 +1,5 @@
 /* ROOMSEDITION® — caché segura y limitada al directorio /nexo/ */
-const CACHE = 'roomsedition-shell-v4';
+const CACHE = 'roomsedition-shell-v5';
 const PREFIX = 'roomsedition-shell-';
 const LEGACY = new Set(['roomsedition-v1']);
 const SHELL = [
@@ -69,8 +69,12 @@ self.addEventListener('fetch', event => {
         if (!isPrivate(url)) {
           const cached = await caches.match(request);
           if (cached) return cached;
-          const home = await caches.match('./index.html');
-          if (home) return home;
+          const barePage = await caches.match(new Request(url.origin + url.pathname));
+          if (barePage) return barePage;
+          if (url.pathname === scope.pathname || url.pathname === scope.pathname + 'index.html') {
+            const home = await caches.match('./index.html');
+            if (home) return home;
+          }
         }
         return new Response('Esta página necesita conexión a internet.', {
           status: 503,
