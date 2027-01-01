@@ -433,7 +433,7 @@ html.re-intro-on .intro{display:flex}
     }
     if (name) intro.setAttribute('aria-label', 'Te damos la bienvenida, ' + name + '. Entrar en ROOMSEDITION');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const dur = reduced ? 500 : (name ? 2100 : 1800);
+    const dur = reduced ? 500 : (name ? 3200 : 2800);
     intro.style.setProperty('--dur', dur + 'ms');
     root.style.overflow = 'hidden';
     if (force) history.replaceState(null, '', location.pathname + location.hash);

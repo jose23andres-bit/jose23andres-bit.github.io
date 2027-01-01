@@ -6,6 +6,7 @@ const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf
 
 test('homepage sends complete room search and shows only live catalogue cards', () => {
   const html = read('nexo/index.html');
+  assert.match(html, /name \? 3200 : 2800/);
   assert.match(html, /q\.set\('salida', out\)/);
   assert.match(html, /q\.set\('pax', p\)/);
   assert.match(html, /window\.RELive\.rooms\(\)/);
