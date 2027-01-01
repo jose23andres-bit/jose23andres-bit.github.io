@@ -77,6 +77,10 @@ button{cursor:pointer;border:0;background:none}
 .res .sel option{color:var(--ink)}
 .res .check{height:40px;padding:0 20px;border-radius:8px;border:0;background:var(--grad);color:var(--ink);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 .res .check:hover{filter:brightness(1.05)}
+.res-note{grid-column:1/-1;text-align:center;color:rgba(255,255,255,.62);font-size:11.5px;line-height:1.45}
+
+/* Buscar → elegir → solicitar */
+.flow{padding:56px 0 0}.flow .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.flow article{position:relative;padding:24px 24px 24px 68px;border:1px solid var(--line);border-radius:14px;background:#fff}.flow b{position:absolute;left:20px;top:22px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--grad);font-size:14px}.flow h2{font-size:15px}.flow p{margin-top:4px;color:var(--muted);font-size:12.5px}
 
 /* Bienvenida */
 .welcome{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;padding:100px 0}
@@ -145,6 +149,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
   .hero .ph{height:300px;margin:0 -18px}
   .res{margin-top:0}
   .res .wrap{padding:0}
+  .flow{padding-top:36px}.flow .steps3{grid-template-columns:1fr}
   .welcome{grid-template-columns:1fr;gap:40px;padding:64px 0}
   .collage{height:280px}
   .grid{grid-template-columns:1fr}
@@ -176,7 +181,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
       <a href="cuenta.html">Mi cuenta</a>
     </nav>
     <div class="hacts"><a data-favs href="favoritos.html" aria-label="Favoritos"></a><span data-account></span></div>
-    <a class="btn" href="#reserva">Solicitar</a>
+    <a class="btn" href="#reserva">Buscar</a>
     <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -189,7 +194,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
     <div class="tx">
       <h1>Espacios para eventos</h1>
       <p>Salas, terrazas y fincas revisadas antes de publicarse.</p>
-      <a class="btn" href="#reserva">Solicitar espacio</a>
+      <a class="btn" href="#reserva">Buscar espacio</a>
     </div>
     <div class="ph"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1200&q=85" alt="Espacio para eventos ROOMSEDITION" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=1200&q=85'"></div>
   </div>
@@ -198,18 +203,24 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
 <div class="res" id="reserva">
   <div class="wrap">
     <form id="resForm">
-      <h2>Solicitud</h2>
+      <h2>Buscar espacios</h2>
       <div class="f"><span class="lb">Fecha del evento</span>
         <div class="dates"><input id="dIn" type="date" aria-label="Fecha del evento"></div></div>
       <div class="f"><span class="lb" id="lP">Personas</span>
         <div class="step" role="group" aria-labelledby="lP"><button type="button" data-step="p" data-d="-10" aria-label="Menos personas">−</button><output id="p">50</output><button type="button" data-step="p" data-d="10" aria-label="Más personas">+</button></div></div>
       <div class="f"><label class="lb" for="tipo">Tipo de evento</label>
         <select id="tipo" class="sel"><option value="">Cualquiera</option><option value="boda">Boda</option><option value="empresa">Corporativo</option><option value="fiesta">Fiesta privada</option><option value="cena">Cena privada</option><option value="cumple">Cumpleaños</option></select></div>
-      <button class="check" type="submit">Solicitar disponibilidad</button>
+      <button class="check" type="submit">Ver espacios</button>
+      <p class="res-note">Este buscador filtra el catálogo. La solicitud se envía después, desde la ficha del espacio que elijas.</p>
     </form>
   </div>
 </div>
 
+<section class="flow" aria-label="Cómo solicitar un espacio"><div class="wrap"><div class="steps3">
+  <article><b>1</b><h2>Busca</h2><p>Indica fecha, personas y tipo de evento para ordenar el catálogo.</p></article>
+  <article><b>2</b><h2>Elige la sala</h2><p>Abre la ficha para revisar fotos, capacidad, características y precio orientativo.</p></article>
+  <article><b>3</b><h2>Envía la solicitud</h2><p>La solicitud real se envía desde la ficha y queda guardada en Mi cuenta.</p></article>
+</div></div></section>
 
 <section class="rooms">
   <div class="wrap">
@@ -249,7 +260,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
     o.value = o.textContent = Math.max(10, Math.min(500, +o.textContent + +b.dataset.d));
   }));
   const q0 = new URLSearchParams(location.search);
-  const F = { city: (q0.get('ciudad') || '').slice(0, 60), date: /^\d{4}-\d{2}-\d{2}$/.test(q0.get('fecha') || '') ? q0.get('fecha') : '', pax: Math.max(0, Math.min(5000, parseInt(q0.get('pax'), 10) || 0)), type: q0.get('tipo') || '' };
+  const F = { city: (q0.get('ciudad') || '').slice(0, 60), date: /^\d{4}-\d{2}-\d{2}$/.test(q0.get('fecha') || '') ? q0.get('fecha') : '', pax: Math.max(0, Math.min(500, parseInt(q0.get('pax'), 10) || 0)), type: q0.get('tipo') || '' };
   if (F.date) $('#dIn').value = F.date;
   if (F.pax) $('#p').value = $('#p').textContent = F.pax;
   if ([...$('#tipo').options].some(o => o.value === F.type)) $('#tipo').value = F.type; else F.type = '';
@@ -269,7 +280,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7)}
       <a class="ph" href="${href(f)}"><img src="${esc(f.imgs[0])}" alt="${esc(f.name)}" loading="lazy">${f._featured ? '<span class="badge">Partner destacado</span>' : ''}</a>
       <h3>${esc(f.name)}</h3>
       <div class="meta">${esc(f.zone)}, ${esc(f.city)}<i>|</i>Hasta ${esc(f.pax)} pers.<i>|</i>${esc(f.price)}</div>
-      <a class="btn" href="${href(f)}">Solicitar</a>
+      <a class="btn" href="${href(f)}">Ver y solicitar</a>
     </article>`).join('') : msg('No hay espacios con esos filtros. Prueba con menos personas u otro tipo de evento.');
   }
   filtered = !!(F.pax || F.type);

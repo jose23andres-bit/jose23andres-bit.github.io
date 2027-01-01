@@ -226,6 +226,19 @@
       const wrap = document.createElement('div');
       wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-labelledby', 'reLoginH');
       wrap.style.cssText = 'position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:rgba(22,19,15,.6);font:15px/1.5 Inter,system-ui,sans-serif';
+      const previous = document.activeElement;
+      let settled = false;
+      const finish = (callback, value) => {
+        if (settled) return;
+        settled = true; wrap.remove();
+        setTimeout(() => {
+          if (previous && previous !== document.body && previous !== document.documentElement && previous.isConnected && !previous.disabled) previous.focus();
+          else { const dialog = document.querySelector('.modal.open'); const first = dialog && dialog.querySelector('input,select,textarea,button'); if (first) first.focus(); }
+        }, 0);
+        callback(value);
+      };
+      const cancel = () => finish(reject, new Error('CANCELADO'));
+      const focusables = () => [...wrap.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled])')].filter(el => !el.hidden && el.getClientRects().length);
       let mode = opts.mode || 'in';
       const paint = () => {
         wrap.innerHTML = `<div style="background:#fff;border-radius:16px;max-width:400px;width:100%;padding:26px;position:relative;color:#16130F">
@@ -242,7 +255,7 @@
           </form>
           <p style="text-align:center;margin:14px 0 0;font-size:13.5px"><button type="button" data-m style="border:0;background:none;text-decoration:underline;cursor:pointer;font:inherit;color:#16130F">${mode === 'in' ? '¿No tienes cuenta? Crear una' : '¿Ya tienes cuenta? Entrar'}</button></p></div>`;
         const f = wrap.querySelector('form'), err = wrap.querySelector('[data-e]');
-        wrap.querySelector('[data-c]').onclick = () => { wrap.remove(); reject(new Error('CANCELADO')); };
+        wrap.querySelector('[data-c]').onclick = cancel;
         wrap.querySelector('[data-m]').onclick = () => { mode = mode === 'in' ? 'up' : 'in'; paint(); };
         const recover = wrap.querySelector('[data-r]');
         if (recover) recover.onclick = async () => {
@@ -261,11 +274,21 @@
           if (mode === 'up' && !f.elements.terms.checked) { err.textContent = 'Acepta los términos y la política de privacidad.'; return; }
           const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
           try {
-            if (mode === 'in') { const u = await API.signIn(email, pw); wrap.remove(); resolve(u); }
-            else { const r = await API.signUp(email, pw, f.elements.name.value); if (r.needsConfirm) { err.style.color = '#2F7A4F'; err.textContent = 'Te hemos enviado un correo. Confírmalo y vuelve a entrar.'; btn.disabled = false; mode = 'in'; setTimeout(paint, 3500); } else { wrap.remove(); resolve(r.user); } }
+            if (mode === 'in') { const u = await API.signIn(email, pw); finish(resolve, u); }
+            else { const r = await API.signUp(email, pw, f.elements.name.value); if (r.needsConfirm) { err.style.color = '#2F7A4F'; err.textContent = 'Te hemos enviado un correo. Confírmalo y vuelve a entrar.'; btn.disabled = false; mode = 'in'; setTimeout(paint, 3500); } else { finish(resolve, r.user); } }
           } catch (x) { err.textContent = friendly(x); btn.disabled = false; }
         });
       };
+      wrap.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cancel(); return; }
+        if (e.key !== 'Tab') return;
+        const list = focusables(); if (!list.length) { e.preventDefault(); return; }
+        const first = list[0], last = list[list.length - 1];
+        if (!wrap.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+        else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        e.stopPropagation();
+      });
       paint(); document.body.appendChild(wrap);
       const i = wrap.querySelector('input'); if (i) i.focus();
     });

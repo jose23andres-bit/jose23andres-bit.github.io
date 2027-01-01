@@ -75,13 +75,13 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .burger{display:none}
 
 /* ── Hero ── */
-.hero{position:relative;height:420px;background:#2a2018;overflow:hidden}
+.hero{position:relative;height:460px;background:#2a2018;overflow:hidden}
 .hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,15,8,.82) 0%,rgba(22,15,8,.55) 38%,rgba(22,15,8,0) 70%)}
 .hero .wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:40px;padding-bottom:70px;color:var(--white)}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-l)}
-.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(36px,4.6vw,56px);line-height:1.08;margin-top:10px;max-width:560px}
-.hero p{font-size:16px;color:rgba(255,255,255,.88);margin-top:14px;max-width:460px}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(36px,4.6vw,56px);line-height:1.08;margin-top:10px;max-width:700px}
+.hero p{font-size:16px;color:rgba(255,255,255,.88);margin-top:14px;max-width:520px}
 .hero .rule{width:46px;height:2px;background:var(--gold);margin-top:18px}
 
 /* ── Buscador ── */
@@ -516,7 +516,7 @@ html.re-intro-on .intro{display:flex}
     $('#sSubtype').replaceChildren(...m.subtype.map(([value, text]) => new Option(text, value)));
     $('#goLabel').textContent = m.go;
     $('#sPax').placeholder = mode === 'events' ? '50' : escapes ? '2' : '1';
-    $('#sPax').max = escapes ? '30' : '5000';
+    $('#sPax').max = escapes ? '30' : mode === 'events' ? '500' : '5000';
     clearSearchError();
     syncOutMin();
   }

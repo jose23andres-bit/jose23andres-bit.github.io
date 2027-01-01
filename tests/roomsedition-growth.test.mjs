@@ -23,7 +23,7 @@ test('escapes vertical covers all Spain without invented inventory', () => {
   assert.match(home, /mode === 'escapes' \? 'experiencias\.html'/);
   assert.match(home, /sIn'\)\.type = escapes \? 'month' : 'date'/);
   assert.match(home, /q\.set\(escapes \? 'mes' : 'fecha', from\)/);
-  assert.match(home, /sPax'\)\.max = escapes \? '30' : '5000'/);
+  assert.match(home, /sPax'\)\.max = escapes \? '30' : mode === 'events' \? '500' : '5000'/);
   assert.match(home, /Estancias que merecen el viaje|Descubrir España/);
   for (const territory of ['Andalucía', 'Aragón', 'Asturias', 'Illes Balears', 'Canarias', 'Cantabria', 'Castilla-La Mancha', 'Castilla y León', 'Cataluña', 'Comunitat Valenciana', 'Extremadura', 'Galicia', 'Comunidad de Madrid', 'Región de Murcia', 'Navarra', 'País Vasco', 'La Rioja', 'Ceuta', 'Melilla']) {
     assert.match(page, new RegExp(territory));
@@ -63,6 +63,32 @@ test('event search switches to responsive columns before fields overlap', () => 
   assert.match(css, /@media\(max-width:1080px\)[\s\S]*?search\[data-mode="events"\]\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}/);
   assert.match(css, /@media\(max-width:860px\)[\s\S]*?search\[data-mode="events"\]\{margin:0 18px;grid-template-columns:minmax\(0,1fr\)\}/);
   assert.match(css, /@media\(max-width:600px\)[\s\S]*?\.search \.sf\{min-height:66px/);
+});
+
+test('final entrypoint and event request journey are coherent', () => {
+  const root = read('index.html'), events = read('nexo/eventos.html'), account = read('nexo/cuenta.html'), detail = read('nexo/ficha.html'), api = read('nexo/re-api.js'), radio = read('nexo/re-radio.js'), sw = read('nexo/sw.js');
+  assert.match(root, /location\.replace\('\/nexo\/\?release=final-/);
+  assert.match(events, />Buscar espacios</);
+  assert.match(events, /Buscar → elegir → solicitar/);
+  assert.match(events, /La solicitud se envía después, desde la ficha/);
+  assert.match(events, />Ver y solicitar</);
+  assert.match(events, /Math\.min\(500/);
+  assert.match(read('nexo/publicar-espacio.html'), /max="500"/);
+  assert.doesNotMatch(events, /<h2>Solicitud<\/h2>|>Solicitar disponibilidad<\/button>/);
+  assert.match(account, /re_listings\(title,city,zone,kind\)/);
+  assert.match(account, /event \? 'Evento' : 'Estancia'/);
+  assert.match(account, /Confirmar evento/);
+  assert.match(detail, /modalFocusables/);
+  assert.match(detail, /!m\.contains\(document\.activeElement\)/);
+  assert.match(detail, /autofocus/);
+  assert.match(detail, /eventMax = Math\.min\(Number\(f\.pax\) \|\| 500, 500\)/);
+  assert.match(detail, /if \(g > eventMax\)/);
+  assert.match(detail, /guestInput\.valueAsNumber > eventMax/);
+  assert.match(api, /e\.stopPropagation\(\)/);
+  assert.match(api, /const cancel = \(\) => finish\(reject/);
+  assert.match(radio, /@media\(max-width:760px\)\{\.re-radio\{display:none!important\}\}/);
+  assert.match(sw, /roomsedition-shell-v5/);
+  assert.match(sw, /barePage/);
 });
 
 test('background radio is opt-in and has no page-wide unlock listener', () => {

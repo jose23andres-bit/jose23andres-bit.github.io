@@ -115,7 +115,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
       <label class="fld">Título del anuncio<small>Por ejemplo: Finca con jardín junto al río</small><input name="title" maxlength="80"></label>
       <div class="g2">
         <label class="fld">Tipo de espacio<select name="venue"><option value="finca">Finca</option><option value="salon">Salón</option><option value="terraza">Terraza</option><option value="loft">Loft</option><option value="restaurante">Restaurante</option><option value="hotel">Hotel</option><option value="otro">Otro</option></select></label>
-        <label class="fld">Aforo máximo (personas)<input name="cap" type="number" min="1" max="5000" inputmode="numeric"></label>
+        <label class="fld">Aforo máximo (personas)<input name="cap" type="number" min="1" max="500" inputmode="numeric"></label>
         <label class="fld">Ciudad<input name="city" maxlength="60" list="cities" autocomplete="address-level2"></label>
         <label class="fld">Zona o barrio<input name="zone" maxlength="60"></label>
       </div>
@@ -185,7 +185,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1}
     const pro = v('adv') === 'profesional';
     if (pro && (v('trader').length < 2 || v('traderId').length < 5)) return 'Indica el nombre o razón social y el NIF/CIF.';
     if (v('title').length < 3) return 'Escribe un título (mínimo 3 caracteres).';
-    if (!(+v('cap') >= 1 && +v('cap') <= 5000)) return 'Indica el aforo máximo (de 1 a 5.000 personas).';
+    if (!(+v('cap') >= 1 && +v('cap') <= 500)) return 'Indica el aforo máximo (de 1 a 500 personas).';
     if (v('city').length < 2) return 'Indica la ciudad.';
     if (v('address').length < 5) return 'Indica la dirección exacta (no se publica).';
     if (v('desc').length < 20) return 'La descripción debe tener al menos 20 caracteres.';
